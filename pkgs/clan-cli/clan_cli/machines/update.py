@@ -42,35 +42,29 @@ def run_update_with_network(
     build_host: Remote | LocalHost | None,
     upload_inputs: bool,
     host_key_check: HostKeyCheck,
-    target_host_override: str | None = None,
+    target_host_override: Remote | LocalHost | None,
 ) -> None:
     """Run machine update with proper network context handling.
 
     If target_host_override is provided, use it directly.
     Otherwise, use get_best_remote to establish network connection.
     """
-    if target_host_override:
-        # Direct connection without network context
-        target_host = Remote.from_ssh_uri(
-            machine_name=machine.name,
-            address=target_host_override,
-        ).override(host_key_check=host_key_check)
+
+    def run_update(target_host: Remote | LocalHost) -> None:
         run_machine_update(
             machine=machine,
             target_host=target_host,
             build_host=build_host,
             upload_inputs=upload_inputs,
         )
+
+    if target_host_override:
+        run_update(target_host_override)
     else:
         # Use network context
         with get_best_remote(machine) as remote:
             target_host = remote.override(host_key_check=host_key_check)
-            run_machine_update(
-                machine=machine,
-                target_host=target_host,
-                build_host=build_host,
-                upload_inputs=upload_inputs,
-            )
+            run_update(target_host)
 
 
 def requires_explicit_update(
@@ -195,7 +189,18 @@ def update_command(args: argparse.Namespace) -> None:
                 else:
                     build_host = machine.build_host()
 
-                # Schedule the update with network handling
+                # Figure out the target host
+                target_host: Host | None = None
+                if args.target_host:
+                    if args.target_host == "localhost":
+                        target_host = LocalHost()
+                    else:
+                        target_host = Remote.from_ssh_uri(
+                            machine_name=machine.name,
+                            address=args.target_host,
+                        ).override(host_key_check=args.host_key_check)
+
+                # run the update
                 runtime.async_run(
                     AsyncOpts(
                         tid=machine.name,
@@ -206,7 +211,7 @@ def update_command(args: argparse.Namespace) -> None:
                     build_host=build_host,
                     upload_inputs=args.upload_inputs,
                     host_key_check=args.host_key_check,
-                    target_host_override=args.target_host,
+                    target_host_override=target_host,
                 )
             runtime.join_all()
             runtime.check_all()

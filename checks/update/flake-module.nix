@@ -234,7 +234,7 @@
                         # Add the SSH key to the agent
                         subprocess.run(["ssh-add", ssh_conn.ssh_key], check=True)
 
-                        print("TEST: update with --build-host local")
+                        print("TEST: update with --build-host localhost --target-host localhost")
                         with open(machine_config_path, "w") as f:
                             f.write("""
                         {
@@ -255,15 +255,6 @@
                           ],
                           check=True
                         )
-
-                        # allow machine to ssh into itself
-                        subprocess.run([
-                            "ssh",
-                            "-o", "UserKnownHostsFile=/dev/null",
-                            "-o", "StrictHostKeyChecking=no",
-                            "root@192.168.1.1",
-                            "mkdir -p /root/.ssh && chmod 700 /root/.ssh && echo \"$(cat \"${../assets/ssh/privkey}\")\" > /root/.ssh/id_ed25519 && chmod 600 /root/.ssh/id_ed25519",
-                        ], check=True)
 
                         # install the clan-cli package into the container's Nix store
                         subprocess.run(
@@ -306,7 +297,7 @@
                             "--flake", "/flake",
                         ], check=True)
 
-                        # Run ssh on the host to run the clan update command via --build-host local
+                        # Run ssh on the host to run the clan update command via --build-host localhost
                         subprocess.run([
                             "ssh",
                             "-o", "UserKnownHostsFile=/dev/null",
@@ -321,7 +312,7 @@
                             "--upload-inputs",  # Use local store instead of fetching from network
                             "--build-host", "localhost",
                             "test-update-machine",
-                            "--target-host", "root@localhost",
+                            "--target-host", "localhost",
                         ], check=True)
 
                         # Verify the update was successful
