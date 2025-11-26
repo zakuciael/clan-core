@@ -20,7 +20,7 @@
     "isolatedModules": true,
     "paths": {
       "@/*": ["./*"],
-      "@api/clan/client": ["./src/api/clan/client-call"]
+      "@api/clan/client": ["./src/api/clan/client.ts"]
     }
   }
 }
