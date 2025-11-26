@@ -25,6 +25,8 @@ buildNpmPackage (finalAttrs: {
     cp -r ${clan-ts-api}/* api
     cp -r ${fonts} ".fonts"
 
+    export VITE_API_BACKEND="native"
+
     # only needed for the next couple weeks to make sure this file doesn't make it back into the git history
     if [[ -f "${./ui}/src/routes/Onboarding/background.jpg" ]]; then
         echo "background.jpg found, exiting"

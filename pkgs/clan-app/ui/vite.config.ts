@@ -11,6 +11,36 @@ import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 // watch also clan-cli to catch api changes
 const clanCliDir = path.resolve(__dirname, "../../clan-cli");
 
+function requireEnvVars(
+  vars: string[],
+  conditionalVars?: Record<string, { when: string; equals: string }>,
+) {
+  return {
+    name: "require-env-vars",
+    configResolved() {
+      for (const varName of vars) {
+        if (!process.env[varName]) {
+          throw new Error(
+            `Required environment variable ${varName} is not set`,
+          );
+        }
+      }
+      if (conditionalVars) {
+        for (const [varName, condition] of Object.entries(conditionalVars)) {
+          if (
+            process.env[condition.when] === condition.equals &&
+            !process.env[varName]
+          ) {
+            throw new Error(
+              `Required environment variable ${varName} is not set (required when ${condition.when}=${condition.equals})`,
+            );
+          }
+        }
+      }
+    },
+  };
+}
+
 function regenPythonApiOnFileChange() {
   return {
     name: "run-python-script-on-change",
@@ -32,7 +62,7 @@ export default defineConfig({
     alias: {
       "@": path.resolve(__dirname, "./"),
       // Different script can be used based on different env vars
-      "@api/clan/client": path.resolve(__dirname, "./src/api/clan/client-call"),
+      "@api/clan/client": path.resolve(__dirname, "./src/api/clan/client"),
     },
   },
   base: "./",
@@ -44,6 +74,9 @@ export default defineConfig({
     Uncomment the following line to enable solid-devtools.
     For more info see https://github.com/thetarnav/solid-devtools/tree/main/packages/extension#readme
     */
+    requireEnvVars(["VITE_API_BACKEND"], {
+      VITE_API_BASE_URL: { when: "VITE_API_BACKEND", equals: "http" },
+    }),
     solidPlugin(),
     wyw(),
     solidSvg(),

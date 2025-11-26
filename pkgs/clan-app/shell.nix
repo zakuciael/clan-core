@@ -68,6 +68,7 @@ mkShell {
   ++ clan-app.runtimeDeps;
 
   shellHook = ''
+    export VITE_API_BACKEND=native
     export CLAN_CORE_PATH=$(git rev-parse --show-toplevel)
 
     ## Clan app

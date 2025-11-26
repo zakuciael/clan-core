@@ -1,12 +1,12 @@
-import { API } from "@/api/API";
+import { Client, Methods, Body, Header, Response } from "./types";
 
-type Methods = keyof API;
-interface Header {
-  logging?: { group_path: string[] };
-  op_key?: string;
+export class MethodNotFoundError extends Error {
+  constructor(method: string) {
+    super(`Cannot call clan non-existant method: ${method}`);
+    this.name = "MethodNotFoundError";
+  }
 }
-type Body<Method extends Methods> = API[Method]["arguments"];
-type Response<Method extends Methods> = API[Method]["return"];
+
 async function call<Method extends Methods>(
   method: Method,
   {
@@ -29,7 +29,7 @@ async function call<Method extends Methods>(
     >
   )[method];
   if (typeof fn != "function") {
-    throw new Error(`Cannot call clan non-existant method: ${method}`);
+    throw new MethodNotFoundError(method);
   }
 
   const taskId = window.crypto.randomUUID();
@@ -56,14 +56,13 @@ async function call<Method extends Methods>(
   return res.body;
 }
 
-export default {
-  async get(url: Methods, { signal }: { signal?: AbortSignal }) {
+const client: Client = {
+  async get(url, { signal }) {
     return await call(url, { signal });
   },
-  async post<Method extends Methods>(
-    url: Method,
-    { signal, body }: { signal?: AbortSignal; body: Body<Method> },
-  ) {
-    return await call(url, { signal, body });
+  async post(url, { signal, body, header }) {
+    return await call(url, { signal, body, header });
   },
 };
+
+export default client;
