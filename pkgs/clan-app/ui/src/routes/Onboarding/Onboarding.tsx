@@ -8,6 +8,7 @@ import {
   Switch,
 } from "solid-js";
 import {
+  Navigator,
   RouteSectionProps,
   useNavigate,
   useSearchParams,
@@ -21,6 +22,9 @@ import { Divider } from "@/src/components/Divider/Divider";
 import { Logo } from "@/src/components/Logo/Logo";
 import { navigateToClan, selectClanFolder } from "@/src/hooks/clan";
 import { activeClanURI, addClanURI, setActiveClanURI } from "@/src/stores/clan";
+import { SelectClanPathModal } from "@/src/modals/SelectClanPathModal/SelectClanPathModal";
+
+const backend = import.meta.env.VITE_API_BACKEND as "http" | "native";
 import {
   createForm,
   FormStore,
@@ -89,24 +93,37 @@ const welcome = (props: {
   setState: Setter<State>;
   welcomeError: Accessor<string | undefined>;
   setWelcomeError: Setter<string | undefined>;
+  navigate: Navigator;
 }) => {
-  const navigate = useNavigate();
-
   const [loading, setLoading] = createSignal(false);
+  const [showPathModal, setShowPathModal] = createSignal(false);
 
   const selectFolder = async () => {
+    // For HTTP backend, show modal instead of using native file picker
+    if (backend === "http") {
+      setShowPathModal(true);
+      return;
+    }
+
     setLoading(true);
 
     try {
+      console.log("Selecting existing clan folder");
       const uri = await selectClanFolder();
       setLoading(false);
-      navigateToClan(navigate, uri);
+      navigateToClan(props.navigate, uri);
     } catch (e) {
+      console.error("Error selecting existing clan folder:", e);
       // todo display error, currently we don't get anything to distinguish between cancel or an actual error
     } finally {
       // stop the loading state of the button
       setLoading(false);
     }
+  };
+
+  const handlePathSelect = (path: string) => {
+    setShowPathModal(false);
+    navigateToClan(props.navigate, path);
   };
 
   return (
@@ -162,6 +179,13 @@ const welcome = (props: {
       >
         Select existing Clan
       </Button>
+
+      <Show when={showPathModal()}>
+        <SelectClanPathModal
+          onClose={() => setShowPathModal(false)}
+          onSelect={handlePathSelect}
+        />
+      </Show>
     </div>
   );
 };
@@ -229,6 +253,7 @@ export const Onboarding: Component<RouteSectionProps> = (props) => {
               setState,
               welcomeError,
               setWelcomeError,
+              navigate,
             })}
           </Match>
 

@@ -4,13 +4,16 @@ import cx from "classnames";
 import { Label } from "./Label";
 import { Button } from "../Button/Button";
 import styles from "./HostFileInput.module.css";
+import textFieldStyles from "./TextField.module.css";
 import { FieldProps } from "./Field";
 import { Orienter } from "./Orienter";
-import { createSignal, JSX, splitProps } from "solid-js";
+import { createSignal, JSX, Show, splitProps } from "solid-js";
 import { Tooltip } from "@kobalte/core/tooltip";
 import { Typography } from "@/src/components/Typography/Typography";
 import { keepTruthy } from "@/src/util";
-import { callApi } from "@/src/hooks/api";
+import client from "@api/clan/client";
+
+const backend = import.meta.env.VITE_API_BACKEND as "http" | "native";
 
 export type HostFileInputProps = FieldProps & {
   name: string;
@@ -45,15 +48,15 @@ export const HostFileInput = (props: HostFileInputProps) => {
     if (local.readOnly) {
       return;
     }
-    const req = callApi("get_system_file", {
-      file_request: {
-        mode: "select_folder",
-        title: local.windowTitle || labelProps.label,
-        initial_folder: local.initialFolder,
+    const resp = await client.post("get_system_file", {
+      body: {
+        file_request: {
+          mode: "select_folder",
+          title: local.windowTitle || labelProps.label,
+          initial_folder: local.initialFolder,
+        },
       },
     });
-
-    const resp = await req.result;
 
     // TOOD: When a user clicks cancel button in the file picker, an error will
     // be return, the backend should provide more data so we can target the
@@ -68,6 +71,51 @@ export const HostFileInput = (props: HostFileInputProps) => {
     );
   };
 
+  // For http backend, use a simple text input for path entry
+  if (backend === "http") {
+    return (
+      <TextField
+        class={cx(
+          textFieldStyles.textField,
+          labelProps.size &&
+            labelProps.size !== "default" &&
+            textFieldStyles[labelProps.size],
+          labelProps.orientation === "horizontal" &&
+            textFieldStyles[labelProps.orientation],
+          {
+            [textFieldStyles.inverted]: labelProps.inverted,
+            [textFieldStyles.ghost]: labelProps.ghost,
+          },
+        )}
+        {...rootProps}
+        value={value()}
+        onChange={setValue}
+      >
+        <Orienter orientation={labelProps.orientation}>
+          <Label
+            {...labelProps}
+            labelComponent={TextField.Label}
+            descriptionComponent={TextField.Description}
+            in={keepTruthy(
+              labelProps.orientation === "horizontal" && "Orienter-horizontal",
+            )}
+          />
+          <div class={textFieldStyles.inputContainer}>
+            <TextField.Input
+              {...inputProps}
+              ref={(el: HTMLInputElement) => {
+                inputElement = el;
+                local.ref?.(el);
+              }}
+              placeholder={local.placeholder || "Enter path..."}
+            />
+          </div>
+        </Orienter>
+      </TextField>
+    );
+  }
+
+  // For native/webview backend, use the native file picker
   return (
     <TextField {...rootProps} value={value()}>
       <Orienter
@@ -92,7 +140,7 @@ export const HostFileInput = (props: HostFileInputProps) => {
           }}
         />
 
-        {!value() && (
+        <Show when={!value()}>
           <Button
             hierarchy="secondary"
             size={labelProps.size}
@@ -110,9 +158,9 @@ export const HostFileInput = (props: HostFileInputProps) => {
           >
             {local.placeholder || "No Selection"}
           </Button>
-        )}
+        </Show>
 
-        {value() && (
+        <Show when={value()}>
           <Tooltip placement="top">
             <Tooltip.Portal>
               <Tooltip.Content
@@ -150,7 +198,7 @@ export const HostFileInput = (props: HostFileInputProps) => {
               {value()}
             </Tooltip.Trigger>
           </Tooltip>
-        )}
+        </Show>
       </Orienter>
     </TextField>
   );
