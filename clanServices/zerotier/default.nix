@@ -45,27 +45,12 @@
             }
           ];
         };
-        nixosModule =
-          {
-            config,
-            lib,
-            pkgs,
-            ...
-          }:
-          {
-            imports = [
-              (import ./shared.nix {
-                inherit
-                  clanLib
-                  instanceName
-                  roles
-                  config
-                  lib
-                  pkgs
-                  ;
-              })
-            ];
-          };
+        nixosModule = lib.modules.importApply ./nixos.nix {
+          inherit clanLib roles instanceName;
+        };
+        darwinModule = lib.modules.importApply ./darwin.nix {
+          inherit clanLib roles instanceName;
+        };
       };
   };
 
@@ -85,7 +70,6 @@
             [ "1.2.3.4" "10.0.0.3/9993" "2001:abcd:abcd::3/9993" ]
           '';
         };
-
       };
     perInstance =
       {
@@ -96,27 +80,24 @@
       }:
       {
         nixosModule =
+          { ... }:
           {
-            config,
-            lib,
-            pkgs,
-            ...
-          }:
-          {
-            config.clan.core.networking.zerotier.moon.stableEndpoints = settings.stableEndpoints;
-
             imports = [
-              (import ./shared.nix {
-                inherit
-                  clanLib
-                  instanceName
-                  roles
-                  config
-                  lib
-                  pkgs
-                  ;
+              (lib.modules.importApply ./nixos.nix {
+                inherit clanLib roles instanceName;
               })
             ];
+            config.clan.core.networking.zerotier.moon.stableEndpoints = settings.stableEndpoints;
+          };
+        darwinModule =
+          { ... }:
+          {
+            imports = [
+              (lib.modules.importApply ./darwin.nix {
+                inherit clanLib roles instanceName;
+              })
+            ];
+            config.clan.core.networking.zerotier.moon.stableEndpoints = settings.stableEndpoints;
           };
       };
   };
@@ -146,6 +127,29 @@
         settings,
         ...
       }:
+      let
+        uniqueStrings = list: builtins.attrNames (builtins.groupBy lib.id list);
+        getMachines = uniqueStrings (
+          (lib.optionals (roles ? moon) (lib.attrNames roles.moon.machines))
+          ++ (lib.optionals (roles ? controller) (lib.attrNames roles.controller.machines))
+          ++ (lib.optionals (roles ? peer) (lib.attrNames roles.peer.machines))
+        );
+        getNetworkIps =
+          { config, ... }:
+          builtins.foldl' (
+            ips: name:
+            let
+              ztIp = clanLib.vars.getPublicValue {
+                flake = config.clan.core.settings.directory;
+                machine = name;
+                generator = "zerotier";
+                file = "zerotier-ip";
+                default = null;
+              };
+            in
+            if ztIp != null then ips ++ [ ztIp ] else ips
+          ) [ ] getMachines;
+      in
       {
         nixosModule =
           {
@@ -154,44 +158,16 @@
             pkgs,
             ...
           }:
-          let
-            uniqueStrings = list: builtins.attrNames (builtins.groupBy lib.id list);
-          in
           {
             imports = [
-              (import ./shared.nix {
-                inherit
-                  clanLib
-                  instanceName
-                  roles
-                  config
-                  lib
-                  pkgs
-                  ;
+              (lib.modules.importApply ./nixos.nix {
+                inherit clanLib roles instanceName;
               })
             ];
             config = {
               systemd.services.zerotier-inventory-autoaccept =
                 let
-                  machines = uniqueStrings (
-                    (lib.optionals (roles ? moon) (lib.attrNames roles.moon.machines))
-                    ++ (lib.optionals (roles ? controller) (lib.attrNames roles.controller.machines))
-                    ++ (lib.optionals (roles ? peer) (lib.attrNames roles.peer.machines))
-                  );
-                  networkIps = builtins.foldl' (
-                    ips: name:
-                    let
-                      ztIp = clanLib.vars.getPublicValue {
-                        flake = config.clan.core.settings.directory;
-                        machine = name;
-                        generator = "zerotier";
-                        file = "zerotier-ip";
-                        default = null;
-                      };
-                    in
-                    if ztIp != null then ips ++ [ ztIp ] else ips
-                  ) [ ] machines;
-                  allHostIPs = settings.allowedIps ++ networkIps;
+                  allHostIPs = settings.allowedIps ++ (getNetworkIps { inherit config; });
                 in
                 {
                   wantedBy = [ "multi-user.target" ];
@@ -206,7 +182,51 @@
 
               clan.core.networking.zerotier.controller.enable = lib.mkDefault true;
             };
+          };
 
+        darwinModule =
+          {
+            config,
+            lib,
+            pkgs,
+            ...
+          }:
+          {
+            imports = [
+              (lib.modules.importApply ./darwin.nix {
+                inherit clanLib roles instanceName;
+              })
+            ];
+            config = {
+              launchd.daemons."zerotier-inventory-autoaccept-${instanceName}" =
+                let
+                  allHostIPs = settings.allowedIps ++ (getNetworkIps { inherit config; });
+                  autoAcceptScript = pkgs.writeShellScript "zerotier-inventory-autoaccept" ''
+                    # Wait for zerotier to be ready
+                    for i in $(seq 1 60); do
+                      if ${config.services.zerotierone.package}/bin/zerotier-cli status >/dev/null 2>&1; then
+                        break
+                      fi
+                      sleep 0.5
+                    done
+                    ${lib.concatMapStringsSep "\n" (host: ''
+                      ${config.clan.core.clanPkgs.zerotier-members}/bin/zerotier-members allow --member-ip ${host}
+                    '') allHostIPs}
+                  '';
+                in
+                {
+                  script = toString autoAcceptScript;
+                  serviceConfig = {
+                    Label = "io.clan.zerotier-inventory-autoaccept.${instanceName}";
+                    RunAtLoad = true;
+                    StartInterval = 60;
+                    StandardOutPath = "/var/log/zerotier-inventory-autoaccept-${instanceName}.log";
+                    StandardErrorPath = "/var/log/zerotier-inventory-autoaccept-${instanceName}.log";
+                  };
+                };
+
+              clan.core.networking.zerotier.controller.enable = lib.mkDefault true;
+            };
           };
       };
   };
