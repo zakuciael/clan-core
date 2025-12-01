@@ -72,6 +72,16 @@ in
 
   roles.client = {
 
+    interface.options = {
+      domain = lib.mkOption {
+        type = lib.types.str;
+        description = ''
+          The domain name used to join the server.
+        '';
+        default = ".local";
+      };
+    };
+
     perInstance =
       {
         settings,
@@ -89,7 +99,7 @@ in
 
             # trust and use the cache
             nix.settings.substituters = flip map (attrNames roles.server.machines) (
-              machineName: "http://${machineName}.d:5000"
+              machineName: "http://${machineName}${settings.domain}:5000"
             );
             nix.settings.trusted-public-keys = [
               config.clan.core.vars.generators.harmonia.files.pub-key.value
