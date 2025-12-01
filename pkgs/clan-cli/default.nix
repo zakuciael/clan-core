@@ -20,9 +20,7 @@
   templateDerivation,
   zerotierone,
   minifakeroot,
-  nixosConfigurations,
-  ...
-}@args:
+}:
 let
   pyDeps = ps: [
     ps.argcomplete # Enables shell completions
@@ -49,16 +47,14 @@ let
   # This file represents an allow list at the same time that is checked by the run_cmd
   #   implementation in nix.py
   allDependencies = lib.importJSON ./clan_lib/nix/allowed-packages.json;
-  # Use function args first to respect overlays and explicit overrides (e.g., nix -> lix)
   generateRuntimeDependenciesMap =
     deps:
-    lib.filterAttrs (_: pkg: !(pkg.meta.unsupported or false)) (
-      lib.genAttrs deps (name: args.${name} or pkgs.${name})
-    );
+    lib.filterAttrs (_: pkg: !pkg.meta.unsupported or false) (lib.genAttrs deps (name: pkgs.${name}));
   testRuntimeDependenciesMap = generateRuntimeDependenciesMap allDependencies;
   # Filter out packages that are not needed for tests and pull in many dependencies
   testExcludedPackages = {
     virt-viewer = true; # pulls in libvirt and other graphics libraries
+    age-plugin-se = true; # smartcard support not needed in tests
     waypipe = true; # wayland forwarding not needed in tests
     zenity = true; # GUI dialogs not needed in tests
   };
@@ -219,7 +215,7 @@ pythonRuntime.pkgs.buildPythonApplication {
           buildInputs = [
             pkgs.bash
             pkgs.coreutils
-            nix
+            pkgs.nix
           ];
           closureInfo = pkgs.closureInfo {
             rootPaths = [
@@ -236,8 +232,6 @@ pythonRuntime.pkgs.buildPythonApplication {
               pkgs.pass
               pkgs.passage
               zerotierone
-              # needed by vars generate tests
-              (pkgs.callPackage ../../pkgs/zerotierone { includeController = true; })
               minifakeroot
               nix-select
               ../../nixosModules/clanCore/zerotier/generate.py
@@ -264,12 +258,6 @@ pythonRuntime.pkgs.buildPythonApplication {
               pkgs.getconf
               # REMOVEME: once we drop support for 25.11
               (if pkgs ? chroot-realpath then pkgs.chroot-realpath else pkgs.nixos-init)
-
-              nixosConfigurations."test-vm-persistence-${stdenv.hostPlatform.system}".config.system.build.toplevel
-              nixosConfigurations."test-vm-deployment-${stdenv.hostPlatform.system}".config.system.build.toplevel
-
-              nixosConfigurations."test-vm-persistence-${stdenv.hostPlatform.system}".config.system.clan.vm.create
-              nixosConfigurations."test-vm-deployment-${stdenv.hostPlatform.system}".config.system.clan.vm.create
             ];
           };
         }

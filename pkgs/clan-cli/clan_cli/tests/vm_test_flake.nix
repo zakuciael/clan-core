@@ -8,12 +8,8 @@
         inherit self;
         meta.name = "test-flake";
         machines = {
-          test-vm-persistence = {
-            imports = [ clan-core.nixosModules.test-vm-persistence ];
-            nixpkgs.hostPlatform = "__SYSTEM__";
-          };
-          test-vm-deployment = {
-            imports = [ clan-core.nixosModules.test-vm-deployment ];
+          test-vm = {
+            imports = [ clan-core.nixosModules.test-vm ];
             nixpkgs.hostPlatform = "__SYSTEM__";
           };
         };

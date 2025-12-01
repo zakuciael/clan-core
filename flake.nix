@@ -32,6 +32,11 @@
       };
     };
 
+    munix = {
+      url = "git+https://git.clan.lol/clan/munix?ref=clan-integration";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
 
   outputs =

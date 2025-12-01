@@ -17,8 +17,6 @@ from clan_lib.nix import (
     nix_metadata,
 )
 
-from clan_cli.vms.inspect import VmConfig, inspect_vm
-
 
 @dataclass
 class FlakeConfig:
@@ -31,7 +29,6 @@ class FlakeConfig:
     description: str | None
     last_updated: str
     revision: str | None
-    vm: VmConfig
 
     @classmethod
     def from_json(cls: type["FlakeConfig"], data: dict[str, Any]) -> "FlakeConfig":
@@ -44,7 +41,6 @@ class FlakeConfig:
             description=data.get("description"),
             last_updated=data["last_updated"],
             revision=data.get("revision"),
-            vm=VmConfig.from_json(data["vm"]),
         )
 
 
@@ -63,13 +59,7 @@ def inspect_flake(flake_url: str | Path, machine_name: str) -> FlakeConfig:
         msg = f"Machine {machine_name} not found in {flake_url}. Available machines: {', '.join(machines)}"
         raise ClanError(msg)
 
-    machine = Machine(machine_name, Flake(str(flake_url)))
-    vm = inspect_vm(machine)
-
-    # Make symlink to gcroots from vm.machine_icon
-    if vm.machine_icon:
-        gcroot_icon: Path = machine_gcroot(flake_url=str(flake_url)) / vm.machine_name
-        nix_add_to_gcroots(vm.machine_icon, gcroot_icon)
+    Machine(machine_name, Flake(str(flake_url)))
 
     # Get the Clan name
     cmd = nix_eval(
@@ -105,7 +95,6 @@ def inspect_flake(flake_url: str | Path, machine_name: str) -> FlakeConfig:
     # Get the flake metadata
     meta = nix_metadata(flake_url)
     return FlakeConfig(
-        vm=vm,
         flake_url=Flake(str(flake_url)),
         clan_name=clan_name,
         flake_attr=machine_name,

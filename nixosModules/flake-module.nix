@@ -21,6 +21,8 @@ let
       ];
       config = {
         clan.core.clanPkgs = lib.mkDefault self.packages.${pkgs.stdenv.hostPlatform.system};
+        # Pass the munix module for VM builds via extendModules
+        clan.core.vm.munixModule = lib.mkIf (_class == "nixos") inputs.munix.nixosModules.default;
       };
     };
 in
@@ -37,6 +39,6 @@ in
   flake.nixosModules.clanCore = clanCore;
   flake.darwinModules.clanCore = clanCore;
 
-  # Standalone VM base module that can be imported for VM testing
-  flake.nixosModules.clan-vm-base = ./clanCore/vm-base.nix;
+  # Munix VM module - import this for systems that will run as munix VMs directly
+  flake.nixosModules.munix = inputs.munix.nixosModules.default;
 }
