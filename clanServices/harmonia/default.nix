@@ -21,8 +21,9 @@ let
 in
 {
   _class = "clan.service";
-  manifest.name = "clan-core/nix-cache";
+  manifest.name = "clan-core/harmonia";
   manifest.description = "Serve the nix store between machines in your network";
+  manifest.readme = builtins.readFile ./README.md;
   manifest.categories = [ "Utility" ];
 
   roles.server = {
