@@ -16,6 +16,10 @@ Those are sent to the central monitoring server for storage and visualization.
 
 - Added the ncps nix proxy binary cache service.
 
+## harmonia
+
+- Added the harmonia nix binary cache service
+
 ### Exports
 - Standardized exports system with centrally-defined options in clan-core
 
