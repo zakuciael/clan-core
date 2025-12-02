@@ -12,8 +12,16 @@
 
           machines.machine = {
             clan.core.postgresql.enable = true;
-            clan.core.postgresql.users.test = { };
-            clan.core.postgresql.databases.test.create.options.OWNER = "test";
+            clan.core.postgresql.backupDatabases.test = {};
+
+            services.postgresql.ensureDatabases = [ "test" ];
+            services.postgresql.ensureUsers = [
+              {
+                name = "test";
+                ensureDBOwnership = true;
+              }
+            ];
+
             clan.core.settings.directory = ./.;
           };
         };
@@ -29,7 +37,7 @@
             # Create a test table
             machine.succeed("${runpg} -c 'CREATE TABLE test (id serial PRIMARY KEY);' test")
 
-            # Insert valuesn
+            # Insert values
             machine.succeed("${runpg} -d test -c 'INSERT INTO test DEFAULT VALUES;'")
 
             # Check that we can read them back
