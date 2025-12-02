@@ -20,6 +20,8 @@ in
           inherit inputs;
           fileset = lib.fileset.unions [
             ../../clanServices/harmonia
+            ../../nixosModules/clanCore
+            ../../nixosModules/machineModules
           ];
           testName = "harmonia";
           tests = ./tests/eval-tests.nix;
