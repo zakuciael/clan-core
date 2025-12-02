@@ -145,23 +145,26 @@ Enable PostgreSQL backups and define databases to protect:
   # Enable the PostgreSQL backup module
   clan.core.postgresql.enable = true;
 
-  # Configure each database
-  clan.core.postgresql.databases.nextcloud = {
-    # Database creation options (runs on first setup)
-    create = {
-      TEMPLATE = "template0";
-      LC_COLLATE = "C";
-      LC_CTYPE = "C";
-      ENCODING = "UTF8";
-      OWNER = "nextcloud";
-    };
-
+  # Configure backup for each database
+  clan.core.postgresql.backupDatabases.nextcloud = {
+    
     # Services to stop during restore (for consistency)
-    restore.stopOnRestore = [
+    stopOnRestore = [
       "phpfpm-nextcloud.service"
       "nextcloud-cron.timer"
     ];
   };
+
+  # Provision databases using the upstream PostgreSQL module
+  services.postgresql.ensureDatabases = [ "nextcloud" ];
+
+  # Create database users with ownership and password
+  services.postgresql.ensureUsers = [
+    {
+      name = "nextcloud";
+      ensureDBOwnership = true;
+    }
+  ];
 }
 ```
 
@@ -170,10 +173,7 @@ Enable PostgreSQL backups and define databases to protect:
 - Automatically dumps the database before each backup
 - Stores dumps securely in the backup repository
 - Manages service dependencies during restore
-- Recreates the database with correct settings on new deployments
+- Provisions databases and users on first deployment
+- Uses PostgreSQL's peer authentication for the application user
 
-
-
-
-
-
+**Note:** Database provisioning uses the standard NixOS PostgreSQL options. See the [PostgreSQL module documentation](https://search.nixos.org/options?show=services.postgresql.ensureUsers) for advanced user configuration (roles, permissions, etc.).
