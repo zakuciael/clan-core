@@ -21,7 +21,6 @@
           };
           roles.client = {
             tags.all = { };
-            settings.domain = "";
           };
         };
       };

@@ -75,11 +75,11 @@ in
 
     interface.options = {
       domain = lib.mkOption {
-        type = lib.types.str;
+        type = lib.types.nullOr lib.types.str;
         description = ''
           The domain name used to join the server.
         '';
-        default = ".local";
+        default = null;
       };
     };
 
@@ -99,9 +99,12 @@ in
             ];
 
             # trust and use the cache
-            nix.settings.substituters = flip map (attrNames roles.server.machines) (
-              machineName: "http://${machineName}${settings.domain}:5000"
-            );
+            nix.settings.substituters =
+              let
+                domain = if settings.domain != null then settings.domain else config.networking.domain;
+                dotDomain = if domain != null then ".${domain}" else "";
+              in
+              flip map (attrNames roles.server.machines) (machineName: "http://${machineName}${dotDomain}:5000");
             nix.settings.trusted-public-keys = [
               config.clan.core.vars.generators.harmonia.files.pub-key.value
             ];
