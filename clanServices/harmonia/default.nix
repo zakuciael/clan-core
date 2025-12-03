@@ -27,6 +27,7 @@ in
   manifest.categories = [ "Utility" ];
 
   roles.server = {
+    description = "A harmonia server that expose its nix store to clients.";
 
     interface.options = {
       priority = lib.mkOption {
@@ -72,6 +73,7 @@ in
   };
 
   roles.client = {
+    description = "A client using harmonia server as substituters.";
 
     interface.options = {
       domain = lib.mkOption {

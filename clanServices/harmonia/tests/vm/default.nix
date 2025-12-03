@@ -52,9 +52,11 @@
       jon.succeed("systemctl status harmonia")
 
       build_log = jon.succeed("""${trivialBuild}""")
+      # Ensure Jon is really building the derivation
       assert "building" in build_log
 
       build_log = sara.succeed("""${trivialBuild}""")
+      # Ensure Sara is **not** building the derivation: substitution works
       assert "building" not in build_log
     '';
 }
