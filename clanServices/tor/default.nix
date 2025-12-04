@@ -81,7 +81,7 @@
             {
               var = {
                 machine = machine.name;
-                generator = "tor_${instanceName}";
+                generator = "tor_${instanceName}_${machine.name}";
                 file = "hostname";
                 flake = directory;
               };
@@ -107,10 +107,12 @@
                       target.port = 22;
                     }
                   ];
-                  secretKey = config.clan.core.vars.generators."tor_${instanceName}".files.hs_ed25519_secret_key.path;
+                  secretKey =
+                    config.clan.core.vars.generators."tor_${instanceName}_${machine.name}".files.hs_ed25519_secret_key.path;
                 };
               };
-              clan.core.vars.generators."tor_${instanceName}" = {
+              clan.core.vars.generators."tor_${instanceName}_${machine.name}" = {
+                share = true;
                 files.hs_ed25519_secret_key = { };
                 files.hostname = { };
                 runtimeInputs = with pkgs; [
