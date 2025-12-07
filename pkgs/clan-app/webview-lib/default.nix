@@ -2,7 +2,6 @@
   gtk4,
   webkitgtk_6_0,
   lib,
-  clangStdenv,
   fetchFromGitea,
   gnumake,
   cmake,
@@ -12,7 +11,7 @@
   ...
 }:
 
-clangStdenv.mkDerivation {
+stdenv.mkDerivation {
   pname = "webview";
   version = "nightly";
 
@@ -37,6 +36,9 @@ clangStdenv.mkDerivation {
 
   cmakeFlags = [
     "-DWEBVIEW_BUILD_TESTS=OFF"
+    "-DWEBVIEW_BUILD_FORMAT_CHECK=OFF"
+    "-DCMAKE_CXX_CLANG_TIDY="
+    "-DCMAKE_BUILD_TYPE=Release"
   ];
 
   # Dependencies used during the build process, if any
