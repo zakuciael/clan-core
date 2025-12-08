@@ -263,6 +263,14 @@ pythonRuntime.pkgs.buildPythonApplication {
 
               nixosConfigurations."test-vm-persistence-${stdenv.hostPlatform.system}".config.system.clan.vm.create
               nixosConfigurations."test-vm-deployment-${stdenv.hostPlatform.system}".config.system.clan.vm.create
+
+              # Include openssh and its dependencies with source tarballs to avoid fetching during pytest
+              pkgs.openssh.src
+              pkgs.ldns.src
+              pkgs.softhsm.src
+              pkgs.cunit.src
+              pkgs.autoconf-archive.src
+              pkgs.python3Packages.babel.src
             ];
           };
         }
