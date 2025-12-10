@@ -11,10 +11,6 @@ in
 
         # Settings are coupled
         # i.e. the publicModule is derived from the publicStore setting
-        # === Static config ===
-        {
-          dependenciesType = lib.types.listOf lib.types.str;
-        }
 
         (
           { config, ... }:

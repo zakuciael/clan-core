@@ -84,6 +84,7 @@ in
 {
   options = {
     settings = mkOption {
+      default = { };
       # Needed for merging settings
       type = lib.types.submodule {
         imports = [ ../../../modules/clan/vars/settings-opt.nix ];
@@ -137,7 +138,7 @@ in
 
                 **A file `file1` of a generator named `dep1` will be available via `$in/dep1/file1`**
               '';
-              type = config.settings.dependenciesType;
+              type = lib.types.listOf lib.types.str;
               default = [ ];
             };
             validation = mkOption {
