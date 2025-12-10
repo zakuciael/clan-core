@@ -79,7 +79,7 @@ let
       # disko config
       boot.loader.grub.efiSupport = lib.mkDefault true;
       boot.loader.grub.efiInstallAsRemovable = lib.mkDefault true;
-      clan.core.vars.settings.secretStore = "vm";
+      clan.core.vars.settings.secretStore = lib.mkForce "vm";
       clan.core.vars.generators.test = {
         files.test.neededFor = "partitioning";
         script = ''
