@@ -92,6 +92,14 @@ in
           s;
     };
 
+    vars = lib.mkOption {
+      type = types.submodule { imports = [ ./vars/default.nix ]; };
+      description = ''
+        Options related to vars and secret management.
+      '';
+      default = { };
+    };
+
     directory = lib.mkOption {
       type = types.coercedTo lib.types.raw (
         v:

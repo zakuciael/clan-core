@@ -83,7 +83,21 @@ let
 in
 {
   options = {
-    settings = import ./settings-opts.nix { inherit lib; };
+    settings = mkOption {
+      # Needed for merging settings
+      type = lib.types.submodule {
+        imports = [ ../../../modules/clan/vars/settings-opt.nix ];
+      };
+      description = ''
+        Settings for the vars module.
+
+        !!! Warning
+            These settings are readonly within the machine configuration.
+            To change these settings use the global 'vars' settings options in your clan.
+
+            Remove any leftover settings in the machine configuration to avoid confusion.
+      '';
+    };
     generators = mkOption {
       description = ''
         A set of generators that can be used to generate files.

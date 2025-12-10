@@ -23,21 +23,22 @@ in
     };
   };
 
-  config.clan.core.vars.settings = lib.mkIf (config.clan.core.vars.settings.secretStore == "sops") {
-    # Before we generate a secret we cannot know the path yet, so we need to set it to an empty string
-    fileModule = file: {
-      path = lib.mkIf file.config.secret (
-        if file.config.neededFor == "partitioning" then
-          "/run/partitioning-secrets/${file.config.generatorName}/${file.config.name}"
-        else if file.config.neededFor == "activation" then
-          "${config.clan.core.vars.sops.secretUploadDirectory}/activation/${file.config.generatorName}/${file.config.name}"
-        else
-          config.sops.secrets.${"vars/${file.config.generatorName}/${file.config.name}"}.path
-            or "/no-such-path"
+  config.clan.core.vars.settings.fileModule =
+    lib.mkIf (config.clan.core.vars.settings.secretStore == "sops")
+      # Before we generate a secret we cannot know the path yet, so we need to set it to an empty string
+      (
+        file: {
+          path = lib.mkIf file.config.secret (
+            if file.config.neededFor == "partitioning" then
+              "/run/partitioning-secrets/${file.config.generatorName}/${file.config.name}"
+            else if file.config.neededFor == "activation" then
+              "${config.clan.core.vars.sops.secretUploadDirectory}/activation/${file.config.generatorName}/${file.config.name}"
+            else
+              config.sops.secrets.${"vars/${file.config.generatorName}/${file.config.name}"}.path
+                or "/no-such-path"
+          );
+        }
       );
-    };
-    secretModule = "clan_cli.vars.secret_modules.sops";
-  };
 
   config.sops = lib.mkIf (config.clan.core.vars.settings.secretStore == "sops") {
     #

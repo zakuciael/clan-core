@@ -180,6 +180,8 @@ in
           {
             imports = [
               (lib.modules.importApply ../../nixosModules/machineModules/forName.nix {
+                clanConfig = config;
+                # TODO: Consider removal of attributes below in favour of just 'clanConfig'?
                 inherit (config.inventory) meta;
                 inherit
                   name
