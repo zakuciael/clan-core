@@ -21,7 +21,9 @@
     ]
   );
 
-  clan.core.vars.settings = clanConfig.vars.settings;
+  clan.core.vars.imports = [
+    (lib.setDefaultModuleLocation "clan.vars.settings" { settings = clanConfig.vars.settings; })
+  ];
 
   clan.core.settings = {
     inherit (meta) name icon domain;

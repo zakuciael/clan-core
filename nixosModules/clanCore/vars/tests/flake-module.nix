@@ -10,13 +10,11 @@
         clan = {
           directory = ./.;
           test.useContainers = false;
+          vars.settings.secretStore = "password-store";
 
           machines.machine =
             { pkgs, ... }:
             {
-              clan.core.vars.settings.secretStore = "password-store";
-              clan.core.vars.password-store.secretLocation = "/etc/secret-vars";
-
               # Create a test var that will be installed
               clan.core.vars.generators.test-secret = {
                 files.secret1 = {
