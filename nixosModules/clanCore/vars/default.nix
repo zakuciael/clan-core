@@ -39,6 +39,15 @@ in
     type = submodule {
       imports = [
         ./interface.nix
+        {
+          # Inject clanConfig into the vars settings module
+          options.clanConfig = lib.mkOption {
+            type = lib.types.raw;
+            default = config.clanConfig;
+            readOnly = true;
+            internal = true;
+          };
+        }
       ];
     };
   };

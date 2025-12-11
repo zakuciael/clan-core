@@ -2,7 +2,6 @@
   name,
   directory,
   meta,
-  clanConfig,
 }:
 # The following is a nixos/darwin module
 {
@@ -20,10 +19,6 @@
       "${directory}/machines/${name}/disko.nix"
     ]
   );
-
-  clan.core.vars.imports = [
-    (lib.setDefaultModuleLocation "clan.vars.settings" { settings = clanConfig.vars.settings; })
-  ];
 
   clan.core.settings = {
     inherit (meta) name icon domain;

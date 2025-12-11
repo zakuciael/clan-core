@@ -63,19 +63,23 @@
       publicModule = "clan_cli.vars.public_modules.in_repo";
     })
 
-    # === sops ===
-    (lib.mkIf (config.secretStore == "sops") {
-      secretModule = "clan_cli.vars.secret_modules.sops";
-    })
+    # === secretModule ===
+    {
+      secretModule =
+        let
+          pythonModules = {
+            sops = "clan_cli.vars.secret_modules.sops";
+            fs = "clan_cli.vars.secret_modules.fs";
+            "password-store" = "clan_cli.vars.secret_modules.password_store";
+            vm = "clan_cli.vars.secret_modules.vm";
+          };
+        in
+        pythonModules.${config.secretStore} or (throw ''
+          secretStore '${config.secretStore}' not known.
+          Choose one of: ${lib.concatStringsSep ", " (lib.attrNames pythonModules)}
 
-    # === fs ===
-    (lib.mkIf (config.secretStore == "fs") {
-      secretModule = "clan_cli.vars.secret_modules.fs";
-    })
-
-    # === password-store ===
-    (lib.mkIf (config.secretStore == "password-store") {
-      secretModule = "clan_cli.vars.secret_modules.password_store";
-    })
+          To implement a custom one, override 'settings.secretModule'.
+        '');
+    }
   ];
 }

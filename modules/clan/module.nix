@@ -179,9 +179,16 @@ in
           in
           {
             imports = [
+              {
+                # Inject the clan config into the machine evaluation
+                options.clanConfig = lib.mkOption {
+                  type = lib.types.raw;
+                  default = config;
+                  readOnly = true;
+                  internal = true;
+                };
+              }
               (lib.modules.importApply ../../nixosModules/machineModules/forName.nix {
-                clanConfig = config;
-                # TODO: Consider removal of attributes below in favour of just 'clanConfig'?
                 inherit (config.inventory) meta;
                 inherit
                   name

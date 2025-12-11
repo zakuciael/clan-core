@@ -2,8 +2,8 @@
 {
   options.settings = lib.mkOption {
     default = { };
-    type = lib.types.submodule {
-      imports = [
+    type = lib.types.deferredModuleWith {
+      staticModules = [
         ./settings-opt.nix
       ];
     };
