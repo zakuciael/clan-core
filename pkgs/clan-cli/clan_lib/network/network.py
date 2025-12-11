@@ -1,3 +1,4 @@
+import ipaddress
 import logging
 import textwrap
 from abc import ABC, abstractmethod
@@ -26,21 +27,13 @@ class Peer:
     _host: list[dict[str, str | dict[str, str]]]
     flake: Flake
 
-    @staticmethod
-    def _format_address(address: str) -> str:
-        """Format address, adding brackets for IPv6 addresses if needed."""
-        # Check if it's an IPv6 address (contains colons and no brackets)
-        if ":" in address and not address.startswith("["):
-            return f"[{address}]"
-        return address
-
     @cached_property
     def host(self) -> list[str]:
         # _host is a list of host definitions
         result = []
         for host_def in self._host:
             if "plain" in host_def and isinstance(host_def["plain"], str):
-                result.append(self._format_address(host_def["plain"]))
+                result.append(host_def["plain"])
             elif "var" in host_def and isinstance(host_def["var"], dict):
                 _var: dict[str, str] = host_def["var"]
                 machine_name = _var["machine"]
@@ -56,16 +49,16 @@ class Peer:
                     msg = (
                         textwrap.dedent(
                             f"""
-                    It looks like you added a networking module to your machine, but forgot
-                    to deploy your changes. Please run "clan machines update {machine_name}"
-                    so that the appropriate vars are generated and deployed properly.
-                    """
+                            It looks like you added a networking module to your machine, but forgot
+                            to deploy your changes. Please run "clan machines update {machine_name}"
+                            so that the appropriate vars are generated and deployed properly.
+                            """
                         )
                         .rstrip("\n")
                         .lstrip("\n")
                     )
                     raise ClanError(msg)
-                result.append(self._format_address(var.value.decode().strip()))
+                result.append(var.value.decode().strip())
             else:
                 msg = f"Unknown Var Type {host_def}"
                 raise ClanError(msg)

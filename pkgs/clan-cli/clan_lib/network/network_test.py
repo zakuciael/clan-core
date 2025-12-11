@@ -1,6 +1,8 @@
 from typing import Any
 from unittest.mock import MagicMock, patch
 
+import pytest
+
 from clan_lib.flake import Flake
 from clan_lib.machines.machines import Machine
 from clan_lib.network.network import Network, Peer, networks_from_flake
