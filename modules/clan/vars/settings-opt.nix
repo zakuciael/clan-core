@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, config, ... }:
 {
   options = {
     secretStore = lib.mkOption {
@@ -56,4 +56,26 @@
       '';
     };
   };
+
+  imports = [
+    # === in repo ===
+    (lib.mkIf (config.publicStore == "in_repo") {
+      publicModule = "clan_cli.vars.public_modules.in_repo";
+    })
+
+    # === sops ===
+    (lib.mkIf (config.secretStore == "sops") {
+      secretModule = "clan_cli.vars.secret_modules.sops";
+    })
+
+    # === fs ===
+    (lib.mkIf (config.secretStore == "fs") {
+      secretModule = "clan_cli.vars.secret_modules.fs";
+    })
+
+    # === password-store ===
+    (lib.mkIf (config.secretStore == "password-store") {
+      secretModule = "clan_cli.vars.secret_modules.password_store";
+    })
+  ];
 }

@@ -87,7 +87,9 @@ in
       default = { };
       # Needed for merging settings
       type = lib.types.submodule {
-        imports = [ ../../../modules/clan/vars/settings-opt.nix ];
+        imports = [
+          ../../../modules/clan/vars/settings-opt.nix
+        ];
       };
       description = ''
         Settings for the vars module.
