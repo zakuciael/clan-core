@@ -6,6 +6,9 @@ let
       modules = [
         ../interface.nix
         module
+        {
+          options.clanConfig.vars.settings = lib.mkOption { default = import ../../../../modules/clan/vars/settings-opt.nix; };
+        }
       ];
       specialArgs.pkgs = pkgs;
     }).config;
