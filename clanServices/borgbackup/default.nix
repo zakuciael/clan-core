@@ -283,6 +283,15 @@
                   startAt = settings.startAt;
                   persistentTimer = true;
 
+                  # Break any stale locks from previous interrupted runs.
+                  # This is safe because systemd ensures only one instance runs at a time.
+                  # Without this, a failed backup leaves a lock that causes subsequent
+                  # backups to fail with "repository already exists" when the doInit
+                  # check incorrectly tries to re-initialize the repo.
+                  preHook = ''
+                    borg break-lock || true
+                  '';
+
                   encryption = {
                     mode = "repokey";
                     passCommand = "cat ${config.clan.core.vars.generators.borgbackup.files."borgbackup.repokey".path}";
