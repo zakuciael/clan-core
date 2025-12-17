@@ -334,7 +334,7 @@ def generate_dataclass(
         # Sort and remove potential duplicates
         field_types_sorted = sort_types(set(field_types))
 
-        if "default" in prop_info or field_name not in prop_info.get("required", []):
+        if "default" in prop_info or field_name not in schema.get("required", []):
             if prop_info.get("type") == "object":
                 prop_info.update({"default": {}})
 
@@ -369,11 +369,12 @@ def generate_dataclass(
 
                 if field_def:
                     fields_with_default.append(field_def)
+
                 if not field_def:
                     field_def = finalize_field(
                         field_types=field_types_sorted,
                     )
-                    required_fields.append(field_def)
+                    fields_with_default.append(field_def)
 
         else:
             field_def = finalize_field(
