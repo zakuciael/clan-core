@@ -12,12 +12,12 @@ class Unknown:
     pass
 
 
-InventoryInstanceModuleNameType = str
 InventoryInstanceModuleInputType = str | None
+InventoryInstanceModuleNameType = str
 
 class InventoryInstanceModule(TypedDict):
-    name: str
     input: NotRequired[InventoryInstanceModuleInputType]
+    name: NotRequired[InventoryInstanceModuleNameType]
 
 
 
@@ -66,7 +66,7 @@ InventoryMachineNameType = str
 InventoryMachineTagsType = list[str]
 
 class InventoryMachine(TypedDict):
-    deploy: NotRequired[InventoryMachineDeployType]
+    deploy: InventoryMachineDeploy
     description: NotRequired[InventoryMachineDescriptionType]
     icon: NotRequired[InventoryMachineIconType]
     installedAt: NotRequired[InventoryMachineInstalledatType]
@@ -76,31 +76,31 @@ class InventoryMachine(TypedDict):
 
 
 
-InventoryMetaDomainType = str
 InventoryMetaNameType = str
 InventoryMetaDescriptionType = str | None
+InventoryMetaDomainType = str
 InventoryMetaIconType = str | None
 InventoryMetaTldType = str | None
 
 class InventoryMeta(TypedDict):
-    domain: str
     name: str
     description: NotRequired[InventoryMetaDescriptionType]
+    domain: NotRequired[InventoryMetaDomainType]
     icon: NotRequired[InventoryMetaIconType]
     tld: NotRequired[InventoryMetaTldType]
 
 
 
+InventoryMetaType = InventoryMeta
 InventoryInstancesType = dict[str, InventoryInstance]
 InventoryMachinesType = dict[str, InventoryMachine]
-InventoryMetaType = InventoryMeta
 InventoryModulesType = dict[str, dict[str, Any] | list[Any] | bool | float | int | str | None]
 InventoryTagsType = dict[str, list[str]]
 
 class Inventory(TypedDict):
+    meta: InventoryMeta
     instances: NotRequired[InventoryInstancesType]
     machines: NotRequired[InventoryMachinesType]
-    meta: NotRequired[InventoryMetaType]
     modules: NotRequired[InventoryModulesType]
     tags: NotRequired[InventoryTagsType]
 
@@ -109,7 +109,7 @@ class Inventory(TypedDict):
 OutputModuleformachineType = dict[str, Unknown]
 
 class Output(TypedDict):
-    moduleForMachine: NotRequired[OutputModuleformachineType]
+    moduleForMachine: dict[str, Unknown]
 
 
 
@@ -123,7 +123,7 @@ class SecretAge(TypedDict):
 SecretAgeType = SecretAge
 
 class Secret(TypedDict):
-    age: NotRequired[SecretAgeType]
+    age: SecretAge
 
 
 
@@ -165,21 +165,21 @@ class Template(TypedDict):
 
 
 
-ClanDirectoryType = dict[str, Any] | list[Any] | bool | float | int | str | None
 ClanInventoryType = Inventory
+ClanOutputsType = Output
+ClanDirectoryType = dict[str, Any] | list[Any] | bool | float | int | str | None
 ClanMachinesType = dict[str, Unknown]
 ClanMetaType = Unknown
 ClanModulesType = dict[str, dict[str, Any] | list[Any] | bool | float | int | str | None]
-ClanOutputsType = Output
 ClanSecretsType = Secret
 ClanTemplatesType = Template
 
 class Clan(TypedDict):
+    inventory: Inventory
+    outputs: Output
     directory: NotRequired[ClanDirectoryType]
-    inventory: NotRequired[ClanInventoryType]
     machines: NotRequired[ClanMachinesType]
     meta: NotRequired[ClanMetaType]
     modules: NotRequired[ClanModulesType]
-    outputs: NotRequired[ClanOutputsType]
     secrets: NotRequired[ClanSecretsType]
     templates: NotRequired[ClanTemplatesType]
