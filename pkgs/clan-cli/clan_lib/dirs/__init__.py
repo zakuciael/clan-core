@@ -207,9 +207,9 @@ def get_clan_directories(flake: "Flake") -> tuple[str, str]:
         flake: The clan flake to get directories from
 
     Returns:
-        A tuple of (source_directory, computed_clan_directory) where:
+        A tuple of (source_directory, relative_directory) where:
         - source_directory: Path to the clan source in the nixpkgs store
-        - computed_clan_directory: Computed clan directory path (source + relative directory)
+        - relative_directory: Relative directory path (e.g., "custom-dir" or "")
 
     Raises:
         ClanError: If the flake evaluation fails or directories cannot be found
@@ -218,32 +218,15 @@ def get_clan_directories(flake: "Flake") -> tuple[str, str]:
     # Get the source directory from nix store
     root_directory = flake.select("sourceInfo")
 
-    # Get the configured directory using nix eval instead of flake.select
-    # to avoid the select bug with clanInternals.inventoryClass.directory
+    # Get the relative directory (already computed by Nix in the inventoryClass module)
+    # We use nix eval instead of flake.select to avoid select caching issues
     directory_result = run(
         nix_eval(
             flags=[
-                f"{flake.identifier}#clanInternals.inventoryClass.directory",
+                f"{flake.identifier}#clanInternals.inventoryClass.relativeDirectory",
             ],
         ),
     )
-    directory = json.loads(directory_result.stdout.strip())
+    relative_directory = json.loads(directory_result.stdout.strip())
 
-    # Both directories are in the nix store, but we need to calculate the relative path
-    # to get the actual configured value (e.g., "./direct-config")
-    root_path = Path(root_directory)
-    directory_path = Path(directory)
-
-    # No custom directory is set
-    if root_path == directory_path:
-        return (root_directory, "")
-
-    try:
-        relative_path = directory_path.relative_to(root_path)
-        return (root_directory, str(relative_path))
-    except ValueError as e:
-        msg = (
-            f"Directory path '{directory}' is not relative to root directory '{root_directory}'."
-            "This indicates a configuration issue with the clan directory setting."
-        )
-        raise ClanError(msg) from e
+    return (root_directory, relative_directory)
