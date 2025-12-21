@@ -6,6 +6,8 @@ from pathlib import Path
 from clan_cli.secrets.key import generate_key
 from clan_cli.secrets.sops import SopsKey, maybe_get_admin_public_keys
 from clan_cli.secrets.users import add_user
+from clan_lib.api.directory import get_clan_dir
+from clan_lib.flake import Flake
 from clan_lib.vars.keygen import create_secrets_user, get_user_or_default
 
 log = logging.getLogger(__name__)
@@ -37,7 +39,7 @@ def _select_keys_interactive(pub_keys: list[SopsKey]) -> list[SopsKey]:
 
 
 def create_secrets_user_interactive(
-    flake_dir: Path,
+    flake_dir: Path | Flake,
     user: str | None = None,
     force: bool = False,
 ) -> None:
@@ -72,8 +74,15 @@ def create_secrets_user_interactive(
                 )
 
     # persist the generated or chosen admin pubkey in the repo
+    if isinstance(flake_dir, Flake):
+        clan_dir = get_clan_dir(flake_dir)
+        repo_dir = flake_dir.path
+    else:
+        clan_dir = flake_dir
+        repo_dir = flake_dir
     add_user(
-        flake_dir=flake_dir,
+        flake_dir=clan_dir,
+        repo_dir=repo_dir,
         name=user,
         keys=pub_keys,
         force=force,
@@ -81,7 +90,7 @@ def create_secrets_user_interactive(
 
 
 def create_secrets_user_auto(
-    flake_dir: Path,
+    flake_dir: Path | Flake,
     user: str | None = None,
     force: bool = False,
 ) -> None:
@@ -93,8 +102,12 @@ def create_secrets_user_auto(
             force=force,
         )
     else:
+        if isinstance(flake_dir, Flake):
+            clan_dir = get_clan_dir(flake_dir)
+        else:
+            clan_dir = flake_dir
         create_secrets_user(
-            flake_dir=flake_dir,
+            flake_dir=clan_dir,
             user=user,
             force=force,
         )
@@ -105,13 +118,13 @@ def _command(
 ) -> None:
     if args.no_interactive:
         create_secrets_user(
-            flake_dir=args.flake.path,
+            flake_dir=args.flake,
             user=args.user,
             force=args.force,
         )
     else:
         create_secrets_user_auto(
-            flake_dir=args.flake.path,
+            flake_dir=args.flake,
             user=args.user,
             force=args.force,
         )

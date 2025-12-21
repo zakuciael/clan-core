@@ -3,6 +3,7 @@ import json
 import sys
 from pathlib import Path
 
+from clan_lib.api.directory import get_clan_dir
 from clan_lib.cmd import RunOpts, run
 from clan_lib.errors import ClanError
 from clan_lib.nix import nix_shell
@@ -38,15 +39,17 @@ def import_sops(args: argparse.Namespace) -> None:
                     file=sys.stderr,
                 )
                 continue
-            if (sops_secrets_folder(args.flake.path) / secret_name / "secret").exists():
+            clan_dir = get_clan_dir(args.flake)
+            if (sops_secrets_folder(clan_dir) / secret_name / "secret").exists():
                 print(
                     f"WARNING: {secret_name} already exists, skipping",
                     file=sys.stderr,
                 )
                 continue
             encrypt_secret(
+                clan_dir,
                 args.flake.path,
-                sops_secrets_folder(args.flake.path) / secret_name,
+                sops_secrets_folder(clan_dir) / secret_name,
                 load_age_plugins(args.flake),
                 v,
                 add_users=args.user,

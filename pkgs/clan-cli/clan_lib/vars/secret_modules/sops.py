@@ -68,13 +68,14 @@ class SecretStore(StoreBase):
         if not has_secrets:
             return
 
-        if has_machine(self.flake.path, machine):
+        if has_machine(self.clan_dir, machine):
             return
         priv_key, pub_key = sops.generate_private_key()
         age_plugins = load_age_plugins(self.flake)
         encrypt_secret(
+            self.clan_dir,
             self.flake.path,
-            sops_secrets_folder(self.flake.path) / f"{machine}-age.key",
+            sops_secrets_folder(self.clan_dir) / f"{machine}-age.key",
             age_plugins,
             priv_key,
             add_groups=self.flake.select_machine(
@@ -82,7 +83,9 @@ class SecretStore(StoreBase):
                 "config.clan.core.sops.defaultGroups",
             ),
         )
-        add_machine(self.flake.path, machine, pub_key, False, age_plugins)
+        add_machine(
+            self.clan_dir, self.flake.path, machine, pub_key, False, age_plugins
+        )
 
     @property
     def store_name(self) -> str:
@@ -94,15 +97,15 @@ class SecretStore(StoreBase):
         generator: Generator,
         secret_name: str,
     ) -> bool:
-        key_dir = sops_users_folder(self.flake.path) / user
+        key_dir = sops_users_folder(self.clan_dir) / user
         return self.key_has_access(key_dir, generator, secret_name)
 
     def machine_has_access(
         self, generator: Generator, secret_name: str, machine: str
     ) -> bool:
-        if not has_machine(self.flake.path, machine):
+        if not has_machine(self.clan_dir, machine):
             return False
-        key_dir = sops_machines_folder(self.flake.path) / machine
+        key_dir = sops_machines_folder(self.clan_dir) / machine
         return self.key_has_access(key_dir, generator, secret_name)
 
     def key_has_access(
@@ -187,6 +190,7 @@ class SecretStore(StoreBase):
         secret_folder.mkdir(parents=True, exist_ok=True)
         # initialize the secret
         encrypt_secret(
+            self.clan_dir,
             self.flake.path,
             secret_folder,
             load_age_plugins(self.flake),
@@ -212,8 +216,7 @@ class SecretStore(StoreBase):
         return [secret_dir]
 
     def delete_store(self, machine: str) -> Iterable[Path]:
-        flake_root = self.flake.path
-        store_folder = flake_root / "vars/per-machine" / machine
+        store_folder = self.clan_dir / "vars/per-machine" / machine
         if not store_folder.exists():
             return []
         shutil.rmtree(store_folder)
@@ -225,11 +228,11 @@ class SecretStore(StoreBase):
         vars_generators = Generator.get_machine_generators([machine], self.flake)
         if "users" in phases or "services" in phases:
             key_name = f"{machine}-age.key"
-            if not has_secret(sops_secrets_folder(self.flake.path) / key_name):
+            if not has_secret(sops_secrets_folder(self.clan_dir) / key_name):
                 # skip uploading the secret, not managed by us
                 return
             key = decrypt_secret(
-                sops_secrets_folder(self.flake.path) / key_name,
+                sops_secrets_folder(self.clan_dir) / key_name,
                 age_plugins=load_age_plugins(self.flake),
             )
             (output_dir / "key.txt").touch(mode=0o600)
@@ -294,6 +297,7 @@ class SecretStore(StoreBase):
         self.ensure_machine_key(machine)
         secret_folder = self.secret_path(generator, name)
         add_secret(
+            self.clan_dir,
             self.flake.path,
             machine,
             secret_folder,
@@ -313,12 +317,12 @@ class SecretStore(StoreBase):
         ):
             keys.update(
                 collect_keys_for_type(
-                    self.flake.path / "sops" / "groups" / group / "machines",
+                    sops_groups_folder(self.clan_dir) / group / "machines",
                 ),
             )
             keys.update(
                 collect_keys_for_type(
-                    self.flake.path / "sops" / "groups" / group / "users",
+                    sops_groups_folder(self.clan_dir) / group / "users",
                 ),
             )
 
@@ -394,7 +398,7 @@ class SecretStore(StoreBase):
                 ):
                     allow_member(
                         groups_folder(secret_path),
-                        sops_groups_folder(self.flake.path),
+                        sops_groups_folder(self.clan_dir),
                         group,
                         # we just want to create missing symlinks, we call update_keys below:
                         do_update_keys=False,

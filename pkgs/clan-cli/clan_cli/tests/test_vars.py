@@ -7,9 +7,13 @@ import re
 import shutil
 import subprocess
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
+from clan_cli.secrets.sops import KeyType as SopsKeyType
+from clan_cli.secrets.sops import SopsKey
+from clan_cli.secrets.users import add_user as add_secrets_user
 from clan_cli.tests.age_keys import SopsSetup
 from clan_cli.tests.fixtures_flakes import ClanFlake, create_test_machine_config
 from clan_cli.tests.helpers import cli
@@ -32,6 +36,7 @@ from clan_lib.vars.generator import (
 )
 from clan_lib.vars.list import stringify_all_vars
 from clan_lib.vars.set import set_var
+from clan_lib.vars.var import Var
 
 
 # Ensure the imports from clan_cli keep working
@@ -79,6 +84,54 @@ def test_dependencies_as_files(temp_dir: Path) -> None:
     assert (temp_dir / "gen_1" / "var_1b").stat().st_mode & 0o777 == 0o600
     assert (temp_dir / "gen_2" / "var_2a").stat().st_mode & 0o777 == 0o600
     assert (temp_dir / "gen_2" / "var_2b").stat().st_mode & 0o777 == 0o600
+
+
+@pytest.mark.with_core
+def test_vars_and_sops_use_clan_directory(
+    clan_flake: Callable[..., Flake],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    flake = clan_flake(
+        raw="""
+        {
+          directory = ./custom-dir;
+        }
+        """,
+    )
+    clan_dir = Path(flake.path) / "custom-dir"
+    clan_dir.mkdir(parents=True, exist_ok=True)
+    flake.invalidate_cache()
+
+    monkeypatch.setenv("CLAN_NO_COMMIT", "1")
+
+    store = in_repo.VarsStore(flake=flake)
+    generator = Generator("my_generator", machines=["machine1"])
+    var = Var(id="my_generator/my_value", name="my_value", secret=False)
+    var.store(store)
+    var.generator(generator)
+    store.set(generator, var, b"public", machine="machine1")
+
+    var_path = (
+        clan_dir
+        / "vars"
+        / "per-machine"
+        / "machine1"
+        / "my_generator"
+        / "my_value"
+        / "value"
+    )
+    assert var_path.is_file()
+
+    add_secrets_user(
+        flake_dir=clan_dir,
+        repo_dir=flake.path,
+        name="admin",
+        keys=[SopsKey("age1test", "admin", SopsKeyType.AGE, source="test")],
+        force=True,
+    )
+
+    user_key_path = clan_dir / "sops" / "users" / "admin" / "key.json"
+    assert user_key_path.is_file()
 
 
 @pytest.mark.with_core

@@ -4,6 +4,7 @@ import logging
 import os
 import sys
 
+from clan_lib.api.directory import get_clan_dir
 from clan_lib.errors import ClanError
 from clan_lib.git import commit_files
 
@@ -69,6 +70,7 @@ def show_command(_args: argparse.Namespace) -> None:
 
 def update_command(args: argparse.Namespace) -> None:
     flake_dir = args.flake.path
+    clan_dir = get_clan_dir(args.flake)
     # Only necessary for the `secrets` test in `clan-infra` currently
     # https://git.clan.lol/clan/clan-infra/src/commit/4cab8e49c3ac0e0395c67abaf789d806807bfb08/checks/secrets.nix
     # TODO: add a `check` command instead that never loads age plugins
@@ -76,7 +78,7 @@ def update_command(args: argparse.Namespace) -> None:
     should_load_age_plugins = os.environ.get("CLAN_LOAD_AGE_PLUGINS", "true") != "false"
     commit_files(
         update_secrets(
-            flake_dir,
+            clan_dir,
             load_age_plugins(args.flake) if should_load_age_plugins else [],
         ),
         flake_dir,

@@ -63,8 +63,7 @@ class VarsStore(StoreBase):
         return [fact_folder]
 
     def delete_store(self, machine: str) -> Iterable[Path]:
-        flake_root = self.flake.path
-        store_folder = flake_root / "vars/per-machine" / machine
+        store_folder = self.clan_dir / "vars/per-machine" / machine
         if not store_folder.exists():
             return []
         shutil.rmtree(store_folder)

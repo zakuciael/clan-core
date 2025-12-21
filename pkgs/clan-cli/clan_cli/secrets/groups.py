@@ -3,6 +3,7 @@ import os
 from collections.abc import Callable
 from pathlib import Path
 
+from clan_lib.api.directory import get_clan_dir
 from clan_lib.errors import ClanError
 from clan_lib.git import commit_files
 
@@ -75,7 +76,8 @@ def list_groups(flake_dir: Path) -> list[Group]:
 
 
 def list_command(args: argparse.Namespace) -> None:
-    for group in list_groups(args.flake.path):
+    clan_dir = get_clan_dir(args.flake)
+    for group in list_groups(clan_dir):
         print(group.name)
         if group.machines:
             print("machines:")
@@ -166,7 +168,13 @@ def remove_member(
     return updated_files
 
 
-def add_user(flake_dir: Path, group: str, name: str, age_plugins: list[str]) -> None:
+def add_user(
+    flake_dir: Path,
+    repo_dir: Path,
+    group: str,
+    name: str,
+    age_plugins: list[str],
+) -> None:
     updated_files = add_member(
         flake_dir,
         group,
@@ -177,18 +185,29 @@ def add_user(flake_dir: Path, group: str, name: str, age_plugins: list[str]) -> 
     )
     commit_files(
         updated_files,
-        flake_dir,
+        repo_dir,
         f"Add user {name} to group {group}",
     )
 
 
 def add_user_command(args: argparse.Namespace) -> None:
+    clan_dir = get_clan_dir(args.flake)
     add_user(
-        args.flake.path, args.group, args.user, age_plugins=load_age_plugins(args.flake)
+        clan_dir,
+        args.flake.path,
+        args.group,
+        args.user,
+        age_plugins=load_age_plugins(args.flake),
     )
 
 
-def remove_user(flake_dir: Path, group: str, name: str, age_plugins: list[str]) -> None:
+def remove_user(
+    flake_dir: Path,
+    repo_dir: Path,
+    group: str,
+    name: str,
+    age_plugins: list[str],
+) -> None:
     updated_files = remove_member(
         flake_dir,
         group,
@@ -198,16 +217,29 @@ def remove_user(flake_dir: Path, group: str, name: str, age_plugins: list[str]) 
     )
     commit_files(
         updated_files,
-        flake_dir,
+        repo_dir,
         f"Remove user {name} from group {group}",
     )
 
 
 def remove_user_command(args: argparse.Namespace) -> None:
-    remove_user(args.flake.path, args.group, args.user, load_age_plugins(args.flake))
+    clan_dir = get_clan_dir(args.flake)
+    remove_user(
+        clan_dir,
+        args.flake.path,
+        args.group,
+        args.user,
+        load_age_plugins(args.flake),
+    )
 
 
-def add_machine(flake_dir: Path, group: str, name: str, age_plugins: list[str]) -> None:
+def add_machine(
+    flake_dir: Path,
+    repo_dir: Path,
+    group: str,
+    name: str,
+    age_plugins: list[str],
+) -> None:
     updated_files = add_member(
         flake_dir,
         group,
@@ -218,13 +250,15 @@ def add_machine(flake_dir: Path, group: str, name: str, age_plugins: list[str]) 
     )
     commit_files(
         updated_files,
-        flake_dir,
+        repo_dir,
         f"Add machine {name} to group {group}",
     )
 
 
 def add_machine_command(args: argparse.Namespace) -> None:
+    clan_dir = get_clan_dir(args.flake)
     add_machine(
+        clan_dir,
         args.flake.path,
         args.group,
         args.machine,
@@ -233,7 +267,11 @@ def add_machine_command(args: argparse.Namespace) -> None:
 
 
 def remove_machine(
-    flake_dir: Path, group: str, name: str, age_plugins: list[str]
+    flake_dir: Path,
+    repo_dir: Path,
+    group: str,
+    name: str,
+    age_plugins: list[str],
 ) -> None:
     updated_files = remove_member(
         flake_dir,
@@ -244,14 +282,19 @@ def remove_machine(
     )
     commit_files(
         updated_files,
-        flake_dir,
+        repo_dir,
         f"Remove machine {name} from group {group}",
     )
 
 
 def remove_machine_command(args: argparse.Namespace) -> None:
+    clan_dir = get_clan_dir(args.flake)
     remove_machine(
-        args.flake.path, args.group, args.machine, load_age_plugins(args.flake)
+        clan_dir,
+        args.flake.path,
+        args.group,
+        args.machine,
+        load_age_plugins(args.flake),
     )
 
 
@@ -301,8 +344,9 @@ def get_groups(flake_dir: Path, what: str, name: str) -> list[str]:
 
 
 def add_secret_command(args: argparse.Namespace) -> None:
+    clan_dir = get_clan_dir(args.flake)
     add_secret(
-        args.flake.path,
+        clan_dir,
         args.group,
         args.secret,
         age_plugins=load_age_plugins(args.flake),
@@ -311,6 +355,7 @@ def add_secret_command(args: argparse.Namespace) -> None:
 
 def remove_secret(
     flake_dir: Path,
+    repo_dir: Path,
     group: str,
     name: str,
     age_plugins: list[str],
@@ -322,13 +367,15 @@ def remove_secret(
     )
     commit_files(
         updated_paths,
-        flake_dir,
+        repo_dir,
         f"Remove group {group} from secret {name}",
     )
 
 
 def remove_secret_command(args: argparse.Namespace) -> None:
+    clan_dir = get_clan_dir(args.flake)
     remove_secret(
+        clan_dir,
         args.flake.path,
         args.group,
         args.secret,

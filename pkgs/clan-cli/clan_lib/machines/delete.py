@@ -11,6 +11,7 @@ from clan_cli.secrets.secrets import (
 from clan_cli.secrets.sops import load_age_plugins
 
 from clan_lib.api import API
+from clan_lib.api.directory import get_clan_dir
 from clan_lib.dirs import specific_machine_dir
 from clan_lib.machines.machines import Machine
 from clan_lib.persist.inventory_store import InventoryStore
@@ -55,12 +56,13 @@ def delete_machine(machine: Machine) -> None:
         shutil.rmtree(folder)
 
     # louis@(2025-02-04): clean-up legacy (pre-vars) secrets:
-    sops_folder = sops_secrets_folder(machine.flake.path)
+    clan_dir = get_clan_dir(machine.flake)
+    sops_folder = sops_secrets_folder(clan_dir)
 
     def filter_fn(secret_name: str) -> bool:
         return secret_name.startswith(f"{machine.name}-")
 
-    for secret_name in list_secrets(machine.flake.path, filter_fn):
+    for secret_name in list_secrets(clan_dir, filter_fn):
         secret_path = sops_folder / secret_name
         changed_paths.append(secret_path)
         shutil.rmtree(secret_path)
@@ -68,8 +70,9 @@ def delete_machine(machine: Machine) -> None:
     changed_paths.extend(machine.public_vars_store.delete_store(machine.name))
     changed_paths.extend(machine.secret_vars_store.delete_store(machine.name))
     # Remove the machine's key, and update secrets & vars that referenced it:
-    if secrets_has_machine(machine.flake.path, machine.name):
+    if secrets_has_machine(clan_dir, machine.name):
         secrets_machine_remove(
+            clan_dir,
             machine.flake.path,
             machine.name,
             age_plugins=load_age_plugins(machine.flake),

@@ -158,12 +158,7 @@ def test_clan_create_api(
         raise ClanError(msg)
 
     # TODO: This needs to be exposed in the UI and we need a view for this
-    add_user(
-        dest_clan_dir,
-        name="testuser",
-        keys=sops_keys,
-        force=False,
-    )
+    add_user(dest_clan_dir, dest_clan_dir, "testuser", sops_keys, False)
 
     # ===== CREATE MACHINE/s ======
     clan_dir_flake = Flake(str(dest_clan_dir))

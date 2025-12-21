@@ -9,6 +9,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import IO
 
+from clan_lib.api.directory import get_clan_dir
 from clan_lib.errors import ClanError
 from clan_lib.git import commit_files
 
@@ -140,6 +141,7 @@ def collect_keys_for_path(path: Path) -> set[sops.SopsKey]:
 
 def encrypt_secret(
     flake_dir: Path,
+    repo_dir: Path,
     secret_path: Path,
     age_plugins: list[str],
     value: IO[bytes] | str | bytes | None,
@@ -225,12 +227,12 @@ def encrypt_secret(
     if git_commit:
         commit_files(
             files_to_commit,
-            flake_dir,
+            repo_dir,
             f"Update secret {secret_path.parent.name}",
         )
 
 
-def remove_secret(flake_dir: Path, secret: str) -> None:
+def remove_secret(flake_dir: Path, repo_dir: Path, secret: str) -> None:
     path = sops_secrets_folder(flake_dir) / secret
     if not path.exists():
         msg = f"Secret '{secret}' does not exist"
@@ -238,13 +240,14 @@ def remove_secret(flake_dir: Path, secret: str) -> None:
     shutil.rmtree(path)
     commit_files(
         [path],
-        flake_dir,
+        repo_dir,
         f"Remove secret {secret}",
     )
 
 
 def remove_command(args: argparse.Namespace) -> None:
-    remove_secret(args.flake.path, args.secret)
+    clan_dir = get_clan_dir(args.flake)
+    remove_secret(clan_dir, args.flake.path, args.secret)
 
 
 def add_secret_argument(parser: argparse.ArgumentParser) -> None:
@@ -374,7 +377,8 @@ def list_command(args: argparse.Namespace) -> None:
     def filter_fn(name: str) -> bool:
         return args.pattern in name
 
-    lst = list_secrets(args.flake.path, filter_fn if args.pattern else None)
+    clan_dir = get_clan_dir(args.flake)
+    lst = list_secrets(clan_dir, filter_fn if args.pattern else None)
     if len(lst) > 0:
         print("\n".join(lst))
 
@@ -394,7 +398,7 @@ def decrypt_secret(secret_path: Path, age_plugins: list[str]) -> str:
 def get_command(args: argparse.Namespace) -> None:
     print(
         decrypt_secret(
-            sops_secrets_folder(args.flake.path) / args.secret,
+            sops_secrets_folder(get_clan_dir(args.flake)) / args.secret,
             age_plugins=load_age_plugins(args.flake),
         ),
         end="",
@@ -415,9 +419,11 @@ def set_command(args: argparse.Namespace) -> None:
         secret_value = env_value
     elif is_tty_interactive():
         secret_value = getpass.getpass(prompt="Paste your secret: ")
+    clan_dir = get_clan_dir(args.flake)
     encrypt_secret(
+        clan_dir,
         args.flake.path,
-        sops_secrets_folder(args.flake.path) / args.secret,
+        sops_secrets_folder(clan_dir) / args.secret,
         load_age_plugins(args.flake),
         secret_value,
         args.user,
@@ -427,9 +433,10 @@ def set_command(args: argparse.Namespace) -> None:
 
 
 def rename_command(args: argparse.Namespace) -> None:
-    flake_dir = args.flake.path
-    old_path = sops_secrets_folder(flake_dir) / args.secret
-    new_path = sops_secrets_folder(flake_dir) / args.new_name
+    repo_dir = args.flake.path
+    clan_dir = get_clan_dir(args.flake)
+    old_path = sops_secrets_folder(clan_dir) / args.secret
+    new_path = sops_secrets_folder(clan_dir) / args.new_name
     if not old_path.exists():
         msg = f"Secret '{args.secret}' does not exist"
         raise ClanError(msg)
@@ -439,7 +446,7 @@ def rename_command(args: argparse.Namespace) -> None:
     old_path.rename(new_path)
     commit_files(
         [old_path, new_path],
-        flake_dir,
+        repo_dir,
         f"Rename secret {args.secret} to {args.new_name}",
     )
 
