@@ -1,6 +1,8 @@
 import argparse
 import logging
+import os
 import sys
+from pathlib import Path
 from typing import TYPE_CHECKING, get_args
 
 from clan_lib.async_run import AsyncContext, AsyncOpts, AsyncRuntime
@@ -12,6 +14,10 @@ from clan_lib.machines.list import instantiate_inventory_to_machines
 from clan_lib.machines.machines import Machine
 from clan_lib.machines.suggestions import validate_machine_names
 from clan_lib.machines.update import run_machine_update
+from clan_cli.vars.generate import run_generators
+from clan_cli.vars.upload import upload_secret_vars
+from clan_lib.cmd import run, RunOpts
+from clan_lib.nix import nix_command
 from clan_lib.network.network import get_best_remote
 from clan_lib.nix import nix_config
 from clan_lib.ssh.host_key import HostKeyCheck
@@ -31,6 +37,87 @@ if TYPE_CHECKING:
     from clan_lib.ssh.host import Host
 
 log = logging.getLogger(__name__)
+
+
+def run_prebuilt_update_with_network(
+    machine: Machine,
+    prebuilt_system: str,
+    host_key_check: HostKeyCheck,
+    target_host_override: str | None = None,
+) -> None:
+    """Deploy a pre-built system closure with clan-specific functionality.
+    
+    Args:
+        machine: The Machine instance to deploy.
+        prebuilt_system: Path to the pre-built system closure.
+        host_key_check: Host key check mode.
+        target_host_override: Optional target host override.
+    """
+    if target_host_override:
+        # Direct connection without network context
+        target_host = Remote.from_ssh_uri(
+            machine_name=machine.name,
+            address=target_host_override,
+        ).override(host_key_check=host_key_check)
+        run_prebuilt_machine_update(
+            machine=machine,
+            prebuilt_system=prebuilt_system,
+            target_host=target_host,
+        )
+    else:
+        # Use network context
+        with get_best_remote(machine) as remote:
+            target_host = remote.override(host_key_check=host_key_check)
+            run_prebuilt_machine_update(
+                machine=machine,
+                prebuilt_system=prebuilt_system,
+                target_host=target_host,
+            )
+
+
+def run_prebuilt_machine_update(
+    machine: Machine,
+    prebuilt_system: str,
+    target_host: Remote | LocalHost,
+) -> None:
+    """Update machine with pre-built system closure.
+    
+    Args:
+        machine: The Machine instance to deploy.
+        prebuilt_system: Path to the pre-built system closure.
+        target_host: Remote object representing the target host.
+    """
+    with target_host.host_connection() as host:
+        # Some operations require root privileges on the target host.
+        with host.become_root() as target_host_root:
+            # Upload secrets to the target host using root
+            upload_secret_vars(machine, target_host_root)
+            
+            # Copy the pre-built system to the target
+            # Preserve PATH from local environment (nix copy runs locally)
+            env = target_host_root.nix_ssh_env(os.environ.copy())
+            remote_url = f"ssh-ng://{target_host.target}"
+            copy_cmd = nix_command([
+                "copy",
+                "--to", remote_url,
+                "--no-check-sigs",
+                prebuilt_system,
+            ])
+            
+            run(copy_cmd, RunOpts(
+                env=env,
+                needs_user_terminal=True,
+                error_msg="failed to copy pre-built system",
+                prefix=machine.name,
+            ))
+            
+            # Activate the system directly (no evaluation)
+            activate_cmd = [f"{prebuilt_system}/bin/switch-to-configuration", "switch"]
+            target_host_root.run(activate_cmd, RunOpts(
+                needs_user_terminal=True,
+                error_msg="failed to activate pre-built system",
+                prefix=machine.name,
+            ))
 
 
 def run_update_with_network(
@@ -171,36 +258,75 @@ def update_command(args: argparse.Namespace) -> None:
 
         run_generators(all_machines, generators=None, full_closure=False)
 
-        with AsyncRuntime() as runtime:
-            for machine in machines_to_update:
-                # figure out on which machine to build on
-                build_host: Host | None = None
-                if args.build_host:
-                    if args.build_host == "localhost":
-                        build_host = LocalHost()
-                    else:
-                        build_host = Remote.from_ssh_uri(
-                            machine_name=machine.name,
-                            address=args.build_host,
-                        ).override(host_key_check=args.host_key_check)
-                else:
-                    build_host = machine.build_host()
+        host_key_check = args.host_key_check
 
-                # Schedule the update with network handling
-                runtime.async_run(
-                    AsyncOpts(
-                        tid=machine.name,
-                        async_ctx=AsyncContext(prefix=machine.name),
-                    ),
-                    run_update_with_network,
-                    machine=machine,
-                    build_host=build_host,
-                    upload_inputs=args.upload_inputs,
-                    host_key_check=args.host_key_check,
-                    target_host_override=args.target_host,
-                )
-            runtime.join_all()
-            runtime.check_all()
+        # Check if using prebuilt system
+        if hasattr(args, 'prebuilt_system') and args.prebuilt_system:
+            # Resolve path (handles symlinks like ./result)
+            prebuilt_path = Path(args.prebuilt_system).resolve()
+
+            # Validate the path exists and points to a nix store path
+            if not prebuilt_path.exists():
+                msg = f"Prebuilt system path does not exist: {args.prebuilt_system}"
+                raise ClanError(msg)
+
+            if not str(prebuilt_path).startswith("/nix/store/"):
+                msg = f"Prebuilt system must resolve to a /nix/store path, got: {prebuilt_path}"
+                raise ClanError(msg)
+
+            # Prebuilt deployment doesn't support multiple machines at once
+            if len(machines_to_update) > 1:
+                msg = "Prebuilt system deployment only supports one machine at a time"
+                raise ClanError(msg)
+
+            with AsyncRuntime() as runtime:
+                for machine in machines_to_update:
+                    # Schedule the prebuilt update
+                    runtime.async_run(
+                        AsyncOpts(
+                            tid=machine.name,
+                            async_ctx=AsyncContext(prefix=machine.name),
+                        ),
+                        run_prebuilt_update_with_network,
+                        machine=machine,
+                        prebuilt_system=str(prebuilt_path),
+                        host_key_check=host_key_check,
+                        target_host_override=args.target_host,
+                    )
+                runtime.join_all()
+                runtime.check_all()
+        else:
+            # Standard deployment flow
+            with AsyncRuntime() as runtime:
+                for machine in machines_to_update:
+                    # figure out on which machine to build on
+                    build_host: Host | None = None
+                    if args.build_host:
+                        if args.build_host == "localhost":
+                            build_host = LocalHost()
+                        else:
+                            build_host = Remote.from_ssh_uri(
+                                machine_name=machine.name,
+                                address=args.build_host,
+                            ).override(host_key_check=host_key_check)
+                    else:
+                        build_host = machine.build_host()
+
+                    # Schedule the update with network handling
+                    runtime.async_run(
+                        AsyncOpts(
+                            tid=machine.name,
+                            async_ctx=AsyncContext(prefix=machine.name),
+                        ),
+                        run_update_with_network,
+                        machine=machine,
+                        build_host=build_host,
+                        upload_inputs=args.upload_inputs,
+                        host_key_check=host_key_check,
+                        target_host_override=args.target_host,
+                    )
+                runtime.join_all()
+                runtime.check_all()
 
     except KeyboardInterrupt:
         log.warning("Interrupted by user")
@@ -253,6 +379,15 @@ def register_update_parser(parser: argparse.ArgumentParser) -> None:
             "Upload all flake inputs from the local machine instead of the build host/target host.\n"
             "This is useful if downloading the inputs requires authentication "
             "which is only available to the local machine"
+        ),
+    )
+    parser.add_argument(
+        "--prebuilt-system",
+        type=str,
+        help=(
+            "Deploy a pre-built system closure instead of building from source.\n"
+            "Provide the path to a built system closure (e.g., /nix/store/...-nixos-system-...).\n"
+            "This skips building but still handles clan-specific deployment (secrets, etc.)"
         ),
     )
     parser.set_defaults(func=update_command)
