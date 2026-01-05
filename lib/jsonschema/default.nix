@@ -2,10 +2,6 @@
   lib ? import <nixpkgs/lib>,
 }:
 {
-  excludedTypes ? [
-    "functionTo"
-    "package"
-  ],
   filterSchema ?
     schema: lib.filterAttrsRecursive (name: _value: name != "$exportedModuleInfo") schema,
   header ? {
@@ -25,16 +21,8 @@ let
       location: ${lib.concatStringsSep "." option.loc}
     '';
 
-  # Exclude the option if its type is in the excludedTypes list
-  # or if the option has a defaultText attribute
-  isExcludedOption = option: (lib.elem (option.type.name or null) excludedTypes);
-
-  filterExcluded = lib.filter (opt: !isExcludedOption opt);
-
   excludedOptionNames = [ "_freeformOptions" ];
-  filterExcludedAttrs = lib.filterAttrs (
-    name: opt: !isExcludedOption opt && !builtins.elem name excludedOptionNames
-  );
+  filterExcludedAttrs = lib.filterAttrs (name: _opt: !builtins.elem name excludedOptionNames);
 
   # Filter out options where the visible attribute is set to false
   filterInvisibleOpts = lib.filterAttrs (_name: opt: opt.visible or true);
@@ -217,7 +205,7 @@ rec {
               loc = option.loc;
             }
           ];
-          optionsList = filterExcluded optionsList';
+          optionsList = optionsList';
         in
         exposedModuleInfo // default // example // description // { oneOf = map parseOption optionsList; }
       # handle nested options (not a submodule)
@@ -250,7 +238,7 @@ rec {
           oneOf = [
             { type = "null"; }
           ]
-          ++ (lib.optional (!isExcludedOption nestedOption) (parseOption nestedOption));
+          ++ [ (parseOption nestedOption) ];
         }
       # parse bool
       else if
@@ -375,7 +363,9 @@ rec {
         // {
           type = "array";
         }
-        // (lib.optionalAttrs (!isExcludedOption nestedOption) { items = parseOption nestedOption; })
+        // {
+          items = parseOption nestedOption;
+        }
       # parse list of unspecified
       else if
         (option.type.name == "listOf") && (option.type.nestedTypes.elemType.name == "unspecified")
@@ -430,15 +420,7 @@ rec {
         // description
         // {
           type = "object";
-          additionalProperties =
-            if !isExcludedOption nestedOption then
-              parseOption {
-                type = option.type.nestedTypes.elemType;
-                _type = "option";
-                loc = option.loc;
-              }
-            else
-              false;
+          additionalProperties = parseOption nestedOption;
         }
       # parse submodule
       else if
