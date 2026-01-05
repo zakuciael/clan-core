@@ -96,7 +96,7 @@ def create_sandbox_profile() -> str:
 
 
 @contextmanager
-def sandbox_exec_cmd(generator: str, tmpdir: Path) -> Iterator[list[str]]:
+def sandbox_exec_cmd(generator: str, tmpdir: Path, allow_network = False) -> Iterator[list[str]]:
     """Create a sandbox-exec command for running a generator.
 
     Yields:
@@ -104,6 +104,8 @@ def sandbox_exec_cmd(generator: str, tmpdir: Path) -> Iterator[list[str]]:
 
     """
     profile_content = create_sandbox_profile()
+    if allow_network:
+        profile_content += "(allow network)\n"
 
     # Create a temporary file for the sandbox profile
     with NamedTemporaryFile(mode="w", suffix=".sb", delete=False) as f:
@@ -137,7 +139,9 @@ def sandbox_exec_cmd(generator: str, tmpdir: Path) -> Iterator[list[str]]:
             Path(profile_path).unlink()
 
 
-def bubblewrap_cmd(generator: str, tmpdir: Path) -> list[str]:
+def bubblewrap_cmd(
+    generator: str, tmpdir: Path, allow_network: bool = False
+) -> list[str]:
     """Helper function to create bubblewrap command."""
     test_store = nix_test_store()
     real_bash_path = Path("bash")
@@ -161,6 +165,12 @@ def bubblewrap_cmd(generator: str, tmpdir: Path) -> list[str]:
             "--bind", "/proc", "/proc",
             "--uid", "1000",
             "--gid", "1000",
+            *([
+                "--share-net",
+                "--ro-bind", "/etc/ssl/certs", "/etc/ssl/certs",
+                "--ro-bind", "/etc/static/ssl/certs", "/etc/static/ssl/certs",
+                "--ro-bind", "/etc/resolv.conf", "/etc/resolv.conf"
+              ] if allow_network else []),
             "--",
             str(real_bash_path), "-c", generator,
         ],
