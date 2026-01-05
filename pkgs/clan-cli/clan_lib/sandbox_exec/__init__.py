@@ -96,7 +96,9 @@ def create_sandbox_profile() -> str:
 
 
 @contextmanager
-def sandbox_exec_cmd(generator: str, tmpdir: Path, allow_network = False) -> Iterator[list[str]]:
+def sandbox_exec_cmd(
+    generator: str, tmpdir: Path, allow_network: bool = False
+) -> Iterator[list[str]]:
     """Create a sandbox-exec command for running a generator.
 
     Yields:
@@ -105,7 +107,7 @@ def sandbox_exec_cmd(generator: str, tmpdir: Path, allow_network = False) -> Ite
     """
     profile_content = create_sandbox_profile()
     if allow_network:
-        profile_content += "(allow network)\n"
+        profile_content += "\n(allow network-outbound)\n"
 
     # Create a temporary file for the sandbox profile
     with NamedTemporaryFile(mode="w", suffix=".sb", delete=False) as f:

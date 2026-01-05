@@ -1,9 +1,38 @@
+import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 from clan_lib.sandbox_exec import sandbox_exec_cmd
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
+def test_sandbox_does_not_allow_network_by_default(temp_dir: Path) -> None:
+    """Test that sandboxed process can not make calls to external services."""
+    curl_executable_path = Path(str(shutil.which("curl")))
+    real_curl_path = curl_executable_path.resolve()
+    # resolve by hand because we want to prove we can't connect, not only that dns isn't working
+    script = f"{real_curl_path} -v --fail --resolve clan.lol:443:1.1.1.1 -sSL https://clan.lol"
+
+    with sandbox_exec_cmd(script, temp_dir) as cmd:
+        result = subprocess.run(cmd, check=False, capture_output=True, text=True)
+        assert result.returncode == 71, (
+            f"Command failed with unexpected code: {result.stderr}"
+        )
+        assert "sandbox-exec: sandbox_apply: Operation not permitted" in result.stderr
+
+
+@pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
+def test_sandbox_allows_network_if_asked_to(temp_dir: Path) -> None:
+    """Test that sandboxed process can make calls to external services."""
+    curl_executable_path = Path(str(shutil.which("curl")))
+    real_curl_path = curl_executable_path.resolve()
+    script = f"{real_curl_path} --fail -sSL https://clan.lol"
+
+    with sandbox_exec_cmd(script, temp_dir, allow_network=True) as cmd:
+        result = subprocess.run(cmd, check=False, capture_output=True, text=True)
+        assert result.returncode == 0, f"Command failed: {result.stderr}"
 
 
 @pytest.mark.impure
