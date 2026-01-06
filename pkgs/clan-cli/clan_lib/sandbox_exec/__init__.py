@@ -151,6 +151,13 @@ def bubblewrap_cmd(
         bash_executable_path = Path(str(shutil.which("bash")))
         real_bash_path = bash_executable_path.resolve()
 
+    resolv_conf = Path(tmpdir, "resolv.conf")
+
+    resolv_conf.write_text(
+        "nameserver 1.1.1.1\n"
+        "nameserver 8.8.8.8\n"
+    )
+
     # fmt: off
     return nix_shell(
         ["bash", "bubblewrap"],
@@ -169,6 +176,7 @@ def bubblewrap_cmd(
             "--gid", "1000",
             *([
                 "--share-net",
+                "--ro-bind", resolv_conf, "/etc/resolv.conf",
               ] if allow_network else []),
             "--",
             str(real_bash_path), "-c", generator,
