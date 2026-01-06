@@ -169,7 +169,6 @@ def bubblewrap_cmd(
             "--gid", "1000",
             *([
                 "--share-net",
-                "--ro-bind", "/etc/resolv.conf", "/etc/resolv.conf"
               ] if allow_network else []),
             "--",
             str(real_bash_path), "-c", generator,
