@@ -1,0 +1,2 @@
+local-zone: "test.clan." transparent
+local-data: "exampleservice.test.clan. CNAME containerC.test.clan."
