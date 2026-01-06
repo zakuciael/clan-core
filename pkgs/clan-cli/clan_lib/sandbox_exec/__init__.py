@@ -169,8 +169,6 @@ def bubblewrap_cmd(
             "--gid", "1000",
             *([
                 "--share-net",
-                "--ro-bind", "/etc/ssl", "/etc/ssl",
-                "--ro-bind", "/etc/static/ssl", "/etc/static/ssl",
                 "--ro-bind", "/etc/resolv.conf", "/etc/resolv.conf"
               ] if allow_network else []),
             "--",
