@@ -1,4 +1,3 @@
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -18,7 +17,7 @@ def test_sandbox_does_not_allow_network_by_default(temp_dir: Path) -> None:
         assert result.returncode == 71, (
             f"Command failed with unexpected code: {result.stderr}"
         )
-        assert result.stderr == ''
+        assert result.stderr == ""
 
 
 @pytest.mark.skipif(sys.platform != "darwin", reason="macOS only")
@@ -29,7 +28,7 @@ def test_sandbox_allows_network_if_asked_to(temp_dir: Path) -> None:
     with sandbox_exec_cmd(script, temp_dir, allow_network=True) as cmd:
         result = subprocess.run(cmd, check=False, capture_output=True, text=True)
         assert result.returncode == 0, f"Command failed: {result.stderr}"
-        assert result.stdout == '200\n'
+        assert result.stdout == "200\n"
 
 
 @pytest.mark.impure
