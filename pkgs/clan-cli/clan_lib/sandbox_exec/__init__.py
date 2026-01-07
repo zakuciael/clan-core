@@ -145,7 +145,7 @@ def bubblewrap_cmd(
     generator: str,
     tmpdir: Path,
     allow_network: bool = False,
-    resolv_conf_location: Path = Path("/etc/resolv.conf"),
+    resolv_conf_location: Path | None = Path("/etc/resolv.conf"),
     extra_bind_dirs: list[Path] | None = None,
 ) -> list[str]:
     """Helper function tresolv_conf_locationo create bubblewrap command."""
@@ -175,8 +175,8 @@ def bubblewrap_cmd(
             "--gid", "1000",
             *([
                 "--share-net",
-                "--ro-bind", str(resolv_conf_location), "/etc/resolv.conf",
               ] if allow_network else []),
+            *(["--ro-bind", str(resolv_conf_location), "/etc/resolv.conf"] if resolv_conf_location else []),
             *([item for sublist in [["--ro-bind", str(c), str(c)] for c in extra_bind_dirs] for item in sublist]),
             "--",
             str(real_bash_path), "-c", generator,

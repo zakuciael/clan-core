@@ -11,7 +11,14 @@ def test_bubblewrap_does_not_allow_network_by_default(temp_dir: Path) -> None:
     """Test that sandboxed process can not make calls to external services."""
     script = "nc -z 1.1.1.1 53"
 
-    cmd = bubblewrap_cmd(script, temp_dir)
+    resolv_conf = Path(temp_dir, "resolv.conf")
+    resolv_conf.write_text("nameserver 1.1.1.1\nnameserver 8.8.8.8\n")
+    cmd = bubblewrap_cmd(
+        script,
+        temp_dir,
+        resolv_conf_location=resolv_conf,
+        extra_bind_dirs=[],
+    )
     result = subprocess.run(cmd, check=False, capture_output=True, text=True)
     assert result.returncode != 0, f"Command did not fail: {result.stdout}"
     assert result.returncode == 1, (
