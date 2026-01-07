@@ -33,7 +33,7 @@ def test_bubblewrap_allows_network_if_asked_to(temp_dir: Path) -> None:
     r = subprocess.run(
         ["nc", "-z", "1.1.1.1", "53"], check=False, capture_output=True, text=True
     )
-    assert "not in there" in r.stdout + r.stderr
+    assert "not in theree" in r.stdout + r.stderr
     r = subprocess.run(
         [
             "python",
