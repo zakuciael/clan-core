@@ -30,6 +30,10 @@ def test_bubblewrap_does_not_allow_network_by_default(temp_dir: Path) -> None:
 @pytest.mark.skipif(sys.platform != "linux", reason="linux only")
 def test_bubblewrap_allows_network_if_asked_to(temp_dir: Path) -> None:
     """Test that sandboxed process can make calls to external services."""
+    r = subprocess.run(
+        ['bash', '-c', 'strace -e%file curl -s -o /dev/null https://clan.lol 2>&1 | grep .crt'], check=False, capture_output=True, text=True
+    )
+    print(r.stdout)
     resolv_conf = Path(temp_dir, "resolv.conf")
     resolv_conf.write_text("nameserver 1.1.1.1\nnameserver 8.8.8.8\n")
     script = "python -c 'import urllib.request; print(urllib.request.urlopen(\"https://clan.lol\").status)'"
