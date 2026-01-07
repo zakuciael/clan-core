@@ -1,3 +1,4 @@
+import re
 from collections.abc import Callable
 from pathlib import Path
 
@@ -11,9 +12,10 @@ def substitute_flake_inputs(clan_dir: Path, clan_core_path: Path) -> None:
     assert flake_nix.exists()
 
     content = flake_nix.read_text()
-    content = content.replace(
-        "https://git.clan.lol/clan/clan-core/archive/main.tar.gz",
+    content = re.sub(
+        r"https://git\.clan\.lol/clan/clan-core/archive/[^\"']+\.tar\.gz",
         f"path://{clan_core_path}",
+        content,
     )
     flake_nix.write_text(content)
 
