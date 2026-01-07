@@ -142,21 +142,20 @@ def sandbox_exec_cmd(
 
 
 def bubblewrap_cmd(
-    generator: str, tmpdir: Path, allow_network: bool = False
+    generator: str,
+    tmpdir: Path,
+    allow_network: bool = False,
+    resolv_conf_location: Path = Path("/etc/resolv.conf"),
+    extra_bind_dirs: list[Path] | None = None,
 ) -> list[str]:
-    """Helper function to create bubblewrap command."""
+    """Helper function tresolv_conf_locationo create bubblewrap command."""
     test_store = nix_test_store()
     real_bash_path = Path("bash")
     if os.environ.get("IN_NIX_SANDBOX"):
         bash_executable_path = Path(str(shutil.which("bash")))
         real_bash_path = bash_executable_path.resolve()
-
-    resolv_conf = Path(tmpdir, "resolv.conf")
-
-    resolv_conf.write_text(
-        "nameserver 1.1.1.1\n"
-        "nameserver 8.8.8.8\n"
-    )
+    if extra_bind_dirs is None:
+        extra_bind_dirs = [Path("/etc/ssl"), Path("/etc/static/ssl")]
 
     # fmt: off
     return nix_shell(
@@ -176,8 +175,9 @@ def bubblewrap_cmd(
             "--gid", "1000",
             *([
                 "--share-net",
-                "--ro-bind", str(resolv_conf), "/etc/resolv.conf",
+                "--ro-bind", str(resolv_conf_location), "/etc/resolv.conf",
               ] if allow_network else []),
+            *([item for sublist in [["--ro-bind", str(c), str(c)] for c in extra_bind_dirs] for item in sublist]),
             "--",
             str(real_bash_path), "-c", generator,
         ],
