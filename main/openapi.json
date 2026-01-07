@@ -2483,6 +2483,10 @@
                               "nullable": true
                             }
                           },
+                          "required": [
+                            "buildHost",
+                            "targetHost"
+                          ],
                           "additionalProperties": false
                         },
                         "description": {
@@ -2514,6 +2518,15 @@
                           }
                         }
                       },
+                      "required": [
+                        "deploy",
+                        "description",
+                        "icon",
+                        "installedAt",
+                        "machineClass",
+                        "name",
+                        "tags"
+                      ],
                       "additionalProperties": false
                     },
                     "instance_refs": {
@@ -2612,6 +2625,10 @@
                         "nullable": true
                       }
                     },
+                    "required": [
+                      "buildHost",
+                      "targetHost"
+                    ],
                     "additionalProperties": false
                   },
                   "description": {
@@ -2643,6 +2660,15 @@
                     }
                   }
                 },
+                "required": [
+                  "deploy",
+                  "description",
+                  "icon",
+                  "installedAt",
+                  "machineClass",
+                  "name",
+                  "tags"
+                ],
                 "additionalProperties": false
               }
             },
@@ -2752,6 +2778,9 @@
                 }
               }
             },
+            "required": [
+              "deploy"
+            ],
             "additionalProperties": false
           }
         }
@@ -3121,19 +3150,19 @@
               "initial": {
                 "type": "object",
                 "properties": {
-                  "domain": {
-                    "type": "string"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
                   "description": {
                     "type": "string",
                     "nullable": true
                   },
+                  "domain": {
+                    "type": "string"
+                  },
                   "icon": {
                     "type": "string",
                     "nullable": true
+                  },
+                  "name": {
+                    "type": "string"
                   },
                   "tld": {
                     "type": "string",
@@ -3141,7 +3170,6 @@
                   }
                 },
                 "required": [
-                  "domain",
                   "name"
                 ],
                 "additionalProperties": false,
@@ -3244,19 +3272,19 @@
               "data": {
                 "type": "object",
                 "properties": {
-                  "domain": {
-                    "type": "string"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
                   "description": {
                     "type": "string",
                     "nullable": true
                   },
+                  "domain": {
+                    "type": "string"
+                  },
                   "icon": {
                     "type": "string",
                     "nullable": true
+                  },
+                  "name": {
+                    "type": "string"
                   },
                   "tld": {
                     "type": "string",
@@ -3264,8 +3292,11 @@
                   }
                 },
                 "required": [
+                  "description",
                   "domain",
-                  "name"
+                  "icon",
+                  "name",
+                  "tld"
                 ],
                 "additionalProperties": false
               }
@@ -3413,19 +3444,19 @@
               "meta": {
                 "type": "object",
                 "properties": {
-                  "domain": {
-                    "type": "string"
-                  },
-                  "name": {
-                    "type": "string"
-                  },
                   "description": {
                     "type": "string",
                     "nullable": true
                   },
+                  "domain": {
+                    "type": "string"
+                  },
                   "icon": {
                     "type": "string",
                     "nullable": true
+                  },
+                  "name": {
+                    "type": "string"
                   },
                   "tld": {
                     "type": "string",
@@ -3433,7 +3464,6 @@
                   }
                 },
                 "required": [
-                  "domain",
                   "name"
                 ],
                 "additionalProperties": false
@@ -3482,6 +3512,10 @@
                               "nullable": true
                             }
                           },
+                          "required": [
+                            "buildHost",
+                            "targetHost"
+                          ],
                           "additionalProperties": false
                         },
                         "description": {
@@ -3513,6 +3547,15 @@
                           }
                         }
                       },
+                      "required": [
+                        "deploy",
+                        "description",
+                        "icon",
+                        "installedAt",
+                        "machineClass",
+                        "name",
+                        "tags"
+                      ],
                       "additionalProperties": false
                     }
                   },
@@ -3524,15 +3567,16 @@
                         "module": {
                           "type": "object",
                           "properties": {
-                            "name": {
-                              "type": "string"
-                            },
                             "input": {
                               "type": "string",
                               "nullable": true
+                            },
+                            "name": {
+                              "type": "string"
                             }
                           },
                           "required": [
+                            "input",
                             "name"
                           ],
                           "additionalProperties": false
@@ -3542,6 +3586,10 @@
                           "additionalProperties": {
                             "type": "object",
                             "properties": {
+                              "extraModules": {
+                                "type": "array",
+                                "items": {}
+                              },
                               "machines": {
                                 "type": "object",
                                 "additionalProperties": {
@@ -3549,48 +3597,55 @@
                                   "properties": {
                                     "settings": {}
                                   },
+                                  "required": [
+                                    "settings"
+                                  ],
                                   "additionalProperties": false
                                 }
                               },
                               "settings": {},
                               "tags": {
-                                "oneOf": [
-                                  {
-                                    "type": "object",
-                                    "additionalProperties": true
-                                  },
-                                  {
-                                    "type": "array",
-                                    "items": {
-                                      "type": "string"
-                                    }
-                                  }
-                                ]
+                                "type": "object",
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {},
+                                  "additionalProperties": false
+                                }
                               }
                             },
+                            "required": [
+                              "extraModules",
+                              "machines",
+                              "settings",
+                              "tags"
+                            ],
                             "additionalProperties": false
                           }
                         }
                       },
+                      "required": [
+                        "module",
+                        "roles"
+                      ],
                       "additionalProperties": false
                     }
                   },
                   "meta": {
                     "type": "object",
                     "properties": {
-                      "domain": {
-                        "type": "string"
-                      },
-                      "name": {
-                        "type": "string"
-                      },
                       "description": {
                         "type": "string",
                         "nullable": true
                       },
+                      "domain": {
+                        "type": "string"
+                      },
                       "icon": {
                         "type": "string",
                         "nullable": true
+                      },
+                      "name": {
+                        "type": "string"
                       },
                       "tld": {
                         "type": "string",
@@ -3598,12 +3653,18 @@
                       }
                     },
                     "required": [
+                      "description",
                       "domain",
-                      "name"
+                      "icon",
+                      "name",
+                      "tld"
                     ],
                     "additionalProperties": false
                   }
                 },
+                "required": [
+                  "meta"
+                ],
                 "additionalProperties": false
               }
             },
@@ -5420,15 +5481,16 @@
                         "usage_ref": {
                           "type": "object",
                           "properties": {
-                            "name": {
-                              "type": "string"
-                            },
                             "input": {
                               "type": "string",
                               "nullable": true
+                            },
+                            "name": {
+                              "type": "string"
                             }
                           },
                           "required": [
+                            "input",
                             "name"
                           ],
                           "additionalProperties": false
@@ -5570,15 +5632,16 @@
           "module_ref": {
             "type": "object",
             "properties": {
-              "name": {
-                "type": "string"
-              },
               "input": {
                 "type": "string",
                 "nullable": true
+              },
+              "name": {
+                "type": "string"
               }
             },
             "required": [
+              "input",
               "name"
             ],
             "additionalProperties": false
@@ -5656,15 +5719,16 @@
           "module_ref": {
             "type": "object",
             "properties": {
-              "name": {
-                "type": "string"
-              },
               "input": {
                 "type": "string",
                 "nullable": true
+              },
+              "name": {
+                "type": "string"
               }
             },
             "required": [
+              "input",
               "name"
             ],
             "additionalProperties": false
@@ -5674,6 +5738,10 @@
             "additionalProperties": {
               "type": "object",
               "properties": {
+                "extraModules": {
+                  "type": "array",
+                  "items": {}
+                },
                 "machines": {
                   "type": "object",
                   "additionalProperties": {
@@ -5688,13 +5756,17 @@
                 "tags": {
                   "oneOf": [
                     {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    {
                       "type": "array",
                       "items": {
                         "type": "string"
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false
                       }
                     }
                   ]
@@ -5798,15 +5870,16 @@
                         "usage_ref": {
                           "type": "object",
                           "properties": {
-                            "name": {
-                              "type": "string"
-                            },
                             "input": {
                               "type": "string",
                               "nullable": true
+                            },
+                            "name": {
+                              "type": "string"
                             }
                           },
                           "required": [
+                            "input",
                             "name"
                           ],
                           "additionalProperties": false
@@ -5889,15 +5962,16 @@
                     "module": {
                       "type": "object",
                       "properties": {
-                        "name": {
-                          "type": "string"
-                        },
                         "input": {
                           "type": "string",
                           "nullable": true
+                        },
+                        "name": {
+                          "type": "string"
                         }
                       },
                       "required": [
+                        "input",
                         "name"
                       ],
                       "additionalProperties": false
@@ -5907,6 +5981,10 @@
                       "additionalProperties": {
                         "type": "object",
                         "properties": {
+                          "extraModules": {
+                            "type": "array",
+                            "items": {}
+                          },
                           "machines": {
                             "type": "object",
                             "additionalProperties": {
@@ -5914,25 +5992,28 @@
                               "properties": {
                                 "settings": {}
                               },
+                              "required": [
+                                "settings"
+                              ],
                               "additionalProperties": false
                             }
                           },
                           "settings": {},
                           "tags": {
-                            "oneOf": [
-                              {
-                                "type": "object",
-                                "additionalProperties": true
-                              },
-                              {
-                                "type": "array",
-                                "items": {
-                                  "type": "string"
-                                }
-                              }
-                            ]
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "object",
+                              "properties": {},
+                              "additionalProperties": false
+                            }
                           }
                         },
+                        "required": [
+                          "extraModules",
+                          "machines",
+                          "settings",
+                          "tags"
+                        ],
                         "additionalProperties": false
                       }
                     }
@@ -6073,6 +6154,10 @@
             "additionalProperties": {
               "type": "object",
               "properties": {
+                "extraModules": {
+                  "type": "array",
+                  "items": {}
+                },
                 "machines": {
                   "type": "object",
                   "additionalProperties": {
@@ -6087,13 +6172,17 @@
                 "tags": {
                   "oneOf": [
                     {
-                      "type": "object",
-                      "additionalProperties": true
-                    },
-                    {
                       "type": "array",
                       "items": {
                         "type": "string"
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {},
+                        "additionalProperties": false
                       }
                     }
                   ]
@@ -6454,6 +6543,10 @@
                             "nullable": true
                           }
                         },
+                        "required": [
+                          "buildHost",
+                          "targetHost"
+                        ],
                         "additionalProperties": false
                       },
                       "description": {
@@ -6485,6 +6578,15 @@
                         }
                       }
                     },
+                    "required": [
+                      "deploy",
+                      "description",
+                      "icon",
+                      "installedAt",
+                      "machineClass",
+                      "name",
+                      "tags"
+                    ],
                     "additionalProperties": false
                   },
                   "hw_config": {
@@ -6618,6 +6720,9 @@
                     }
                   }
                 },
+                "required": [
+                  "deploy"
+                ],
                 "additionalProperties": false
               },
               "template": {
