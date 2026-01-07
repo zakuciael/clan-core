@@ -31,6 +31,10 @@ def test_bubblewrap_does_not_allow_network_by_default(temp_dir: Path) -> None:
 def test_bubblewrap_allows_network_if_asked_to(temp_dir: Path) -> None:
     """Test that sandboxed process can make calls to external services."""
     r = subprocess.run(
+        ["nslookup clan.lol"], check=False, capture_output=True, text=True
+    )
+    assert "not in there" in r.stdout + r.stderr
+    r = subprocess.run(
         ["python", "-c", 'import urllib.request; print(urllib.request.urlopen(\"https://clan.lol\").status)'], check=False, capture_output=True, text=True
     )
     assert "not in there" in r.stdout + r.stderr
