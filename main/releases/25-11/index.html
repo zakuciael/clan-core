@@ -2282,23 +2282,23 @@ when updating to a newer stable release in the future and will be documented in
 the release notes, with a clear migration path.</p>
 <h2 id="highlights">Highlights</h2>
 <h3 id="vars">Vars</h3>
-<p>The <a href="https://docs.clan.lol/reference/cli/vars/">vars system</a> is Clan's
+<p>The <a href="../../reference/cli/vars/">vars system</a> is Clan's
 declarative solution for managing generated files, secrets, and dynamic
 configuration in your NixOS deployments. It allows automatically generating and
 securely storing secrets from within your Nix configuration and using them where
 needed.</p>
 <h3 id="inventory-and-clan-services">Inventory and Clan Services</h3>
-<p>The <a href="https://docs.clan.lol/guides/inventory/inventory/">inventory</a> is an
+<p>The <a href="../../guides/inventory/inventory/">inventory</a> is an
 abstract service layer for configuring distributed services across machine
 boundaries. Among other things it allows using Clan Services. These expand the
 concept of NixOS modules over your whole infrastructure instead of acting on a
 single machine. They introduce the concept of <em>roles</em>, which can be assigned to
 machines, e.g. a backup Clan Service might have client and target roles.</p>
 <h3 id="cli">CLI</h3>
-<p>The <a href="https://docs.clan.lol/reference/cli/">Clan CLI</a> provides a powerful tool to
+<p>The <a href="../../reference/cli/">Clan CLI</a> provides a powerful tool to
 interact with your Clan. It allows deploying and updating one or more machines in
 parallel, managing secrets, installing to new machines, accessing them via SSH
-and much more. A full list of subcommands can be explored in <a href="https://docs.clan.lol/reference/cli/">the
+and much more. A full list of subcommands can be explored in <a href="../../reference/cli/">the
 docs</a> or using the provided
 auto-completions. Its API and Interfaces are committed and won't change without
 proper deprecation notes and life cycles.</p>
@@ -2306,29 +2306,29 @@ proper deprecation notes and life cycles.</p>
 <p>The following features are already used, but not considered fully stable yet.
 They are subject to change and might not provide clear migrations. </p>
 <h3 id="networking">Networking</h3>
-<p>Clan provides <a href="https://docs.clan.lol/guides/networking/networking/">automatic
+<p>Clan provides <a href="../../guides/networking/networking/">automatic
 networking</a> with fallback
 mechanisms to reliably connect to your machines. It allows specifying one or
 more methods of reaching a machine (VPNs, Tor, direct connection) and provides a
 uniform way to address it. The configured connections will then be tried in order
 of their configured priority with fallback.</p>
 <h3 id="clan-exports">Clan Exports</h3>
-<p><a href="https://docs.clan.lol/guides/services/exports/">Exports</a> are a mechanism for
+<p><a href="../../guides/services/exports/">Exports</a> are a mechanism for
 Clan Services to share structured data. They provide a way for different
 machines and service instances to discover and access information they need from
 each other, without the need to evaluate the full configuration of a different
 machine. </p>
 <h3 id="clan-tests">Clan Tests</h3>
 <p>While originally intended only for internal use, we have noticed people starting
-to use them. Our <a href="https://docs.clan.lol/guides/contributing/testing/">testing
+to use them. Our <a href="../../guides/contributing/testing/">testing
 framework</a> allows testing
 services as VM or container based tests. They support secret generation and
 networking, allowing for full integration tests of infrastructure.</p>
 <h2 id="services">Services</h2>
 <p>These are the services currently provided in clan-core. Clan's architecture
-provides the ability to write your <a href="https://docs.clan.lol/guides/services/community/">own
+provides the ability to write your <a href="../../guides/services/community/">own
 services</a>. We also have
-started a list of <a href="https://docs.clan.lol/services/community/">community</a>
+started a list of <a href="../../services/community/">community</a>
 services. </p>
 <table>
 <thead>
