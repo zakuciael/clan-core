@@ -2778,9 +2778,6 @@
                 }
               }
             },
-            "required": [
-              "deploy"
-            ],
             "additionalProperties": false
           }
         }
@@ -6720,9 +6717,6 @@
                     }
                   }
                 },
-                "required": [
-                  "deploy"
-                ],
                 "additionalProperties": false
               },
               "template": {
