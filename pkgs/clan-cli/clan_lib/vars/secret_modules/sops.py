@@ -288,8 +288,18 @@ class SecretStore(StoreBase):
         if "partitioning" in phases:
             msg = "Cannot upload partitioning secrets"
             raise NotImplementedError(msg)
-        with TemporaryDirectory(prefix="sops-upload-") as _tempdir:
+        with (
+            TemporaryDirectory(prefix="sops-upload-") as _tempdir,
+            TemporaryDirectory(prefix="sops-activation-") as activation_tmpdir,
+        ):
             sops_upload_dir = Path(_tempdir).resolve()
+
+            if "activation" in phases:
+                phases.remove("activation")
+                activation_dir = Path(activation_tmpdir).resolve()
+                self.populate_dir(machine, activation_dir, ["activation"])
+                upload(host, activation_dir, Path("/var/lib/clan-secrets"))
+
             self.populate_dir(machine, sops_upload_dir, phases)
             upload(host, sops_upload_dir, Path(self.get_upload_directory(machine)))
 
