@@ -21,7 +21,7 @@
 
         # Override from test-install-machine-without-system
         system.activationScripts.test-vars-activation.text = lib.mkForce ''
-          test -e /etc/secret-vars/activation/test-activation/test || {
+          test -e /var/lib/clan-secrets/test-activation/test || {
             echo "\nTEST ERROR: Activation secret not found!\n" >&2
             exit 1
           }

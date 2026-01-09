@@ -271,7 +271,17 @@ class SecretStore(StoreBase):
         if not self.needs_upload(machine, host):
             log.info("Secrets already uploaded")
             return
-        with TemporaryDirectory(prefix="vars-upload-") as _tempdir:
+        with (
+            TemporaryDirectory(prefix="vars-upload-") as _tempdir,
+            TemporaryDirectory(prefix="vars-activation-") as activation_tmpdir,
+        ):
             pass_dir = Path(_tempdir).resolve()
+
+            if "activation" in phases:
+                phases.remove("activation")
+                activation_dir = Path(activation_tmpdir).resolve()
+                self.populate_dir(machine, activation_dir, ["activation"])
+                upload(host, activation_dir, Path("/var/lib/clan-secrets"))
+
             self.populate_dir(machine, pass_dir, phases)
             upload(host, pass_dir, Path(self.get_upload_directory(machine)))

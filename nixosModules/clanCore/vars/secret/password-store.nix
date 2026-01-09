@@ -89,7 +89,7 @@ in
               else if file.config.neededFor == "services" then
                 "/run/secrets/${file.config.generatorName}/${file.config.name}"
               else if file.config.neededFor == "activation" then
-                "${config.clan.core.vars.password-store.secretLocation}/activation/${file.config.generatorName}/${file.config.name}"
+                "/var/lib/clan-secrets/${file.config.generatorName}/${file.config.name}"
               else if file.config.neededFor == "partitioning" then
                 "/run/partitioning-secrets/${file.config.generatorName}/${file.config.name}"
               else
