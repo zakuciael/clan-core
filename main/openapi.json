@@ -3097,124 +3097,6 @@
           }
         ]
       },
-      "create_clan_args": {
-        "type": "object",
-        "required": [
-          "opts"
-        ],
-        "additionalProperties": false,
-        "properties": {
-          "opts": {
-            "type": "object",
-            "properties": {
-              "dest": {
-                "type": "string"
-              },
-              "template": {
-                "type": "string"
-              },
-              "src_flake": {
-                "type": "object",
-                "properties": {
-                  "identifier": {
-                    "type": "string"
-                  },
-                  "hash": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "store_path": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "nix_options": {
-                    "type": "array",
-                    "items": {
-                      "type": "string"
-                    },
-                    "nullable": true
-                  }
-                },
-                "required": [
-                  "identifier"
-                ],
-                "additionalProperties": false,
-                "nullable": true
-              },
-              "setup_git": {
-                "type": "boolean"
-              },
-              "initial": {
-                "type": "object",
-                "properties": {
-                  "description": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "domain": {
-                    "type": "string"
-                  },
-                  "icon": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "tld": {
-                    "type": "string",
-                    "nullable": true
-                  }
-                },
-                "required": [
-                  "name"
-                ],
-                "additionalProperties": false,
-                "nullable": true
-              },
-              "update_clan": {
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "dest",
-              "template"
-            ],
-            "additionalProperties": false
-          }
-        }
-      },
-      "create_clan_return": {
-        "oneOf": [
-          {
-            "type": "object",
-            "properties": {
-              "op_key": {
-                "type": "string"
-              },
-              "status": {
-                "type": "string",
-                "enum": [
-                  "success"
-                ],
-                "description": "The status of the response."
-              },
-              "data": {
-                "nullable": true
-              }
-            },
-            "required": [
-              "data",
-              "op_key",
-              "status"
-            ],
-            "additionalProperties": false
-          },
-          {
-            "$ref": "#/components/schemas/error"
-          }
-        ]
-      },
       "get_clan_details_args": {
         "type": "object",
         "required": [
@@ -3387,6 +3269,152 @@
                   ],
                   "additionalProperties": false
                 }
+              }
+            },
+            "required": [
+              "data",
+              "op_key",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "$ref": "#/components/schemas/error"
+          }
+        ]
+      },
+      "create_clan_args": {
+        "type": "object",
+        "required": [
+          "opts"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "opts": {
+            "type": "object",
+            "properties": {
+              "dest": {
+                "type": "string"
+              },
+              "template": {
+                "type": "string"
+              },
+              "src_flake": {
+                "type": "object",
+                "properties": {
+                  "identifier": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "store_path": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "nix_options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "identifier"
+                ],
+                "additionalProperties": false,
+                "nullable": true
+              },
+              "setup_git": {
+                "type": "boolean"
+              },
+              "initial": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "domain": {
+                    "type": "string"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "tld": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "additionalProperties": false,
+                "nullable": true
+              },
+              "update_clan": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "dest",
+              "template"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "create_clan_return": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "op_key": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "success"
+                ],
+                "description": "The status of the response."
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "domain": {
+                    "type": "string"
+                  },
+                  "icon": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "tld": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "description",
+                  "domain",
+                  "icon",
+                  "name",
+                  "tld"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
