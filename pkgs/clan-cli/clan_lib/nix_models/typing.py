@@ -370,7 +370,7 @@ class InventoryTagsInput(TypedDict):
     """
     Tags of the inventory are used to group machines together.
 
-    It is recommended to use [`machine.tags`](#tags_1) to define the tags of the machines.
+    It is recommended to use [`machine.tags`](#inventory.machines.tags) to define the tags of the machines.
 
     This can be used to define custom tags that are either statically set or dynamically computed.
 
@@ -398,7 +398,7 @@ class InventoryTagsInput(TypedDict):
 
         allButFoo is a computed tag. It will be added to all machines except 'foo'
 
-        `all` is a predefined tag. See the docs of [`tags.all`](#all).
+        `all` is a predefined tag. See the docs of [`tags.all`](#inventory.tags.all).
 
         ```nix
         #  inventory.tags ↓       ↓ inventory.machines
@@ -422,7 +422,7 @@ class InventoryTagsOutput(TypedDict):
     """
     Tags of the inventory are used to group machines together.
 
-    It is recommended to use [`machine.tags`](#tags_1) to define the tags of the machines.
+    It is recommended to use [`machine.tags`](#inventory.machines.tags) to define the tags of the machines.
 
     This can be used to define custom tags that are either statically set or dynamically computed.
 
@@ -450,7 +450,7 @@ class InventoryTagsOutput(TypedDict):
 
         allButFoo is a computed tag. It will be added to all machines except 'foo'
 
-        `all` is a predefined tag. See the docs of [`tags.all`](#all).
+        `all` is a predefined tag. See the docs of [`tags.all`](#inventory.tags.all).
 
         ```nix
         #  inventory.tags ↓       ↓ inventory.machines
@@ -777,24 +777,6 @@ class MachineOutput(TypedDict):
     tags: ReadOnly[MachineTagsOutput]
 
 
-type MachinesInput = dict[str, MachineInput]
-"""
-Machines in the inventory.
-
-Each machine declared here can be referenced via its `attributeName` by the `inventory.service`s `roles`.
-
-"""
-
-
-type MachinesOutput = dict[str, MachineOutput]
-"""
-Machines in the inventory.
-
-Each machine declared here can be referenced via its `attributeName` by the `inventory.service`s `roles`.
-
-"""
-
-
 class SecretsAgeInput(TypedDict):
     plugins: NotRequired[SecretsAgePluginsInput]
 
@@ -854,19 +836,22 @@ Multi host service module instances
 """
 
 
-class InventoryInput(TypedDict):
-    """
-    The `Inventory` submodule.
+type InventoryMachinesInput = dict[str, MachineInput]
+"""
+Machines in the inventory.
 
-    For details see the [Inventory](/reference/options/clan_inventory.md) documentation.
+Each machine declared here can be referencd via its `attributeName` by the `inventory.service`s `roles`.
 
-    """
+"""
 
-    instances: NotRequired[InstancesInput]
-    machines: NotRequired[MachinesInput]
-    meta: InventoryMetaInput
-    modules: NotRequired[InventoryModulesInput]
-    tags: NotRequired[InventoryTagsInput]
+
+type InventoryMachinesOutput = dict[str, MachineOutput]
+"""
+Machines in the inventory.
+
+Each machine declared here can be referencd via its `attributeName` by the `inventory.service`s `roles`.
+
+"""
 
 
 class InventoryOutput(TypedDict):
@@ -878,39 +863,10 @@ class InventoryOutput(TypedDict):
     """
 
     instances: ReadOnly[InstancesOutput]
-    machines: ReadOnly[MachinesOutput]
+    machines: ReadOnly[InventoryMachinesOutput]
     meta: ReadOnly[InventoryMetaOutput]
     modules: ReadOnly[InventoryModulesOutput]
     tags: ReadOnly[InventoryTagsOutput]
-
-
-class ClanInput(TypedDict):
-    directory: NotRequired[AnyJson]
-    """
-    The directory containing the clan.
-
-    A typical directory structure could look like this:
-
-    ```
-    .
-    ├── flake.nix
-    ├── assets
-    ├── machines
-    ├── modules
-    └── sops
-    ```
-
-    """
-    inventory: NotRequired[InventoryInput]
-    machines: NotRequired[ClanMachinesInput]
-    meta: NotRequired[AnyJson]
-    """
-    Global information about the clan.
-
-    """
-    modules: NotRequired[ClanModulesInput]
-    secrets: NotRequired[SecretsInput]
-    templates: NotRequired[TemplatesInput]
 
 
 class ClanOutput(TypedDict):
@@ -940,3 +896,47 @@ class ClanOutput(TypedDict):
     modules: ReadOnly[ClanModulesOutput]
     secrets: ReadOnly[SecretsOutput]
     templates: ReadOnly[TemplatesOutput]
+
+
+class InventoryInput(TypedDict):
+    """
+    The `Inventory` submodule.
+
+    For details see the [Inventory](/reference/options/clan_inventory.md) documentation.
+
+    """
+
+    instances: NotRequired[InstancesInput]
+    machines: NotRequired[InventoryMachinesInput]
+    meta: InventoryMetaInput
+    modules: NotRequired[InventoryModulesInput]
+    tags: NotRequired[InventoryTagsInput]
+
+
+class ClanInput(TypedDict):
+    directory: NotRequired[AnyJson]
+    """
+    The directory containing the clan.
+
+    A typical directory structure could look like this:
+
+    ```
+    .
+    ├── flake.nix
+    ├── assets
+    ├── machines
+    ├── modules
+    └── sops
+    ```
+
+    """
+    inventory: NotRequired[InventoryInput]
+    machines: NotRequired[ClanMachinesInput]
+    meta: NotRequired[AnyJson]
+    """
+    Global information about the clan.
+
+    """
+    modules: NotRequired[ClanModulesInput]
+    secrets: NotRequired[SecretsInput]
+    templates: NotRequired[TemplatesInput]
