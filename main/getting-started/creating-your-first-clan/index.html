@@ -2298,6 +2298,9 @@ Then, run <code>nixos-rebuild switch</code> to apply the changes.</p>
 </code></pre></div>
 </li>
 <li>
+<p>Reboot your system.</p>
+</li>
+<li>
 <p>Verify installation:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>direnv<span class="w"> </span>--version
 </code></pre></div>
@@ -2338,6 +2341,24 @@ or for zsh:
 <p>If your setup machine is running on NixOS, it can also be included in the Clan we are going to build, but we will not address this option in this guide.</p>
 </li>
 <li>
+<p><strong>SSH Keys On Setup Device</strong>: If not already done, generate a key pair for your root user on the setup device.</p>
+<details class="info">
+<summary><strong>Find or generate your keys</strong></summary>
+<ol>
+<li>
+<p>As root, check if a key already exists:
+    <div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>cat /root/.ssh/id_ed25519.pub
+</code></pre></div></p>
+</li>
+<li>
+<p>If not, generate one:
+    <div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>ssh-keygen -t ed25519
+</code></pre></div></p>
+</li>
+</ol>
+</details>
+</li>
+<li>
 <p><strong>In Case of Physical Target Device(s):</strong> A USB drive with at least 1.5GB total space (all data on it will be lost)</p>
 </li>
 </ul>
@@ -2347,29 +2368,29 @@ or for zsh:
 <ol>
 <li>
 <p>Navigate to your desired directory:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>cd &lt;MY-DIRECTORY&gt;
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>cd &lt;MY-DIRECTORY&gt;
 </code></pre></div>
 </li>
 <li>
 <p>Create a new clan flake:</p>
 <p><strong>Note:</strong> This creates a new directory in your current location. Depending on your connection speed, this step may take a few minutes.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>nix run "https://git.clan.lol/clan/clan-core/archive/main.tar.gz#clan-cli" --refresh -- flakes create
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>nix run "https://git.clan.lol/clan/clan-core/archive/main.tar.gz#clan-cli" --refresh -- flakes create
 </code></pre></div>
 </li>
 <li>
 <p>Enter a <strong>name</strong> in the prompt, for example <code>MY-NEW-CLAN</code>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>Enter a name for the new clan: MY-NEW-CLAN
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>Enter a name for the new clan: MY-NEW-CLAN
 </code></pre></div>
 </li>
 </ol>
 <h2 id="project-structure">Project Structure</h2>
 <p>Your new directory, <code>MY-NEW-CLAN</code>, should contain the following structure:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>MY-NEW-CLAN/
-<a href="#__codelineno-14-2" id="__codelineno-14-2" name="__codelineno-14-2"></a>├── clan.nix
-<a href="#__codelineno-14-3" id="__codelineno-14-3" name="__codelineno-14-3"></a>├── flake.lock
-<a href="#__codelineno-14-4" id="__codelineno-14-4" name="__codelineno-14-4"></a>├── flake.nix
-<a href="#__codelineno-14-5" id="__codelineno-14-5" name="__codelineno-14-5"></a>├── modules/
-<a href="#__codelineno-14-6" id="__codelineno-14-6" name="__codelineno-14-6"></a>└── sops/
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>MY-NEW-CLAN/
+<a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a>├── clan.nix
+<a href="#__codelineno-16-3" id="__codelineno-16-3" name="__codelineno-16-3"></a>├── flake.lock
+<a href="#__codelineno-16-4" id="__codelineno-16-4" name="__codelineno-16-4"></a>├── flake.nix
+<a href="#__codelineno-16-5" id="__codelineno-16-5" name="__codelineno-16-5"></a>├── modules/
+<a href="#__codelineno-16-6" id="__codelineno-16-6" name="__codelineno-16-6"></a>└── sops/
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Templates</p>
@@ -2378,7 +2399,7 @@ or for zsh:
 </div>
 <h2 id="activating-the-environment">Activating the Environment</h2>
 <p>To get started, <code>cd</code> into your new project directory.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>cd MY-NEW-CLAN
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a>cd MY-NEW-CLAN
 </code></pre></div>
 <p>Now, activate the environment using one of the following methods.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Automatic (direnv, recommended)</label><label for="__tabbed_2_2">Manual (nix develop)</label></div>
@@ -2387,12 +2408,12 @@ or for zsh:
 <p>If you installed direnv correctly following the required steps before, you should be presented with an error message now:</p>
 <p><code>direnv: error /MY-DIRECTORY/MY-NEW-CLAN/.envrc is blocked. Run direnv allow to approve its content</code></p>
 <p>To continue, simply allow direnv in your Clan directory:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>direnv<span class="w"> </span>allow
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a>direnv<span class="w"> </span>allow
 </code></pre></div>
 </div>
 <div class="tabbed-block">
 <p>Run nix develop to load the environment manually:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a>nix<span class="w"> </span>develop
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a>nix<span class="w"> </span>develop
 </code></pre></div>
 </div>
 </div>
@@ -2401,43 +2422,32 @@ or for zsh:
 <p>You can now change the default name and tld by editing the <code>meta.name</code> and <code>meta.domain</code> fields in your <code>clan.nix</code> file.</p>
 <ul>
 <li><code>meta.name</code> will reflect the name of your clan. It is recommended to use the same name you entered during the creation process.</li>
-<li><code>meta.domain</code> will function as your internal top level domain. Select something catchy, like clan.lol</li>
+<li><code>meta.domain</code> will function as your internal top level domain. Select something catchy!</li>
+<li><code>meta.description</code> is optional, we recommend using it for easy definitions</li>
 </ul>
 <p>Feel obliged to change the following lines</p>
-<div class="highlight"><span class="filename">clan.nix</span><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="p">{</span>
-<a href="#__codelineno-18-2" id="__codelineno-18-2" name="__codelineno-18-2"></a>  <span class="c1"># Ensure this is unique among all clans you want to use.</span>
-<a href="#__codelineno-18-3" id="__codelineno-18-3" name="__codelineno-18-3"></a><span class="hll">  meta<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"fancyclan"</span><span class="p">;</span>
-</span><a href="#__codelineno-18-4" id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="hll">  meta<span class="o">.</span><span class="ss">domain</span> <span class="o">=</span> <span class="s2">"fancydomain"</span><span class="p">;</span>
-</span><a href="#__codelineno-18-5" id="__codelineno-18-5" name="__codelineno-18-5"></a><span class="hll">  meta<span class="o">.</span><span class="ss">description</span> <span class="o">=</span> <span class="s2">"My selfhosted homelab"</span><span class="p">;</span>
-</span><a href="#__codelineno-18-6" id="__codelineno-18-6" name="__codelineno-18-6"></a>
-<a href="#__codelineno-18-7" id="__codelineno-18-7" name="__codelineno-18-7"></a>  <span class="c1"># ...</span>
-<a href="#__codelineno-18-8" id="__codelineno-18-8" name="__codelineno-18-8"></a>  <span class="c1"># elided</span>
-<a href="#__codelineno-18-9" id="__codelineno-18-9" name="__codelineno-18-9"></a><span class="p">}</span>
+<div class="highlight"><span class="filename">clan.nix</span><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a><span class="p">{</span>
+<a href="#__codelineno-20-2" id="__codelineno-20-2" name="__codelineno-20-2"></a>  <span class="c1"># Ensure this is unique among all clans you want to use.</span>
+<a href="#__codelineno-20-3" id="__codelineno-20-3" name="__codelineno-20-3"></a><span class="hll">  meta<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"MY-NEW-CLAN"</span><span class="p">;</span>
+</span><a href="#__codelineno-20-4" id="__codelineno-20-4" name="__codelineno-20-4"></a><span class="hll">  meta<span class="o">.</span><span class="ss">domain</span> <span class="o">=</span> <span class="s2">"mydomain"</span><span class="p">;</span>
+</span><a href="#__codelineno-20-5" id="__codelineno-20-5" name="__codelineno-20-5"></a><span class="hll">  meta<span class="o">.</span><span class="ss">description</span> <span class="o">=</span> <span class="s2">"My selfhosted homelab"</span><span class="p">;</span>
+</span><a href="#__codelineno-20-6" id="__codelineno-20-6" name="__codelineno-20-6"></a>
+<a href="#__codelineno-20-7" id="__codelineno-20-7" name="__codelineno-20-7"></a>  <span class="c1"># ...</span>
+<a href="#__codelineno-20-8" id="__codelineno-20-8" name="__codelineno-20-8"></a>  <span class="c1"># elided</span>
+<a href="#__codelineno-20-9" id="__codelineno-20-9" name="__codelineno-20-9"></a><span class="p">}</span>
 </code></pre></div>
 <p>See <a href="../../reference/options/clan/">clan options</a> for all available options.</p>
 <h2 id="checkpoint">Checkpoint</h2>
 <p>Once your <a href="#activating-the-environment">environment is active</a>, verify that the clan command is available by running:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a>clan show
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a>clan show
 </code></pre></div>
 <p>You should see the default metadata for your new clan:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a>Name: __CHANGE_ME__
-<a href="#__codelineno-20-2" id="__codelineno-20-2" name="__codelineno-20-2"></a>Description: None
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a>Name: MY-NEW-CLAN
+<a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a>Description: My selfhosted homelab
+<a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a>Domain: mydomain
 </code></pre></div>
-<p>This confirms your setup is working correctly.</p>
-<p>You can now change the default name and domain by editing the <code>meta.name</code> and <code>meta.domain</code> fields in your <code>clan.nix</code> file.</p>
-<p>The meta.name will reflect the name of your clan. It is recommended to use the same name you entered during the creation process.</p>
-<p>The meta.domain will function as your internal top level domain. Select something catchy, like clan.lol</p>
-<p>Feel free to add <code>meta.description = "something smart"</code> beneath meta.domain if you would like to update the description for <code>clan show</code>.</p>
-<div class="highlight"><span class="filename">clan.nix</span><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="p">{</span>
-<a href="#__codelineno-21-2" id="__codelineno-21-2" name="__codelineno-21-2"></a>  <span class="c1"># Ensure this is unique among all clans you want to use.</span>
-<a href="#__codelineno-21-3" id="__codelineno-21-3" name="__codelineno-21-3"></a><span class="hll">  meta<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"__CHANGE_ME__"</span><span class="p">;</span>
-</span><a href="#__codelineno-21-4" id="__codelineno-21-4" name="__codelineno-21-4"></a><span class="hll">  meta<span class="o">.</span><span class="ss">domain</span> <span class="o">=</span> <span class="s2">"changeme"</span><span class="p">;</span>
-</span><a href="#__codelineno-21-5" id="__codelineno-21-5" name="__codelineno-21-5"></a><span class="hll">  meta<span class="o">.</span><span class="ss">description</span> <span class="o">=</span> <span class="s2">"optional"</span><span class="p">;</span>
-</span><a href="#__codelineno-21-6" id="__codelineno-21-6" name="__codelineno-21-6"></a>
-<a href="#__codelineno-21-7" id="__codelineno-21-7" name="__codelineno-21-7"></a>  <span class="c1"># ...</span>
-<a href="#__codelineno-21-8" id="__codelineno-21-8" name="__codelineno-21-8"></a>  <span class="c1"># elided</span>
-<a href="#__codelineno-21-9" id="__codelineno-21-9" name="__codelineno-21-9"></a><span class="p">}</span>
-</code></pre></div>
+<p>This confirms your setup is working correctly. </p>
+<p>If you receive an error message for <code>clan show</code>, check for syntax errors in your clan.nix file first.</p>
 <h2 id="up-next">Up Next</h2>
 <p>We will add machines to your freshly created clan during the next step.</p>
 </article>
