@@ -15,7 +15,7 @@ import { mapObjectValues } from "@/src/util";
 export type Machines = {
   all: Record<string, Machine>;
   readonly sorted: Machine[];
-  // Idealy this should be Set<string>, but solidjs' produce function
+  // Ideally this should be Set<string>, but solidjs' produce function
   // doesn't work with Sets or Maps
   highlightedMachines: Record<string, Machine>;
   activeMachine: Machine | null;
@@ -143,7 +143,7 @@ export function createMachinesMethods(
       // TODO: Use partial update once supported by backend and solidjs
       // https://github.com/solidjs/solid/issues/2475
       //
-      // FIXME: assign deploy is unecessary, currently it's only to make
+      // FIXME: assign deploy is unnecessary, currently it's only to make
       // typescript happy
       const d = { ...machine.data, ...data, deploy: machine.data.deploy };
       await api.clan.updateMachineData(machine.id, clan().id, d);
