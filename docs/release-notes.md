@@ -64,4 +64,4 @@ configuration to use `passComma
 
 The `facts` system has been fully removed from clan-core. The automatic migration feature (`migrateFact`) is no longer available.
 Since the deprecation of facts happened already a while ago, all your facts should be migrated to vars automatically by now.
-If not, have a look at the [migration guide](https://docs.clan.lol/guides/migrations/migration-facts-vars/)
+If not, have a look at the [migration guide](https://docs.clan.lol/main/guides/migrations/migration-facts-vars/)

@@ -137,7 +137,7 @@ in
 
           - Use central options from clan-core for compatibility
           - Developing new standards? Consider upstreaming
-          - See: https://docs.clan.lol/reference/exports
+          - See: https://docs.clan.lol/main/reference/exports
         '';
       };
       description = ''

@@ -55,7 +55,7 @@ def get_metrics(
         msg = (
             f"Missing required var.\n"
             f"Ensure the 'monitoring' clanService is enabled and run `clan machines update {machine.name}`."
-            "For more information, see: https://docs.clan.lol/reference/clanServices/monitoring/"
+            "For more information, see: https://docs.clan.lol/main/reference/clanServices/monitoring/"
         )
         raise ClanError(msg)
 

@@ -8,7 +8,7 @@ let
     # Clan modules (clanModules) have been deprecated and removed in favor of     #
     # Clan services!                                                              #
     #                                                                             #
-    # Refer to https://docs.clan.lol/guides/migrations/migrate-inventory-services #
+    # Refer to https://docs.clan.lol/main/guides/migrations/migrate-inventory-services #
     # for migration instructions.                                                 #
     #                                                                             #
     ###############################################################################

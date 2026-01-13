@@ -26,7 +26,7 @@ Services provided by the community, with no stability guarantees!
     with the peer role will connect to the controller. IPv4 addresses are
     manually assigned. For a IPv6 service that also supports multiple
     controllers in a mesh topology, see the official
-    [clan WireGuard service](https://docs.clan.lol/services/official/wireguard/)
+    [clan WireGuard service](https://docs.clan.lol/main/services/official/wireguard/)
 
     ---
 
