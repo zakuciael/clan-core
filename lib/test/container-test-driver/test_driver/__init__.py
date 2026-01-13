@@ -232,7 +232,9 @@ class Machine:
             .split()
         )
         if len(children) != 1:
-            msg = f"Expected exactly one child process for systemd-nspawn, got {children}"
+            msg = (
+                f"Expected exactly one child process for systemd-nspawn, got {children}"
+            )
             raise RuntimeError(msg)
         try:
             return int(children[0])
