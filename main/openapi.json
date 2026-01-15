@@ -1758,7 +1758,15 @@
                   }
                 },
                 "required": [
-                  "identifier"
+                  "_cache",
+                  "_cache_miss_stack_traces",
+                  "_flake_cache_path",
+                  "_is_local",
+                  "_path",
+                  "hash",
+                  "identifier",
+                  "nix_options",
+                  "store_path"
                 ],
                 "additionalProperties": false
               }
@@ -2293,7 +2301,20 @@
                       }
                     },
                     "required": [
-                      "address"
+                      "_askpass_path",
+                      "_control_path_dir",
+                      "address",
+                      "command_prefix",
+                      "forward_agent",
+                      "host_key_check",
+                      "password",
+                      "port",
+                      "private_key",
+                      "socks_port",
+                      "socks_wrapper",
+                      "ssh_options",
+                      "user",
+                      "verbose_ssh"
                     ],
                     "additionalProperties": false
                   },
@@ -2537,7 +2558,8 @@
                     }
                   },
                   "required": [
-                    "data"
+                    "data",
+                    "instance_refs"
                   ],
                   "additionalProperties": false
                 }
@@ -2682,7 +2704,8 @@
                   }
                 },
                 "required": [
-                  "data"
+                  "data",
+                  "instance_refs"
                 ],
                 "additionalProperties": false
               }
@@ -3837,8 +3860,16 @@
                           }
                         },
                         "required": [
+                          "_generator",
+                          "_store",
+                          "deploy",
+                          "group",
                           "id",
-                          "name"
+                          "mode",
+                          "name",
+                          "needed_for",
+                          "owner",
+                          "secret"
                         ],
                         "additionalProperties": false
                       }
@@ -3903,7 +3934,10 @@
                         },
                         "required": [
                           "description",
+                          "display",
                           "name",
+                          "persist",
+                          "previous_value",
                           "prompt_type"
                         ],
                         "additionalProperties": false
@@ -3941,7 +3975,16 @@
                     }
                   },
                   "required": [
-                    "name"
+                    "_flake",
+                    "_public_store",
+                    "_secret_store",
+                    "dependencies",
+                    "files",
+                    "machines",
+                    "name",
+                    "prompts",
+                    "share",
+                    "validation_hash"
                   ],
                   "additionalProperties": false
                 }
@@ -4646,10 +4689,12 @@
                   },
                   "required": [
                     "configuration_revision",
+                    "current",
                     "date",
                     "generation",
                     "kernel_version",
-                    "nixos_version"
+                    "nixos_version",
+                    "specialisations"
                   ],
                   "additionalProperties": false
                 }
@@ -5561,7 +5606,9 @@
                                 }
                               },
                               "required": [
+                                "categories",
                                 "description",
+                                "features",
                                 "name"
                               ],
                               "additionalProperties": false
@@ -5580,6 +5627,7 @@
                                   }
                                 },
                                 "required": [
+                                  "description",
                                   "name"
                                 ],
                                 "additionalProperties": false
@@ -5950,7 +5998,9 @@
                                 }
                               },
                               "required": [
+                                "categories",
                                 "description",
+                                "features",
                                 "name"
                               ],
                               "additionalProperties": false
@@ -5969,6 +6019,7 @@
                                   }
                                 },
                                 "required": [
+                                  "description",
                                   "name"
                                 ],
                                 "additionalProperties": false
@@ -6660,6 +6711,8 @@
                   }
                 },
                 "required": [
+                  "disk_schema",
+                  "hw_config",
                   "machine"
                 ],
                 "additionalProperties": false
@@ -6868,7 +6921,8 @@
                   }
                 },
                 "required": [
-                  "data"
+                  "data",
+                  "instance_refs"
                 ],
                 "additionalProperties": false
               }
