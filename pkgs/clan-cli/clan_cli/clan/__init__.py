@@ -1,9 +1,14 @@
 # !/usr/bin/env python3
 import argparse
-
-from clan_cli.clan.inspect import register_inspect_parser
+import sys
 
 from .create import register_create_parser
+
+
+def deprecated_inspect_command(_args: argparse.Namespace) -> None:
+    print("Error: 'clan inspect' has been removed.", file=sys.stderr)
+    print("Use 'nix flake metadata' to inspect flake information.", file=sys.stderr)
+    raise SystemExit(1)
 
 
 # takes a (sub)parser and configures it
@@ -16,10 +21,7 @@ def register_parser(parser: argparse.ArgumentParser) -> None:
     )
     create_parser = subparser.add_parser("create", help="Create a clan")
     register_create_parser(create_parser)
-    inspect_parser = subparser.add_parser(
-        "inspect",
-        help="Inspect a clan",
-        description="""Inspects the flake and prints some medata.
-Deprecated - This command is marked for removal in the next release""",
-    )
-    register_inspect_parser(inspect_parser)
+
+    # Hidden deprecated command - shows error if used
+    inspect_parser = subparser.add_parser("inspect", help=argparse.SUPPRESS)
+    inspect_parser.set_defaults(func=deprecated_inspect_command)

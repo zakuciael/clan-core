@@ -63,10 +63,10 @@
           '';
           default = false;
         };
-        vm.create = lib.mkOption {
+        vm.munix = lib.mkOption {
           type = lib.types.path;
           description = ''
-            json metadata about the vm
+            path to the munix wrapper for this machine
           '';
         };
       };

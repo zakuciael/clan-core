@@ -25,16 +25,12 @@
     test-vm-persistence =
       { config, lib, ... }:
       {
-        imports = [ self.nixosModules.clan-vm-base ];
-
         system.stateVersion = config.system.nixos.release;
 
         # Disable system.checks to avoid rebuild mismatches in tests
         system.checks = lib.mkForce [ ];
 
         services.getty.autologinUser = "root";
-        # logrotate-checkconf fails in the minimal VM image; disable for test VMs
-        systemd.services.logrotate-checkconf.enable = false;
 
         # Basic networking setup
         networking.useDHCP = false;
@@ -67,12 +63,11 @@
     test-vm-deployment =
       { config, lib, ... }:
       {
-        imports = [ self.nixosModules.clan-vm-base ];
-
         system.stateVersion = config.system.nixos.release;
 
-        # Disable services that might cause issues in tests
-        systemd.services.logrotate-checkconf.enable = false;
+        # Disable system.checks to avoid rebuild mismatches in tests
+        system.checks = lib.mkForce [ ];
+
         services.getty.autologinUser = "root";
 
         # Basic networking setup
@@ -85,20 +80,11 @@
         # SSH for deployment tests
         services.openssh.enable = true;
 
-        # Disable system.checks to avoid rebuild mismatches in tests
-        system.checks = lib.mkForce [ ];
-
         # Initialize users for tests
         users.users = {
           root = {
             initialPassword = "root";
           };
-        };
-
-        # hack to make sure
-        sops.validateSopsFiles = false;
-        sops.secrets."vars/m1_generator/my_secret" = lib.mkDefault {
-          sopsFile = builtins.toFile "fake" "";
         };
 
         # Vars generators configuration

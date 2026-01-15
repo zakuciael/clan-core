@@ -15,6 +15,8 @@ let
       ++ lib.optionals (_class == "nixos") [
         inputs.disko.nixosModules.default
         inputs.data-mesher.nixosModules.data-mesher
+        # Import the VM module with munix flake reference (NixOS only)
+        (lib.modules.importApply ./clanCore/vm.nix { munixFlake = inputs.munix; })
       ]
       ++ lib.optionals (_class == "darwin") [
         ../darwinModules/hosts.nix
@@ -37,6 +39,8 @@ in
   flake.nixosModules.clanCore = clanCore;
   flake.darwinModules.clanCore = clanCore;
 
-  # Standalone VM base module that can be imported for VM testing
-  flake.nixosModules.clan-vm-base = ./clanCore/vm-base.nix;
+  # Standalone munix VM base module that can be imported for VM testing
+  flake.nixosModules.clan-vm-base = inputs.nixpkgs.lib.modules.importApply ./clanCore/munix.nix {
+    munixFlake = inputs.munix;
+  };
 }

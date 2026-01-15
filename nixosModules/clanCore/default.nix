@@ -17,11 +17,10 @@
   ]
   ++ lib.optionals (_class == "nixos") [
     ./nixos-facter.nix
-    ./vm.nix
+    # Note: vm.nix is imported via flake-module.nix with munix flake reference
     ./postgresql
     ./machine-id
     ./state-version
-    ./wayland-proxy-virtwl.nix
     ./zerotier
     ./zfs.nix
   ];

@@ -85,7 +85,6 @@ in
 
               # Base Tests
               nixos-test-secrets = self.clanLib.test.baseTest ./secrets nixosTestArgs;
-              nixos-test-wayland-proxy-virtwl = self.clanLib.test.baseTest ./wayland-proxy-virtwl nixosTestArgs;
 
               # Container Tests
               nixos-test-container = self.clanLib.test.containerTest ./container nixosTestArgs;

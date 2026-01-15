@@ -1,3 +1,9 @@
+# VM support module for clan machines
+# Uses extendModules to create a VM-capable variant of any machine
+# The actual munix base module is imported via importApply in flake-module.nix
+{
+  munixFlake,
+}:
 {
   lib,
   config,
@@ -7,8 +13,8 @@
   ...
 }:
 let
-  # Import the standalone VM base module
-  vmModule = import ./vm-base.nix;
+  # Import the standalone munix base module with the flake reference
+  vmModule = import ./munix.nix { inherit munixFlake; };
 
   # We cannot simply merge the VM config into the current system config, because
   # it is not necessarily a VM.
@@ -26,8 +32,7 @@ in
         default = 1;
         description = ''
           Specify the number of cores the guest is permitted to use.
-          The number can be higher than the available cores on the
-          host system.
+          Note: munix/libkrun auto-tunes this, so this option may have limited effect.
         '';
       };
 
@@ -36,6 +41,7 @@ in
         default = 1024;
         description = ''
           The memory size in megabytes of the virtual machine.
+          Note: munix/libkrun has a different memory model and auto-tunes this.
         '';
       };
 
@@ -43,133 +49,38 @@ in
         type = lib.types.bool;
         default = true;
         description = ''
-          Whether to run QEMU with a graphics window, or in nographic mode.
-          Serial console will be enabled on both settings, but this will
-          change the preferred console.
+          Whether to enable graphics (GPU acceleration and Wayland) in the VM.
         '';
       };
 
-      waypipe = {
-        enable = lib.mkOption {
+      munix = {
+        defaultCommand = lib.mkOption {
+          type = lib.types.str;
+          default = "bash";
+          description = "Default command to run when starting the VM without arguments.";
+        };
+        enableGpu = lib.mkOption {
           type = lib.types.bool;
-          default = false;
-          description = ''
-            Whether to use waypipe for native wayland passthrough, or not.
-          '';
+          default = true;
+          description = "Whether to enable GPU acceleration in the VM.";
         };
-        command = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
-          default = [ ];
-          description = "Commands that waypipe should run";
-        };
-      };
-    };
-    # All important VM config variables needed by the vm runner
-    # this is really just a remapping of values defined elsewhere
-    # and therefore not intended to be set by the user
-    clan.core.vm.inspect = {
-      clan_name = lib.mkOption {
-        type = lib.types.str;
-        internal = true;
-        readOnly = true;
-        description = ''
-          the name of the clan
-        '';
-      };
-      memory_size = lib.mkOption {
-        type = lib.types.int;
-        internal = true;
-        readOnly = true;
-        description = ''
-          the amount of memory to allocate to the vm
-        '';
-      };
-      cores = lib.mkOption {
-        type = lib.types.int;
-        internal = true;
-        readOnly = true;
-        description = ''
-          the number of cores to allocate to the vm
-        '';
-      };
-      graphics = lib.mkOption {
-        type = lib.types.bool;
-        internal = true;
-        readOnly = true;
-        description = ''
-          whether to enable graphics for the vm
-        '';
-      };
-
-      waypipe = {
-        enable = lib.mkOption {
+        enableWayland = lib.mkOption {
           type = lib.types.bool;
-          internal = true;
-          readOnly = true;
-          description = ''
-            Whether to use waypipe for native wayland passthrough, or not.
-          '';
+          default = true;
+          description = "Whether to enable Wayland support in the VM.";
         };
-        command = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
-          internal = true;
-          readOnly = true;
-          description = "Commands that waypipe should run";
+        enablePipewire = lib.mkOption {
+          type = lib.types.bool;
+          default = true;
+          description = "Whether to enable PipeWire audio in the VM.";
         };
-      };
-      machine_icon = lib.mkOption {
-        type = lib.types.nullOr lib.types.path;
-        internal = true;
-        readOnly = true;
-        description = ''
-          the location of the clan icon
-        '';
-      };
-      machine_name = lib.mkOption {
-        type = lib.types.str;
-        internal = true;
-        readOnly = true;
-        description = ''
-          the name of the vm
-        '';
-      };
-      machine_description = lib.mkOption {
-        type = lib.types.nullOr lib.types.str;
-        internal = true;
-        readOnly = true;
-        description = ''
-          the description of the vm
-        '';
       };
     };
   };
 
   config = {
-    # for clan vm inspect
-    clan.core.vm.inspect = {
-      clan_name = config.clan.core.settings.name;
-      machine_icon = config.clan.core.settings.machine.icon or config.clan.core.settings.icon;
-      machine_name = config.clan.core.settings.machine.name;
-      machine_description = config.clan.core.settings.machine.description;
-      memory_size = config.clan.virtualisation.memorySize;
-      inherit (config.clan.virtualisation) cores graphics waypipe;
-    };
-    # for clan vm create
-    system.clan.vm = {
-      create = pkgs.writeText "vm.json" (
-        builtins.toJSON {
-          initrd = "${vmConfig.config.system.build.initialRamdisk}/${vmConfig.config.system.boot.loader.initrdFile}";
-          toplevel = vmConfig.config.system.build.toplevel;
-          regInfo = (pkgs.closureInfo { rootPaths = vmConfig.config.virtualisation.additionalPaths; });
-          inherit (config.clan.virtualisation)
-            memorySize
-            cores
-            graphics
-            waypipe
-            ;
-        }
-      );
-    };
+    # for clan vm run - expose the munix runner
+    system.clan.vm.munix = vmConfig.config.system.build.munix;
 
     virtualisation = lib.optionalAttrs (options.virtualisation ? cores) {
       memorySize = lib.mkDefault config.clan.virtualisation.memorySize;

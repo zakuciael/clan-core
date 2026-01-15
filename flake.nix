@@ -23,6 +23,10 @@
 
     nix-select.url = "https://git.clan.lol/clan/nix-select/archive/main.tar.gz";
 
+    munix.url = "git+https://git.clan.lol/clan/munix?ref=clan-integration";
+    munix.inputs.nixpkgs.follows = "nixpkgs";
+    munix.inputs.flake-parts.follows = "flake-parts";
+
     data-mesher = {
       url = "https://git.clan.lol/clan/data-mesher/archive/main.tar.gz";
       inputs = {

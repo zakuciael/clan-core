@@ -1,28 +1,17 @@
+"""Tests for the munix-based VM CLI."""
+
 from pathlib import Path
 from typing import TYPE_CHECKING
 
 import pytest
-from clan_cli.tests.fixtures_flakes import FlakeForTest
 from clan_cli.tests.helpers import cli
-from clan_cli.tests.stdout import CaptureOutput
-from clan_cli.vms.run import inspect_vm, spawn_vm
+from clan_lib.dirs import vm_state_dir
 from clan_lib.flake import Flake
-from clan_lib.machines.machines import Machine
 
 if TYPE_CHECKING:
     from .age_keys import KeyPair
 
 no_kvm = not Path("/dev/kvm").exists()
-
-
-@pytest.mark.with_core
-def test_inspect(
-    test_flake_with_core: FlakeForTest,
-    capture_output: CaptureOutput,
-) -> None:
-    with capture_output as output:
-        cli.run(["vms", "inspect", "--flake", str(test_flake_with_core.path), "vm1"])
-    assert "Cores" in output.out
 
 
 @pytest.mark.skipif(no_kvm, reason="Requires KVM")
@@ -32,6 +21,7 @@ def test_run(
     vm_test_flake: Path,
     age_keys: list["KeyPair"],
 ) -> None:
+    """Test running a VM with secrets deployment."""
     with monkeypatch.context():
         monkeypatch.chdir(vm_test_flake)
         monkeypatch.setenv("SOPS_AGE_KEY", age_keys[0].privkey)
@@ -54,62 +44,40 @@ def test_run(
                 "user1",
             ],
         )
+
+        # Generate vars/secrets for the machine
+        cli.run(
+            [
+                "vars",
+                "generate",
+                "--flake",
+                str(vm_test_flake),
+                "test-vm-deployment",
+            ],
+        )
+
+        # Get state dir to verify side effects
+        flake = Flake(str(vm_test_flake))
+        state_dir = vm_state_dir(flake.identifier, "test-vm-deployment")
+        marker_file = state_dir / "test-marker"
+
+        # Clean up any previous marker
+        if marker_file.exists():
+            marker_file.unlink()
+
+        # Run VM and verify secrets are decrypted properly by sops-install-secrets
         cli.run(
             [
                 "vms",
                 "run",
-                "--no-block",
                 "test-vm-deployment",
                 "-c",
-                "shutdown",
-                "-h",
-                "now",
-            ],
-        )
-
-
-@pytest.mark.skipif(no_kvm, reason="Requires KVM")
-@pytest.mark.with_core
-def test_vm_persistence(
-    vm_test_flake: Path,
-) -> None:
-    # Use the pre-built test VM from the test flake
-    vm_config = inspect_vm(
-        machine=Machine("test-vm-persistence", Flake(str(vm_test_flake))),
-    )
-
-    with spawn_vm(vm_config) as vm, vm.qga_connect() as qga:
-        # create state via qmp command instead of systemd service
-        qga.run(["/bin/sh", "-c", "echo 'dream2nix' > /var/my-state/root"])
-        qga.run(["/bin/sh", "-c", "echo 'dream2nix' > /var/my-state/test"])
-        qga.run(["/bin/sh", "-c", "chown test /var/my-state/test"])
-        qga.run(["/bin/sh", "-c", "chown test /var/user-state"])
-        qga.run_nonblocking(["shutdown", "-h", "now"])
-
-    ## start vm again
-    with spawn_vm(vm_config) as vm, vm.qga_connect() as qga:
-        # check state exists
-        qga.run(["cat", "/var/my-state/test"])
-        # ensure root file is owned by root
-        qga.run(["stat", "-c", "%U", "/var/my-state/root"])
-        # ensure test file is owned by test
-        qga.run(["stat", "-c", "%U", "/var/my-state/test"])
-        # ensure /var/user-state is owned by test
-        qga.run(["stat", "-c", "%U", "/var/user-state"])
-
-        # ensure that the file created by the service is still there and has the expected content
-        result = qga.run(["cat", "/var/my-state/test"])
-        assert result.stdout == "dream2nix\n", result.stdout
-
-        # check for errors
-        result = qga.run(["cat", "/var/my-state/error"], check=False)
-        assert result.returncode == 1, result.stdout
-
-        # check all systemd services are OK, or print details
-        result = qga.run(
-            [
                 "/bin/sh",
                 "-c",
-                "systemctl --failed | tee /tmp/log | grep -q '0 loaded units listed' || ( cat /tmp/log && false )",
+                "for i in $(seq 1 30); do test -f /run/secrets/vars/m1_generator/my_secret && break; sleep 0.1; done && grep -q hello /run/secrets/vars/m1_generator/my_secret && echo 'vm-ran-successfully' > /vmstate/test-marker",
             ],
         )
+
+        # Verify the VM actually ran by checking the marker file
+        assert marker_file.exists(), "VM did not create marker file"
+        assert marker_file.read_text().strip() == "vm-ran-successfully"
