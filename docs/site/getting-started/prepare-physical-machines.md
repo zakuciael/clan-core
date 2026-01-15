@@ -1,7 +1,7 @@
 ## Summary
 
-To install Clan on physical devices, you need to start our custom installer image from a boot device.
-The minimal system will then be reachable by your setup device and a deployment can be triggered remotely.
+To install Clan on physical devices, you need to start our custom installer image from a bootable USB device on the Target Machine(s).
+This minimal system will then be reachable by your Setup Machine and a deployment can be triggered remotely.
 
 If you only plan to use virtual machines, you can skip this step.
 
@@ -15,17 +15,17 @@ If you only plan to use virtual machines, you can skip this step.
 ## Requirements
 
 * Estimated time for this step: 20 minutes
-* A USB drive with at least 1.5GB total space (!! all data will be lost !!)
-* A Linux/NixOS device with internet access to create the boot stick. You can use your setup device or any other device for this step.
-* One or more physical target devices (!! all data will be lost !!)
+* A bootbale USB device with at least 1.5GB total space (!! all data will be lost !!)
+* A Linux/NixOS machine with internet access to create the boot stick. You can use your Setup Machine or any other machine for this step.
+* One or more physical Target Machines (!! all data will be lost !!)
 
     Minimum target
-system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface
+system requirements: 2 CPUs, 4GB RAM, 30GB HDD space, network interface
 
 
-## Identify the USB Flash Drive
+## Identify the Bootable USB Drive
 
-1. Insert your USB flash drive into the Linux computer you want to create the boot stick on.
+1. Insert your USB drive into the Linux computer you want to create the boot stick on.
 
 2. Identify your flash drive with `lsblk`:
 
@@ -126,7 +126,7 @@ sudo umount /dev/sdb1
 
     ## Flash the Installer to the USB Drive
 
-    !!! Danger "Specifying the wrong device can lead to unrecoverable data loss."
+    !!! Warning "Specifying the wrong device can lead to unrecoverable data loss."
 
         The `dd` utility will erase the disk. Make sure to specify the correct device (`of=...`)
 
@@ -157,9 +157,9 @@ sudo umount /dev/sdb1
       If you need to configure Wi-Fi first, refer to the next section.
       If Multicast-DNS (Avahi) is enabled on your own device, you can also access the installer using the `nixos-installer.local` address.
 
-## Checkpoint 1: Boot From USB Stick on Target Device
+## Checkpoint 1: Boot From USB Drive on Target Machine
 
-To see if your new Clan USB boot stick works, plug it into a target device and boot from the USB drive with **secure boot turned off**.
+To see if your new Clan bootable USB drive works, plug it into a physical Target Machine and boot from USB with **secure boot turned off**.
 
 For step by step instructions go to [Disabling Secure Boot](../guides/secure-boot.md)
 

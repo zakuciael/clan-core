@@ -1,5 +1,7 @@
 ##Summary
 
+In Clan, machines describe all client devices from cloud VMs to bare metal laptops and are defined using Nix code inside the Flake.
+
 Register at least one machine in your Clan so it can be rolled out to a target device in the next steps.
 
 The process is the same for all device types (cloud VMs, bare metal laptops, or anything else) and only branches into specific steps later.
@@ -9,7 +11,7 @@ The process is the same for all device types (cloud VMs, bare metal laptops, or 
 
 - Estimated time: 30min
 - You have created a Clan during the previous step
-- You are logged in as root on your setup device
+- You are logged in as root on your Setup Machine
 - direnv is running in your Clan folder (see previous step for setup)
 
 
@@ -33,29 +35,29 @@ This example demonstrates a setup with two machines and a few extra settings:
 ```{.nix .annotate title="clan.nix" hl_lines="3-7 15-19"}
 {
   inventory.machines = {
-      jon-machine = {
-          deploy.targetHost = "root@192.168.XXX.XXX";
-          # Define tags here (optional)
-          tags = [ ];
-      };
-      sara-machine = {
-          # Define tags here (optional)
-          tags = [ ];
-      };
+    jon-machine = {
+      deploy.targetHost = "root@192.168.XXX.XXX";
+      # Define tags here (optional)
+      tags = [ ]; 
+    };
+    sara-machine = {
+      # Define tags here (optional)
+      tags = [ ]; # 
+    };
   };
   # Additional nixosConfiguration can also go in /machines/jon/configuration.nix (autoloaded)
   machines = {
-      jon-machine = { config, pkgs, ... }: {
-          users.users.root.openssh.authorizedKeys.keys = [
-              "ssh-ed25519 AAAAC3NzaC…"
-          ];
-      };
+    jon-machine = { config, pkgs, ... }: {
+      users.users.root.openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC..."
+      ];
+    };
   };
 }
 ```
 inventory.machines: Tags can be used to automatically assign services to a machine later on (don't worry, we don't need to set this now). Additional machines - like sara-machine in this example - will all be listed here if created via `clan machines create $MACHINE_NAME`
 
-machines: It is advised to add the *SSH key* of your setup device's root user here - That will ensure you can always login to your new machine via `ssh root@ip` from your setup device in case something goes wrong.
+machines: It is advised to add the *ssh key* of your Setup Machine's root user here - That will ensure you can always login to your Target Machine via `ssh root@ip` from your Setup Machine in case something goes wrong.
 
 !!! Developer "Developer Note"
     The option: `inventory.machines.$MACHINE_NAME` is used to define metadata about the machine.
@@ -63,7 +65,6 @@ machines: It is advised to add the *SSH key* of your setup device's root user he
     That includes for example `deploy.targethost` or `machineClass` or `tags`
 
     The option: `machines.$MACHINE_NAME` is used to add extra *nixosConfiguration* to a machine
-
 
 
 ### (Optional) Manually Create a `configuration.nix` instead

@@ -14,7 +14,7 @@ Several approaches exist; we recommend Clan's [users](../services/official/users
 
 ## Requirements
 
-- Estimated time: 30min
+- Estimated time: 5 minutes
 - A working Clan setup with at least one machine
 
 ## Recommended: Adding Users via the [users](../services/official/users.md) service
@@ -29,8 +29,8 @@ The example shows how to add a user called `jon`:
 ```{.nix title="clan.nix" hl_lines="7-21"}
 {
   inventory.machines = {
-      jon = { };
-      sara = { };
+    jon = { };
+    sara = { };
   };
   inventory.instances = {
     jon-user = { # (1)

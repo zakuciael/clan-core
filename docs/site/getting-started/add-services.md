@@ -4,20 +4,20 @@ Give your Clan networking and SSH access so your devices can reach each other an
 
 Both are configured as Clan services: self-contained units of configuration that you assign to machines via roles and tags.
 
-To learn more about services in general, visit [Clan Services](../guides/services/introduction-to-services.md)
+To learn more about services in general, please visit [Clan Services](../guides/services/introduction-to-services.md)
 
 !!! Important
-It is recommended to always add at least one networking service such as `zerotier` that can reach all your Clan machines from your Setup Device. We will do so in the following steps.
+    It is recommended to always add at least one networking service such as `zerotier` that can reach all your Clan machines and your Setup Machine. We will do so in the following steps.
 
 ## Requirements
 
-- Estimated time: 15 minutes
+- Estimated time: 5 minutes
 
 - A Clan with at least one machine and at least one user prepared as described in the previous steps
 
 ## Configure a ZeroTier Network
 
-Add the configuration for a ZeroTier Network to your clan.nix file as follows:
+Add the configuration for a ZeroTier network to your clan.nix file as follows:
 
 ```{.nix title="clan.nix" hl_lines="8-16"}
 {
@@ -47,32 +47,25 @@ Or read [guides/services](../guides/services/community.md) if you want to bring 
 
 Adding SSH keys is one of the most recommended services:
 
-```{.nix title="clan.nix" hl_lines="7-26"}
-{
-    inventory.machines = {
-        jon-machine = { };
-        sara-machine = { };
-    };
-    inventory.instances = {
-        sshd = {
-            roles.server.tags.all = { };
-            roles.server.settings.authorizedKeys = {
-                "root" = "ssh-ed25519 AAAAC3N…";
-            };
-        };
+Use `cat "$HOME/.ssh/id_ed25519.pub"` to show your key and copy it to the clan.nix configuration:
 
-        user-root = {
-            module = {
-                name = "users";
-                input = "clan-core";
-            };
-            roles.default.tags.all = { };
-            roles.default.settings = {
-                user = "root";
-                prompt = true;
-            };
+
+```{.nix title="clan.nix" hl_lines="6-14"}
+{
+  inventory.machines = {
+    jon-machine = { };
+    sara-machine = { };
+  };
+  inventory.instances = {
+    admin = {
+      roles.default.tags.all = { };
+      roles.default.settings = {
+        allowedKeys = {
+          "root" = "ssh-ed25519 AAAAC3N...";
         };
+      };
     };
+  };
 }
 ```
 
@@ -83,8 +76,8 @@ This method is equivalent to directly setting `authorizedKeys` like in [configur
 ## Checkpoint
 
 !!! Warning "Under Construction"
-We are working on a feasible solution to test your progress up to this point.
-Unfortunately, there are currently no checkpoints available.
+    We are working on a feasible solution to test your progress up to this point.
+    Unfortunately, there are currently no checkpoints available for services.
 
 ## Up Next
 
@@ -96,4 +89,4 @@ Please select your path accordingly:
 
 [Next Step: Prepare Virtual Machines](./prepare-virtual-machines.md){ .md-button .md-button--primary }
 
-You can have a mix of both if you like. In that case, simply follow the respective guide per device type.
+You can absolutely have a mix of both if you like! In that case, simply follow the respective guide per machine type.

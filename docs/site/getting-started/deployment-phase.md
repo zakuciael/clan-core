@@ -2,25 +2,25 @@
 
 It is time: We will finally deploy the machines now!
 
-At this point, the process is the same for VMs and physical hardware.
+At this point, the process is the same for virtual and physical Target Machines.
 
 
 ## Requirements
 
-- Make sure that you prepared your machines according to their type by following the previous steps.
+- Make sure that you prepared your Target Machines according to their type by following the previous steps.
 
 - Double check that each machine has a hardware report saved under `machines/$MACHINE_NAME/facter.json`
 
 - Double check that each machine has a disk configuration saved under `machines/$MACHINE_NAME/disko.nix`
 
-- Make sure your physical targets are booted from the stick as described
+- Make sure your physical Target Machines are started from the bootable USB device as described.
 
-- Make sure your virtual targets are in the kexec state as described
+- Make sure your virtual Target Machines are in the kexec state as described.
 
 
-## Deploying Your Machines
+## Deploying to Your Target Machines
 
-Careful - This command is destructive! It will format your target device's disk and install NixOS on it!
+Careful - This command is destructive! It will format each Target Machine's disks and install NixOS on it!
 
 ```bash
 clan machines install $MACHINE_NAME --target-host root@$TARGET_IP
@@ -29,7 +29,7 @@ Depending on your hardware configurations and network speed, this step may take 
 
 You will be asked to set passwords for root and users. You can leave these fields empty, Clan will take care of it.
 
-After the installation completes, your device will reboot into the newly installed NixOS system and your users will be able to log in.
+After the installation completes, your Target Machines will reboot into the newly installed NixOS system and your users will be able to log in.
 
 
 ## Checkpoint

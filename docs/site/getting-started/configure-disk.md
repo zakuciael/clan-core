@@ -1,15 +1,17 @@
 ## Summary
-Configure the disk layout for each target device so it is ready for the deployment step.
+The disks of the Target Machines need to be configured before the rollout can start. 
+
+The process is the same again at this point for physical and virtual targets.
 
 
 ## Requirements
-* SSH access from your setup device to all target devices
+* SSH access from your Setup Machine to all Target Machines
 
 * Double check that each machine has a hardware report saved under `machines/$MACHINE_NAME/facter.json`
 
 
 ## Configuring Target Disks
-By default Clan uses [disko](https://github.com/nix-community/disko) which allows for declarative disk partitioning.
+By default, Clan uses [disko](https://github.com/nix-community/disko) which allows for declarative disk partitioning.
 
 To see what disk templates are available, run `clan templates list`:
 
@@ -56,7 +58,7 @@ Re-run the command with the correct disk:
 clan templates apply disk single-disk $MACHINE_NAME --set mainDisk "/dev/disk/by-id/nvme-WD_PC_SN740_SDDQNQD-512G-1201_232557804368"
 ```
 
-It should now be successful, in our example for jon-machine with an output like:
+It will now be successful, in our example for jon-machine with an output like:
 
 ```shellSession
 Applied disk template 'single-disk' to machine 'jon-machine'
@@ -65,14 +67,14 @@ Applied disk template 'single-disk' to machine 'jon-machine'
 A disko.nix file is created in `machines/$MACHINE_NAME` at this point.
 You can have a look and customize it if needed.
 
-!!! Danger
+!!! Warning
     Don't change the `disko.nix` after the machine is installed for the first time, unless you really know what you are doing.
     Changing disko configuration requires wiping and reinstalling the machine.
 
 
 ## Checkpoint
 
-Check your `machines/` folders for the disko.nix files. If a machine sub-folder does not contain a disko file, the setup ran into an error and needs to be restartet for the particular machine.
+Check your `machines/` folders for the disko.nix files. If a machine sub-folder does not contain a disko file, the setup ran into an error and needs to be restartet for the particular Target Machine.
 
 
 ## Up Next

@@ -5,8 +5,9 @@ This guide also covers setting a persistent `targetHost` in Nix and, optionally,
 
 ## Requirements
 
-* **Expected time for this step**: 15min
-* **A Setup Device**: Any device that is part of your Clan and that you have root access to, or the setup device you used during the previous steps.
+* **Expected time for this step**: 10 minutes
+* **A Setup Machine**: The Setup Machine you used during the previous steps of this guide, or an additional admin machine you added later.
+* **Deployed Machines**: Any Target Machines, for example one that we deployed in the previous steps.
 
 ## Setting `targetHost`
 
@@ -15,16 +16,16 @@ This eliminates the need to specify `--target-host` in CLI commands.
 
 ```{.nix title="clan.nix" hl_lines="10"}
 {
-    meta.name = "my-clan";
-    meta.domain = "ccc";
+  meta.name = "MY-NEW-CLAN";
+  meta.domain = "MYDOMAIN";
 
-    inventory.machines = {
-        # Define machines here.
-        # The machine name will be used as the hostname.
-        jon = {
-            deploy.targetHost = "root@192.168.XXX.XXX"; # (1)
-        };
+  inventory.machines = {
+    # Define machines here.
+    # The machine name will be used as the hostname.
+    jon = {
+      deploy.targetHost = "root@192.168.XXX.XXX";
     };
+  };
 
 }
 ```
@@ -41,7 +42,7 @@ You can now experiment with a new interface that allows you to define multiple `
 Execute the following command to update the specified machine:
 
 ```bash
-clan machines update jon
+clan machines update jon-machine
 ```
 
 All machines can be updated simultaneously by omitting the machine name:
@@ -54,7 +55,7 @@ clan machines update
 
 ## Advanced Usage
 
-The following options are only needed for special cases, such as limited resources, mixed environments, or private flakes.
+The following options are only needed for special cases, such as limited resources, mixed environments, or private Flakes.
 
 ### Setting `buildHost`
 
@@ -68,11 +69,11 @@ During an update, Clan will ssh into the `buildHost` and run `nixos-rebuild` fro
 
 ```{.nix hl_lines="5" .no-copy}
 clan {
-    machines = {
-        "jon" = {
-            clan.core.networking.buildHost = "root@$BUILD_HOST";
-        };
+  machines = {
+    "jon-machine" = {
+      clan.core.networking.buildHost = "root@$BUILD_HOST";
     };
+  };
 
 };
 ```
@@ -84,11 +85,12 @@ clan {
 For the full list of flags refer to the [Clan CLI](../reference/cli/index.md)
 
 ```bash
+
 # Build on a remote host
-clan machines update jon --build-host root@192.168.XXX.XXX
+clan machines update jon-machine --build-host root@192.168.XXX.XXX
 
 # Build locally (useful for testing or when the target has limited resources)
-clan machines update jon --build-host local
+clan machines update jon-machine --build-host local
 ```
 
 !!! Note
@@ -104,11 +106,11 @@ one can set the `clan.core.deployment.requireExplicitUpdate` option to true:
 
 ```{.nix hl_lines="5" .no-copy}
 clan {
-    machines = {
-        "jon" = {
-            clan.core.deployment.requireExplicitUpdate = true;
-        };
+  machines = {
+    "jon-machine" = {
+      clan.core.deployment.requireExplicitUpdate = true;
     };
+  };
 };
 ```
 
@@ -116,8 +118,8 @@ This is useful for machines that are not always online or are not part of the re
 
 ### Uploading Flake Inputs
 
-When updating remote machines, flake inputs are usually fetched by the build host.
-However, if flake inputs require authentication (e.g., private repositories),
+When updating remote machines, Flake inputs are usually fetched by the build host.
+However, if Flake inputs require authentication (e.g., private repositories),
 
 Use the `--upload-inputs` flag to upload all inputs from your local device:
 
@@ -126,8 +128,9 @@ clan machines update jon --upload-inputs
 ```
 
 This is particularly useful when:
+<<<<<<< HEAD
 - The Flake references private git repositories
-- Authentication credentials are only available on the local device
+- Authentication credentials are only available on the local machine
 - The build host doesn't have access to certain network resources
 
 
