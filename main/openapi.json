@@ -2613,47 +2613,68 @@
               "data": {
                 "type": "object",
                 "properties": {
-                  "deploy": {
+                  "data": {
                     "type": "object",
                     "properties": {
-                      "buildHost": {
+                      "deploy": {
+                        "type": "object",
+                        "properties": {
+                          "buildHost": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "targetHost": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "buildHost",
+                          "targetHost"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": {
                         "type": "string",
                         "nullable": true
                       },
-                      "targetHost": {
+                      "icon": {
                         "type": "string",
                         "nullable": true
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "nullable": true
+                      },
+                      "machineClass": {
+                        "type": "string",
+                        "enum": [
+                          "nixos",
+                          "darwin"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
                       }
                     },
                     "required": [
-                      "buildHost",
-                      "targetHost"
+                      "deploy",
+                      "description",
+                      "icon",
+                      "installedAt",
+                      "machineClass",
+                      "name",
+                      "tags"
                     ],
                     "additionalProperties": false
                   },
-                  "description": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "icon": {
-                    "type": "string",
-                    "nullable": true
-                  },
-                  "installedAt": {
-                    "type": "integer",
-                    "nullable": true
-                  },
-                  "machineClass": {
-                    "type": "string",
-                    "enum": [
-                      "nixos",
-                      "darwin"
-                    ]
-                  },
-                  "name": {
-                    "type": "string"
-                  },
-                  "tags": {
+                  "instance_refs": {
                     "type": "array",
                     "items": {
                       "type": "string"
@@ -2661,13 +2682,7 @@
                   }
                 },
                 "required": [
-                  "deploy",
-                  "description",
-                  "icon",
-                  "installedAt",
-                  "machineClass",
-                  "name",
-                  "tags"
+                  "data"
                 ],
                 "additionalProperties": false
               }
@@ -6782,7 +6797,80 @@
                 "description": "The status of the response."
               },
               "data": {
-                "nullable": true
+                "type": "object",
+                "properties": {
+                  "data": {
+                    "type": "object",
+                    "properties": {
+                      "deploy": {
+                        "type": "object",
+                        "properties": {
+                          "buildHost": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "targetHost": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "required": [
+                          "buildHost",
+                          "targetHost"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "description": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "icon": {
+                        "type": "string",
+                        "nullable": true
+                      },
+                      "installedAt": {
+                        "type": "integer",
+                        "nullable": true
+                      },
+                      "machineClass": {
+                        "type": "string",
+                        "enum": [
+                          "nixos",
+                          "darwin"
+                        ]
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "tags": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "deploy",
+                      "description",
+                      "icon",
+                      "installedAt",
+                      "machineClass",
+                      "name",
+                      "tags"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "instance_refs": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "data"
+                ],
+                "additionalProperties": false
               }
             },
             "required": [
