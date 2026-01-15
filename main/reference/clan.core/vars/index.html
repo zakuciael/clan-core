@@ -3056,7 +3056,9 @@ This will be set automatically</p>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h4 id="clan.core.vars.generators.files.group">group</h4>
 <p><strong>Attribute: <code>clan.core.vars.generators.&lt;name&gt;.files.&lt;name&gt;.group</code></strong></p>
-<p>The group name or id that will own the file.</p>
+<p>The group name or id that will own the file on the target machine after deployment.</p>
+<p>Do not use this option to make secrets available to systemd services running as a non-root user.
+Instead use the systemd <code>LOAD_CREDENTIAL=</code> feature, as documented at https://systemd.io/CREDENTIALS/.</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="k">if</span> pkgs<span class="o">.</span>stdenv<span class="o">.</span>hostPlatform<span class="o">.</span>isDarwin <span class="k">then</span> <span class="s2">"wheel"</span> <span class="k">else</span> <span class="s2">"root"</span>
@@ -3094,7 +3096,9 @@ users' passwords to be managed by vars. The secret will be stored in <code>/run/
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//nixosModules/clanCore/vars/interface.nix">nixosModules/clanCore/vars/interface.nix</a></p>
 <h4 id="clan.core.vars.generators.files.owner">owner</h4>
 <p><strong>Attribute: <code>clan.core.vars.generators.&lt;name&gt;.files.&lt;name&gt;.owner</code></strong></p>
-<p>The user name or id that will own the file.</p>
+<p>The user name or id that will own the file on the target machine after deployment.</p>
+<p>Do not use this option to make secrets available to systemd services running as a non-root user.
+Instead use the systemd <code>LOAD_CREDENTIAL=</code> feature, as documented at https://systemd.io/CREDENTIALS/.</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="s2">"root"</span>
