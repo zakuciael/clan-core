@@ -192,7 +192,7 @@
               pkgs.stdenv.drvPath
               pkgs.bash.drvPath
               pkgs.buildPackages.xorg.lndir
-              pkgs.makeShellWrapper
+              # pkgs.makeShellWrapper
             ]
             ++ builtins.map (i: i.outPath) (builtins.attrValues self.inputs)
             ++ builtins.map (import ./facter-report.nix) (lib.filter (lib.hasSuffix "linux") config.systems);
@@ -337,6 +337,7 @@
                       f"""{str(flake_dir)}#nixosConfigurations."test-install-machine-without-system".config.system.build.toplevel""",
                       "--dry-run"
                   ]
+                  breakpoint()
                   subprocess.run(cmd)
 
               # Shutdown the installer machine gracefully

@@ -23,7 +23,7 @@ def setup_nix_in_nix(temp_dir: str, closure_info: str | None) -> None:
         del os.environ["NIX_REMOTE"]
 
     # Set NIX_CONFIG globally to disable substituters for speed
-    os.environ["NIX_CONFIG"] = "substituters = \ntrusted-public-keys = "
+    # os.environ["NIX_CONFIG"] = "substituters = \ntrusted-public-keys = "
 
     # Set up environment variables for test environment
     os.environ["HOME"] = str(temp_dir)
