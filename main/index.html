@@ -9,7 +9,7 @@
 <link href="getting-started/creating-your-first-clan/" rel="next"/>
 <link href="https://clan.lol/favicon.svg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.7.0" name="generator"/>
-<title>What is Clan? - Documentation</title>
+<title>Sovereign Infrastructure, by Design - Documentation</title>
 <link href="assets/stylesheets/main.618322db.min.css" rel="stylesheet"/>
 <link href="assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
 <link href="static/extra.css" rel="stylesheet"/>
@@ -27,7 +27,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#what-is-clan">
+<a class="md-skip" href="#sovereign-infrastructure-by-design">
           Skip to content
         </a>
 </div>
@@ -53,7 +53,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              What is Clan?
+              Sovereign Infrastructure, by Design
             
           </span>
 </div>
@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    What is Clan?
+    Sovereign Infrastructure, by Design
   
 
     
@@ -229,7 +229,7 @@
 <span class="md-ellipsis">
     
   
-    What is Clan?
+    Sovereign Infrastructure, by Design
   
 
     
@@ -241,6 +241,15 @@
       On this page
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#what-is-clan">
+<span class="md-ellipsis">
+      
+        What is Clan?
+      
+    </span>
+</a>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="#guides">
 <span class="md-ellipsis">
@@ -2089,6 +2098,15 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#what-is-clan">
+<span class="md-ellipsis">
+      
+        What is Clan?
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#guides">
 <span class="md-ellipsis">
       
@@ -2125,87 +2143,19 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/index.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="what-is-clan">What is Clan?</h1>
-<style>
-  .clamp-wrap {
-    --lines: 5;           /* visible lines when collapsed */
-    --fade-height: 2.5rem;/* fade size */
-    font: inherit;
-    color: inherit;
-    position: relative;
-  }
-
-  /* Accessible, visually hidden checkbox */
-  .clamp-toggle {
-    position: absolute;
-    width: 1px; height: 1px;
-    margin: -1px; border: 0; padding: 0;
-    clip: rect(0 0 0 0); clip-path: inset(50%);
-    overflow: hidden; white-space: nowrap;
-  }
-
-  .clamp-content {
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: var(--lines);
-    overflow: hidden;
-
-    /* Fade via mask (no overlay needed) */
-    -webkit-mask-image: linear-gradient(
-      to bottom,
-      black,
-      black calc(100% - var(--fade-height)),
-      transparent
-    );
-    mask-image: linear-gradient(
-      to bottom,
-      black,
-      black calc(100% - var(--fade-height)),
-      transparent
-    );
-  }
-
-  /* Right-aligned Read more/less */
-  .clamp-more {
-    display: block;
-    width: max-content;
-   /* margin-left: auto; */
-    margin-top: 0.5rem;
-    cursor: pointer;
-    color: #0057d9;
-    text-decoration: underline;
-    user-select: none;
-  }
-  .clamp-more:hover,
-  .clamp-more:focus { text-decoration: none; }
-
-  /* Expanded state */
-  .clamp-toggle:checked ~ .clamp-content {
-    -webkit-line-clamp: initial;
-    display: block;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-
-  /* Dynamic label text */
-  .clamp-more::after { content: "Read more"; }
-  .clamp-toggle:checked ~ .clamp-more::after { content: "Read less"; }
-</style>
-<div class="clamp-wrap" style="--lines: 3;">
-<input class="clamp-toggle" id="clan-readmore" type="checkbox">
-<div class="clamp-content">
-<p><a href="https://clan.lol/">Clan</a> is a peer-to-peer computer management framework that empowers you to selfhost in a reliable and scalable way.</p>
-<p>Built on NixOS, Clan provides a declarative interface for managing machines with <a href="/guides/vars/vars-overview/">Resource management</a>, <a href="/guides/networking/networking/">Networking</a>, and <a href="
-    /guides/backups/backup-intro/">Backups</a>.</p>
-<p>Whether you're running a homelab or maintaining critical computing infrastructure, Clan will help reduce maintenance burden by allowing a git repository to define your whole network of computers.</p>
-<p>In combination with <a href="https://github.com/Mic92/sops-nix">sops-nix</a>, <a href="https://github.com/nix-community/nixos-anywhere">nixos-anywhere</a> and <a href="https://github.com/nix-community/disko">disko</a>, Clan makes it possible to have collaborative infrastructure.</p>
-<p>At the heart of Clan are <a href="/services/definition">Clan Services</a> - the core concept that enables you to add functionality across multiple machines in your network. While Clan ships with essential core services, everyone can <a href="/guides/services/community/">create custom services</a> tailored to your specific needs.</p>
-</div>
-<label class="clamp-more" for="clan-readmore"></label>
-</input></div>
+<h1 id="sovereign-infrastructure-by-design">Sovereign Infrastructure, by Design</h1>
+<p>A declarative framework for reliable, self-hosted computing.</p>
 <hr/>
 <p><a class="md-button md-button--primary" href="getting-started/creating-your-first-clan/">Get started</a>
 <a class="md-button" href="https://git.clan.lol/clan/clan-core">View on Gitea</a></p>
+<h2 id="what-is-clan">What is Clan?</h2>
+<ul>
+<li>Declarative framework for managing fleets of machines without a central controller</li>
+<li>Peer-to-peer infrastructure management built on <a href="https://nixos.org/">NixOS</a></li>
+<li>First-class support for <a href="guides/networking/networking/">networking</a>, <a href="guides/backups/backup-intro/">backups</a>, and <a href="guides/vars/vars-overview/">resource management</a></li>
+<li>Integrates with <a href="https://github.com/Mic92/sops-nix">sops-nix</a>, <a href="https://github.com/nix-community/nixos-anywhere">nixos-anywhere</a>, and <a href="https://github.com/nix-community/disko">disko</a> for provisioning and secrets</li>
+<li>Extensible via <a href="services/definition/">community-maintained Clan Services</a> applied across multiple machines</li>
+</ul>
 <h2 id="guides">Guides</h2>
 <div class="grid cards">
 <ul>
