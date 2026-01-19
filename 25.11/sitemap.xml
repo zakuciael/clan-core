@@ -221,6 +221,42 @@
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/backups/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/deployment/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/facts/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/networking/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/settings/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/sops/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/state/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan-core/vars/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.clan.lol/25.11/reference/clan.core/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
@@ -230,6 +266,10 @@
     </url>
     <url>
          <loc>https://docs.clan.lol/25.11/reference/clan.core/deployment/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clan.core/facts/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
@@ -261,6 +301,238 @@
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/admin/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/auto-upgrade/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/borgbackup-static/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/borgbackup/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/data-mesher/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/deltachat/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/disk-id/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/dyndns/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/ergochat/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/garage/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/golem-provider/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/heisenbridge/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/importer/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/iwd/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/localbackup/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/localsend/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/machine-id/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/matrix-synapse/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/moonlight/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/mumble/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/mycelium/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/nginx/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/packages/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/postgresql/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/root-password/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/single-disk/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/sshd/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/state-version/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/static-hosts/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/sunshine/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/syncthing-static-peers/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/syncthing/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/thelounge/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/trusted-nix-caches/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/user-password/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/vaultwarden/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/xfce/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/zerotier-static-peers/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/zerotier/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/zt-tcp-relay/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanModules/frontmatter/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/admin/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/borgbackup/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/clan-service-author-interface/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/emergency-access/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/garage/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/hello-world/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/importer/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/mycelium/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/packages/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/sshd/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/state-version/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/trusted-nix-caches/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/users/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/wifi/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/clanServices/zerotier/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.clan.lol/25.11/reference/cli/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
@@ -269,11 +541,19 @@
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.clan.lol/25.11/reference/cli/facts/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.clan.lol/25.11/reference/cli/flakes/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
          <loc>https://docs.clan.lol/25.11/reference/cli/flash/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/cli/history/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
@@ -310,6 +590,18 @@
     </url>
     <url>
          <loc>https://docs.clan.lol/25.11/reference/cli/vms/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/nix-api/buildclan/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/nix-api/clan/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/25.11/reference/nix-api/inventory/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
