@@ -1357,6 +1357,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#machines-b">
+<span class="md-ellipsis">
+      
+        Machines b
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#machines-build">
 <span class="md-ellipsis">
       
@@ -2171,6 +2180,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#machines-b">
+<span class="md-ellipsis">
+      
+        Machines b
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#machines-build">
 <span class="md-ellipsis">
       
@@ -2276,6 +2294,7 @@
 <div class="admonition info">
 <p class="admonition-title">Commands</p>
 <ul>
+<li><strong><a href="#machines-b">b</a></strong>: </li>
 <li><strong><a href="#machines-build">build</a></strong>: </li>
 <li><strong><a href="#machines-create">create</a></strong>: </li>
 <li><strong><a href="#machines-delete">delete</a></strong>: </li>
@@ -2307,6 +2326,26 @@
   If the <code>--target-host</code> flag is omitted will try to find host information by
   checking the deployment configuration inside the specified machine.</p>
 <p>For more detailed information, visit: <a href="../../../getting-started/update-machines/">deploy</a></p>
+<h2 id="machines-b">Machines b</h2>
+<p>Usage: <code>clan machines b</code></p>
+<div class="admonition info">
+<p class="admonition-title">Positional arguments</p>
+<ol>
+<li><strong>machines</strong>: <code>&lt;MACHINE&gt;</code> Machine(s) to build. If no machines are specified, all machines will be built.</li>
+</ol>
+</div>
+<details class="info">
+<summary>Options</summary>
+<ul>
+<li><strong>--tags</strong>: Tags that machines should be queried for. Multiple tags will intersect.</li>
+<li><strong>--format</strong>: (Default: <code>toplevel</code>) Build format: 'toplevel' or 'vm' for special builds, or any format name for config.system.build.images.{format} (e.g., 'iso', 'sd-card'). Default: %(default)s.</li>
+<li><strong>--dry-run</strong>: Perform a dry run to validate the configuration without actually building.</li>
+<li><strong>--no-link</strong>: Do not create result symlinks.</li>
+<li><strong>--debug</strong>: Enable debug logging</li>
+<li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
+<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+</ul>
+</details>
 <h2 id="machines-build">Machines build</h2>
 <p>Usage: <code>clan machines build</code></p>
 <div class="admonition info">
