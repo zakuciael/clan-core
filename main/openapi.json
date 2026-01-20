@@ -266,7 +266,7 @@
       "post": {
         "summary": "run_generators",
         "operationId": "run_generators",
-        "description": "Run the specified generators for machines.\n\nArgs:\n    machines: The machines to run generators for.\n    generators: Can be:\n        - None: Run all generators (with closure based on full_closure parameter)\n        - str: Single generator name to run (with closure based on full_closure parameter)\n        - list[str]: Specific generator names to run exactly as provided.\n            Dependency generators are not added automatically in this case.\n            The caller must ensure that all dependencies are included.\n    full_closure: Whether to include all dependencies (True) or only missing ones (False).\n        Only used when generators is None or a string.\n    prompt_values: A dictionary mapping generator names to their prompt values,\n        or a function that returns prompt values for a generator.\n    no_sandbox: Whether to disable sandboxing when executing the generator.\n\nRaises:\n    ClanError: If the machine or generator is not found, or if there are issues with\n    executing the generator.\n\n",
+        "description": "Run the specified generators for machines.\n\nArgs:\n    machines: The machines to run generators for.\n    generators: Can be:\n        - None: Run all generators (with closure based on full_closure parameter)\n        - str: Single generator name to run (with closure based on full_closure parameter)\n        - list[str]: Specific generator names to run exactly as provided.\n            Dependency generators are not added automatically in this case.\n            The caller must ensure that all dependencies are included.\n    full_closure: Whether to include all dependencies (True) or only missing ones (False).\n        Only used when generators is None or a string.\n    prompt_values: A dictionary mapping generator names to their prompt values,\n        or a function that returns prompt values for a generator.\n        If None, uses the default prompt function.\n    no_sandbox: Whether to disable sandboxing when executing the generator.\n    auto_accept_prompts: If True, automatically use previous prompt values when\n        available instead of asking interactively. Only applies when prompt_values\n        is None (using default prompt function).\n\nRaises:\n    ClanError: If the machine or generator is not found, or if there are issues with\n    executing the generator.\n\n",
         "tags": [
           "Generator"
         ],
@@ -4075,9 +4075,13 @@
               "additionalProperties": {
                 "type": "string"
               }
-            }
+            },
+            "nullable": true
           },
           "no_sandbox": {
+            "type": "boolean"
+          },
+          "auto_accept_prompts": {
             "type": "boolean"
           }
         }
