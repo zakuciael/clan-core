@@ -2050,7 +2050,7 @@
 <nav aria-label="Options for the default role" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#extraPeers">
+<a class="md-nav__link" href="#extrapeers">
 <span class="md-ellipsis">
       
         extraPeers
@@ -2059,7 +2059,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#multicastInterfaces">
+<a class="md-nav__link" href="#multicastinterfaces">
 <span class="md-ellipsis">
       
         multicastInterfaces
@@ -2077,7 +2077,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ports.quic">
+<a class="md-nav__link" href="#portsquic">
 <span class="md-ellipsis">
       
         ports.quic
@@ -2086,7 +2086,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ports.tcp">
+<a class="md-nav__link" href="#portstcp">
 <span class="md-ellipsis">
       
         ports.tcp
@@ -2095,7 +2095,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ports.tls">
+<a class="md-nav__link" href="#portstls">
 <span class="md-ellipsis">
       
         ports.tls
@@ -2104,7 +2104,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ports.ws">
+<a class="md-nav__link" href="#portsws">
 <span class="md-ellipsis">
       
         ports.ws
@@ -2221,7 +2221,7 @@
 <nav aria-label="Options for the default role" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#extraPeers">
+<a class="md-nav__link" href="#extrapeers">
 <span class="md-ellipsis">
       
         extraPeers
@@ -2230,7 +2230,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#multicastInterfaces">
+<a class="md-nav__link" href="#multicastinterfaces">
 <span class="md-ellipsis">
       
         multicastInterfaces
@@ -2248,7 +2248,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ports.quic">
+<a class="md-nav__link" href="#portsquic">
 <span class="md-ellipsis">
       
         ports.quic
@@ -2257,7 +2257,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ports.tcp">
+<a class="md-nav__link" href="#portstcp">
 <span class="md-ellipsis">
       
         ports.tcp
@@ -2266,7 +2266,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ports.tls">
+<a class="md-nav__link" href="#portstls">
 <span class="md-ellipsis">
       
         ports.tls
@@ -2275,7 +2275,7 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#ports.ws">
+<a class="md-nav__link" href="#portsws">
 <span class="md-ellipsis">
       
         ports.ws
@@ -2436,7 +2436,7 @@ interface patterns. For example, to only announce on VPN interfaces:</p>
 <li>default</li>
 </ul>
 <h2 id="options-for-the-default-role">Options for the <code>default</code> role</h2>
-<h4 id="extraPeers">extraPeers</h4>
+<h4 id="extrapeers">extraPeers</h4>
 <p>Additional static peers to configure for this host. If you use a
 VPN clan service, it will automatically be added as peers to other hosts.
 Local peers are also auto-discovered and don't need to be added.</p>
@@ -2455,7 +2455,7 @@ Local peers are also auto-discovered and don't need to be added.</p>
 </code></pre></div>
 </details>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/yggdrasil/default.nix">clanServices/yggdrasil/default.nix</a></p>
-<h4 id="multicastInterfaces">multicastInterfaces</h4>
+<h4 id="multicastinterfaces">multicastInterfaces</h4>
 <p>Interfaces to use for Yggdrasil multicast peer discovery.
 By default, multicast is enabled on all interfaces (empty list).
 To restrict multicast to specific interfaces, add them to this list.
@@ -2499,28 +2499,28 @@ See https://yggdrasil-network.github.io/configurationref.html#multicastinterface
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/yggdrasil/default.nix">clanServices/yggdrasil/default.nix</a></p>
-<h4 id="ports.quic">ports.quic</h4>
+<h4 id="portsquic">ports.quic</h4>
 <p>QUIC port, used for the quic:// yggdrasil listener</p>
 <p><strong>Type</strong>: <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="mi">6444</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/yggdrasil/default.nix">clanServices/yggdrasil/default.nix</a></p>
-<h4 id="ports.tcp">ports.tcp</h4>
+<h4 id="portstcp">ports.tcp</h4>
 <p>TCP port, used for the tcp:// yggdrasil listener</p>
 <p><strong>Type</strong>: <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="mi">6443</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/yggdrasil/default.nix">clanServices/yggdrasil/default.nix</a></p>
-<h4 id="ports.tls">ports.tls</h4>
+<h4 id="portstls">ports.tls</h4>
 <p>TLS port, used for the tls:// yggdrasil listener</p>
 <p><strong>Type</strong>: <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="mi">6446</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/yggdrasil/default.nix">clanServices/yggdrasil/default.nix</a></p>
-<h4 id="ports.ws">ports.ws</h4>
+<h4 id="portsws">ports.ws</h4>
 <p>Websocket port, used for the ws:// yggdrasil listener</p>
 <p><strong>Type</strong>: <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
 <p><strong>Default</strong>:</p>
