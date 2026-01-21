@@ -29,6 +29,12 @@
             json metadata about the vm
           '';
         };
+        iso = lib.mkOption {
+          type = lib.types.package;
+          description = ''
+            ISO image for this machine
+          '';
+        };
       };
     };
     description = ''
