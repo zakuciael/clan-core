@@ -26,6 +26,7 @@ in
     ./morph/flake-module.nix
     ./nixos-documentation/flake-module.nix
     ./dont-depend-on-repo-root.nix
+    ./iso-boot/flake-module.nix
     # clan core submodule tests
     ../nixosModules/clanCore/machine-id/tests/flake-module.nix
     ../nixosModules/clanCore/postgresql/tests/flake-module.nix
