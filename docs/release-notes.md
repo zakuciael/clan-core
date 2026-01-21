@@ -4,7 +4,12 @@
 
 ## New features
 
-## ncps
+### Building ISOs with Secrets
+
+- Any machine can now be build as a standalone bootable ISO that includes machine secrets:
+  - New command: `clan machines build <machine> --format iso`
+
+### ncps
 
 - Added the ncps nix proxy binary cache service.
 
