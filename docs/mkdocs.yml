@@ -169,6 +169,7 @@ nav:
           - services/official/garage.md
           - services/official/hello-world.md
           - services/official/internet.md
+          - services/official/installer.md
           - services/official/importer.md
           - services/official/kde.md
           - services/official/localbackup.md
