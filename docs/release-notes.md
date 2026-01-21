@@ -4,6 +4,12 @@
 
 ## New features
 
+
+### 'Installer' clanService
+
+- Adds a new clanService called `installer` which applies a copied configuration from [nixos-images](https://github.com/nix-community/nixos-images)
+- Adds a new python package `network-status`, that uses [kmscon](https://github.com/kmscon/kmscon) instead of framebuffer to render the  status page
+
 ### Building ISOs with Secrets
 
 - Any machine can now be build as a standalone bootable ISO that includes machine secrets:
