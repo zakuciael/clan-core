@@ -1,13 +1,20 @@
 import argparse
 import logging
 import sys
+from pathlib import Path
+from typing import get_args
 
 from clan_lib.async_run import AsyncContext, AsyncOpts, AsyncRuntime
 from clan_lib.errors import ClanError
 from clan_lib.flake import require_flake
 from clan_lib.flake.flake import Flake
 from clan_lib.machines.actions import ListOptions, MachineFilter, list_machines
-from clan_lib.machines.build import BuildOptions, BuildResult, build_machine
+from clan_lib.machines.build import (
+    BuildFormat,
+    BuildOptions,
+    BuildResult,
+    build_machine,
+)
 from clan_lib.machines.list import instantiate_inventory_to_machines
 from clan_lib.machines.machines import Machine
 from clan_lib.machines.suggestions import validate_machine_names
@@ -77,7 +84,7 @@ def print_build_results(results: list[BuildResult]) -> None:
     failed = []
 
     for result in results:
-        if result.success:
+        if result.build_path is not None:
             successful.append(result)
         else:
             failed.append(result)
@@ -123,9 +130,11 @@ def build_command(args: argparse.Namespace) -> None:
             print(f"Format: {args.format}")
 
         build_options = BuildOptions(
-            format=args.format,
+            bformat=args.format,
             dry_run=args.dry_run,
+            output=args.output,
             no_link=args.no_link,
+            force=args.force,
         )
 
         all_results = []
@@ -146,24 +155,25 @@ def build_command(args: argparse.Namespace) -> None:
 
             runtime.join_all()
 
-            for i, future in enumerate(futures):
-                try:
-                    async_result = future.wait()
-                    all_results.append(async_result.result)
-                except ClanError as e:
-                    machine_name = machines_to_build[i].name
-                    failed_result = BuildResult(
-                        machine_name=machine_name,
-                        success=False,
-                        error_message=str(e),
-                    )
-                    all_results.append(failed_result)
+        errors: dict[str, Exception] = {}
+
+        for i, future in enumerate(futures):
+            machine_name = machines_to_build[i].name
+            aresult = future.get_result()
+            if aresult is None:
+                msg = "Build result should never be None"
+                raise ClanError(msg)
+            if aresult.error is not None:
+                errors[machine_name] = aresult.error
+                all_results.append(BuildResult(machine_name=machine_name))
+                continue
+            all_results.append(aresult.result)
 
         print_build_results(all_results)
 
-        failed_count = sum(1 for r in all_results if not r.success)
-        if failed_count > 0:
-            sys.exit(1)
+        for machine_name, error in errors.items():
+            msg = f"Build failed for {machine_name}: {error}"
+            raise ClanError(msg) from error
 
     except KeyboardInterrupt:
         log.warning("Interrupted by user")
@@ -192,9 +202,9 @@ def register_build_parser(parser: argparse.ArgumentParser) -> None:
 
     parser.add_argument(
         "--format",
-        type=str,
+        choices=list(get_args(BuildFormat)),
         default="toplevel",
-        help="Build format: 'toplevel' or 'vm' for special builds, or any format name for config.system.build.images.{format} (e.g., 'iso', 'sd-card'). Default: %(default)s.",
+        help="Build format: 'toplevel', 'vm', or 'iso'. The 'iso' format builds an installer ISO with optional embedded configuration. Default: %(default)s.",
     )
 
     parser.add_argument(
@@ -207,6 +217,21 @@ def register_build_parser(parser: argparse.ArgumentParser) -> None:
         "--no-link",
         action="store_true",
         help="Do not create result symlinks.",
+    )
+
+    parser.add_argument(
+        "-f",
+        "--force",
+        action="store_true",
+        help="Force overwrite of existing output files (only applicable for ISO builds).",
+    )
+
+    parser.add_argument(
+        "-o",
+        "--output",
+        type=Path,
+        default=None,
+        help="Output ISO file path. Default: installer.iso.",
     )
 
     parser.set_defaults(func=build_command)
