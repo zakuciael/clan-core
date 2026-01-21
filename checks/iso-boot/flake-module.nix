@@ -5,9 +5,6 @@
   ...
 }:
 {
-  # Point to vars directory in this test
-  clan.directory = ./.;
-
   # Add services via inventory
   clan.inventory.instances = {
     tor-test = {
@@ -56,27 +53,11 @@
       baseIso = machineConfig.system.clan.iso;
       sshPrivKey = ../assets/ssh/privkey;
 
-      # Static age key used for testing (same as in sopsModule)
-      ageSecretKey = "AGE-SECRET-KEY-1PL0M9CWRCG3PZ9DXRTTLMCVD57U6JDFE8K7DNVQ35F4JENZ6G3MQ0RQLRV";
+      # Static age key used for testing (shared with sopsModule)
+      ageSecretKey = lib.strings.trim (builtins.readFile ../assets/test-age-key.txt);
 
       # Get the secret upload directory path from machine config
       secretUploadDir = machineConfig.clan.core.vars.sops.secretUploadDirectory;
-
-      # Decrypt the SSH host key using sops (same as build.py does)
-      decryptedSshKey =
-        pkgs.runCommand "decrypted-ssh-key"
-          {
-            nativeBuildInputs = [
-              pkgs.sops
-              pkgs.age
-            ];
-            SOPS_AGE_KEY = ageSecretKey;
-          }
-          ''
-            mkdir -p $out
-            sops --decrypt ${./vars/per-machine/test-iso-boot-machine-x86_64-linux/openssh/ssh.id_ed25519/secret} > $out/ssh.id_ed25519
-            chmod 600 $out/ssh.id_ed25519
-          '';
 
       # Create the files directory structure for embedding into the ISO
       # This replicates what build.py's populate_dir does
@@ -87,17 +68,12 @@
         echo "${ageSecretKey}" > $out/files${secretUploadDir}/key.txt
         chmod 600 $out/files${secretUploadDir}/key.txt
 
-        # Write activation-phase secrets (SSH host key)
-        mkdir -p $out/files${secretUploadDir}/activation/openssh
-        cp ${decryptedSshKey}/ssh.id_ed25519 $out/files${secretUploadDir}/activation/openssh/ssh.id_ed25519
-        chmod 600 $out/files${secretUploadDir}/activation/openssh/ssh.id_ed25519
 
         # Create installer-config.json with file metadata (like build.py does)
         cat > $out/installer-config.json << 'EOF'
         {
           "fileMetadata": {
-            "${secretUploadDir}/key.txt": {"owner": "root:root", "permissions": "400"},
-            "${secretUploadDir}/activation/openssh/ssh.id_ed25519": {"owner": "root:root", "permissions": "400"}
+            "${secretUploadDir}/key.txt": {"owner": "root:root", "permissions": "400"}
           }
         }
         EOF
