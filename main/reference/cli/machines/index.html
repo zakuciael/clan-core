@@ -1438,6 +1438,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#machines-u">
+<span class="md-ellipsis">
+      
+        Machines u
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#machines-update">
 <span class="md-ellipsis">
       
@@ -2261,6 +2270,15 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="#machines-u">
+<span class="md-ellipsis">
+      
+        Machines u
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="#machines-update">
 <span class="md-ellipsis">
       
@@ -2309,6 +2327,7 @@
 </li>
 <li><strong><a href="#machines-list">list</a></strong>: </li>
 <li><strong><a href="#machines-morph">morph</a></strong>: </li>
+<li><strong><a href="#machines-u">u</a></strong>: </li>
 <li><strong><a href="#machines-update">update</a></strong>: </li>
 <li><strong><a href="#machines-update-hardware-config">update-hardware-config</a></strong>: Generates hardware specifics for a machine.Such as the host platform, available kernel modules, etc.
     The target must be a Linux based system reachable via SSH. </li>
@@ -2505,6 +2524,29 @@ Installing a machine means overwriting the target's disk.</p>
 <ul>
 <li><strong>--name</strong>: The name of the machine</li>
 <li><strong>--i-will-be-fired-for-using-this</strong>: (Default: <code>True</code>) Don't use unless you know what you are doing!</li>
+<li><strong>--debug</strong>: Enable debug logging</li>
+<li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
+<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+</ul>
+</details>
+<h2 id="machines-u">Machines u</h2>
+<p>Usage: <code>clan machines u</code></p>
+<div class="admonition info">
+<p class="admonition-title">Positional arguments</p>
+<ol>
+<li><strong>machines</strong>: <code>&lt;MACHINE&gt;</code> Machine to update. If no machines are specified, all machines that don't require explicit updates will be updated.</li>
+</ol>
+</div>
+<details class="info">
+<summary>Options</summary>
+<ul>
+<li><strong>--tags</strong>: Tags that machines should be queried for. Multiple tags will intersect.</li>
+<li><strong>--host-key-check</strong>: (Default: <code>ask</code>) Host key (.ssh/known_hosts) check mode.</li>
+<li><strong>--target-host</strong>: Address of the machine to update, in the format of user@host:1234.</li>
+<li><strong>--build-host</strong>: The machine on which to build the machine configuration.
+    Pass 'localhost' to build on the local machine, or an ssh address like user@host:1234</li>
+<li><strong>--upload-inputs</strong>: Upload all flake inputs from the local machine instead of the build host/target host.
+    This is useful if downloading the inputs requires authentication which is only available to the local machine</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
 <li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
