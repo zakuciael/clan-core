@@ -12,6 +12,12 @@
       roles.server.machines."test-iso-boot-machine-x86_64-linux" = { };
     };
 
+    # Add installer service to get disko, nixos-facter, etc. in the ISO
+    installer = {
+      module.name = "installer";
+      roles.iso.machines."test-iso-boot-machine-x86_64-linux" = { };
+    };
+
     # Add sshd service for SSH access
     admin = {
       module.name = "admin";
@@ -200,6 +206,11 @@
                 ssh_succeed("test -f /etc/os-release")
                 print("OS release check: OK")
 
+                # Verify installer tools
+                print("\n=== Verifying installer tools ===")
+                print("nixos-install:", ssh_succeed("which nixos-install").strip())
+                print("disko:", ssh_succeed("which disko").strip())
+                print("nixos-facter:", ssh_succeed("which nixos-facter").strip())
 
                 # Verify secrets are present and have content
                 print("\n=== Verifying secrets ===")
