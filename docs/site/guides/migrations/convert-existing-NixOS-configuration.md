@@ -49,7 +49,7 @@ Add `clan-core` to your flake as input.
 
 ```nix
 inputs.clan-core = {
-  url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+  url = "https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz";
   # Don't do this if your machines are on nixpkgs stable.
   inputs.nixpkgs.follows = "nixpkgs";
 }
@@ -78,7 +78,7 @@ For the provide flake example, your flake should now look like this:
   inputs.nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
   inputs.clan-core = {
-    url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+    url = "https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz";
     inputs.nixpkgs.follows = "nixpkgs";
   };
 

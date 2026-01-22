@@ -53,7 +53,7 @@ To use `age` plugins with Clan, you need to configure them in your `flake.nix` f
 
 ```nix title="flake.nix"
 {
-  inputs.clan-core.url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+  inputs.clan-core.url = "https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz";
   inputs.nixpkgs.follows = "clan-core/nixpkgs";
 
   outputs = { self, clan-core, ... }:

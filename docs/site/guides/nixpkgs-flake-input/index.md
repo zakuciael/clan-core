@@ -17,7 +17,7 @@ Example:
 
 ```nix
 inputs = {
-  clan-core.url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+  clan-core.url = "https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz";
   # Use the `nixpkgs` version locked in `clan-core`
   nixpkgs.follows = "clan-core/nixpkgs";
 };
@@ -38,7 +38,7 @@ inputs = {
   # Specify your own `nixpkgs` version
   nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
-  clan-core.url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+  clan-core.url = "https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz";
   # Ensure `clan-core` uses your `nixpkgs` version
   clan-core.inputs.nixpkgs.follows = "nixpkgs";
 };
@@ -117,7 +117,7 @@ If you want to inject your own packages see the next point
 ```{.nix, title="flake-parts"}
 # flake.nix
 {
-  inputs.clan-core.url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+  inputs.clan-core.url = "https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz";
   inputs.nixpkgs.follows = "clan-core/nixpkgs";
   inputs.flake-parts.url = "github:hercules-ci/flake-parts";
   inputs.flake-parts.inputs.nixpkgs-lib.follows = "clan-core/nixpkgs";

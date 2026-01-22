@@ -32,7 +32,7 @@ For the purpose of this guide we have two machines:
 
 ```nix {.nix title="flake.nix" hl_lines="19-25"}
 {
-  inputs.clan-core.url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+  inputs.clan-core.url = "https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz";
   inputs.nixpkgs.follows = "clan-core/nixpkgs";
 
   outputs =
