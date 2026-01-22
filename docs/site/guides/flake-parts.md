@@ -14,7 +14,7 @@ inputs = {
   flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
 
   clan-core = {
-    url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+    url = "https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz";
     inputs.nixpkgs.follows = "nixpkgs"; # Avoid this if using nixpkgs stable.
     inputs.flake-parts.follows = "flake-parts"; # New
   };
