@@ -46,7 +46,10 @@ in
   # disko config
   boot.loader.grub.efiSupport = lib.mkDefault true;
   boot.loader.grub.efiInstallAsRemovable = lib.mkDefault true;
+  # vars settings
   clan.core.vars.settings.secretStore = "sops";
+
+  # Different vars generators
   clan.core.vars.generators.test-partitioning = {
     files.test.neededFor = "partitioning";
     script = ''
@@ -61,7 +64,7 @@ in
   };
   # an activation script that requires the activation secret to be present
   system.activationScripts.test-vars-activation.text = ''
-    test -e /var/lib/sops-nix/activation/test-activation/test || {
+    test -e /var/lib/clan-secrets/test-activation/test || {
       echo "\nTEST ERROR: Activation secret not found!\n" >&2
       exit 1
     }
