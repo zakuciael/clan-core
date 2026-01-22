@@ -2278,19 +2278,17 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <p>While not required, we recommend to prefix your module attribute name.</p>
 <p>If you export the module from your flake, other people will be able to import it and use it within their clan.</p>
 <p>i.e. <code>@hsjobeki/customNetworking</code></p>
-<div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># ...</span>
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="ss">outputs</span> <span class="o">=</span> inputs<span class="p">:</span> inputs<span class="o">.</span>flake-parts<span class="o">.</span>lib<span class="o">.</span>mkFlake <span class="p">{</span> <span class="k">inherit</span> inputs<span class="p">;</span> <span class="p">}</span> <span class="p">({</span>
-<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>clan-core<span class="o">.</span>flakeModules<span class="o">.</span>default <span class="p">];</span>
-<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>    <span class="c1"># Sometimes this attribute set is defined in clan.nix</span>
-<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>    <span class="ss">clan</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>        <span class="c1"># If needed: Exporting the module for other people</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>        modules<span class="o">.</span><span class="s2">"@hsjobeki/customNetworking"</span> <span class="o">=</span> <span class="nb">import</span> <span class="l">./service-modules/networking.nix</span><span class="p">;</span>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>        <span class="c1"># We could also inline the complete module spec here</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>        <span class="c1"># For example</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="c1"># {...}: { _class = "clan.service"; ... };</span>
-<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>    <span class="p">};</span>
-<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="p">})</span>
+<div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="ss">outputs</span> <span class="o">=</span> inputs<span class="p">:</span> inputs<span class="o">.</span>flake-parts<span class="o">.</span>lib<span class="o">.</span>mkFlake <span class="p">{</span> <span class="k">inherit</span> inputs<span class="p">;</span> <span class="p">}</span> <span class="p">({</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>clan-core<span class="o">.</span>flakeModules<span class="o">.</span>default <span class="p">];</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="c1"># Sometimes this attribute set is defined in clan.nix</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>    <span class="ss">clan</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>        <span class="c1"># If needed: Exporting the module for other people</span>
+<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>        modules<span class="o">.</span><span class="s2">"@hsjobeki/customNetworking"</span> <span class="o">=</span> <span class="nb">import</span> <span class="l">./service-modules/networking.nix</span><span class="p">;</span>
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>        <span class="c1"># We could also inline the complete module spec here</span>
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>        <span class="c1"># For example</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>        <span class="c1"># modules."@hsjobeki/customNetworking" ) = {...}: { _class = "clan.service"; ... };</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>    <span class="p">};</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="p">})</span>
 </code></pre></div>
 <p>The imported module file must fulfill at least the following requirements:</p>
 <ul>
@@ -2301,8 +2299,7 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <div class="highlight"><span class="filename">/service-modules/networking.nix</span><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">{</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>    <span class="ss">_class</span> <span class="o">=</span> <span class="s2">"clan.service"</span><span class="p">;</span>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>    manifest<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"zerotier-networking"</span><span class="p">;</span>
-<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a><span class="p">}</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="p">}</span>
 </code></pre></div>
 <p>For more attributes see: <strong><a href="../../../reference/options/clan_service/">Service Author Reference</a></strong></p>
 <h3 id="adding-functionality-to-the-module">Adding functionality to the module</h3>
@@ -2321,8 +2318,7 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>    <span class="c1"># Define what roles exist</span>
 <a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>    roles<span class="o">.</span><span class="ss">peer</span> <span class="o">=</span> <span class="p">{};</span>
 <a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a>    roles<span class="o">.</span><span class="ss">controller</span> <span class="o">=</span> <span class="p">{};</span>
-<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a><span class="p">}</span>
+<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a><span class="p">}</span>
 </code></pre></div>
 <p>Next we need to define the settings and the behavior of these distinct roles.</p>
 <div class="highlight"><span class="filename">/service-modules/networking.nix</span><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>
@@ -2356,7 +2352,7 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a>                <span class="c1">#</span>
 <a href="#__codelineno-3-30" id="__codelineno-3-30" name="__codelineno-3-30"></a>                <span class="c1"># Add one systemd service for every instance</span>
 <a href="#__codelineno-3-31" id="__codelineno-3-31" name="__codelineno-3-31"></a>                systemd<span class="o">.</span>services<span class="o">.</span>zerotier-client-<span class="si">${</span>instanceName<span class="si">}</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-32" id="__codelineno-3-32" name="__codelineno-3-32"></a>                    <span class="c1"># ... depend on the '.config' and 'perInstance arguments'</span>
+<a href="#__codelineno-3-32" id="__codelineno-3-32" name="__codelineno-3-32"></a>
 <a href="#__codelineno-3-33" id="__codelineno-3-33" name="__codelineno-3-33"></a>                <span class="p">};</span>
 <a href="#__codelineno-3-34" id="__codelineno-3-34" name="__codelineno-3-34"></a>            <span class="p">};</span>
 <a href="#__codelineno-3-35" id="__codelineno-3-35" name="__codelineno-3-35"></a>        <span class="p">}</span>
@@ -2388,8 +2384,7 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <a href="#__codelineno-3-61" id="__codelineno-3-61" name="__codelineno-3-61"></a>            networking<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
 <a href="#__codelineno-3-62" id="__codelineno-3-62" name="__codelineno-3-62"></a>        <span class="p">};</span>
 <a href="#__codelineno-3-63" id="__codelineno-3-63" name="__codelineno-3-63"></a>    <span class="p">};</span>
-<a href="#__codelineno-3-64" id="__codelineno-3-64" name="__codelineno-3-64"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-3-65" id="__codelineno-3-65" name="__codelineno-3-65"></a><span class="p">}</span>
+<a href="#__codelineno-3-64" id="__codelineno-3-64" name="__codelineno-3-64"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="using-values-from-a-nixos-machine-inside-the-module">Using values from a NixOS machine inside the module</h2>
 <div class="admonition example">
@@ -2412,7 +2407,7 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <a href="#__codelineno-4-11" id="__codelineno-4-11" name="__codelineno-4-11"></a>            <span class="p">};</span>
 <a href="#__codelineno-4-12" id="__codelineno-4-12" name="__codelineno-4-12"></a>          <span class="k">in</span>
 <a href="#__codelineno-4-13" id="__codelineno-4-13" name="__codelineno-4-13"></a>            <span class="p">{</span>
-<a href="#__codelineno-4-14" id="__codelineno-4-14" name="__codelineno-4-14"></a>                <span class="c1"># ...</span>
+<a href="#__codelineno-4-14" id="__codelineno-4-14" name="__codelineno-4-14"></a>
 <a href="#__codelineno-4-15" id="__codelineno-4-15" name="__codelineno-4-15"></a>            <span class="p">};</span>
 <a href="#__codelineno-4-16" id="__codelineno-4-16" name="__codelineno-4-16"></a>    <span class="p">};</span>
 <a href="#__codelineno-4-17" id="__codelineno-4-17" name="__codelineno-4-17"></a><span class="p">}</span>
@@ -2438,47 +2433,41 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="p">{</span>
 <a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a>    <span class="ss">_class</span> <span class="o">=</span> <span class="s2">"clan.service"</span><span class="p">;</span>
 <a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a>    manifest<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"messaging"</span>
-<a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-5-7" id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="p">}</span>
+<a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a><span class="p">}</span>
 </code></pre></div>
 <p>To import the module use <code>importApply</code></p>
-<div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1"># ...</span>
-<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="ss">outputs</span> <span class="o">=</span> inputs<span class="p">:</span> flake-parts<span class="o">.</span>lib<span class="o">.</span>mkFlake <span class="p">{</span> <span class="k">inherit</span> inputs<span class="p">;</span> <span class="p">}</span> <span class="p">({</span>self<span class="p">,</span> lib<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
-<a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>clan-core<span class="o">.</span>flakeModules<span class="o">.</span>default <span class="p">];</span>
-<a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a>    <span class="c1"># Sometimes this attribute set is defined in clan.nix</span>
-<a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a>    <span class="ss">clan</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-6-7" id="__codelineno-6-7" name="__codelineno-6-7"></a>        <span class="c1"># Register the module</span>
-<a href="#__codelineno-6-8" id="__codelineno-6-8" name="__codelineno-6-8"></a>        modules<span class="o">.</span><span class="s2">"@hsjobeki/messaging"</span> <span class="o">=</span> lib<span class="o">.</span>importApply <span class="l">./service-modules/messaging.nix</span> <span class="p">{</span> <span class="k">inherit</span> self<span class="p">;</span> <span class="p">};</span>
-<a href="#__codelineno-6-9" id="__codelineno-6-9" name="__codelineno-6-9"></a>    <span class="p">};</span>
-<a href="#__codelineno-6-10" id="__codelineno-6-10" name="__codelineno-6-10"></a><span class="p">})</span>
+<div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="ss">outputs</span> <span class="o">=</span> inputs<span class="p">:</span> flake-parts<span class="o">.</span>lib<span class="o">.</span>mkFlake <span class="p">{</span> <span class="k">inherit</span> inputs<span class="p">;</span> <span class="p">}</span> <span class="p">({</span>self<span class="p">,</span> lib<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
+<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>clan-core<span class="o">.</span>flakeModules<span class="o">.</span>default <span class="p">];</span>
+<a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a>    <span class="c1"># Sometimes this attribute set is defined in clan.nix</span>
+<a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a>    <span class="ss">clan</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a>        <span class="c1"># Register the module</span>
+<a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a>        modules<span class="o">.</span><span class="s2">"@hsjobeki/messaging"</span> <span class="o">=</span> lib<span class="o">.</span>importApply <span class="l">./service-modules/messaging.nix</span> <span class="p">{</span> <span class="k">inherit</span> self<span class="p">;</span> <span class="p">};</span>
+<a href="#__codelineno-6-7" id="__codelineno-6-7" name="__codelineno-6-7"></a>    <span class="p">};</span>
+<a href="#__codelineno-6-8" id="__codelineno-6-8" name="__codelineno-6-8"></a><span class="p">})</span>
 </code></pre></div>
 <h3 id="using-a-wrapper-module">Using a wrapper module</h3>
 <div class="highlight"><span class="filename">messaging.nix</span><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="p">{</span> config<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="p">{</span>
 <a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a>    <span class="ss">_class</span> <span class="o">=</span> <span class="s2">"clan.service"</span><span class="p">;</span>
 <a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a>    manifest<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"messaging"</span>
-<a href="#__codelineno-7-5" id="__codelineno-7-5" name="__codelineno-7-5"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-7-6" id="__codelineno-7-6" name="__codelineno-7-6"></a>    <span class="c1"># config.myClan</span>
-<a href="#__codelineno-7-7" id="__codelineno-7-7" name="__codelineno-7-7"></a><span class="p">}</span>
+<a href="#__codelineno-7-5" id="__codelineno-7-5" name="__codelineno-7-5"></a>
+<a href="#__codelineno-7-6" id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="p">}</span>
 </code></pre></div>
 <p>Then wrap the module and forward the variable <code>self</code> from the outer context into the module</p>
-<div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c1"># ...</span>
-<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="ss">outputs</span> <span class="o">=</span> inputs<span class="p">:</span> flake-parts<span class="o">.</span>lib<span class="o">.</span>mkFlake <span class="p">{</span> <span class="k">inherit</span> inputs<span class="p">;</span> <span class="p">}</span> <span class="p">({</span>self<span class="p">,</span> lib<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
-<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>clan-core<span class="o">.</span>flakeModules<span class="o">.</span>default <span class="p">];</span>
-<a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-8-5" id="__codelineno-8-5" name="__codelineno-8-5"></a>    <span class="c1"># Sometimes this attribute set is defined in clan.nix</span>
-<a href="#__codelineno-8-6" id="__codelineno-8-6" name="__codelineno-8-6"></a>    <span class="ss">clan</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-8-7" id="__codelineno-8-7" name="__codelineno-8-7"></a>        <span class="c1"># Register the module</span>
-<a href="#__codelineno-8-8" id="__codelineno-8-8" name="__codelineno-8-8"></a>        modules<span class="o">.</span><span class="s2">"@hsjobeki/messaging"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-8-9" id="__codelineno-8-9" name="__codelineno-8-9"></a>            <span class="c1"># Create an option 'myClan' and assign it to 'self'</span>
-<a href="#__codelineno-8-10" id="__codelineno-8-10" name="__codelineno-8-10"></a>            options<span class="o">.</span><span class="ss">myClan</span> <span class="o">=</span> lib<span class="o">.</span>mkOption <span class="p">{</span>
-<a href="#__codelineno-8-11" id="__codelineno-8-11" name="__codelineno-8-11"></a>                <span class="ss">default</span> <span class="o">=</span> self<span class="p">;</span>
-<a href="#__codelineno-8-12" id="__codelineno-8-12" name="__codelineno-8-12"></a>            <span class="p">};</span>
-<a href="#__codelineno-8-13" id="__codelineno-8-13" name="__codelineno-8-13"></a>            <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span><span class="l">./service-modules/messaging.nix</span> <span class="p">];</span>
-<a href="#__codelineno-8-14" id="__codelineno-8-14" name="__codelineno-8-14"></a>        <span class="p">}</span>
-<a href="#__codelineno-8-15" id="__codelineno-8-15" name="__codelineno-8-15"></a>    <span class="p">};</span>
-<a href="#__codelineno-8-16" id="__codelineno-8-16" name="__codelineno-8-16"></a><span class="p">})</span>
+<div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="ss">outputs</span> <span class="o">=</span> inputs<span class="p">:</span> flake-parts<span class="o">.</span>lib<span class="o">.</span>mkFlake <span class="p">{</span> <span class="k">inherit</span> inputs<span class="p">;</span> <span class="p">}</span> <span class="p">({</span>self<span class="p">,</span> lib<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
+<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>clan-core<span class="o">.</span>flakeModules<span class="o">.</span>default <span class="p">];</span>
+<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a>    <span class="c1"># Sometimes this attribute set is defined in clan.nix</span>
+<a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a>    <span class="ss">clan</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-8-5" id="__codelineno-8-5" name="__codelineno-8-5"></a>        <span class="c1"># Register the module</span>
+<a href="#__codelineno-8-6" id="__codelineno-8-6" name="__codelineno-8-6"></a>        modules<span class="o">.</span><span class="s2">"@hsjobeki/messaging"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-8-7" id="__codelineno-8-7" name="__codelineno-8-7"></a>            <span class="c1"># Create an option 'myClan' and assign it to 'self'</span>
+<a href="#__codelineno-8-8" id="__codelineno-8-8" name="__codelineno-8-8"></a>            options<span class="o">.</span><span class="ss">myClan</span> <span class="o">=</span> lib<span class="o">.</span>mkOption <span class="p">{</span>
+<a href="#__codelineno-8-9" id="__codelineno-8-9" name="__codelineno-8-9"></a>                <span class="ss">default</span> <span class="o">=</span> self<span class="p">;</span>
+<a href="#__codelineno-8-10" id="__codelineno-8-10" name="__codelineno-8-10"></a>            <span class="p">};</span>
+<a href="#__codelineno-8-11" id="__codelineno-8-11" name="__codelineno-8-11"></a>            <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span><span class="l">./service-modules/messaging.nix</span> <span class="p">];</span>
+<a href="#__codelineno-8-12" id="__codelineno-8-12" name="__codelineno-8-12"></a>        <span class="p">}</span>
+<a href="#__codelineno-8-13" id="__codelineno-8-13" name="__codelineno-8-13"></a>    <span class="p">};</span>
+<a href="#__codelineno-8-14" id="__codelineno-8-14" name="__codelineno-8-14"></a><span class="p">})</span>
 </code></pre></div>
 <p>The benefit of this approach is that downstream users can override the value of
 <code>myClan</code> by using <code>mkForce</code> or other priority modifiers.</p>

@@ -2287,25 +2287,24 @@ and how to define a remote builder for your machine closures.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li><strong>Expected time for this step</strong>: 15min</li>
-<li><strong>A setup device </strong>: Any machine that is part of your clan and that you have root access to, or the setup machine you used during the previous steps.</li>
+<li><strong>A setup device</strong>: Any machine that is part of your clan and that you have root access to, or the setup machine you used during the previous steps.</li>
 </ul>
 <h2 id="setting-targethost">Setting <code>targetHost</code></h2>
 <p>Set the machine’s <code>targetHost</code> to the reachable IP address of the new machine.
 This eliminates the need to specify <code>--target-host</code> in CLI commands.</p>
 <div class="highlight"><span class="filename">clan.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>    <span class="c1"># Ensure this is unique among all clans you want to use.</span>
-<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>    meta<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"my-clan"</span><span class="p">;</span>
-<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>    meta<span class="o">.</span><span class="ss">domain</span> <span class="o">=</span> <span class="s2">"ccc"</span><span class="p">;</span>
-<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>
-<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>    inventory<span class="o">.</span><span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>        <span class="c1"># Define machines here.</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>        <span class="c1"># The machine name will be used as the hostname.</span>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>        <span class="ss">jon</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="hll">            deploy<span class="o">.</span><span class="ss">targetHost</span> <span class="o">=</span> <span class="s2">"root@192.168.192.4"</span><span class="p">;</span> <span class="c1"># (1)</span>
-</span><a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="p">};</span>
-<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>    <span class="p">};</span>
-<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>    <span class="c1"># [...]</span>
-<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="p">}</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>    meta<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"my-clan"</span><span class="p">;</span>
+<a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>    meta<span class="o">.</span><span class="ss">domain</span> <span class="o">=</span> <span class="s2">"ccc"</span><span class="p">;</span>
+<a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>
+<a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>    inventory<span class="o">.</span><span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>        <span class="c1"># Define machines here.</span>
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>        <span class="c1"># The machine name will be used as the hostname.</span>
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>        <span class="ss">jon</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>            deploy<span class="o">.</span><span class="ss">targetHost</span> <span class="o">=</span> <span class="s2">"root@192.168.192.4"</span><span class="p">;</span> <span class="c1"># (1)</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="hll">        <span class="p">};</span>
+</span><a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>    <span class="p">};</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="p">}</span>
 </code></pre></div>
 <p>The use of <code>root@</code> in the target address implies SSH access as the <code>root</code> user.
 Ensure that the root login is secured and only used when necessary.</p>
@@ -2330,12 +2329,12 @@ During an update, clan will ssh into the <code>buildHost</code> and run <code>ni
 <p>The <code>buildHost</code> option should be set directly within your machine’s Nix configuration, <strong>not</strong> under <code>inventory.machines</code>.</p>
 </div>
 <div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan <span class="p">{</span>
-<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>    <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>        <span class="s2">"jon"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="hll">            clan<span class="o">.</span>core<span class="o">.</span>networking<span class="o">.</span><span class="ss">buildHost</span> <span class="o">=</span> <span class="s2">"root@&lt;host_or_ip&gt;"</span><span class="p">;</span>
-</span><a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a>        <span class="p">};</span>
-<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>    <span class="p">};</span>
+<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>    <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>        <span class="s2">"jon"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>            clan<span class="o">.</span>core<span class="o">.</span>networking<span class="o">.</span><span class="ss">buildHost</span> <span class="o">=</span> <span class="s2">"root@&lt;host_or_ip&gt;"</span><span class="p">;</span>
+<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="hll">        <span class="p">};</span>
+</span><a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a>    <span class="p">};</span>
+<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>
 <a href="#__codelineno-3-8" id="__codelineno-3-8" name="__codelineno-3-8"></a><span class="p">};</span>
 </code></pre></div>
 <h3 id="overriding-configuration-with-cli-flags">Overriding configuration with CLI flags</h3>
@@ -2356,13 +2355,12 @@ During an update, clan will ssh into the <code>buildHost</code> and run <code>ni
 <p>To exclude machines from being updated when running <code>clan machines update</code> without any machines specified,
 one can set the <code>clan.core.deployment.requireExplicitUpdate</code> option to true:</p>
 <div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>clan <span class="p">{</span>
-<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>    <span class="c1"># ...</span>
-<a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a>    <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a>        <span class="s2">"jon"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="hll">            clan<span class="o">.</span>core<span class="o">.</span>deployment<span class="o">.</span><span class="ss">requireExplicitUpdate</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-</span><a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a>        <span class="p">};</span>
-<a href="#__codelineno-5-7" id="__codelineno-5-7" name="__codelineno-5-7"></a>    <span class="p">};</span>
-<a href="#__codelineno-5-8" id="__codelineno-5-8" name="__codelineno-5-8"></a><span class="p">};</span>
+<a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>    <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a>        <span class="s2">"jon"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a>            clan<span class="o">.</span>core<span class="o">.</span>deployment<span class="o">.</span><span class="ss">requireExplicitUpdate</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a><span class="hll">        <span class="p">};</span>
+</span><a href="#__codelineno-5-6" id="__codelineno-5-6" name="__codelineno-5-6"></a>    <span class="p">};</span>
+<a href="#__codelineno-5-7" id="__codelineno-5-7" name="__codelineno-5-7"></a><span class="p">};</span>
 </code></pre></div>
 <p>This is useful for machines that are not always online or are not part of the regular update cycle.</p>
 <h3 id="uploading-flake-inputs">Uploading Flake Inputs</h3>
