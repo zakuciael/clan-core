@@ -47,8 +47,6 @@ Add the configuration for a ZeroTier Network to your clan.nix file as follows:
             roles.peer.tags.all = { }; 
         };
     };
-    # ...
-    # elided
 }
 ```
 
@@ -76,8 +74,6 @@ Adding ssh keys is one of the most recommended services:
                 };
             };
         };
-        # ...
-        # elided
     };
 }
 ```
