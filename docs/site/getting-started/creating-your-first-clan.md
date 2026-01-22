@@ -204,9 +204,6 @@ Feel obliged to change the following lines
   meta.name = "fancyclan";
   meta.domain = "fancydomain";
   meta.description = "My selfhosted homelab";
-
-  # ...
-  # elided
 }
 ```
 
@@ -243,9 +240,6 @@ Feel free to add `meta.description = "something smart"` beneath meta.domain if y
   meta.name = "__CHANGE_ME__";
   meta.domain = "changeme";
   meta.description = "optional";
-
-  # ...
-  # elided
 }
 ```
 
