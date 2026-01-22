@@ -2118,7 +2118,7 @@
 <h2 id="configuring-plugins-in-flakenix">Configuring Plugins in <code>flake.nix</code></h2>
 <p>To use <code>age</code> plugins with Clan, you need to configure them in your <code>flake.nix</code> file. Here’s an example:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>
-<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  inputs<span class="o">.</span>clan-core<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"https://git.clan.lol/clan/clan-core/archive/main.tar.gz"</span><span class="p">;</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  inputs<span class="o">.</span>clan-core<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"https://git.clan.lol/clan/clan-core/archive/25.11.tar.gz"</span><span class="p">;</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>  inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"clan-core/nixpkgs"</span><span class="p">;</span>
 <a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>
 <a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
