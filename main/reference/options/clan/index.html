@@ -3628,17 +3628,28 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <h4 id="plugins">plugins</h4>
 <p><strong>Attribute: <code>secrets.age.plugins</code></strong></p>
 <p>A list of age plugins which must be available in the shell when encrypting and decrypting secrets.</p>
-<p><strong>Type</strong>: <code>list of string matching the pattern age-plugin-.*</code></p>
+<p>Each entry can be either:
+- A package name from nixpkgs (e.g., <code>"age-plugin-yubikey"</code>)
+- A flake reference for packages not in nixpkgs (e.g., <code>"github:owner/repo#package"</code>)</p>
+<p><strong>Type</strong>: <code>list of string matching the pattern (age-plugin-.*|[^#]+#.+)</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-32-1" id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="p">[</span> <span class="p">]</span>
 </code></pre></div>
+<details class="example" open="open">
+<summary>Example</summary>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-33-1" id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="p">[</span>
+<a href="#__codelineno-33-2" id="__codelineno-33-2" name="__codelineno-33-2"></a>  <span class="s2">"age-plugin-yubikey"</span>  <span class="c1"># from nixpkgs</span>
+<a href="#__codelineno-33-3" id="__codelineno-33-3" name="__codelineno-33-3"></a>  <span class="s2">"github:pinpox/age-plugin-picohsm#default"</span>  <span class="c1"># custom flake</span>
+<a href="#__codelineno-33-4" id="__codelineno-33-4" name="__codelineno-33-4"></a><span class="p">]</span>
+</code></pre></div>
+</details>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/secrets.nix">modules/clan/secrets.nix</a></p>
 <h2 id="self">self</h2>
 <p><strong>Attribute: <code>self</code></strong></p>
 <p>This is used to import external clan modules.</p>
 <p><strong>Type</strong>: <code>raw value</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-33-1" id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="s2">"Reference to the current flake"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-34-1" id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="s2">"Reference to the current flake"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/top-level-interface.nix">modules/clan/top-level-interface.nix</a></p>
 <h2 id="specialargs">specialArgs</h2>
@@ -3646,7 +3657,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>Extra arguments to pass to nixosSystem i.e. useful to make self available</p>
 <p><strong>Type</strong>: <code>attribute set of raw value</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-34-1" id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="p">{</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-35-1" id="__codelineno-35-1" name="__codelineno-35-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/top-level-interface.nix">modules/clan/top-level-interface.nix</a></p>
 <h2 id="templates">templates</h2>
@@ -3654,7 +3665,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>Define Clan templates.</p>
 <p><strong>Type</strong>: <code>submodule</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-35-1" id="__codelineno-35-1" name="__codelineno-35-1"></a><span class="p">{</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-36-1" id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/top-level-interface.nix">modules/clan/top-level-interface.nix</a></p>
 <h3 id="clan">clan</h3>
@@ -3662,7 +3673,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>Holds the different clan templates.</p>
 <p><strong>Type</strong>: <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-36-1" id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="p">{</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-37-1" id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/templates.nix">modules/clan/templates.nix</a></p>
 <h4 id="description_1">description</h4>
@@ -3670,7 +3681,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>The name of the template.</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-37-1" id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="s2">"‹name›"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-38-1" id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="s2">"‹name›"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/templates.nix">modules/clan/templates.nix</a></p>
 <h4 id="path">path</h4>
@@ -3683,7 +3694,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>Holds different disko templates.</p>
 <p><strong>Type</strong>: <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-38-1" id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="p">{</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-39-1" id="__codelineno-39-1" name="__codelineno-39-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/templates.nix">modules/clan/templates.nix</a></p>
 <h4 id="description_2">description</h4>
@@ -3691,7 +3702,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>The name of the template.</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-39-1" id="__codelineno-39-1" name="__codelineno-39-1"></a><span class="s2">"‹name›"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-40-1" id="__codelineno-40-1" name="__codelineno-40-1"></a><span class="s2">"‹name›"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/templates.nix">modules/clan/templates.nix</a></p>
 <h4 id="path_1">path</h4>
@@ -3704,7 +3715,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>Holds the different machine templates.</p>
 <p><strong>Type</strong>: <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-40-1" id="__codelineno-40-1" name="__codelineno-40-1"></a><span class="p">{</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-41-1" id="__codelineno-41-1" name="__codelineno-41-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/templates.nix">modules/clan/templates.nix</a></p>
 <h4 id="description_3">description</h4>
@@ -3712,7 +3723,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>The name of the template.</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-41-1" id="__codelineno-41-1" name="__codelineno-41-1"></a><span class="s2">"‹name›"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-42-1" id="__codelineno-42-1" name="__codelineno-42-1"></a><span class="s2">"‹name›"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/templates.nix">modules/clan/templates.nix</a></p>
 <h4 id="path_2">path</h4>
@@ -3725,7 +3736,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>Settings for all vars generators.</p>
 <p><strong>Type</strong>: <code>submodule</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-42-1" id="__codelineno-42-1" name="__codelineno-42-1"></a><span class="p">{</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-43-1" id="__codelineno-43-1" name="__codelineno-43-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/top-level-interface.nix">modules/clan/top-level-interface.nix</a></p>
 <h3 id="settings">settings</h3>
@@ -3733,7 +3744,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>This option has no description.</p>
 <p><strong>Type</strong>: <code>module</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-43-1" id="__codelineno-43-1" name="__codelineno-43-1"></a><span class="p">{</span> <span class="p">}</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-44-1" id="__codelineno-44-1" name="__codelineno-44-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/default.nix">modules/clan/vars/default.nix</a></p>
 <h4 id="filemodule">fileModule</h4>
@@ -3744,7 +3755,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 This currently only works for non secret files.</p>
 <p><strong>Type</strong>: <code>boolean</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-44-1" id="__codelineno-44-1" name="__codelineno-44-1"></a><span class="s2">"Throws error because the existence of a secret file cannot be determined"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-45-1" id="__codelineno-45-1" name="__codelineno-45-1"></a><span class="s2">"Throws error because the existence of a secret file cannot be determined"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h5 id="flakepath">flakePath</h5>
@@ -3753,7 +3764,7 @@ This currently only works for non secret files.</p>
 This will be set automatically</p>
 <p><strong>Type</strong>: <code>null or absolute path</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-45-1" id="__codelineno-45-1" name="__codelineno-45-1"></a><span class="no">null</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-46-1" id="__codelineno-46-1" name="__codelineno-46-1"></a><span class="no">null</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h5 id="generatorname">generatorName</h5>
@@ -3761,7 +3772,7 @@ This will be set automatically</p>
 <p>name of the generator</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-46-1" id="__codelineno-46-1" name="__codelineno-46-1"></a><span class="s2">"Name of the generator that generates this file"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-47-1" id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="s2">"Name of the generator that generates this file"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h5 id="name_2">name</h5>
@@ -3770,7 +3781,7 @@ This will be set automatically</p>
 <p>name of the public fact</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-47-1" id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="s2">"Name of the file"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-48-1" id="__codelineno-48-1" name="__codelineno-48-1"></a><span class="s2">"Name of the file"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h5 id="path_3">path</h5>
@@ -3779,12 +3790,12 @@ This will be set automatically</p>
 This will be set automatically</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-48-1" id="__codelineno-48-1" name="__codelineno-48-1"></a><span class="s s-Multiline">''</span>
-<a href="#__codelineno-48-2" id="__codelineno-48-2" name="__codelineno-48-2"></a><span class="s s-Multiline">  builtins.path {</span>
-<a href="#__codelineno-48-3" id="__codelineno-48-3" name="__codelineno-48-3"></a><span class="s s-Multiline">    name = "$</span><span class="se">''$</span><span class="s s-Multiline">{file.config.generatorName}_$</span><span class="se">''$</span><span class="s s-Multiline">{file.config.name}";</span>
-<a href="#__codelineno-48-4" id="__codelineno-48-4" name="__codelineno-48-4"></a><span class="s s-Multiline">    path = file.config.flakePath;</span>
-<a href="#__codelineno-48-5" id="__codelineno-48-5" name="__codelineno-48-5"></a><span class="s s-Multiline">  }</span>
-<a href="#__codelineno-48-6" id="__codelineno-48-6" name="__codelineno-48-6"></a><span class="s s-Multiline">''</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-49-1" id="__codelineno-49-1" name="__codelineno-49-1"></a><span class="s s-Multiline">''</span>
+<a href="#__codelineno-49-2" id="__codelineno-49-2" name="__codelineno-49-2"></a><span class="s s-Multiline">  builtins.path {</span>
+<a href="#__codelineno-49-3" id="__codelineno-49-3" name="__codelineno-49-3"></a><span class="s s-Multiline">    name = "$</span><span class="se">''$</span><span class="s s-Multiline">{file.config.generatorName}_$</span><span class="se">''$</span><span class="s s-Multiline">{file.config.name}";</span>
+<a href="#__codelineno-49-4" id="__codelineno-49-4" name="__codelineno-49-4"></a><span class="s s-Multiline">    path = file.config.flakePath;</span>
+<a href="#__codelineno-49-5" id="__codelineno-49-5" name="__codelineno-49-5"></a><span class="s s-Multiline">  }</span>
+<a href="#__codelineno-49-6" id="__codelineno-49-6" name="__codelineno-49-6"></a><span class="s s-Multiline">''</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h5 id="secret">secret</h5>
@@ -3792,7 +3803,7 @@ This will be set automatically</p>
 <p>Whether the file should be treated as a secret.</p>
 <p><strong>Type</strong>: <code>boolean</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-49-1" id="__codelineno-49-1" name="__codelineno-49-1"></a><span class="no">true</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-50-1" id="__codelineno-50-1" name="__codelineno-50-1"></a><span class="no">true</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h5 id="value">value</h5>
@@ -3801,7 +3812,7 @@ This will be set automatically</p>
 Only available if the file is not secret.</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-50-1" id="__codelineno-50-1" name="__codelineno-50-1"></a><span class="s2">"Throws error because the value of a secret file is not accessible"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-51-1" id="__codelineno-51-1" name="__codelineno-51-1"></a><span class="s2">"Throws error because the value of a secret file is not accessible"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h4 id="publicstore">publicStore</h4>
@@ -3810,7 +3821,7 @@ Only available if the file is not secret.</p>
 Currently only 'in_repo' is supported, which stores public vars in the clan repository.</p>
 <p><strong>Type</strong>: <code>value "in_repo" (singular enum)</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-51-1" id="__codelineno-51-1" name="__codelineno-51-1"></a><span class="s2">"in_repo"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-52-1" id="__codelineno-52-1" name="__codelineno-52-1"></a><span class="s2">"in_repo"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 <h4 id="secretstore">secretStore</h4>
@@ -3819,7 +3830,7 @@ Currently only 'in_repo' is supported, which stores public vars in the clan repo
 custom can be used to define a custom secret var store.</p>
 <p><strong>Type</strong>: <code>one of "sops", "password-store", "vm", "fs", "custom"</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-52-1" id="__codelineno-52-1" name="__codelineno-52-1"></a><span class="s2">"sops"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-53-1" id="__codelineno-53-1" name="__codelineno-53-1"></a><span class="s2">"sops"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
 </article>

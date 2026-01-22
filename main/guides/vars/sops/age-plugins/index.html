@@ -2166,7 +2166,13 @@
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="hll">AGE-PLUGIN-FIDO2-HMAC-1QQPQZRFR7ZZ2WCV...
 </span></code></pre></div></p>
 <h2 id="configuring-plugins-in-flakenix">Configuring Plugins in <code>flake.nix</code></h2>
-<p>To use <code>age</code> plugins with Clan, you need to configure them in your <code>flake.nix</code> file. Here’s an example:</p>
+<p>To use <code>age</code> plugins with Clan, you need to configure them in your <code>flake.nix</code> file.</p>
+<p>Each plugin entry can be either:</p>
+<ul>
+<li>A package name from nixpkgs (e.g., <code>"age-plugin-yubikey"</code>)</li>
+<li>A flake reference for plugins not in nixpkgs (e.g., <code>"github:owner/repo#package"</code>)</li>
+</ul>
+<p>Here's an example:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  inputs<span class="o">.</span>clan-core<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"https://git.clan.lol/clan/clan-core/archive/main.tar.gz"</span><span class="p">;</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>  inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">follows</span> <span class="o">=</span> <span class="s2">"clan-core/nixpkgs"</span><span class="p">;</span>
@@ -2180,24 +2186,26 @@
 <a href="#__codelineno-2-11" id="__codelineno-2-11" name="__codelineno-2-11"></a>      meta<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"myclan"</span><span class="p">;</span>
 <a href="#__codelineno-2-12" id="__codelineno-2-12" name="__codelineno-2-12"></a>      meta<span class="o">.</span><span class="ss">domain</span> <span class="o">=</span> <span class="s2">"ccc"</span><span class="p">;</span>
 <a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a>
-<a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>      <span class="c1"># Add YubiKey and FIDO2 HMAC plugins</span>
-<a href="#__codelineno-2-15" id="__codelineno-2-15" name="__codelineno-2-15"></a>      <span class="c1"># Note: Plugins must be available in nixpkgs.</span>
-<a href="#__codelineno-2-16" id="__codelineno-2-16" name="__codelineno-2-16"></a>      secrets<span class="o">.</span>age<span class="o">.</span><span class="ss">plugins</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>      <span class="c1"># Add age plugins</span>
+<a href="#__codelineno-2-15" id="__codelineno-2-15" name="__codelineno-2-15"></a>      secrets<span class="o">.</span>age<span class="o">.</span><span class="ss">plugins</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-2-16" id="__codelineno-2-16" name="__codelineno-2-16"></a>        <span class="c1"># Plugins available in nixpkgs can be specified by name</span>
 <a href="#__codelineno-2-17" id="__codelineno-2-17" name="__codelineno-2-17"></a>        <span class="s2">"age-plugin-yubikey"</span>
 <a href="#__codelineno-2-18" id="__codelineno-2-18" name="__codelineno-2-18"></a>        <span class="s2">"age-plugin-fido2-hmac"</span>
-<a href="#__codelineno-2-19" id="__codelineno-2-19" name="__codelineno-2-19"></a>      <span class="p">];</span>
-<a href="#__codelineno-2-20" id="__codelineno-2-20" name="__codelineno-2-20"></a>
-<a href="#__codelineno-2-21" id="__codelineno-2-21" name="__codelineno-2-21"></a>      <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-22" id="__codelineno-2-22" name="__codelineno-2-22"></a>        <span class="c1"># Machine configurations (omitted for brevity)</span>
-<a href="#__codelineno-2-23" id="__codelineno-2-23" name="__codelineno-2-23"></a>      <span class="p">};</span>
-<a href="#__codelineno-2-24" id="__codelineno-2-24" name="__codelineno-2-24"></a>    <span class="p">};</span>
-<a href="#__codelineno-2-25" id="__codelineno-2-25" name="__codelineno-2-25"></a>  <span class="k">in</span>
-<a href="#__codelineno-2-26" id="__codelineno-2-26" name="__codelineno-2-26"></a>  <span class="p">{</span>
-<a href="#__codelineno-2-27" id="__codelineno-2-27" name="__codelineno-2-27"></a>    <span class="k">inherit</span> <span class="p">(</span>clan<span class="p">)</span> nixosConfigurations nixosModules clanInternals<span class="p">;</span>
-<a href="#__codelineno-2-28" id="__codelineno-2-28" name="__codelineno-2-28"></a>
-<a href="#__codelineno-2-29" id="__codelineno-2-29" name="__codelineno-2-29"></a>    <span class="c1"># Additional configurations (omitted for brevity)</span>
-<a href="#__codelineno-2-30" id="__codelineno-2-30" name="__codelineno-2-30"></a>  <span class="p">};</span>
-<a href="#__codelineno-2-31" id="__codelineno-2-31" name="__codelineno-2-31"></a><span class="p">}</span>
+<a href="#__codelineno-2-19" id="__codelineno-2-19" name="__codelineno-2-19"></a>        <span class="c1"># Plugins not in nixpkgs can be specified as flake references</span>
+<a href="#__codelineno-2-20" id="__codelineno-2-20" name="__codelineno-2-20"></a>        <span class="s2">"github:pinpox/age-plugin-picohsm#default"</span>
+<a href="#__codelineno-2-21" id="__codelineno-2-21" name="__codelineno-2-21"></a>      <span class="p">];</span>
+<a href="#__codelineno-2-22" id="__codelineno-2-22" name="__codelineno-2-22"></a>
+<a href="#__codelineno-2-23" id="__codelineno-2-23" name="__codelineno-2-23"></a>      <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-24" id="__codelineno-2-24" name="__codelineno-2-24"></a>        <span class="c1"># Machine configurations (omitted for brevity)</span>
+<a href="#__codelineno-2-25" id="__codelineno-2-25" name="__codelineno-2-25"></a>      <span class="p">};</span>
+<a href="#__codelineno-2-26" id="__codelineno-2-26" name="__codelineno-2-26"></a>    <span class="p">};</span>
+<a href="#__codelineno-2-27" id="__codelineno-2-27" name="__codelineno-2-27"></a>  <span class="k">in</span>
+<a href="#__codelineno-2-28" id="__codelineno-2-28" name="__codelineno-2-28"></a>  <span class="p">{</span>
+<a href="#__codelineno-2-29" id="__codelineno-2-29" name="__codelineno-2-29"></a>    <span class="k">inherit</span> <span class="p">(</span>clan<span class="p">)</span> nixosConfigurations nixosModules clanInternals<span class="p">;</span>
+<a href="#__codelineno-2-30" id="__codelineno-2-30" name="__codelineno-2-30"></a>
+<a href="#__codelineno-2-31" id="__codelineno-2-31" name="__codelineno-2-31"></a>    <span class="c1"># Additional configurations (omitted for brevity)</span>
+<a href="#__codelineno-2-32" id="__codelineno-2-32" name="__codelineno-2-32"></a>  <span class="p">};</span>
+<a href="#__codelineno-2-33" id="__codelineno-2-33" name="__codelineno-2-33"></a><span class="p">}</span>
 </code></pre></div>
 </article>
 </div>
