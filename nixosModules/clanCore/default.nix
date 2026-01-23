@@ -14,6 +14,7 @@
     ./outputs.nix
     ./sops.nix
     ./vars
+    (lib.mkRemovedOptionModule [ "system" "clan" ] "Use clan.core.deployment instead")
   ]
   ++ lib.optionals (_class == "nixos") [
     ./nixos-facter.nix
