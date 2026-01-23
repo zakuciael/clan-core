@@ -101,10 +101,6 @@
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
-         <loc>https://docs.clan.lol/main/guides/secrets/</loc>
-         <lastmod>1980-01-01</lastmod>
-    </url>
-    <url>
          <loc>https://docs.clan.lol/main/guides/secure-boot/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
@@ -210,6 +206,10 @@
     </url>
     <url>
          <loc>https://docs.clan.lol/main/guides/vars/sops/age-plugins/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/main/guides/vars/sops/secrets/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
