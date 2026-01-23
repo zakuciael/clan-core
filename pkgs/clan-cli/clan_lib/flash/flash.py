@@ -14,7 +14,7 @@ from clan_lib.dirs import clan_core_flake
 from clan_lib.errors import ClanError
 from clan_lib.flake.flake import Flake
 from clan_lib.machines.machines import Machine
-from clan_lib.nix import nix_shell
+from clan_lib.nix import Packages, nix_command
 from clan_lib.vars.generate import run_generators
 from clan_lib.vars.generator import Generator
 
@@ -182,10 +182,20 @@ def run_machine_flash(
             disko_install.extend(["--option", "dry-run", "true"])
             disko_install.extend(extra_args)
 
-            cmd = nix_shell(
-                [f"{clan_core_flake()}#disko"],
-                disko_install,
-            )
+            # Check if disko is bundled with clan-cli (e.g., clan-cli-full)
+            if Packages.is_provided("disko"):
+                # disko-install is already in PATH
+                cmd = disko_install
+            else:
+                # Use nix shell to get disko from clan-core's inputs
+                cmd = [
+                    *nix_command(
+                        ["shell", "--inputs-from", str(clan_core_flake()), "disko"]
+                    ),
+                    "-c",
+                    *disko_install,
+                ]
+
             run(
                 cmd,
                 RunOpts(
