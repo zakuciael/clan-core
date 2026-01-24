@@ -2197,8 +2197,8 @@
 <p>To learn more about services in general, visit <a href="../../guides/services/introduction-to-services/">Clan Services</a></p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
-<p>It is recommended to always add at least one networking service such as <code>zerotier</code> that can reach all your clan machines from your setup computer. We will do so in the following steps.</p>
 </div>
+<p>It is recommended to always add at least one networking service such as <code>zerotier</code> that can reach all your clan machines from your setup computer. We will do so in the following steps.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>
@@ -2217,14 +2217,14 @@
 <a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>  <span class="p">};</span>
 <a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>
 <a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>  inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="hll">    <span class="ss">zerotier</span> <span class="o">=</span> <span class="p">{</span> 
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="hll">    <span class="ss">zerotier</span> <span class="o">=</span> <span class="p">{</span>
 </span><a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="hll">      <span class="c1"># Replace with the name (string) of your machine that you will use as zerotier-controller</span>
 </span><a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="hll">      <span class="c1"># See: https://docs.zerotier.com/controller/</span>
 </span><a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a><span class="hll">      <span class="c1"># Deploy this machine first to create the network secrets</span>
 </span><a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="hll">      roles<span class="o">.</span>controller<span class="o">.</span>machines<span class="o">.</span><span class="s2">"jon-machine"</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span> <span class="c1">#edit your machine name</span>
 </span><a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="hll">      <span class="c1"># Peers of the network</span>
 </span><a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="hll">      <span class="c1"># this line means 'all' clan machines will be 'peers'</span>
-</span><a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="hll">      roles<span class="o">.</span>peer<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span> 
+</span><a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="hll">      roles<span class="o">.</span>peer<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 </span><a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a><span class="hll">    <span class="p">};</span>
 </span><a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>  <span class="p">};</span>
 <a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>  <span class="c1"># …</span>
@@ -2241,11 +2241,11 @@
 <a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>        <span class="ss">sara-machine</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 <a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>    <span class="p">};</span>
 <a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>    inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="hll">        <span class="ss">admin</span> <span class="o">=</span> <span class="p">{</span> 
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="hll">        <span class="ss">admin</span> <span class="o">=</span> <span class="p">{</span>
 </span><a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="hll">            roles<span class="o">.</span>default<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 </span><a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="hll">            roles<span class="o">.</span>default<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
 </span><a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="hll">                <span class="ss">allowedKeys</span> <span class="o">=</span> <span class="p">{</span>
-</span><a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="hll">                    <span class="s2">"root"</span> <span class="o">=</span> <span class="s2">"ssh-ed25519 AAAAC3N…"</span><span class="p">;</span>  
+</span><a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="hll">                    <span class="s2">"root"</span> <span class="o">=</span> <span class="s2">"ssh-ed25519 AAAAC3N…"</span><span class="p">;</span>
 </span><a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="hll">                <span class="p">};</span>
 </span><a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="hll">            <span class="p">};</span>
 </span><a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="hll">        <span class="p">};</span>
@@ -2258,9 +2258,9 @@
 <h2 id="checkpoint">Checkpoint</h2>
 <div class="admonition warning">
 <p class="admonition-title">Under Construction</p>
+</div>
 <p>We are working on a feasible solution to test your progress up to this point.
 Unfortunately, there are currently no checkpoints available.</p>
-</div>
 <h2 id="up-next">Up Next</h2>
 <p>We will deploy your configuration to either a bare metal physical machine or a virtual machine.</p>
 <p>Please select your path accordingly:</p>
