@@ -257,13 +257,8 @@ def vars_password_store_secret_location(system: str, machines: list[str]) -> str
 
 
 @static_selector
-def vars_settings_recipients_hosts() -> str:
-    return "clanInternals.vars.settings.?recipients.?hosts"
-
-
-@static_selector
-def vars_settings_recipients_default() -> str:
-    return "clanInternals.vars.settings.?recipients.?default"
+def vars_settings_recipients() -> str:
+    return "clanInternals.vars.settings.?recipients"
 
 
 @machines_selector

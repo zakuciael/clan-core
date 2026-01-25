@@ -43,6 +43,7 @@ from clan_lib.vars.set import set_var
 # Ensure the imports from clan_cli keep working
 def test_import_from_cli() -> None:
     # Secret Stores
+    importlib.import_module("clan_cli.vars.secret_modules.age")
     importlib.import_module("clan_cli.vars.secret_modules.fs")
     importlib.import_module("clan_cli.vars.secret_modules.password_store")
     importlib.import_module("clan_cli.vars.secret_modules.sops")
@@ -2338,7 +2339,6 @@ def test_dynamic_invalidation(
     )
 
 
-@pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_get_generators_only_decrypts_requested_machines(
     monkeypatch: pytest.MonkeyPatch,

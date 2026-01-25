@@ -1,101 +1,109 @@
 # Age Backend
 
-The **age** backend provides a simple, direct approach to secret encryption using [age](https://github.com/FiloSottile/age). Unlike the SOPS backend which integrates with sops-nix for on-machine decryption, the age backend decrypts secrets on your admin machine and uploads them to target machines during deployment.
+The **age** backend encrypts secrets using [age](https://github.com/FiloSottile/age) and decrypts them on the target machine during NixOS activation. Secrets are stored encrypted in your repository and uploaded encrypted to target machines — plaintext only exists in memory on the target.
 
 ## When to Use the Age Backend
 
 Choose the age backend when:
 
-- You want **simple, direct age encryption** without the complexity of sops-nix
-- You prefer to manage recipients directly in your Nix configuration
-- Your secrets don't need to be decrypted on-demand on the target machine
-- You want secrets stored directly in your repository (encrypted)
+- You want **simple, direct age encryption** without sops
+- You want **target-side decryption** without the sops-nix Go binary
+- You want automatic machine key management
+- Your identity is a hardware token (YubiKey, PicoHSM) via age plugins
 
 Choose the [SOPS backend](../sops/secrets.md) when:
 
-- You need on-machine decryption with sops-nix integration
-- You want automatic machine key generation
-- You need complex access control with users, machines, and groups
+- You already use sops in your workflow
+- You need sops-nix's systemd service integration
+
+## How It Works
+
+The age backend uses **machine keypairs** with key indirection:
+
+1. Each machine gets an age keypair. The private key is encrypted to your user key(s).
+2. Secrets are encrypted to machine public keys (not directly to user keys).
+3. During deployment, the machine's decrypted private key and encrypted secrets are uploaded.
+4. On boot, NixOS activation scripts decrypt secrets using the machine key.
+
+This means **user key rotation** only re-encrypts machine keys (one per machine), not every secret. Shared secrets are encrypted to all machines' public keys using age's native multi-recipient support.
 
 ## Quick Start
 
-### 1. Generate an Age Keypair
+### 1. Set Up Your Age Identity
 
-First, generate an age keypair for encrypting and decrypting secrets:
+The backend automatically checks these locations for your private key:
+
+1. `AGE_KEY` environment variable (key content)
+2. `AGE_KEYFILE` environment variable (path to key file)
+3. `~/.config/age/identities`
+4. `~/.config/sops/age/keys.txt`
+5. `~/.age/key.txt`
+
+If you don't have a key yet:
 
 ```bash
-age-keygen -o ~/.config/age/key.txt
+mkdir -p ~/.config/age
+age-keygen -o ~/.config/age/identities
 ```
 
-**Output:**
+Note the public key from the output — you'll need it below.
 
-```{.console, .no-copy}
-Public key: age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p
-```
+!!! tip
+    Hardware tokens (YubiKey, PicoHSM) work via age plugin identity files placed at any of the paths above.
 
-!!! warning
-    Keep your private key safe! If lost, you won't be able to decrypt your secrets.
+### 2. Configure the Age Backend
 
-### 2. Set Your Age Identity
-
-The age backend uses environment variables for the decryption identity:
-
-**Option A: Set the key file path**
-```bash
-export AGE_KEYFILE=~/.config/age/key.txt
-```
-
-**Option B: Set the key content directly**
-```bash
-export AGE_KEY="AGE-SECRET-KEY-1QQQQQQ..."
-```
-
-### 3. Configure the Age Backend
-
-In your `clan.nix` or flake configuration:
+In your `clan.nix`:
 
 ```nix
 {
   # Select the age backend
   vars.settings.secretStore = "age";
 
-  # Configure recipients for each machine
+  # Your public key(s) as recipients for each machine
   vars.settings.recipients.hosts.my-machine = [
     "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"
   ];
 }
 ```
 
-### 4. Generate Secrets
-
-Run the generator to create encrypted secrets:
+### 3. Generate Secrets
 
 ```bash
 clan vars generate my-machine
 ```
 
-Secrets are encrypted and stored in `secrets/clan-vars/` within your repository.
+This will:
 
-### 5. Deploy
+1. Auto-generate a machine keypair (if not already present)
+2. Encrypt the machine's private key to your recipient key(s)
+3. Run generators and encrypt their secret outputs to the machine's public key
+4. Commit everything to the repository
 
-Deploy your machine as usual:
+### 4. Deploy
 
 ```bash
 clan machines update my-machine
 ```
 
-The age backend will:
+The backend uploads encrypted secrets to the target, where NixOS activation scripts decrypt them on boot.
 
-1. Decrypt secrets locally using your identity file
-2. Package them into tarballs
-3. Upload to the target machine
-4. Extract to `/run/secrets/` (or configured location)
+## Decryption Phases
+
+Secrets are decrypted at different points during NixOS activation, controlled by the `neededFor` option on each secret file:
+
+| Phase | Decrypted to | When | Use case |
+|-------|-------------|------|----------|
+| `users` | `/run/user-secrets/` (tmpfs) | Before user/group creation | Secrets needed by user definitions (e.g., `hashedPasswordFile`) |
+| `services` | `/run/secrets/` (tmpfs) | After users exist | Service credentials, API keys |
+| `activation` | In-place at upload location | During activation | Secrets for other activation scripts |
+| `partitioning` | `/run/partitioning-secrets/` (tmpfs) | During partitioning | Disk encryption keys |
+
+Secrets on tmpfs never touch disk and are lost on reboot (re-decrypted on next boot).
 
 ## Configuration Reference
 
-### Required Options
-
-#### `vars.settings.secretStore`
+### `vars.settings.secretStore`
 
 Set to `"age"` to use the age backend:
 
@@ -103,174 +111,146 @@ Set to `"age"` to use the age backend:
 vars.settings.secretStore = "age";
 ```
 
-#### Environment Variables for Decryption
+### `vars.settings.recipients.hosts.<machine>`
 
-You must set one of these environment variables for decryption:
-
-- **`AGE_KEYFILE`**: Path to your age identity (private key) file
-- **`AGE_KEY`**: The age private key content directly
-
-Example:
-```bash
-# Option A: Point to key file
-export AGE_KEYFILE=~/.config/age/key.txt
-
-# Option B: Set key content directly
-export AGE_KEY="AGE-SECRET-KEY-1QQQQQQ..."
-```
-
-#### `vars.settings.recipients.hosts.<machine>`
-
-List of age public keys that can decrypt secrets for a specific machine:
+List of age public keys that can decrypt the machine's private key. Typically your admin key(s):
 
 ```nix
 vars.settings.recipients.hosts.webserver = [
-  "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"
-];
-
-vars.settings.recipients.hosts.database = [
-  "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"
-  "age1abc123..."  # Additional recipient
+  "age1admin1..."
+  "age1admin2..."  # Multiple admins
 ];
 ```
 
-### Optional Options
-
-#### `vars.settings.recipients.default`
+### `vars.settings.recipients.default`
 
 Fallback recipients used when no host-specific recipients are configured:
 
 ```nix
 vars.settings.recipients.default = [
-  "age1admin..."  # Used for machines without specific recipients
+  "age1admin..."
 ];
 ```
 
 !!! note
-    Default recipients are only used if `recipients.hosts.<machine>` is **not** set for a machine. They do not combine with host-specific recipients.
+    Default recipients are only used if `recipients.hosts.<machine>` is **not** set. They do not combine with host-specific recipients.
 
-#### `clan.core.vars.age.secretLocation`
+### `clan.core.vars.age.secretLocation`
 
-Location on the target machine where secrets are uploaded (default: `/etc/secret-vars`):
+Location on the target where encrypted secrets are uploaded (default: `/etc/secret-vars`):
 
 ```nix
 clan.core.vars.age.secretLocation = "/etc/my-secrets";
 ```
 
-## Directory Structure
-
-The age backend stores encrypted secrets in your repository:
+## Repository Layout
 
 ```
 your-clan/
 ├── clan.nix
 ├── secrets/
+│   ├── age-keys/
+│   │   └── machines/
+│   │       └── my-machine/
+│   │           ├── pub          # Machine public key (plaintext)
+│   │           └── key.age      # Machine private key (encrypted to user keys)
 │   └── clan-vars/
-│       └── per-machine/
-│           └── my-machine/
-│               └── openssh/
-│                   └── ssh.id_ed25519/
-│                       └── ssh.id_ed25519.age
+│       ├── per-machine/
+│       │   └── my-machine/
+│       │       └── openssh/
+│       │           └── ssh.id_ed25519.age
+│       └── shared/
+│           └── cluster-token/
+│               └── token.age
 └── vars/
     └── per-machine/
         └── my-machine/
             └── openssh/
                 └── ssh.id_ed25519.pub/
-                    └── value
+                    └── value     # Public (non-secret) values
 ```
-
-- **`secrets/`**: Contains age-encrypted secret files (`.age`)
-- **`vars/`**: Contains public (non-secret) generated values
 
 ## Multiple Recipients
 
-You can specify multiple recipients for a machine. All recipients will be able to decrypt the secrets:
+Multiple recipients can all decrypt a machine's private key. This is useful for team access:
 
 ```nix
 {
   vars.settings.recipients.hosts.production = [
-    # Primary admin
-    "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"
-    # Backup admin
-    "age1abc123def456..."
-    # CI/CD system
-    "age1cicd..."
+    "age1admin1..."   # Primary admin
+    "age1admin2..."   # Backup admin
+    "age1cikey..."    # CI/CD system
   ];
 }
 ```
 
-## Re-encrypting Secrets
+All listed recipients can run `clan vars generate` and `clan machines update` for that machine.
 
-If you need to update recipients (e.g., adding a new admin), use the fix command:
+## Key Rotation
+
+### Rotating user keys
+
+When admin keys change, re-encrypt machine private keys to the new recipients:
 
 ```bash
+# Update recipients in clan.nix, then:
 clan vars fix my-machine
 ```
 
-This will re-encrypt all secrets with the current recipient configuration.
+This decrypts each machine key with the old identity and re-encrypts to the new recipients. Secrets themselves don't need re-encryption.
+
+### Adding/removing machines
+
+When machines are added or removed, shared secrets are automatically re-encrypted to include/exclude the machine's public key during `clan vars generate`.
 
 ## Health Checks
-
-The age backend performs health checks before operations:
 
 ```bash
 clan vars check my-machine
 ```
 
-This verifies:
+Verifies:
 
 - Recipients are configured for the machine
-- The identity file exists and is readable
+- An age identity is available for decryption
 
 ## Troubleshooting
 
 ### "No age recipients configured for machine"
 
-Ensure you've set recipients for your machine:
+Set recipients in `clan.nix`:
 
 ```nix
 vars.settings.recipients.hosts.my-machine = [ "age1..." ];
 ```
 
-### "No age identity configured"
+### "No age identity found"
 
-Set one of the environment variables for your age private key:
+Place your age private key at one of the well-known paths, or set an environment variable:
 
 ```bash
-# Option A: Set path to key file
-export AGE_KEYFILE=~/.config/age/key.txt
+# File-based
+export AGE_KEYFILE=~/.config/age/identities
 
-# Option B: Set key content directly
-export AGE_KEY="AGE-SECRET-KEY-1QQQQQQ..."
+# Or inline
+export AGE_KEY="AGE-SECRET-KEY-1..."
 ```
 
 ### "AGE_KEYFILE points to non-existent file"
 
-The file specified in `AGE_KEYFILE` doesn't exist. Check:
-
-1. The path in `AGE_KEYFILE` is correct
-2. The file exists and is readable
-3. Generate a new key with `age-keygen` if needed
-
-### Decryption fails
-
-Ensure your identity file contains a private key that matches one of the recipients used during encryption. You can verify the recipients in an encrypted file:
-
-```bash
-head -5 secrets/clan-vars/per-machine/my-machine/generator/secret.age
-```
+Check the path in `AGE_KEYFILE` exists and is readable.
 
 ## Comparison with SOPS Backend
 
 | Feature | Age Backend | SOPS Backend |
 |---------|-------------|--------------|
-| Encryption tool | age directly | sops (with age) |
-| Secret storage | In repository | In repository |
-| Decryption location | Admin machine | Target machine |
-| Machine keys | Manual configuration | Auto-generated |
-| Access control | Recipients list | Users/machines/groups |
-| NixOS integration | Tarball extraction | sops-nix |
-| Complexity | Simple | More features |
+| Encryption tool | age directly | sops (wrapping age) |
+| Decryption location | Target machine (activation scripts) | Target machine (sops-nix) |
+| Decryption binary | `age` (shell scripts) | `sops-install-secrets` (Go) |
+| Machine keys | Auto-generated, in-repo | Auto-generated, in-repo |
+| Key indirection | Yes (user → machine key → secret) | Yes (similar) |
+| Shared secrets | Multi-recipient age encryption | sops-nix groups |
+| Hardware tokens | Via age plugins | Via sops/age plugins |
 
 ## See Also
 

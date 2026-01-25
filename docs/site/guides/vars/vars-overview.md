@@ -102,7 +102,7 @@ Handle secret storage and deployment:
 
 - **[sops](sops/secrets.md)**: Encrypted files in Git with sops-nix integration (default)
 
-- **[age](age/age-backend.md)**: Direct age encryption with in-repo storage
+- **[age](age/age-backend.md)**: Direct age encryption with target-side decryption
 
 - **password-store**: GPG/age-based secret storage (pass/passage)
 

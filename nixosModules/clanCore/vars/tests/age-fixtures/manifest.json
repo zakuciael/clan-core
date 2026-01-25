@@ -1,0 +1,27 @@
+{
+  "secrets/test-generator/service-secret": {
+    "mode": 256,
+    "owner": "root",
+    "group": "root"
+  },
+  "secrets/shared-generator/shared-secret": {
+    "mode": 256,
+    "owner": "root",
+    "group": "root"
+  },
+  "secrets/perm-generator/perm-secret": {
+    "mode": 288,
+    "owner": "nobody",
+    "group": "nogroup"
+  },
+  "user-secrets/test-generator/user-secret": {
+    "mode": 256,
+    "owner": "root",
+    "group": "root"
+  },
+  "activation/test-generator/activation-secret": {
+    "mode": 256,
+    "owner": "root",
+    "group": "root"
+  }
+}
