@@ -100,9 +100,11 @@ Define how to create files from inputs:
 ### 2. **Storage Backends**
 Handle secret storage and deployment:
 
-- **sops**: Encrypted files in git (recommended)
+- **[sops](sops/secrets.md)**: Encrypted files in Git with sops-nix integration (default)
 
-- **password-store**: GPG/age-based secret storage
+- **[age](age/age-backend.md)**: Direct age encryption with in-repo storage
+
+- **password-store**: GPG/age-based secret storage (pass/passage)
 
 ## Quick Start Example
 

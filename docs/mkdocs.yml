@@ -82,6 +82,8 @@ nav:
           - Sops Backend:
               - Yubikeys & Age Plugins: guides/vars/sops/age-plugins.md
               - Managing Users: guides/vars/sops/secrets.md
+          - Age Backend:
+              - Getting Started: guides/vars/age/age-backend.md
       - Backups:
           - Introduction to Backups: guides/backups/backup-intro.md
           - Minimal Example: guides/backups/minimal-example.md

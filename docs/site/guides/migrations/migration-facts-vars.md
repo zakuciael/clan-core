@@ -13,7 +13,7 @@ The `vars` [module](../../reference/clan.core/vars.md) and the Clan [command](..
     This guide is kept for historical reference, but you must now manually migrate your secrets and values from the old facts storage to the new vars system.
 
     To manually migrate:
-    1. Locate your old facts in your facts storage backend (sops, password-store, or in-repo)
+    1. Locate your old facts in your facts storage backend (sops, age, password-store, or in-repo)
     2. Copy the values
     3. Use `clan vars generate` to generate the new values initially, then `clan vars set` to override with old values.
 
