@@ -210,9 +210,9 @@ class SecretStore(StoreBase):
         deleted_files: list[Path] = []
         if machine_dir.exists():
             # Collect all files before deleting
-            for file in machine_dir.rglob("*"):
-                if file.is_file():
-                    deleted_files.append(file)
+            deleted_files.extend(
+                file for file in machine_dir.rglob("*") if file.is_file()
+            )
             shutil.rmtree(machine_dir)
             deleted_files.append(machine_dir)
         return deleted_files
