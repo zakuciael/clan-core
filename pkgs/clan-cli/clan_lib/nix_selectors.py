@@ -256,14 +256,14 @@ def vars_password_store_secret_location(system: str, machines: list[str]) -> str
     return f"{prefix}.{system}.{{{','.join(machines)}}}.config.clan.core.vars.?password-store.?secretLocation"
 
 
-@machines_selector
-def vars_settings_recipients_hosts(system: str, machines: list[str]) -> str:
-    return f"clanInternals.machines.{system}.{{{','.join(machines)}}}.config.clan.core.vars.settings.?recipients.?hosts"
+@static_selector
+def vars_settings_recipients_hosts() -> str:
+    return "clanInternals.vars.settings.?recipients.?hosts"
 
 
-@machines_selector
-def vars_settings_recipients_default(system: str, machines: list[str]) -> str:
-    return f"clanInternals.machines.{system}.{{{','.join(machines)}}}.config.clan.core.vars.settings.?recipients.?default"
+@static_selector
+def vars_settings_recipients_default() -> str:
+    return "clanInternals.vars.settings.?recipients.?default"
 
 
 @machines_selector

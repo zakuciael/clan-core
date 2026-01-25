@@ -139,8 +139,8 @@ def get_machine_selectors(machine_names: Iterable[str]) -> list[str]:
         vars_sops_secret_upload_dir(system, list(machine_names)),
         vars_password_store_pass_command(system, list(machine_names)),
         vars_password_store_secret_location(system, list(machine_names)),
-        vars_settings_recipients_hosts(system, list(machine_names)),
-        vars_settings_recipients_default(system, list(machine_names)),
+        vars_settings_recipients_hosts(),
+        vars_settings_recipients_default(),
         vars_age_secret_location(system, list(machine_names)),
     ]
 

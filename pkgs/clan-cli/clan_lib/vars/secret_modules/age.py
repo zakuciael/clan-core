@@ -28,7 +28,6 @@ class SecretStore(StoreBase):
 
     def __init__(self, flake: Flake) -> None:
         super().__init__(flake)
-        self._recipients_cache: dict[str, list[str]] = {}
 
     @property
     def store_name(self) -> str:
@@ -43,19 +42,14 @@ class SecretStore(StoreBase):
         return self.secrets_dir() / "clan-vars" / rel_path / f"{name}.age"
 
     def get_recipients(self, machine: str) -> list[str]:
-        """Get age recipients for a machine from Nix config."""
-        if machine in self._recipients_cache:
-            return self._recipients_cache[machine]
-
-        # Fetch host-specific recipients
-        host_recipients_dict = self.flake.select_machine(
-            machine,
-            "config.clan.core.vars.settings.recipients.hosts",
+        """Get age recipients for a machine from flake-level Nix config."""
+        # Fetch host-specific recipients from flake level
+        host_recipients_dict = self.flake.select(
+            "clanInternals.vars.settings.recipients.hosts",
         )
-        # Fetch default recipients
-        default_recipients = self.flake.select_machine(
-            machine,
-            "config.clan.core.vars.settings.recipients.default",
+        # Fetch default recipients from flake level
+        default_recipients = self.flake.select(
+            "clanInternals.vars.settings.recipients.default",
         )
 
         recipients: list[str] = []
@@ -66,7 +60,7 @@ class SecretStore(StoreBase):
             if isinstance(host_recipients, list):
                 recipients.extend(host_recipients)
 
-        # Fall back to default recipients if no host-specific  are set
+        # Fall back to default recipients if no host-specific are set
         if not recipients and isinstance(default_recipients, list):
             recipients.extend(default_recipients)
 
@@ -77,14 +71,13 @@ class SecretStore(StoreBase):
             )
             raise ClanError(msg)
 
-        self._recipients_cache[machine] = recipients
         return recipients
 
     def get_identity(self) -> tuple[str | None, Path | None]:
         """Get the age identity from environment variables.
 
         Returns a tuple of (key_content, key_file_path).
-        Either key_content is set (AGE_KEY) or key_file_path is set (AGE_KEYFILE), but not both.
+        Either key_content is set (AGE_KEY) or key_file_path is set (AGE_KEYFILE)
         """
         import os
 
