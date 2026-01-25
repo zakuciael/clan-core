@@ -4,6 +4,9 @@
   lib,
   ...
 }:
+let
+  test-install-machine-without-system = ../installation/installation-machine.nix;
+in
 {
   clan.machines = lib.genAttrs' (lib.filter (lib.hasSuffix "linux") config.systems) (system: {
     name = "test-flash-machine-${system}";
@@ -14,7 +17,7 @@
         # which currently hardcodes `nixpkgs.hostPlatform`
         nixpkgs.hostPlatform = lib.mkForce system;
 
-        imports = [ self.nixosModules.test-install-machine-without-system ];
+        imports = [ test-install-machine-without-system ];
 
         clan.core.networking.targetHost = "test-flash-machine";
 
@@ -44,6 +47,20 @@
       ...
     }:
     let
+      clan-core-flake = self.filter {
+        name = "clan-core-flake-filtered";
+        include = [
+          "flake.nix"
+          "flake.lock"
+          "checks"
+          "clanServices"
+          "darwinModules"
+          "flakeModules"
+          "lib"
+          "modules"
+          "nixosModules"
+        ];
+      };
       nixosConfig = self.nixosConfigurations."test-flash-machine-${pkgs.stdenv.hostPlatform.system}";
       #extraSystemConfigJSON = ''{"i18n": {"defaultLocale": "de_DE.UTF-8"}, "console": {"keyMap": "de"}, "services": {"xserver": {"xkb": {"layout": "de"}}}, "users": {"users": {"root": {"openssh": {"authorizedKeys": {"keys": ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIRWUusawhlIorx7VFeQJHmMkhl9X3QpnvOdhnV/bQNG root@target\n"]}}}}}}'';
       extraSystemConfig = {
@@ -153,7 +170,7 @@
               #   we cannot setup loop devices for the mount
               testScript = ''
                 start_all()
-                flake_dir = "${self.packages.${pkgs.stdenv.buildPlatform.system}.clan-core-flake}"
+                flake_dir = "${clan-core-flake}"
                 machine.succeed("echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIRWUusawhlIorx7VFeQJHmMkhl9X3QpnvOdhnV/bQNG root@target' > ./test_id_ed25519.pub")
                 # Some distros like to automount disks with spaces
                 machine.succeed('mkdir -p "/mnt/with spaces" && mkfs.ext4 /dev/vdc && mount /dev/vdc "/mnt/with spaces"')

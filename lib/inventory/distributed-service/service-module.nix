@@ -505,7 +505,7 @@ in
                   '';
                   type = types.deferredModuleWith {
                     staticModules = [
-                      ({
+                      {
                         options.exports = mkOption {
                           type = types.lazyAttrsOf types.deferredModule;
                           default = { };
@@ -592,7 +592,7 @@ in
                             ```
                           '';
                         };
-                      })
+                      }
                     ];
                   };
                   default = { };
@@ -673,7 +673,7 @@ in
       '';
       type = types.deferredModuleWith {
         staticModules = [
-          ({
+          {
             options.exports = mkOption {
               type = types.lazyAttrsOf types.deferredModule;
               default = { };
@@ -749,7 +749,7 @@ in
                 ```
               '';
             };
-          })
+          }
         ];
       };
       default = { };
@@ -821,7 +821,7 @@ in
 
         Exports are used to share and expose information between instances.
 
-        Define exports in the [`perInstance`](#roles.perInstance) or [`perMachine`](#perMachine) scope.
+        Define exports in the [`perInstance`](#perinstance) or [`perMachine`](#permachine) scope.
 
         Accessing the exports:
 
@@ -891,7 +891,16 @@ in
                 ) instanceCfg.roles.${roleName}.extraModules);
               };
               darwinModule = {
-                imports = [ instanceRes.darwinModule ];
+                imports = [
+                  instanceRes.darwinModule
+                ]
+                ++ (map (
+                  s:
+                  if builtins.typeOf s == "string" then
+                    lib.warn "String types for 'extraModules' will be deprecated - ${s}" "${directory}/${s}"
+                  else
+                    lib.setDefaultModuleLocation "via inventory.instances.${instanceName}.roles.${roleName}" s
+                ) instanceCfg.roles.${roleName}.extraModules);
               };
             }
 

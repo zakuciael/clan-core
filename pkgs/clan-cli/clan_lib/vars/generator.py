@@ -188,6 +188,7 @@ class Generator:
 
         return [
             "clanInternals.?secrets.?age.?plugins",
+            "clanInternals.inventoryClass.relativeDirectory",
             f"clanInternals.machines.{system}.{{{','.join(machine_names)}}}.{generators_selector}",
             f"clanInternals.machines.{system}.{{{','.join(machine_names)}}}.{files_selector}",
             f"clanInternals.machines.{system}.{{{','.join(machine_names)}}}.config.clan.core.?sops.?defaultGroups",
@@ -511,6 +512,20 @@ class Generator:
                 previous_value=prompt.previous_value,
             )
         return prompt_values
+
+    def get_previous_prompts(self) -> dict[str, str]:
+        """Get all previous prompt values without interactive asking.
+
+        Returns:
+            Dictionary mapping prompt names to their previous values.
+            Only includes prompts that have a previous value set.
+
+        """
+        return {
+            prompt.name: prompt.previous_value
+            for prompt in self.prompts
+            if prompt.previous_value is not None
+        }
 
     def execute(
         self,

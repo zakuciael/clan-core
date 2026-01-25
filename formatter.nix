@@ -9,11 +9,24 @@
 
       treefmt.programs.mypy.enable = true;
       treefmt.programs.nixfmt.enable = true;
-      treefmt.programs.nixfmt.package = pkgs.nixfmt-rfc-style;
       treefmt.programs.deadnix.enable = true;
+      treefmt.programs.nixf-diagnose.enable = true;
+      treefmt.programs.nixf-diagnose.ignore = [
+        "sema-primop-removed-prefix"
+        "sema-primop-overridden"
+        "or-identifier"
+      ];
+      treefmt.settings.formatter.nixf-diagnose.excludes = [
+        "pkgs/clan-cli/clan_cli/tests/test_flake_with_core/flake.nix"
+      ];
       treefmt.programs.sizelint.enable = true;
       treefmt.programs.sizelint.failOnWarn = true;
       treefmt.programs.clang-format.enable = true;
+      treefmt.programs.typos = {
+        enable = true;
+        threads = 4;
+        configFile = "./_typos.toml";
+      };
       treefmt.settings.global.excludes = [
         "*.png"
         "*.svg"
@@ -60,6 +73,9 @@
         "clanServices/hello-world/default.nix"
         "sops/secrets/test-backup-age.key/secret"
         "pkgs/clan-cli/clan_lib/nix_models/typing.py"
+        # docs-site does its own fmt checking in linting
+        # because of the difficult of supporting prettier plugins
+        "pkgs/docs-site/*"
       ];
       treefmt.settings.formatter.ruff-format.includes = [
         "*/bin/clan"

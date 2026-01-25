@@ -15,7 +15,15 @@ log = logging.getLogger(__name__)
 
 
 def nix_command(flags: list[str]) -> list[str]:
-    args = ["nix", "--extra-experimental-features", "nix-command flakes", *flags]
+    args = [
+        "nix",
+        "--extra-experimental-features",
+        "nix-command flakes",
+        "--option",
+        "warn-dirty",
+        "false",
+        *flags,
+    ]
     if store := nix_test_store():
         args += ["--store", str(store)]
     return args
@@ -120,10 +128,12 @@ class Packages:
             allowed_packages = cls.allowed_packages
 
         if "#" in package:
-            log.warning(
-                "Allowing package %s for debugging as it looks like a flakeref",
-                package,
-            )
+            # Flake references for age plugins are officially supported
+            if "age-plugin" not in package:
+                log.warning(
+                    "Allowing package %s for debugging as it looks like a flakeref",
+                    package,
+                )
             return
 
         if package not in allowed_packages:

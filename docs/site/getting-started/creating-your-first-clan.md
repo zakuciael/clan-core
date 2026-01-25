@@ -1,3 +1,5 @@
+# Creating your first Clan
+
 ## Summary
 
 Ready to manage your fleet of machines?
@@ -18,7 +20,7 @@ If you want to [migrate your existing systems](../guides/migrations/convert-exis
 
 * **One Setup Device**: A Linux machine from which the setup commands will be run.
 
-    !!! Warning "Operating System Recommendations" 
+    !!! Warning "Operating System Recommendations"
         We are currently working on more refined operating system recommendations.
 
         - Minimum system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface
@@ -36,7 +38,7 @@ If you want to [migrate your existing systems](../guides/migrations/convert-exis
 
         1.  Run the recommended installer:
             ```shellSession
-            curl --proto '=https' --tlsv1.2 -sSf -L https://install.determinate.systems/nix | sh -s -- install
+            curl --proto '=https' --tlsv1.2 -sSf -L https://artifacts.nixos.org/nix-installer | sh -s -- install
             ```
 
         2.  After installation, ensure flakes are enabled by adding this line to `~/.config/nix/nix.conf`:
@@ -56,7 +58,7 @@ If you want to [migrate your existing systems](../guides/migrations/convert-exis
         ```
         Then, run `nixos-rebuild switch` to apply the changes.
 
-*  **direnv**: Many commands in this guide will require direnv to be installed on your setup device.
+*  **[direnv](https://direnv.net/)**: Many commands in this guide will require direnv to be installed on your setup device.
 
     ??? info "**How to install direnv**"
 
@@ -223,8 +225,6 @@ Feel obliged to change the following lines
   meta.domain = "mydomain";
   meta.description = "My selfhosted homelab";
 
-  # ...
-  # elided
 }
 ```
 
@@ -246,7 +246,7 @@ Description: My selfhosted homelab
 Domain: mydomain
 ```
 
-This confirms your setup is working correctly. 
+This confirms your setup is working correctly.
 
 If you receive an error message for `clan show`, check for syntax errors in your clan.nix file first.
 

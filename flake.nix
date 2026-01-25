@@ -96,6 +96,7 @@
               ./clanServices/flake-module.nix
               ./devShell.nix
               ./docs/nix/flake-module.nix
+              ./site/flake-module.nix
               ./flakeModules/demo_iso.nix
               ./flakeModules/flake-module.nix
               ./lib/filter-clan-core/flake-module.nix
@@ -110,7 +111,9 @@
             ]
           ++ lib.optional (pathExists ./flakeModules/clan.nix) (
             import ./flakeModules/clan.nix {
-              clan-core = inputs.self;
+              clanLib = inputs.self.lib;
+              coreInputs = inputs.self.inputs;
+              coreModules = inputs.self.modules;
               inherit flake-parts-lib;
             }
           )
