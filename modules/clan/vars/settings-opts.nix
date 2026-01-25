@@ -9,6 +9,7 @@ let
     deferredModuleWith
     submoduleWith
     attrsOf
+    listOf
     ;
 
   fileModuleInterface = file: {
@@ -102,6 +103,7 @@ in
       type = lib.types.enum [
         "sops"
         "password-store"
+        "age"
         "vm"
         "fs"
         "custom"
@@ -189,6 +191,52 @@ in
         modules = [ storeModule ];
       });
     };
+
+    recipients = mkOption {
+      type = lib.types.submodule {
+        options = {
+          hosts = mkOption {
+            type = attrsOf (listOf str);
+            default = { };
+            description = ''
+              Age public keys per host for secret encryption.
+              Example:
+                recipients.hosts.myhost = [ "age1..." ];
+            '';
+          };
+          default = mkOption {
+            type = listOf str;
+            default = [ ];
+            description = ''
+              Default age recipients that can always decrypt secrets (e.g., admin keys).
+            '';
+          };
+        };
+      };
+      default = { };
+      description = ''
+        Age recipients configuration for the age secret store.
+      '';
+    };
+
+    age = mkOption {
+      type = lib.types.submodule {
+        options = {
+          keyFile = mkOption {
+            type = nullOr path;
+            default = null;
+            description = ''
+              Path to the age identity file for decryption.
+              This must be explicitly set when using the age secret store.
+            '';
+          };
+        };
+      };
+      default = { };
+      description = ''
+        Age secret store configuration.
+      '';
+    };
   };
 
   config.stores = {
@@ -200,6 +248,9 @@ in
     };
     "password-store" = {
       pythonModule = "clan_lib.vars.secret_modules.password_store";
+    };
+    age = {
+      pythonModule = "clan_lib.vars.secret_modules.age";
     };
   };
   config.publicStores = {
