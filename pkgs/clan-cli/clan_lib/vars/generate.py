@@ -73,7 +73,7 @@ def get_generators(
     all_generators_list = Generator.get_machine_generators(
         all_machines,
         flake,
-        include_previous_values=include_previous_values,
+        include_previous_values=False,
         secret_cache=secret_cache,
     )
     requested_generators_list = Generator.get_machine_generators(
@@ -87,6 +87,16 @@ def get_generators(
     requested_generators = {
         generator.key: generator for generator in requested_generators_list
     }
+
+    # Merge requested_generators into all_generators so that generators for
+    # requested machines have previous values populated, while generators for
+    # other machines (used only for dependency graph) don't trigger decryption.
+    # For shared generators, preserve the full machines list from all_generators.
+    for key, gen in requested_generators.items():
+        if gen.share and key in all_generators:
+            # Preserve machines list from all_generators for shared generators
+            gen.machines = all_generators[key].machines
+        all_generators[key] = gen
 
     result_closure = []
     if generator_name is None:  # all generators selected
