@@ -80,19 +80,32 @@ class SecretStore(StoreBase):
         self._recipients_cache[machine] = recipients
         return recipients
 
-    def get_identity_file(self, machine: str) -> Path:
-        """Get the age identity file path for decryption from Nix config."""
-        key_file = self.flake.select_machine(
-            machine,
-            "config.clan.core.vars.settings.age.keyFile",
+    def get_identity(self) -> tuple[str | None, Path | None]:
+        """Get the age identity from environment variables.
+
+        Returns a tuple of (key_content, key_file_path).
+        Either key_content is set (AGE_KEY) or key_file_path is set (AGE_KEYFILE), but not both.
+        """
+        import os
+
+        age_key = os.environ.get("AGE_KEY")
+        age_keyfile = os.environ.get("AGE_KEYFILE")
+
+        if age_key:
+            return (age_key, None)
+        if age_keyfile:
+            key_path = Path(age_keyfile)
+            if not key_path.exists():
+                msg = f"AGE_KEYFILE points to non-existent file: {age_keyfile}"
+                raise ClanError(msg)
+            return (None, key_path)
+
+        msg = (
+            "No age identity configured. "
+            "Please set the AGE_KEY environment variable with your age private key, "
+            "or set AGE_KEYFILE to the path of your age private key file."
         )
-        if not key_file:
-            msg = (
-                "No age identity file configured. "
-                "Please set vars.settings.age.keyFile in your clan.nix to the path of your age private key."
-            )
-            raise ClanError(msg)
-        return Path(key_file)
+        raise ClanError(msg)
 
     def _run_age_encrypt(
         self,
@@ -116,22 +129,29 @@ class SecretStore(StoreBase):
             msg = f"Failed to encrypt secret: {result.stderr.decode()}"
             raise ClanError(msg)
 
-    def _run_age_decrypt(self, encrypted_file: Path, identity_file: Path) -> bytes:
-        """Decrypt an age-encrypted file."""
-        if not identity_file.exists():
-            msg = (
-                f"Age identity file not found at {identity_file}. "
-                "Please ensure your age private key exists at the configured path."
+    def _run_age_decrypt(self, encrypted_file: Path) -> bytes:
+        """Decrypt an age-encrypted file using identity from environment."""
+        key_content, key_file = self.get_identity()
+
+        if key_content:
+            # Use AGE_KEY content via stdin with -i -
+            cmd = ["age", "--decrypt", "-i", "-", str(encrypted_file)]
+            result = subprocess.run(
+                cmd,
+                input=key_content.encode(),
+                capture_output=True,
+                check=False,
             )
-            raise ClanError(msg)
+        else:
+            # Use AGE_KEYFILE path
+            assert key_file is not None
+            cmd = ["age", "--decrypt", "-i", str(key_file), str(encrypted_file)]
+            result = subprocess.run(
+                cmd,
+                capture_output=True,
+                check=False,
+            )
 
-        cmd = ["age", "--decrypt", "-i", str(identity_file), str(encrypted_file)]
-
-        result = subprocess.run(
-            cmd,
-            capture_output=True,
-            check=False,
-        )
         if result.returncode != 0:
             msg = f"Failed to decrypt {encrypted_file}: {result.stderr.decode()}"
             raise ClanError(msg)
@@ -170,11 +190,7 @@ class SecretStore(StoreBase):
             msg = f"Secret file not found: {secret_file}"
             raise ClanError(msg)
 
-        # Get identity file for decryption
-        machine = self.get_machine(generator)
-        identity_file = self.get_identity_file(machine)
-
-        value = self._run_age_decrypt(secret_file, identity_file)
+        value = self._run_age_decrypt(secret_file)
 
         if cache is not None:
             cache[secret_file] = value
@@ -364,11 +380,9 @@ class SecretStore(StoreBase):
         except ClanError as e:
             return str(e)
 
-        # Check if identity file is configured and exists
+        # Check if identity is available via environment
         try:
-            identity_file = self.get_identity_file(machine)
-            if not identity_file.exists():
-                return f"Age identity file not found at {identity_file}"
+            self.get_identity()
         except ClanError as e:
             return str(e)
 
@@ -386,7 +400,6 @@ class SecretStore(StoreBase):
             generators = Generator.get_machine_generators([machine], self.flake)
 
         recipients = self.get_recipients(machine)
-        identity_file = self.get_identity_file(machine)
 
         for generator in generators:
             for file in generator.files:
@@ -399,6 +412,6 @@ class SecretStore(StoreBase):
 
                 # Decrypt and re-encrypt with current recipients
                 secret_file = self.secret_path(generator, file.name)
-                value = self._run_age_decrypt(secret_file, identity_file)
+                value = self._run_age_decrypt(secret_file)
                 self._run_age_encrypt(value, recipients, secret_file)
                 log.info(f"Re-encrypted {generator.name}/{file.name}")

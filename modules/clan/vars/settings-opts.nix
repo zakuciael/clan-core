@@ -220,24 +220,6 @@ in
       '';
     };
 
-    age = mkOption {
-      type = lib.types.submodule {
-        options = {
-          keyFile = mkOption {
-            type = nullOr path;
-            default = null;
-            description = ''
-              Path to the age identity file for decryption.
-              This must be explicitly set when using the age secret store.
-            '';
-          };
-        };
-      };
-      default = { };
-      description = ''
-        Age secret store configuration.
-      '';
-    };
   };
 
   config.stores = {

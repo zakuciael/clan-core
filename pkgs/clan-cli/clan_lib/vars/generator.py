@@ -25,7 +25,6 @@ from clan_lib.nix_selectors import (
     vars_generators_metadata,
     vars_password_store_pass_command,
     vars_password_store_secret_location,
-    vars_settings_age_key_file,
     vars_settings_public_module,
     vars_settings_recipients_default,
     vars_settings_recipients_hosts,
@@ -142,7 +141,6 @@ def get_machine_selectors(machine_names: Iterable[str]) -> list[str]:
         vars_password_store_secret_location(system, list(machine_names)),
         vars_settings_recipients_hosts(system, list(machine_names)),
         vars_settings_recipients_default(system, list(machine_names)),
-        vars_settings_age_key_file(system, list(machine_names)),
         vars_age_secret_location(system, list(machine_names)),
     ]
 

@@ -36,7 +36,21 @@ Public key: age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p
 !!! warning
     Keep your private key safe! If lost, you won't be able to decrypt your secrets.
 
-### 2. Configure the Age Backend
+### 2. Set Your Age Identity
+
+The age backend uses environment variables for the decryption identity:
+
+**Option A: Set the key file path**
+```bash
+export AGE_KEYFILE=~/.config/age/key.txt
+```
+
+**Option B: Set the key content directly**
+```bash
+export AGE_KEY="AGE-SECRET-KEY-1QQQQQQ..."
+```
+
+### 3. Configure the Age Backend
 
 In your `clan.nix` or flake configuration:
 
@@ -45,9 +59,6 @@ In your `clan.nix` or flake configuration:
   # Select the age backend
   vars.settings.secretStore = "age";
 
-  # Path to your age identity file (private key)
-  vars.settings.age.keyFile = ~/.config/age/key.txt;
-
   # Configure recipients for each machine
   vars.settings.recipients.hosts.my-machine = [
     "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"
@@ -55,7 +66,7 @@ In your `clan.nix` or flake configuration:
 }
 ```
 
-### 3. Generate Secrets
+### 4. Generate Secrets
 
 Run the generator to create encrypted secrets:
 
@@ -65,7 +76,7 @@ clan vars generate my-machine
 
 Secrets are encrypted and stored in `secrets/clan-vars/` within your repository.
 
-### 4. Deploy
+### 5. Deploy
 
 Deploy your machine as usual:
 
@@ -92,14 +103,20 @@ Set to `"age"` to use the age backend:
 vars.settings.secretStore = "age";
 ```
 
-#### `vars.settings.age.keyFile`
+#### Environment Variables for Decryption
 
-Path to your age identity (private key) file:
+You must set one of these environment variables for decryption:
 
-```nix
-vars.settings.age.keyFile = ~/.config/age/key.txt;
-# Or use a path relative to your flake
-vars.settings.age.keyFile = ./secrets/admin-key.txt;
+- **`AGE_KEYFILE`**: Path to your age identity (private key) file
+- **`AGE_KEY`**: The age private key content directly
+
+Example:
+```bash
+# Option A: Point to key file
+export AGE_KEYFILE=~/.config/age/key.txt
+
+# Option B: Set key content directly
+export AGE_KEY="AGE-SECRET-KEY-1QQQQQQ..."
 ```
 
 #### `vars.settings.recipients.hosts.<machine>`
@@ -215,19 +232,23 @@ Ensure you've set recipients for your machine:
 vars.settings.recipients.hosts.my-machine = [ "age1..." ];
 ```
 
-### "No age identity file configured"
+### "No age identity configured"
 
-Set the path to your age private key:
+Set one of the environment variables for your age private key:
 
-```nix
-vars.settings.age.keyFile = ~/.config/age/key.txt;
+```bash
+# Option A: Set path to key file
+export AGE_KEYFILE=~/.config/age/key.txt
+
+# Option B: Set key content directly
+export AGE_KEY="AGE-SECRET-KEY-1QQQQQQ..."
 ```
 
-### "Age identity file not found"
+### "AGE_KEYFILE points to non-existent file"
 
-The configured identity file doesn't exist. Check:
+The file specified in `AGE_KEYFILE` doesn't exist. Check:
 
-1. The path in `vars.settings.age.keyFile` is correct
+1. The path in `AGE_KEYFILE` is correct
 2. The file exists and is readable
 3. Generate a new key with `age-keygen` if needed
 
