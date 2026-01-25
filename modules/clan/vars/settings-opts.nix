@@ -208,7 +208,8 @@ in
             type = listOf str;
             default = [ ];
             description = ''
-              Default age recipients that can always decrypt secrets (e.g., admin keys).
+              Fallback age recipients used when no host-specific recipients are configured.
+              Only applies to machines without entries in `recipients.hosts`.
             '';
           };
         };

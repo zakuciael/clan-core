@@ -35,7 +35,6 @@ class SecretStore(StoreBase):
         return "age"
 
     def secrets_dir(self) -> Path:
-        """Get the directory where encrypted secrets are stored (hardcoded to 'secrets')."""
         return self.clan_dir / "secrets"
 
     def secret_path(self, generator: Generator, name: str) -> Path:
@@ -61,20 +60,20 @@ class SecretStore(StoreBase):
 
         recipients: list[str] = []
 
-        # Add host-specific recipients
+        # Add host-specific recipients if configured
         if isinstance(host_recipients_dict, dict) and machine in host_recipients_dict:
             host_recipients = host_recipients_dict[machine]
             if isinstance(host_recipients, list):
                 recipients.extend(host_recipients)
 
-        # Add default recipients
-        if isinstance(default_recipients, list):
+        # Fall back to default recipients if no host-specific  are set
+        if not recipients and isinstance(default_recipients, list):
             recipients.extend(default_recipients)
 
         if not recipients:
             msg = (
                 f"No age recipients configured for machine '{machine}'. "
-                f"Please set vars.settings.recipients.hosts.{machine} in your clan.nix"
+                f"Please set vars.settings.recipients.hosts.{machine} or vars.settings.recipients.default in your clan.nix"
             )
             raise ClanError(msg)
 

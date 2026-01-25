@@ -121,13 +121,16 @@ vars.settings.recipients.hosts.database = [
 
 #### `vars.settings.recipients.default`
 
-Default recipients added to all machines:
+Fallback recipients used when no host-specific recipients are configured:
 
 ```nix
 vars.settings.recipients.default = [
-  "age1admin..."  # Admin key that can decrypt all secrets
+  "age1admin..."  # Used for machines without specific recipients
 ];
 ```
+
+!!! note
+    Default recipients are only used if `recipients.hosts.<machine>` is **not** set for a machine. They do not combine with host-specific recipients.
 
 #### `clan.core.vars.age.secretLocation`
 
