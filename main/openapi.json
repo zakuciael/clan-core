@@ -4325,49 +4325,12 @@
       "run_machine_flash_args": {
         "type": "object",
         "required": [
+          "machine",
           "disks",
           "system_config"
         ],
         "additionalProperties": false,
         "properties": {
-          "disks": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "name": {
-                  "type": "string"
-                },
-                "device": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "device",
-                "name"
-              ],
-              "additionalProperties": false
-            }
-          },
-          "system_config": {
-            "type": "object",
-            "properties": {
-              "keymap": {
-                "type": "string"
-              },
-              "language": {
-                "type": "string"
-              },
-              "ssh_keys_path": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                },
-                "nullable": true
-              }
-            },
-            "additionalProperties": false
-          },
           "machine": {
             "type": "object",
             "properties": {
@@ -4406,6 +4369,44 @@
               "flake",
               "name"
             ],
+            "additionalProperties": false
+          },
+          "disks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "device": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "device",
+                "name"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "system_config": {
+            "type": "object",
+            "properties": {
+              "keymap": {
+                "type": "string"
+              },
+              "language": {
+                "type": "string"
+              },
+              "ssh_keys_path": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "nullable": true
+              }
+            },
             "additionalProperties": false
           },
           "mode": {
