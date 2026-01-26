@@ -234,7 +234,7 @@
       "post": {
         "summary": "get_generators",
         "operationId": "get_generators",
-        "description": "Get generators for a machine, with optional closure computation.\n\nArgs:\n    machines: The machines to get generators for.\n    full_closure: If True, include all dependency generators. If False, only include missing ones.\n    generator_name: Name of a specific generator to get, or None for all generators.\n    include_previous_values: If True, populate prompts with their previous values.\n\nReturns:\n    List of generators based on the specified selection and closure mode.\n\n",
+        "description": "Get generators for a machine, with optional closure computation.\n\nArgs:\n    machines: The machines to get generators for.\n    full_closure: If True, include all dependency generators. If False, only include missing ones.\n    generator_name: Name of a specific generator to get, or None for all generators.\n\nReturns:\n    List of generators based on the specified selection and closure mode.\n\n",
         "tags": [
           "Generator"
         ],
@@ -287,6 +287,38 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/run_generators_return"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/get_generator_prompt_previous_values": {
+      "post": {
+        "summary": "get_generator_prompt_previous_values",
+        "operationId": "get_generator_prompt_previous_values",
+        "description": "Get previous values for specific prompts.\n\nArgs:\n    machine: The machine to get previous values for\n    prompt_identifiers: List of (generator_name, prompt_name) to fetch\n\nReturns:\n    Previous values for the requested prompts.\n\n",
+        "tags": [
+          "Generator / Prompt / Previou / Value"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/get_generator_prompt_previous_values_args"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/get_generator_prompt_previous_values_return"
                 }
               }
             }
@@ -3743,6 +3775,127 @@
           }
         ]
       },
+      "get_generator_prompt_previous_values_args": {
+        "type": "object",
+        "required": [
+          "machine",
+          "prompt_identifiers"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "machine": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "flake": {
+                "type": "object",
+                "properties": {
+                  "identifier": {
+                    "type": "string"
+                  },
+                  "hash": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "store_path": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "nix_options": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "nullable": true
+                  }
+                },
+                "required": [
+                  "identifier"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "flake",
+              "name"
+            ],
+            "additionalProperties": false
+          },
+          "prompt_identifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "generator_name": {
+                  "type": "string"
+                },
+                "prompt_name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "generator_name",
+                "prompt_name"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "get_generator_prompt_previous_values_return": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "op_key": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "success"
+                ],
+                "description": "The status of the response."
+              },
+              "data": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "generator_name": {
+                      "type": "string"
+                    },
+                    "prompt_name": {
+                      "type": "string"
+                    },
+                    "value": {
+                      "type": "string",
+                      "nullable": true
+                    }
+                  },
+                  "required": [
+                    "generator_name",
+                    "prompt_name",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "data",
+              "op_key",
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "$ref": "#/components/schemas/error"
+          }
+        ]
+      },
       "get_generators_args": {
         "type": "object",
         "required": [
@@ -3800,9 +3953,6 @@
           "generator_name": {
             "type": "string",
             "nullable": true
-          },
-          "include_previous_values": {
-            "type": "boolean"
           }
         }
       },
@@ -3900,10 +4050,6 @@
                           "persist": {
                             "type": "boolean"
                           },
-                          "previous_value": {
-                            "type": "string",
-                            "nullable": true
-                          },
                           "display": {
                             "type": "object",
                             "properties": {
@@ -3933,11 +4079,15 @@
                           }
                         },
                         "required": [
+                          "_evaluated",
+                          "_generator",
+                          "_machine",
+                          "_previous_value",
+                          "_secret_cache",
                           "description",
                           "display",
                           "name",
                           "persist",
-                          "previous_value",
                           "prompt_type"
                         ],
                         "additionalProperties": false
