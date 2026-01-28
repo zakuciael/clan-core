@@ -43,6 +43,7 @@
           # vendoring / needed for impure tests
           ln -sfT ${self'.packages.clan-cli.nixpkgs} "$PRJ_ROOT/pkgs/clan-cli/clan_lib/nixpkgs"
           ln -sfT ${inputs.nix-select} "$PRJ_ROOT/pkgs/clan-cli/clan_lib/select"
+          ln -sfT ${self'.packages.clan-cli.disko} "$PRJ_ROOT/pkgs/clan-cli/clan_lib/disko"
 
           # Generate classes.py from schemas
           ${self'.packages.classgen}/bin/classgen ${self'.legacyPackages.schemas.clanSchemaJson}/schema.json $PRJ_ROOT/pkgs/clan-cli/clan_lib/nix_models/clan.py
