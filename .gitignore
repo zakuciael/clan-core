@@ -55,3 +55,4 @@ pkgs/clan-app/ui/.fonts
 *.mkv
 
 .jj
+pkgs/clan-cli/clan_lib/runtime-deps
