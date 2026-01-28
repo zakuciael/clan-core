@@ -18,7 +18,7 @@ from clan_lib.ssh.host_key import HostKeyCheck
 from clan_lib.ssh.localhost import LocalHost
 from clan_lib.ssh.remote import Remote
 from clan_lib.vars.generate import run_generators
-from clan_lib.vars.generator import Generator
+from clan_lib.vars.generator import get_machine_selectors
 
 from clan_cli.completions import (
     add_dynamic_completer,
@@ -163,7 +163,7 @@ def update_command(args: argparse.Namespace) -> None:
 
         flake.precache(
             [
-                *Generator.get_machine_selectors(machine_names),
+                *get_machine_selectors(machine_names),
                 f"clanInternals.machines.{system}.{{{','.join(machine_names)}}}.config.clan.deployment.requireExplicitUpdate",
                 f"clanInternals.machines.{system}.{{{','.join(machine_names)}}}.config.system.clan.deployment.nixosMobileWorkaround",
             ]
