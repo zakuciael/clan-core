@@ -1764,10 +1764,10 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#usage">
+<a class="md-nav__link" href="#architecture">
 <span class="md-ellipsis">
       
-        Usage
+        Architecture
       
     </span>
 </a>
@@ -1782,14 +1782,72 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#options-for-the-admin-role">
+<a class="md-nav__link" href="#usage">
 <span class="md-ellipsis">
       
-        Options for the admin role
+        Usage
       
     </span>
 </a>
-<nav aria-label="Options for the admin role" class="md-nav">
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-options">
+<span class="md-ellipsis">
+      
+        Configuration Options
+      
+    </span>
+</a>
+<nav aria-label="Configuration Options" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#common-settings-all-roles">
+<span class="md-ellipsis">
+      
+        Common Settings (all roles)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#uploading-files">
+<span class="md-ellipsis">
+      
+        Uploading Files
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#roles_1">
+<span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-admin-role-has-no-configuration">
+<span class="md-ellipsis">
+      
+        The admin role has no configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#options-for-the-default-role">
+<span class="md-ellipsis">
+      
+        Options for the default role
+      
+    </span>
+</a>
+<nav aria-label="Options for the default role" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#bootstrapnodes">
@@ -1801,19 +1859,19 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#extrahostnames">
+<a class="md-nav__link" href="#files">
 <span class="md-ellipsis">
       
-        extraHostNames
+        files
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#networkhostttl">
+<a class="md-nav__link" href="#loglevel">
 <span class="md-ellipsis">
       
-        network.hostTTL
+        logLevel
       
     </span>
 </a>
@@ -1836,115 +1894,26 @@
     </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networktld">
-<span class="md-ellipsis">
-      
-        network.tld
-      
-    </span>
-</a>
-</li>
 </ul>
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#options-for-the-peer-role">
+<a class="md-nav__link" href="#the-peer-role-has-no-configuration">
 <span class="md-ellipsis">
       
-        Options for the peer role
-      
-    </span>
-</a>
-<nav aria-label="Options for the peer role" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#bootstrapnodes_1">
-<span class="md-ellipsis">
-      
-        bootstrapNodes
+        The peer role has no configuration
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#extrahostnames_1">
+<a class="md-nav__link" href="#the-signer-role-has-no-configuration">
 <span class="md-ellipsis">
       
-        extraHostNames
+        The signer role has no configuration
       
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networkinterface_1">
-<span class="md-ellipsis">
-      
-        network.interface
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networkport_1">
-<span class="md-ellipsis">
-      
-        network.port
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#options-for-the-signer-role">
-<span class="md-ellipsis">
-      
-        Options for the signer role
-      
-    </span>
-</a>
-<nav aria-label="Options for the signer role" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#bootstrapnodes_2">
-<span class="md-ellipsis">
-      
-        bootstrapNodes
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#extrahostnames_2">
-<span class="md-ellipsis">
-      
-        extraHostNames
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networkinterface_2">
-<span class="md-ellipsis">
-      
-        network.interface
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networkport_2">
-<span class="md-ellipsis">
-      
-        network.port
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
 </li>
 </ul>
 </nav>
@@ -2258,10 +2227,10 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#usage">
+<a class="md-nav__link" href="#architecture">
 <span class="md-ellipsis">
       
-        Usage
+        Architecture
       
     </span>
 </a>
@@ -2276,14 +2245,72 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#options-for-the-admin-role">
+<a class="md-nav__link" href="#usage">
 <span class="md-ellipsis">
       
-        Options for the admin role
+        Usage
       
     </span>
 </a>
-<nav aria-label="Options for the admin role" class="md-nav">
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#configuration-options">
+<span class="md-ellipsis">
+      
+        Configuration Options
+      
+    </span>
+</a>
+<nav aria-label="Configuration Options" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#common-settings-all-roles">
+<span class="md-ellipsis">
+      
+        Common Settings (all roles)
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#uploading-files">
+<span class="md-ellipsis">
+      
+        Uploading Files
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#roles_1">
+<span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#the-admin-role-has-no-configuration">
+<span class="md-ellipsis">
+      
+        The admin role has no configuration
+      
+    </span>
+</a>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#options-for-the-default-role">
+<span class="md-ellipsis">
+      
+        Options for the default role
+      
+    </span>
+</a>
+<nav aria-label="Options for the default role" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#bootstrapnodes">
@@ -2295,19 +2322,19 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#extrahostnames">
+<a class="md-nav__link" href="#files">
 <span class="md-ellipsis">
       
-        extraHostNames
+        files
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#networkhostttl">
+<a class="md-nav__link" href="#loglevel">
 <span class="md-ellipsis">
       
-        network.hostTTL
+        logLevel
       
     </span>
 </a>
@@ -2330,115 +2357,26 @@
     </span>
 </a>
 </li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networktld">
-<span class="md-ellipsis">
-      
-        network.tld
-      
-    </span>
-</a>
-</li>
 </ul>
 </nav>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#options-for-the-peer-role">
+<a class="md-nav__link" href="#the-peer-role-has-no-configuration">
 <span class="md-ellipsis">
       
-        Options for the peer role
-      
-    </span>
-</a>
-<nav aria-label="Options for the peer role" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#bootstrapnodes_1">
-<span class="md-ellipsis">
-      
-        bootstrapNodes
+        The peer role has no configuration
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#extrahostnames_1">
+<a class="md-nav__link" href="#the-signer-role-has-no-configuration">
 <span class="md-ellipsis">
       
-        extraHostNames
+        The signer role has no configuration
       
     </span>
 </a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networkinterface_1">
-<span class="md-ellipsis">
-      
-        network.interface
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networkport_1">
-<span class="md-ellipsis">
-      
-        network.port
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#options-for-the-signer-role">
-<span class="md-ellipsis">
-      
-        Options for the signer role
-      
-    </span>
-</a>
-<nav aria-label="Options for the signer role" class="md-nav">
-<ul class="md-nav__list">
-<li class="md-nav__item">
-<a class="md-nav__link" href="#bootstrapnodes_2">
-<span class="md-ellipsis">
-      
-        bootstrapNodes
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#extrahostnames_2">
-<span class="md-ellipsis">
-      
-        extraHostNames
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networkinterface_2">
-<span class="md-ellipsis">
-      
-        network.interface
-      
-    </span>
-</a>
-</li>
-<li class="md-nav__item">
-<a class="md-nav__link" href="#networkport_2">
-<span class="md-ellipsis">
-      
-        network.port
-      
-    </span>
-</a>
-</li>
-</ul>
-</nav>
 </li>
 </ul>
 </nav>
@@ -2462,7 +2400,20 @@
 <p>This service is experimental and will change in the future.</p>
 </div>
 <hr/>
-<p>This service will set up data-mesher.</p>
+<p>This service will set up data-mesher, a file synchronization daemon that uses 
+a gossip protocol to replicate files across a cluster of nodes.</p>
+<h2 id="architecture">Architecture</h2>
+<p>Data-mesher v2 uses a file-based approach where:</p>
+<ul>
+<li>Files are defined with a list of authorized public keys (ED25519)</li>
+<li>Only files listed in the configuration can be uploaded or synced</li>
+<li>Files must be signed by one of the configured public keys</li>
+</ul>
+<h2 id="roles">Roles</h2>
+<ul>
+<li><strong>admin</strong>: A node that can sign files and act as a bootstrap node</li>
+<li><strong>peer</strong>: A node that participates in the cluster and can receive files</li>
+</ul>
 <h2 id="usage">Usage</h2>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  <span class="ss">data-mesher</span> <span class="o">=</span> <span class="p">{</span>
@@ -2470,64 +2421,111 @@
 <a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>      <span class="ss">name</span> <span class="o">=</span> <span class="s2">"data-mesher"</span><span class="p">;</span>
 <a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>      <span class="ss">input</span> <span class="o">=</span> <span class="s2">"clan-core"</span><span class="p">;</span>
 <a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>    <span class="p">};</span>
-<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>    roles<span class="o">.</span>admin<span class="o">.</span>machines<span class="o">.</span><span class="ss">server0</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>      <span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>        <span class="ss">bootstrapNodes</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>          <span class="ss">node1</span> <span class="o">=</span> <span class="s2">"192.168.1.1:7946"</span><span class="p">;</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>          <span class="ss">node2</span> <span class="o">=</span> <span class="s2">"192.168.1.2:7946"</span><span class="p">;</span>
-<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>        <span class="p">};</span>
-<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>
-<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>        <span class="ss">network</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>          <span class="ss">hostTTL</span> <span class="o">=</span> <span class="s2">"24h"</span><span class="p">;</span>
-<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>          <span class="ss">interface</span> <span class="o">=</span> <span class="s2">"tailscale0"</span><span class="p">;</span>
-<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>        <span class="p">};</span>
-<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>      <span class="p">};</span>
-<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a>    <span class="p">};</span>
-<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a>    roles<span class="o">.</span>peer<span class="o">.</span>machines<span class="o">.</span><span class="ss">server1</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
-<a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a>    roles<span class="o">.</span>signer<span class="o">.</span>machines<span class="o">.</span><span class="ss">server2</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
-<a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a>  <span class="p">};</span>
-<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a><span class="p">}</span>
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>    roles<span class="o">.</span>admin<span class="o">.</span>machines<span class="o">.</span>server0<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>      network<span class="o">.</span><span class="ss">interface</span> <span class="o">=</span> <span class="s2">"tailscale0"</span><span class="p">;</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>      <span class="ss">bootstrapNodes</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>        <span class="s2">"192.168.1.1:7946"</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="s2">"192.168.1.2:7946"</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>      <span class="p">];</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>      <span class="c1"># Define which files can be synced and their authorized signers</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>      <span class="ss">files</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>        <span class="s2">"config:app"</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>          <span class="s2">"azwT+VhTxA+BF73Hwq0uqdXHG8XvHU2BknoVXgmEjww="</span>  <span class="c1"># admin key</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>        <span class="p">];</span>
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>        <span class="s2">"shared:data"</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a>          <span class="s2">"azwT+VhTxA+BF73Hwq0uqdXHG8XvHU2BknoVXgmEjww="</span>  <span class="c1"># admin key</span>
+<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a>          <span class="s2">"Mdtz9s2DEyEk0DL8ZzW7WqwAehoQ97PFHVbJJdskkGo="</span>  <span class="c1"># peer key</span>
+<a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a>        <span class="p">];</span>
+<a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a>      <span class="p">};</span>
+<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a>    <span class="p">};</span>
+<a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a>    roles<span class="o">.</span>peer<span class="o">.</span>machines<span class="o">.</span>server1<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a>      network<span class="o">.</span><span class="ss">interface</span> <span class="o">=</span> <span class="s2">"tailscale0"</span><span class="p">;</span>
+<a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a>      <span class="ss">bootstrapNodes</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-0-27" id="__codelineno-0-27" name="__codelineno-0-27"></a>        <span class="s2">"192.168.1.1:7946"</span>
+<a href="#__codelineno-0-28" id="__codelineno-0-28" name="__codelineno-0-28"></a>        <span class="s2">"192.168.1.2:7946"</span>
+<a href="#__codelineno-0-29" id="__codelineno-0-29" name="__codelineno-0-29"></a>      <span class="p">];</span>
+<a href="#__codelineno-0-30" id="__codelineno-0-30" name="__codelineno-0-30"></a>      <span class="c1"># Peers need the same file definitions to participate in syncing</span>
+<a href="#__codelineno-0-31" id="__codelineno-0-31" name="__codelineno-0-31"></a>      <span class="ss">files</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-32" id="__codelineno-0-32" name="__codelineno-0-32"></a>        <span class="s2">"config:app"</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-0-33" id="__codelineno-0-33" name="__codelineno-0-33"></a>          <span class="s2">"azwT+VhTxA+BF73Hwq0uqdXHG8XvHU2BknoVXgmEjww="</span>
+<a href="#__codelineno-0-34" id="__codelineno-0-34" name="__codelineno-0-34"></a>        <span class="p">];</span>
+<a href="#__codelineno-0-35" id="__codelineno-0-35" name="__codelineno-0-35"></a>        <span class="s2">"shared:data"</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-0-36" id="__codelineno-0-36" name="__codelineno-0-36"></a>          <span class="s2">"azwT+VhTxA+BF73Hwq0uqdXHG8XvHU2BknoVXgmEjww="</span>
+<a href="#__codelineno-0-37" id="__codelineno-0-37" name="__codelineno-0-37"></a>          <span class="s2">"Mdtz9s2DEyEk0DL8ZzW7WqwAehoQ97PFHVbJJdskkGo="</span>
+<a href="#__codelineno-0-38" id="__codelineno-0-38" name="__codelineno-0-38"></a>        <span class="p">];</span>
+<a href="#__codelineno-0-39" id="__codelineno-0-39" name="__codelineno-0-39"></a>      <span class="p">};</span>
+<a href="#__codelineno-0-40" id="__codelineno-0-40" name="__codelineno-0-40"></a>    <span class="p">};</span>
+<a href="#__codelineno-0-41" id="__codelineno-0-41" name="__codelineno-0-41"></a>  <span class="p">};</span>
+<a href="#__codelineno-0-42" id="__codelineno-0-42" name="__codelineno-0-42"></a><span class="p">}</span>
 </code></pre></div>
+<h2 id="configuration-options">Configuration Options</h2>
+<h3 id="common-settings-all-roles">Common Settings (all roles)</h3>
+<ul>
+<li><code>network.interface</code>: The network interface for cluster communication</li>
+<li><code>network.port</code>: Port for cluster communication (default: 7946)  </li>
+<li><code>bootstrapNodes</code>: List of bootstrap nodes to connect to when joining</li>
+<li><code>files</code>: Map of file names to lists of authorized ED25519 public keys</li>
+</ul>
+<h2 id="uploading-files">Uploading Files</h2>
+<p>Once the cluster is running, you can upload files using the CLI:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1"># Create a file and upload it</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"my content"</span><span class="w"> </span>&gt;<span class="w"> </span>/tmp/myfile
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>data-mesher<span class="w"> </span>file<span class="w"> </span>update<span class="w"> </span>/tmp/myfile<span class="w"> </span>--url<span class="w"> </span>http://localhost:7331<span class="w"> </span>--key-path<span class="w"> </span>/path/to/signing.key
+</code></pre></div>
+<p>Files will automatically sync to all nodes in the cluster that have the same
+file definition in their configuration.</p>
 <hr/>
-<h2 id="roles">Roles</h2>
+<h2 id="roles_1">Roles</h2>
 <p>The data-mesher service has the following roles:</p>
 <ul>
 <li>admin</li>
+<li>default</li>
 <li>peer</li>
 <li>signer</li>
 </ul>
-<h2 id="options-for-the-admin-role">Options for the <code>admin</code> role</h2>
+<h2 id="the-admin-role-has-no-configuration">The <code>admin</code> role has no configuration</h2>
+<h2 id="options-for-the-default-role">Options for the <code>default</code> role</h2>
 <h4 id="bootstrapnodes">bootstrapNodes</h4>
 <p>A list of bootstrap nodes that act as an initial gateway when joining
 the cluster.</p>
 <p><strong>Type</strong>: <code>null or (list of string)</code></p>
 <details class="example" open="open">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">[</span>
-<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>  <span class="s2">"192.168.1.1:7946"</span>
-<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>  <span class="s2">"192.168.1.2:7946"</span>
-<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">[</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  <span class="s2">"192.168.1.1:7946"</span>
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>  <span class="s2">"192.168.1.2:7946"</span>
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="p">]</span>
 </code></pre></div>
 </details>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="extrahostnames">extraHostNames</h4>
-<p>A list of extra hostnames to claim for this machine.</p>
-<p><strong>Type</strong>: <code>list of string</code></p>
+<h4 id="files">files</h4>
+<p>A mapping of file names to lists of base64-encoded ED25519 public keys.
+Only files listed here can be uploaded or imported from other nodes,
+and they must be signed by one of the configured public keys.</p>
+<p><strong>Type</strong>: <code>attribute set of list of string</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">[</span> <span class="p">]</span>
-</code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="networkhostttl">network.hostTTL</h4>
-<p>The TTL for hosts in the network, in the form of a Go time.Duration</p>
-<p><strong>Type</strong>: <code>string</code></p>
-<p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="s2">"672h"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <details class="example" open="open">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="s2">"24h"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="p">{</span>
+<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>  <span class="s2">"config:app"</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>    <span class="s2">"ZasdhiAVJTa5b2qG8ynWvdHqALUxC6Eg8pdn6RVXuQE="</span>
+<a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a>    <span class="s2">"1ru2QQ1eWV7yDlyfTTDEml3xTiacASYn0KprzknN8Pc="</span>
+<a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a>  <span class="p">];</span>
+<a href="#__codelineno-4-6" id="__codelineno-4-6" name="__codelineno-4-6"></a>  <span class="s2">"dns:sol"</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-4-7" id="__codelineno-4-7" name="__codelineno-4-7"></a>    <span class="s2">"P6AE0lukf9/qmVglYrGPNYo5ZnpFrnqLeAzlCZF0lTk="</span>
+<a href="#__codelineno-4-8" id="__codelineno-4-8" name="__codelineno-4-8"></a>  <span class="p">];</span>
+<a href="#__codelineno-4-9" id="__codelineno-4-9" name="__codelineno-4-9"></a><span class="p">}</span>
 </code></pre></div>
 </details>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
+<h4 id="loglevel">logLevel</h4>
+<p>Log level</p>
+<p><strong>Type</strong>: <code>one of "fatal", "error", "warn", "info", "debug"</code></p>
+<p><strong>Default</strong>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="s2">"info"</span>
+</code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
 <h4 id="networkinterface">network.interface</h4>
 <p>The interface over which cluster communication should be performed.
@@ -2537,7 +2535,7 @@ our host claim, including both ipv4 and ipv6.</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <details class="example" open="open">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="s2">"tailscale0"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="s2">"tailscale0"</span>
 </code></pre></div>
 </details>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
@@ -2545,96 +2543,11 @@ our host claim, including both ipv4 and ipv6.</p>
 <p>Port to listen on for cluster communication.</p>
 <p><strong>Type</strong>: <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="mi">7946</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="mi">7946</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="networktld">network.tld</h4>
-<p>Top level domain to use for the network</p>
-<p><strong>Type</strong>: <code>string</code></p>
-<p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="s2">"clan"</span>
-</code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h2 id="options-for-the-peer-role">Options for the <code>peer</code> role</h2>
-<h4 id="bootstrapnodes_1">bootstrapNodes</h4>
-<p>A list of bootstrap nodes that act as an initial gateway when joining
-the cluster.</p>
-<p><strong>Type</strong>: <code>null or (list of string)</code></p>
-<details class="example" open="open">
-<summary>Example</summary>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="p">[</span>
-<a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>  <span class="s2">"192.168.1.1:7946"</span>
-<a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a>  <span class="s2">"192.168.1.2:7946"</span>
-<a href="#__codelineno-8-4" id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="p">]</span>
-</code></pre></div>
-</details>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="extrahostnames_1">extraHostNames</h4>
-<p>A list of extra hostnames to claim for this machine.</p>
-<p><strong>Type</strong>: <code>list of string</code></p>
-<p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="p">[</span> <span class="p">]</span>
-</code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="networkinterface_1">network.interface</h4>
-<p>The interface over which cluster communication should be performed.
-All the ip addresses associate with this interface will be part of
-our host claim, including both ipv4 and ipv6.</p>
-<p>This should be set to an internal/VPN interface.</p>
-<p><strong>Type</strong>: <code>string</code></p>
-<details class="example" open="open">
-<summary>Example</summary>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="s2">"tailscale0"</span>
-</code></pre></div>
-</details>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="networkport_1">network.port</h4>
-<p>Port to listen on for cluster communication.</p>
-<p><strong>Type</strong>: <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
-<p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a><span class="mi">7946</span>
-</code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h2 id="options-for-the-signer-role">Options for the <code>signer</code> role</h2>
-<h4 id="bootstrapnodes_2">bootstrapNodes</h4>
-<p>A list of bootstrap nodes that act as an initial gateway when joining
-the cluster.</p>
-<p><strong>Type</strong>: <code>null or (list of string)</code></p>
-<details class="example" open="open">
-<summary>Example</summary>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="p">[</span>
-<a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a>  <span class="s2">"192.168.1.1:7946"</span>
-<a href="#__codelineno-12-3" id="__codelineno-12-3" name="__codelineno-12-3"></a>  <span class="s2">"192.168.1.2:7946"</span>
-<a href="#__codelineno-12-4" id="__codelineno-12-4" name="__codelineno-12-4"></a><span class="p">]</span>
-</code></pre></div>
-</details>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="extrahostnames_2">extraHostNames</h4>
-<p>A list of extra hostnames to claim for this machine.</p>
-<p><strong>Type</strong>: <code>list of string</code></p>
-<p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="p">[</span> <span class="p">]</span>
-</code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="networkinterface_2">network.interface</h4>
-<p>The interface over which cluster communication should be performed.
-All the ip addresses associate with this interface will be part of
-our host claim, including both ipv4 and ipv6.</p>
-<p>This should be set to an internal/VPN interface.</p>
-<p><strong>Type</strong>: <code>string</code></p>
-<details class="example" open="open">
-<summary>Example</summary>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="s2">"tailscale0"</span>
-</code></pre></div>
-</details>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
-<h4 id="networkport_2">network.port</h4>
-<p>Port to listen on for cluster communication.</p>
-<p><strong>Type</strong>: <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
-<p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="mi">7946</span>
-</code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
+<h2 id="the-peer-role-has-no-configuration">The <code>peer</code> role has no configuration</h2>
+<h2 id="the-signer-role-has-no-configuration">The <code>signer</code> role has no configuration</h2>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
