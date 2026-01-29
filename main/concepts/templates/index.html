@@ -1366,6 +1366,18 @@
 </a>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../reference/cli/init/">
+<span class="md-ellipsis">
+    
+  
+    Init
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../reference/cli/machines/">
 <span class="md-ellipsis">
     
@@ -2161,17 +2173,17 @@ It comes with some <code>&lt;builtin&gt;</code> templates and discovers all expo
 <p>Templates are referenced via the <code>--template</code> <code>selector</code></p>
 <p>clan-core ships its native/builtin templates. Those are referenced if the selector is a plain string ( without <code>#</code> or <code>./.</code> )</p>
 <p>For example:</p>
-<p><code>clan flakes create --template=flake-parts</code></p>
+<p><code>clan init --template=flake-parts</code></p>
 <p>would use the native <code>&lt;builtin&gt;.flake-parts</code> template</p>
 <h2 id="selectors-follow-nix-flake-referenceattribute-syntax">Selectors follow nix flake <code>reference#attribute</code> syntax</h2>
 <p>Selectors follow a very similar pattern as Nix's native attribute selection behavior.</p>
 <p>Just like <code>nix build .</code> would build <code>packages.x86-linux.default</code> of the flake in <code>./.</code></p>
-<p><code>clan flakes create --template=.</code> would create a clan from your <strong>local</strong> <code>default</code> clan template (<code>templates.clan.default</code>).</p>
+<p><code>clan init --template=.</code> would create a clan from your <strong>local</strong> <code>default</code> clan template (<code>templates.clan.default</code>).</p>
 <p>In fact this command would be equivalent, just make it more explicit</p>
-<p><code>clan flakes create --template=.#clan.templates.clan.default</code> (explicit path)</p>
+<p><code>clan init --template=.#clan.templates.clan.default</code> (explicit path)</p>
 <h2 id="remote-templates">Remote templates</h2>
 <p>Just like with Nix you could specify a remote url or path to the flake containing the template</p>
-<p><code>clan flakes create --template=github:owner/repo#foo</code></p>
+<p><code>clan init --template=github:owner/repo#foo</code></p>
 <div class="admonition note">
 <p class="admonition-title">Implementation Note</p>
 <p>Not all features of Nix's attribute selection are currently matched.
