@@ -34,7 +34,7 @@ For this guide we will select the `single-disk` template, that uses `A simple ex
 
 !!! tip
     For advanced partitioning, see [Disko templates](https://github.com/nix-community/disko-templates) or [Disko examples](https://github.com/nix-community/disko/tree/master/example).
-    You can also [contribute a disk template to clan core](https://docs.clan.lol/main/guides/disko-templates/community/)
+    You can also [contribute a disk template to clan core](../guides/disko-templates/community.md)
 
 
 To setup a disk schema for a machine run
