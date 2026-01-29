@@ -4098,17 +4098,34 @@
                       "items": {
                         "type": "object",
                         "properties": {
-                          "machine": {
-                            "type": "string",
-                            "nullable": true
-                          },
                           "name": {
                             "type": "string"
+                          },
+                          "placement": {
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "properties": {},
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "machine": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "machine"
+                                ],
+                                "additionalProperties": false
+                              }
+                            ]
                           }
                         },
                         "required": [
-                          "machine",
-                          "name"
+                          "name",
+                          "placement"
                         ],
                         "additionalProperties": false
                       }
