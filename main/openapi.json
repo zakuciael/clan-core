@@ -3979,6 +3979,40 @@
                     "name": {
                       "type": "string"
                     },
+                    "key": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string"
+                        },
+                        "placement": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {},
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "machine": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "machine"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "placement"
+                      ],
+                      "additionalProperties": false
+                    },
                     "files": {
                       "type": "array",
                       "items": {
@@ -4140,11 +4174,11 @@
                   },
                   "required": [
                     "_flake",
-                    "_key",
                     "_public_store",
                     "_secret_store",
                     "dependencies",
                     "files",
+                    "key",
                     "machines",
                     "name",
                     "prompts",
