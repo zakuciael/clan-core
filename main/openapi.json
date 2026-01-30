@@ -4024,9 +4024,6 @@
                         "additionalProperties": false
                       }
                     },
-                    "share": {
-                      "type": "boolean"
-                    },
                     "prompts": {
                       "type": "array",
                       "items": {
@@ -4143,6 +4140,7 @@
                   },
                   "required": [
                     "_flake",
+                    "_key",
                     "_public_store",
                     "_secret_store",
                     "dependencies",
@@ -4150,7 +4148,6 @@
                     "machines",
                     "name",
                     "prompts",
-                    "share",
                     "validation_hash"
                   ],
                   "additionalProperties": false
