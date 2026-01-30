@@ -3976,9 +3976,6 @@
                 "items": {
                   "type": "object",
                   "properties": {
-                    "name": {
-                      "type": "string"
-                    },
                     "key": {
                       "type": "object",
                       "properties": {
@@ -4180,7 +4177,6 @@
                     "files",
                     "key",
                     "machines",
-                    "name",
                     "prompts",
                     "validation_hash"
                   ],
