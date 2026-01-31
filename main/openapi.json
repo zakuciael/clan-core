@@ -4109,7 +4109,6 @@
                         "required": [
                           "_evaluated",
                           "_generator",
-                          "_machine",
                           "_previous_value",
                           "_secret_cache",
                           "description",
