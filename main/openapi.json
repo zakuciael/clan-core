@@ -4107,10 +4107,6 @@
                           }
                         },
                         "required": [
-                          "_evaluated",
-                          "_generator",
-                          "_previous_value",
-                          "_secret_cache",
                           "description",
                           "display",
                           "name",
@@ -4170,7 +4166,9 @@
                   },
                   "required": [
                     "_flake",
+                    "_previous_values",
                     "_public_store",
+                    "_secret_cache",
                     "_secret_store",
                     "dependencies",
                     "files",
