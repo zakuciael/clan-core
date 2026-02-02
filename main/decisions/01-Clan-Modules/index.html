@@ -2422,10 +2422,10 @@
 <a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="p">};</span>
 </code></pre></div>
    This doesn't work because all instance configs are applied to the same namespace. So this results in a conflict currently.
-   Resolving this problem means that new inventory modules cannot be plain nixos modules anymore. If they are configured via <code>instances</code> / <code>instanceConfig</code> they cannot be configured without using the inventory. (There might be ways to inject instanceConfig but that requires knowledge of inventory internals)</p>
+   Resolving this problem means that new inventory modules cannot be plain NixOS modules anymore. If they are configured via <code>instances</code> / <code>instanceConfig</code> they cannot be configured without using the inventory. (There might be ways to inject instanceConfig but that requires knowledge of inventory internals)</p>
 </li>
 <li>
-<p>Writing modules for multiple instances is cumbersome. Currently the clanModule author has to write one or multiple <code>fold</code> operations for potentially every nixos option to define how multiple service instances merge into every single one option. The new idea behind this adr is to pull the common fold function into the outer context provide it as a common helper. (See the example below. <code>perInstance</code> analog to the well known <code>perSystem</code> of flake-parts)</p>
+<p>Writing modules for multiple instances is cumbersome. Currently the clanModule author has to write one or multiple <code>fold</code> operations for potentially every NixOS option to define how multiple service instances merge into every single one option. The new idea behind this adr is to pull the common fold function into the outer context provide it as a common helper. (See the example below. <code>perInstance</code> analog to the well known <code>perSystem</code> of flake-parts)</p>
 </li>
 <li>
 <p>Each role has a different interface. We need to render that interface into json-schema which includes creating an unnecessary test machine currently. Defining the interface at a higher level (outside of any machine context) allows faster evaluation and an isolation by design from any machine.
@@ -2452,7 +2452,7 @@ I.e.: A <code>client</code> role might have different options than a <code>serve
 <h3 id="result-attributes"><strong>Result attributes</strong></h3>
 <p>Some common result attributes are produced by modules of this proposal, those will be referenced later in this document but are commonly defined as:</p>
 <ul>
-<li><code>nixosModule</code> A single nixos module. (<code>{config, ...}:{ environment.systemPackages = []; }</code>)</li>
+<li><code>nixosModule</code> A single NixOS module. (<code>{config, ...}:{ environment.systemPackages = []; }</code>)</li>
 <li><code>services.&lt;serviceName&gt;</code> An attribute set of <code>_class = clan.service</code>. Which contain the same thing as this whole ADR proposes.</li>
 <li><code>vars</code> To be defined. Reserved for now.</li>
 </ul>

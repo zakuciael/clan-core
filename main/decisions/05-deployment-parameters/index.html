@@ -2170,7 +2170,7 @@ Confusingly install always evals locally and update always evals on the targetHo
 <li>targetHost</li>
 </ul>
 <p>for the update and install operation.</p>
-<p><code>evalHost</code> would be the machine that evaluates the nixos configuration. if evalHost is not localhost, we upload the non secret vars and the nix archived flake (this is usually the same operation) to the evalMachine.</p>
+<p><code>evalHost</code> would be the machine that evaluates the NixOS configuration. if evalHost is not localhost, we upload the non secret vars and the nix archived flake (this is usually the same operation) to the evalMachine.</p>
 <p><code>buildHost</code> would be what is used by the machine to build, it would correspond to <code>--build-host</code> on the nixos-rebuild command or <code>--builders</code> for nix build.</p>
 <p><code>targetHost</code> would be the machine where the closure gets copied to and activated (either through install or switch-to-configuration). It corresponds to <code>--targetHost</code> for nixos-rebuild or where we usually point <code>nixos-anywhere</code> to.</p>
 <p>This hosts could be set either through CLI args (or forms for the GUI) or via the inventory. If both are given, the CLI args would take precedence.</p>
