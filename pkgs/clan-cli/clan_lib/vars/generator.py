@@ -37,7 +37,6 @@ if TYPE_CHECKING:
 
     from ._types import StoreBase
 
-from clan_lib.machines.machines import Machine
 
 from ._types import GeneratorId, PerMachine, Placement, Shared
 
@@ -226,6 +225,9 @@ def get_machine_generators(
         str, tuple[str, dict, dict]
     ] = {}  # name -> (machine_name, gen_data, files_data)
 
+    sec_store = flake.secret_vars_store
+    pub_store = flake.public_vars_store
+
     for machine_name in machine_names:
         # Get all generator metadata in one select (safe fields only)
         generators_data = flake.select_machine(
@@ -240,10 +242,6 @@ def get_machine_generators(
             machine_name,
             files_selector,
         )
-
-        machine = Machine(name=machine_name, flake=flake)
-        pub_store = machine.public_vars_store
-        sec_store = machine.secret_vars_store
 
         for gen_name, gen_data in generators_data.items():
             # Check for conflicts in shared generator definitions using raw data
