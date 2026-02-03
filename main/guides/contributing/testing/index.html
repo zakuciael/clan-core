@@ -2895,13 +2895,13 @@
 <h3 id="when-to-use-vm-tests">When to use VM tests</h3>
 <ul>
 <li>testing that a service defined through a clan module works as expected after deployment</li>
-<li>testing clan-cli subcommands which require accessing a remote machine</li>
+<li>testing clan CLI subcommands which require accessing a remote machine</li>
 </ul>
 <h3 id="when-not-to-use-vm-tests">When not to use VM tests</h3>
 <p>NixOS VM Tests are slow and expensive. They should only be used for testing high level integration of components.
 VM tests should be avoided wherever it is possible to implement a cheaper unit test instead.</p>
 <ul>
-<li>testing detailed behavior of a certain clan-cli command -&gt; use unit testing via pytest instead</li>
+<li>testing detailed behavior of a certain clan CLI command -&gt; use unit testing via pytest instead</li>
 <li>regression testing -&gt; add a unit test</li>
 </ul>
 <h3 id="finding-examples-for-vm-tests">Finding examples for VM tests</h3>

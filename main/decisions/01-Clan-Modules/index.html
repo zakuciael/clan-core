@@ -2440,7 +2440,7 @@
 <p>Writing modules for multiple instances is cumbersome. Currently the clanModule author has to write one or multiple <code>fold</code> operations for potentially every NixOS option to define how multiple service instances merge into every single one option. The new idea behind this adr is to pull the common fold function into the outer context provide it as a common helper. (See the example below. <code>perInstance</code> analog to the well known <code>perSystem</code> of flake-parts)</p>
 </li>
 <li>
-<p>Each role has a different interface. We need to render that interface into json-schema which includes creating an unnecessary test machine currently. Defining the interface at a higher level (outside of any machine context) allows faster evaluation and an isolation by design from any machine.
+<p>Each role has a different interface. We need to render that interface into JSON Schema which includes creating an unnecessary test machine currently. Defining the interface at a higher level (outside of any machine context) allows faster evaluation and an isolation by design from any machine.
 This allows rendering the UI (options tree) of a service by just knowing the service and the corresponding roles without creating a dummy machine.</p>
 </li>
 <li>
@@ -2481,7 +2481,7 @@ Making it easy to set nixos-options only once if they have a one-to-one relation
 <p>Note: <code>lib.mkIf</code> can be used on i.e. <code>roleName</code> to make the scope more specific.</p>
 <h3 id="servicesservicename"><code>services.&lt;serviceName&gt;</code></h3>
 <p>This allows to define nested services.
-i.e the <em>service</em> <code>backup</code> might define a nested <em>service</em> <code>ssh</code> which sets up an ssh connection.</p>
+i.e the <em>service</em> <code>backup</code> might define a nested <em>service</em> <code>ssh</code> which sets up an SSH connection.</p>
 <p>This can be defined in <code>perMachine</code> and <code>perInstance</code></p>
 <ul>
 <li>For Every <code>instance</code> a given <code>service</code> may add multiple nested <code>services</code>.</li>

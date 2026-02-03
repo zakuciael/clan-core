@@ -2246,8 +2246,8 @@ All <strong>CLI</strong> or <strong>UI</strong> related parts should be moved ou
 <p>With this very simple design it is ensured that all the basic features remain stable across all frontends.
 In the end it is straight forward to create python library function calls in a testing framework to ensure that kind of stability.</p>
 <p>Integration tests and smaller unit-tests should both be utilized to ensure the stability of the library.</p>
-<p>Note: Library function don't have to be json-serializable in general.</p>
-<p>Persistence includes but is not limited to: creating git commits, writing to inventory.json, reading and writing vars, and interacting with persisted data in general.</p>
+<p>Note: Library function don't have to be JSON-serializable in general.</p>
+<p>Persistence includes but is not limited to: creating Git commits, writing to inventory.json, reading and writing vars, and interacting with persisted data in general.</p>
 <h2 id="benefits-drawbacks">Benefits / Drawbacks</h2>
 <ul>
 <li>(+) Less tight coupling of frontend- / backend-teams</li>
@@ -2272,16 +2272,16 @@ Any future commits should contribute to this goal.</p>
 <p>Some ideas what might be needed to change:</p>
 <ul>
 <li>Having separate locations or packages for the library and the CLI.</li>
-<li>Rename the <code>clan_cli</code> package to <code>clan</code> and move the <code>cli</code> frontend into a subfolder or a separate package.</li>
-<li>Python Argparse or other cli related code should not exist in the <code>clan</code> python library.</li>
+<li>Rename the <code>clan_cli</code> package to <code>clan</code> and move the CLI frontend into a subfolder or a separate package.</li>
+<li>Python Argparse or other CLI-related code should not exist in the <code>clan</code> python library.</li>
 <li><code>__init__.py</code> should be very minimal. Only init the business logic models and resources. Note that all <code>__init__.py</code> files all the way up in the module tree are always executed as part of the python module import logic and thus should be as small as possible.
   i.e. <code>from clan_cli.vars.generators import ...</code> executes both <code>clan_cli/__init__.py</code> and <code>clan_cli/vars/__init__.py</code> if any of those exist.</li>
-<li><code>api</code> folder doesn't make sense since the python library <code>clan</code> is the api.</li>
-<li>Logic needed for the webui that performs json serialization and deserialization will be some <code>json-adapter</code> folder or package.</li>
+<li><code>api</code> folder doesn't make sense since the python library <code>clan</code> is the API.</li>
+<li>Logic needed for the webui that performs JSON serialization and deserialization will be some <code>json-adapter</code> folder or package.</li>
 <li>Code for serializing dataclasses and typed dictionaries is needed for the persistence layer. (i.e. for read-write of inventory.json)</li>
-<li>The inventory-json is a backend resource, that is internal. Its logic includes merging, unmerging and partial updates with considering nix values and their priorities. Nobody should try to read or write to it directly.
+<li>The inventory JSON is a backend resource, that is internal. Its logic includes merging, unmerging and partial updates with considering nix values and their priorities. Nobody should try to read or write to it directly.
   Instead there will be library methods i.e. to add a <code>service</code> or to update/read/delete some information from it.</li>
-<li>Library functions should be carefully designed with suitable conventions for writing good api's in mind. (i.e: https://swagger.io/resources/articles/best-practices-in-api-design/)</li>
+<li>Library functions should be carefully designed with suitable conventions for writing good APIs in mind. (i.e: https://swagger.io/resources/articles/best-practices-in-api-design/)</li>
 </ul>
 </article>
 </div>

@@ -2217,7 +2217,7 @@
 <p>You can use tags instead of explicit machine names.</p>
 </li>
 </ul>
-<p>In this step of the guide, we will add two of the most frequently used services to your new setup: Networking and ssh.</p>
+<p>In this step of the guide, we will add two of the most frequently used services to your new setup: Networking and SSH.</p>
 <p>To learn more about services in general, visit <a href="../../guides/services/introduction-to-services/">Clan Services</a></p>
 <div class="admonition important">
 <p class="admonition-title">Important</p>
@@ -2258,7 +2258,7 @@
 <p>See <a href="../../services/definition/">services/official</a> for all available services and how to configure them.</p>
 <p>Or read <a href="../../guides/services/community/">guides/services</a> if you want to bring your own!</p>
 <h2 id="adding-more-recommended-defaults-ssh-access">Adding more recommended defaults: SSH Access</h2>
-<p>Adding ssh keys is one of the most recommended services:</p>
+<p>Adding SSH keys is one of the most recommended services:</p>
 <div class="highlight"><span class="filename">clan.nix</span><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">{</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>    inventory<span class="o">.</span><span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>        <span class="ss">jon-machine</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
@@ -2277,7 +2277,7 @@
 <a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a>    <span class="p">};</span>
 <a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="p">}</span>
 </code></pre></div>
-<p>The <code>admin</code> service will generate a <strong>root-password</strong> and <strong>add your ssh-key</strong> that allows for convenient administration to all machines.</p>
+<p>The <code>admin</code> service will generate a <strong>root-password</strong> and <strong>add your SSH key</strong> that allows for convenient administration to all machines.</p>
 <p>This method is equivalent to directly setting <code>authorizedKeys</code> like in <a href="../add-machines/#configuring-a-machine">configuring a machine</a></p>
 <h2 id="checkpoint">Checkpoint</h2>
 <div class="admonition warning">

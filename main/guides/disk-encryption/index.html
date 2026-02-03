@@ -2382,7 +2382,7 @@ You can find our your disk-id by executing:
 </div>
 </input></input></div>
 <p>Below is the configuration for <code>initrd.nix</code>.
-Replace <code>&lt;yourkey&gt;</code> with your ssh public key.
+Replace <code>&lt;yourkey&gt;</code> with your SSH public key.
 Replace <code>kernelModules</code> with the ethernet module loaded one on your target machine.
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>
@@ -2461,13 +2461,13 @@ Replace <code>kernelModules</code> with the ethernet module loaded one on your t
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>CTRL+D
 </code></pre></div>
 <ol>
-<li>Locally generate ssh host keys. You only need to generate ones for the algorithms you're using in <code>authorizedKeys</code>.</li>
+<li>Locally generate SSH host keys. You only need to generate ones for the algorithms you're using in <code>authorizedKeys</code>.</li>
 </ol>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>ssh-keygen<span class="w"> </span>-q<span class="w"> </span>-N<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-C<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-f<span class="w"> </span>./initrd_host_ed25519_key
 <a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a>ssh-keygen<span class="w"> </span>-q<span class="w"> </span>-N<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-C<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-t<span class="w"> </span>rsa<span class="w"> </span>-b<span class="w"> </span><span class="m">4096</span><span class="w"> </span>-f<span class="w"> </span>./initrd_host_rsa_key
 </code></pre></div>
 <ol>
-<li>Securely copy your local initrd ssh host keys to the installer's <code>/mnt</code> directory:</li>
+<li>Securely copy your local initrd SSH host keys to the installer's <code>/mnt</code> directory:</li>
 </ol>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>scp<span class="w"> </span>./initrd_host*<span class="w"> </span>root@nixos-installer.local:/mnt/var/lib/
 </code></pre></div>

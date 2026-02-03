@@ -1055,10 +1055,10 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#vscode">
+<a class="md-nav__link" href="#vs-code">
 <span class="md-ellipsis">
       
-        VSCode
+        VS Code
       
     </span>
 </a>
@@ -2221,10 +2221,10 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#vscode">
+<a class="md-nav__link" href="#vs-code">
 <span class="md-ellipsis">
       
-        VSCode
+        VS Code
       
     </span>
 </a>
@@ -2311,7 +2311,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Debugging</h1>
-<p>Here are some methods for debugging and testing the clan-cli</p>
+<p>Here are some methods for debugging and testing the clan CLI</p>
 <h2 id="using-a-development-branch">Using a Development Branch</h2>
 <p>To streamline your development process, I suggest not installing <code>clan-cli</code>. Instead, clone the <code>clan-core</code> repository and add <code>clan-core/pkgs/clan-cli/bin</code> to your PATH to use the checked-out version directly.</p>
 <div class="admonition note">
@@ -2350,8 +2350,8 @@
 <a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a>gchq-local
 <a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a>wintux
 </code></pre></div>
-<h2 id="vscode">VSCode</h2>
-<p>If you're using VSCode, it has a handy feature that makes paths to source code files clickable in the integrated terminal. Combined with the previously mentioned techniques, this allows you to open a Clan in VSCode, execute a command like <code>clan machines list --debug</code>, and receive a printed path to the code that initiates the subprocess. With the <code>Ctrl</code> key (or <code>Cmd</code> on macOS) and a mouse click, you can jump directly to the corresponding line in the code file and add a <code>breakpoint()</code> function to it, to inspect the internal state.</p>
+<h2 id="vs-code">VS Code</h2>
+<p>If you're using VS Code, it has a handy feature that makes paths to source code files clickable in the integrated terminal. Combined with the previously mentioned techniques, this allows you to open a Clan in VS Code, execute a command like <code>clan machines list --debug</code>, and receive a printed path to the code that initiates the subprocess. With the <code>Ctrl</code> key (or <code>Cmd</code> on macOS) and a mouse click, you can jump directly to the corresponding line in the code file and add a <code>breakpoint()</code> function to it, to inspect the internal state.</p>
 <h2 id="finding-print-messages">Finding Print Messages</h2>
 <p>To trace the origin of print messages in <code>clan-cli</code>, you can enable special debugging features using environment variables:</p>
 <ul>

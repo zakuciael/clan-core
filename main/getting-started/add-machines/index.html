@@ -2294,7 +2294,7 @@ This example demonstrates a setup with two machines and a few extra settings:</p
 <a href="#__codelineno-1-22" id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="p">}</span>
 </code></pre></div>
 inventory.machines: Tags can be used to automatically assign services to a machine later on (don't worry, we don't need to set this now). Additional machines - like sara-machine in this example - will all be listed here if created via <code>clan machines create &lt;name&gt;</code></p>
-<p>machines: It is advised to add the <em>ssh key</em> of your setup device's root user here - That will ensure you can always login to your new machine via <code>ssh root@ip</code> from your setup device in case something goes wrong.</p>
+<p>machines: It is advised to add the <em>SSH key</em> of your setup device's root user here - That will ensure you can always login to your new machine via <code>ssh root@ip</code> from your setup device in case something goes wrong.</p>
 <div class="admonition developer">
 <p class="admonition-title">Developer Note</p>
 <p>The option: <code>inventory.machines.&lt;name&gt;</code> is used to define metadata about the machine.</p>
@@ -2303,7 +2303,7 @@ inventory.machines: Tags can be used to automatically assign services to a machi
 </div>
 <h3 id="optional-manually-create-a-configurationnix-instead">(Optional) Manually Create a <code>configuration.nix</code> instead</h3>
 <details>
-<summary>You can create the configuration file manually if you don't want to use the cli commands</summary>
+<summary>You can create the configuration file manually if you don't want to use the CLI commands</summary>
 <div class="highlight"><span class="filename">./machines/jon/configuration.nix</span><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>        <span class="c1"># enables GNOME desktop (optional)</span>
