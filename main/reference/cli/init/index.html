@@ -2129,6 +2129,7 @@
 <li><strong>--template</strong>: (Default: <code>default</code>) Reference to the template to use for the clan. default="default". In the format '<flake_ref>#template_name' Where <flake_ref> is a flake reference (e.g. github:org/repo) or a local path (e.g. '.' ).
             Omitting '<flake_ref>#' will use the builtin templates (e.g. just 'default' from clan-core ).</flake_ref></flake_ref></flake_ref></li>
 <li><strong>--no-git</strong>: Do not setup git</li>
+<li><strong>--domain</strong>: Domain for the clan. Used for internal service routing as <hostname>.<domain>. If not provided, will prompt (defaults to 'clan').</domain></hostname></li>
 <li><strong>--no-update</strong>: Do not update the clan flake</li>
 <li><strong>--user</strong>: The user to generate the keys for. Default: logged-in OS username (e.g. from $LOGNAME or system)</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
