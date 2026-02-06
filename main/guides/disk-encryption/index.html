@@ -2198,14 +2198,14 @@ You can find our your disk-id by executing:
 <a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a>      <span class="ss">device</span> <span class="o">=</span> <span class="s2">"/dev/disk/by-id/</span><span class="si">${</span>idx<span class="si">}</span><span class="s2">"</span><span class="p">;</span>
 <a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a>      <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a>        <span class="ss">type</span> <span class="o">=</span> <span class="s2">"gpt"</span><span class="p">;</span>
-<a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="hll">        <span class="ss">partitions</span> <span class="o">=</span> <span class="p">{</span>
-</span><a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a>          <span class="s2">"boot"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a>        <span class="ss">partitions</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a>          <span class="s2">"boot"</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1M"</span><span class="p">;</span>
 <a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF02"</span><span class="p">;</span> <span class="c1"># for grub MBR</span>
 <a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a>            <span class="ss">priority</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
 <a href="#__codelineno-1-18" id="__codelineno-1-18" name="__codelineno-1-18"></a>          <span class="p">};</span>
-<a href="#__codelineno-1-19" id="__codelineno-1-19" name="__codelineno-1-19"></a>          <span class="s2">"ESP"</span> <span class="o">=</span> lib<span class="o">.</span>mkIf <span class="p">(</span><span class="ss">idx</span> <span class="o">==</span> <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">)</span> <span class="p">{</span>
-<a href="#__codelineno-1-20" id="__codelineno-1-20" name="__codelineno-1-20"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1G"</span><span class="p">;</span>
+<a href="#__codelineno-1-19" id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="hll">          <span class="s2">"ESP"</span> <span class="o">=</span> lib<span class="o">.</span>mkIf <span class="p">(</span><span class="ss">idx</span> <span class="o">==</span> <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">)</span> <span class="p">{</span>
+</span><a href="#__codelineno-1-20" id="__codelineno-1-20" name="__codelineno-1-20"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1G"</span><span class="p">;</span>
 <a href="#__codelineno-1-21" id="__codelineno-1-21" name="__codelineno-1-21"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF00"</span><span class="p">;</span>
 <a href="#__codelineno-1-22" id="__codelineno-1-22" name="__codelineno-1-22"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-23" id="__codelineno-1-23" name="__codelineno-1-23"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"filesystem"</span><span class="p">;</span>
@@ -2233,13 +2233,13 @@ You can find our your disk-id by executing:
 <a href="#__codelineno-1-45" id="__codelineno-1-45" name="__codelineno-1-45"></a>
 <a href="#__codelineno-1-46" id="__codelineno-1-46" name="__codelineno-1-46"></a>      disko<span class="o">.</span><span class="ss">devices</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-47" id="__codelineno-1-47" name="__codelineno-1-47"></a>        <span class="ss">disk</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-48" id="__codelineno-1-48" name="__codelineno-1-48"></a>          <span class="ss">x</span> <span class="o">=</span> mirrorBoot <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">;</span>
-<a href="#__codelineno-1-49" id="__codelineno-1-49" name="__codelineno-1-49"></a>        <span class="p">};</span>
+<a href="#__codelineno-1-48" id="__codelineno-1-48" name="__codelineno-1-48"></a><span class="hll">          <span class="ss">x</span> <span class="o">=</span> mirrorBoot <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">;</span>
+</span><a href="#__codelineno-1-49" id="__codelineno-1-49" name="__codelineno-1-49"></a>        <span class="p">};</span>
 <a href="#__codelineno-1-50" id="__codelineno-1-50" name="__codelineno-1-50"></a>        <span class="ss">zpool</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-51" id="__codelineno-1-51" name="__codelineno-1-51"></a>          <span class="ss">zroot</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-52" id="__codelineno-1-52" name="__codelineno-1-52"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zpool"</span><span class="p">;</span>
-<a href="#__codelineno-1-53" id="__codelineno-1-53" name="__codelineno-1-53"></a><span class="hll">            <span class="ss">rootFsOptions</span> <span class="o">=</span> <span class="p">{</span>
-</span><a href="#__codelineno-1-54" id="__codelineno-1-54" name="__codelineno-1-54"></a>              <span class="ss">compression</span> <span class="o">=</span> <span class="s2">"lz4"</span><span class="p">;</span>
+<a href="#__codelineno-1-53" id="__codelineno-1-53" name="__codelineno-1-53"></a>            <span class="ss">rootFsOptions</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-54" id="__codelineno-1-54" name="__codelineno-1-54"></a>              <span class="ss">compression</span> <span class="o">=</span> <span class="s2">"lz4"</span><span class="p">;</span>
 <a href="#__codelineno-1-55" id="__codelineno-1-55" name="__codelineno-1-55"></a>              <span class="ss">acltype</span> <span class="o">=</span> <span class="s2">"posixacl"</span><span class="p">;</span>
 <a href="#__codelineno-1-56" id="__codelineno-1-56" name="__codelineno-1-56"></a>              <span class="ss">xattr</span> <span class="o">=</span> <span class="s2">"sa"</span><span class="p">;</span>
 <a href="#__codelineno-1-57" id="__codelineno-1-57" name="__codelineno-1-57"></a>              <span class="s2">"com.sun:auto-snapshot"</span> <span class="o">=</span> <span class="s2">"true"</span><span class="p">;</span>
@@ -2295,14 +2295,14 @@ You can find our your disk-id by executing:
 <a href="#__codelineno-2-10" id="__codelineno-2-10" name="__codelineno-2-10"></a>      <span class="ss">device</span> <span class="o">=</span> <span class="s2">"/dev/disk/by-id/</span><span class="si">${</span>idx<span class="si">}</span><span class="s2">"</span><span class="p">;</span>
 <a href="#__codelineno-2-11" id="__codelineno-2-11" name="__codelineno-2-11"></a>      <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-12" id="__codelineno-2-12" name="__codelineno-2-12"></a>        <span class="ss">type</span> <span class="o">=</span> <span class="s2">"gpt"</span><span class="p">;</span>
-<a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a><span class="hll">        <span class="ss">partitions</span> <span class="o">=</span> <span class="p">{</span>
-</span><a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>          <span class="s2">"boot"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a>        <span class="ss">partitions</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>          <span class="s2">"boot"</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-15" id="__codelineno-2-15" name="__codelineno-2-15"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1M"</span><span class="p">;</span>
 <a href="#__codelineno-2-16" id="__codelineno-2-16" name="__codelineno-2-16"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF02"</span><span class="p">;</span> <span class="c1"># for grub MBR</span>
 <a href="#__codelineno-2-17" id="__codelineno-2-17" name="__codelineno-2-17"></a>            <span class="ss">priority</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
 <a href="#__codelineno-2-18" id="__codelineno-2-18" name="__codelineno-2-18"></a>          <span class="p">};</span>
-<a href="#__codelineno-2-19" id="__codelineno-2-19" name="__codelineno-2-19"></a>          <span class="s2">"ESP"</span> <span class="o">=</span> lib<span class="o">.</span>mkIf <span class="p">(</span><span class="ss">idx</span> <span class="o">==</span> <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">)</span> <span class="p">{</span>
-<a href="#__codelineno-2-20" id="__codelineno-2-20" name="__codelineno-2-20"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1G"</span><span class="p">;</span>
+<a href="#__codelineno-2-19" id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="hll">          <span class="s2">"ESP"</span> <span class="o">=</span> lib<span class="o">.</span>mkIf <span class="p">(</span><span class="ss">idx</span> <span class="o">==</span> <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">)</span> <span class="p">{</span>
+</span><a href="#__codelineno-2-20" id="__codelineno-2-20" name="__codelineno-2-20"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1G"</span><span class="p">;</span>
 <a href="#__codelineno-2-21" id="__codelineno-2-21" name="__codelineno-2-21"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF00"</span><span class="p">;</span>
 <a href="#__codelineno-2-22" id="__codelineno-2-22" name="__codelineno-2-22"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-23" id="__codelineno-2-23" name="__codelineno-2-23"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"filesystem"</span><span class="p">;</span>
@@ -2330,14 +2330,14 @@ You can find our your disk-id by executing:
 <a href="#__codelineno-2-45" id="__codelineno-2-45" name="__codelineno-2-45"></a>
 <a href="#__codelineno-2-46" id="__codelineno-2-46" name="__codelineno-2-46"></a>      disko<span class="o">.</span><span class="ss">devices</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-47" id="__codelineno-2-47" name="__codelineno-2-47"></a>        <span class="ss">disk</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-48" id="__codelineno-2-48" name="__codelineno-2-48"></a>          <span class="ss">x</span> <span class="o">=</span> mirrorBoot <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">;</span>
-<a href="#__codelineno-2-49" id="__codelineno-2-49" name="__codelineno-2-49"></a>          <span class="ss">y</span> <span class="o">=</span> mirrorBoot <span class="s2">"my-other-disk"</span><span class="p">;</span>
-<a href="#__codelineno-2-50" id="__codelineno-2-50" name="__codelineno-2-50"></a>        <span class="p">};</span>
+<a href="#__codelineno-2-48" id="__codelineno-2-48" name="__codelineno-2-48"></a><span class="hll">          <span class="ss">x</span> <span class="o">=</span> mirrorBoot <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">;</span>
+</span><a href="#__codelineno-2-49" id="__codelineno-2-49" name="__codelineno-2-49"></a><span class="hll">          <span class="ss">y</span> <span class="o">=</span> mirrorBoot <span class="s2">"my-other-disk"</span><span class="p">;</span>
+</span><a href="#__codelineno-2-50" id="__codelineno-2-50" name="__codelineno-2-50"></a>        <span class="p">};</span>
 <a href="#__codelineno-2-51" id="__codelineno-2-51" name="__codelineno-2-51"></a>        <span class="ss">zpool</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-52" id="__codelineno-2-52" name="__codelineno-2-52"></a>          <span class="ss">zroot</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-53" id="__codelineno-2-53" name="__codelineno-2-53"></a><span class="hll">            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zpool"</span><span class="p">;</span>
-</span><a href="#__codelineno-2-54" id="__codelineno-2-54" name="__codelineno-2-54"></a><span class="hll">            <span class="ss">rootFsOptions</span> <span class="o">=</span> <span class="p">{</span>
-</span><a href="#__codelineno-2-55" id="__codelineno-2-55" name="__codelineno-2-55"></a>              <span class="ss">compression</span> <span class="o">=</span> <span class="s2">"lz4"</span><span class="p">;</span>
+<a href="#__codelineno-2-53" id="__codelineno-2-53" name="__codelineno-2-53"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zpool"</span><span class="p">;</span>
+<a href="#__codelineno-2-54" id="__codelineno-2-54" name="__codelineno-2-54"></a>            <span class="ss">rootFsOptions</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-55" id="__codelineno-2-55" name="__codelineno-2-55"></a>              <span class="ss">compression</span> <span class="o">=</span> <span class="s2">"lz4"</span><span class="p">;</span>
 <a href="#__codelineno-2-56" id="__codelineno-2-56" name="__codelineno-2-56"></a>              <span class="ss">acltype</span> <span class="o">=</span> <span class="s2">"posixacl"</span><span class="p">;</span>
 <a href="#__codelineno-2-57" id="__codelineno-2-57" name="__codelineno-2-57"></a>              <span class="ss">xattr</span> <span class="o">=</span> <span class="s2">"sa"</span><span class="p">;</span>
 <a href="#__codelineno-2-58" id="__codelineno-2-58" name="__codelineno-2-58"></a>              <span class="s2">"com.sun:auto-snapshot"</span> <span class="o">=</span> <span class="s2">"true"</span><span class="p">;</span>
@@ -2412,7 +2412,7 @@ Replace <code>kernelModules</code> with the ethernet module loaded one on your t
 <a href="#__codelineno-3-26" id="__codelineno-3-26" name="__codelineno-3-26"></a>    <span class="s2">"xhci_pci"</span>
 <a href="#__codelineno-3-27" id="__codelineno-3-27" name="__codelineno-3-27"></a>  <span class="p">];</span>
 <a href="#__codelineno-3-28" id="__codelineno-3-28" name="__codelineno-3-28"></a>
-<a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="hll">  <span class="c1"># Find out the required network card driver by running `lspci -k` on the target machine</span>
+<a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="hll">  <span class="c1"># Find out the required network card driver by running `nix shell nixpkgs#pciutils -c lspci -k` on the target machine</span>
 </span><a href="#__codelineno-3-30" id="__codelineno-3-30" name="__codelineno-3-30"></a>  boot<span class="o">.</span>initrd<span class="o">.</span><span class="ss">kernelModules</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"r8169"</span> <span class="p">];</span>
 <a href="#__codelineno-3-31" id="__codelineno-3-31" name="__codelineno-3-31"></a><span class="p">}</span>
 </code></pre></div></p>
@@ -2421,7 +2421,7 @@ Replace <code>kernelModules</code> with the ethernet module loaded one on your t
 <ol>
 <li>Copy your public SSH key to the installer, if it has not been copied already:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>ssh-copy-id<span class="w"> </span>-o<span class="w"> </span><span class="nv">PreferredAuthentications</span><span class="o">=</span>password<span class="w"> </span>-o<span class="w"> </span><span class="nv">PubkeyAuthentication</span><span class="o">=</span>no<span class="w"> </span>root@nixos-installer.local
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>ssh-copy-id<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>-i<span class="w"> </span>~/.config/clan/nixos-anywhere/keys/id_ed25519
 </code></pre></div>
 <h2 id="prepare-secret-key-and-partition-disks">Prepare Secret Key and Partition Disks</h2>
 <ol>
@@ -2464,12 +2464,12 @@ Replace <code>kernelModules</code> with the ethernet module loaded one on your t
 <li>Locally generate SSH host keys. You only need to generate ones for the algorithms you're using in <code>authorizedKeys</code>.</li>
 </ol>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>ssh-keygen<span class="w"> </span>-q<span class="w"> </span>-N<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-C<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-f<span class="w"> </span>./initrd_host_ed25519_key
-<a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a>ssh-keygen<span class="w"> </span>-q<span class="w"> </span>-N<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-C<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-t<span class="w"> </span>rsa<span class="w"> </span>-b<span class="w"> </span><span class="m">4096</span><span class="w"> </span>-f<span class="w"> </span>./initrd_host_rsa_key
 </code></pre></div>
 <ol>
 <li>Securely copy your local initrd SSH host keys to the installer's <code>/mnt</code> directory:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>scp<span class="w"> </span>./initrd_host*<span class="w"> </span>root@nixos-installer.local:/mnt/var/lib/
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>ssh<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/var/lib/
+<a href="#__codelineno-13-2" id="__codelineno-13-2" name="__codelineno-13-2"></a>scp<span class="w"> </span>./initrd_host*<span class="w"> </span>root@nixos-installer.local:/mnt/var/lib/
 </code></pre></div>
 <ol>
 <li>
