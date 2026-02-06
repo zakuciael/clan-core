@@ -2271,14 +2271,12 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Introduction to Services</h1>
-<p>Clan's services are a modular way to define and deploy services across
-machines.</p>
-<p>This guide shows how to <strong>instantiate</strong> a <strong>service</strong>, explains how service
-definitions are structured and how to pick or create services
-from modules exposed by flakes.</p>
-<p>A similar term: <strong>Multi-host-modules</strong> was introduced previously in the <a href="https://github.com/infinisil/nixus">nixus
-repository</a> and represents a similar
-concept.</p>
+<p>Instantiate a Clan service, assign machines to roles, and configure
+settings so you can deploy multi-host functionality (backups, VPNs,
+monitoring, etc.) from your inventory.</p>
+<p>Clan services are a modular way to define and deploy services across machines.
+A similar concept, <strong>multi-host modules</strong>, was introduced in the
+<a href="https://github.com/infinisil/nixus">nixus repository</a>.</p>
 <hr/>
 <h2 id="overview">Overview</h2>
 <p>Services are used in <code>inventory.instances</code>, and assigned to <em>roles</em> and

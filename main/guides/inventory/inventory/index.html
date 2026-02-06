@@ -2243,11 +2243,10 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Introduction to Inventory</h1>
-<p><code>Inventory</code> is an abstract service layer for consistently configuring distributed services across machine boundaries.</p>
+<p>The <code>Inventory</code> lets you configure distributed services (backups, networking, peer-to-peer apps, etc.) across multiple machines from a single place.</p>
 <h2 id="concept">Concept</h2>
-<p>Its concept is slightly different to what NixOS veterans might be used to. The inventory is a service definition on a higher level, not a machine configuration. This allows you to define a consistent and coherent service.</p>
-<p>The inventory logic will automatically derive the modules and configurations to enable on each machine in your <code>clan</code> based on its <code>role</code>. This makes it super easy to setup distributed <code>services</code> such as Backups, Networking, traditional cloud services, or peer-to-peer based applications.</p>
-<p>The following tutorial will walk through setting up a Backup service where the terms <code>Service</code> and <code>Role</code> will become more clear.</p>
+<p>Unlike per-machine NixOS configuration, the inventory defines services at a higher level. Clan automatically derives the modules and settings to enable on each machine based on its <code>role</code>, so you only describe the service once.</p>
+<p>The following tutorial walks through setting up a Backup service where the terms <code>Service</code> and <code>Role</code> will become more clear.</p>
 <div class="admonition example">
 <p class="admonition-title">Experimental status</p>
 <p>The inventory implementation is not considered stable yet.

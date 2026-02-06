@@ -2235,9 +2235,8 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Minimal Example</h1>
-<p>The <code>clan vars</code> subcommand is a powerful tool for managing machine-specific variables in a declarative and reproducible way. This guide will walk you through its usage, from setting up a generator to sharing and updating variables across machines.</p>
-<p>For a detailed API reference, see the <a href="../../../reference/clan.core/vars/">vars module documentation</a>.</p>
-<p>In this guide, you will learn how to:</p>
+<p>Declare a vars generator, generate a hashed root password, deploy it to a machine, and then share and rotate that password across multiple machines.</p>
+<p>This guide covers the full <code>clan vars</code> workflow:</p>
 <ol>
 <li>Declare a <code>generator</code> in the machine's NixOS configuration.</li>
 <li>Inspect the status of variables using the Clan CLI.</li>
@@ -2247,7 +2246,7 @@
 <li>Share the root password between multiple machines.</li>
 <li>Change the root password when needed.</li>
 </ol>
-<p>By the end of this guide, you will have a clear understanding of how to use <code>clan vars</code> to manage sensitive data, such as passwords, in a secure and efficient manner.</p>
+<p>For a detailed API reference, see the <a href="../../../reference/clan.core/vars/">vars module documentation</a>.</p>
 <h2 id="declare-the-generator">Declare the generator</h2>
 <p>In this example, a <code>vars</code> <code>generator</code> is used to:</p>
 <ul>
