@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -596,6 +596,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#troubleshooting-vars">
+<span class="md-ellipsis">
+      
+        Troubleshooting Vars
+      
+    </span>
+</a>
+<nav aria-label="Troubleshooting Vars" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#common-issues">
 <span class="md-ellipsis">
       
@@ -799,6 +809,9 @@
       
     </span>
 </a>
+</li>
+</ul>
+</nav>
 </li>
 </ul>
 </nav>
@@ -1216,7 +1229,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1240,7 +1253,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1252,7 +1265,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1864,7 +1877,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2304,6 +2317,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#troubleshooting-vars">
+<span class="md-ellipsis">
+      
+        Troubleshooting Vars
+      
+    </span>
+</a>
+<nav aria-label="Troubleshooting Vars" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#common-issues">
 <span class="md-ellipsis">
       
@@ -2510,6 +2533,9 @@
 </li>
 </ul>
 </nav>
+</li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
@@ -2518,10 +2544,11 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/guides/vars/vars-troubleshooting.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="troubleshooting-vars">Troubleshooting Vars</h1>
+<h1>Troubleshooting</h1>
+<h2 id="troubleshooting-vars">Troubleshooting Vars</h2>
 <p>Quick reference for diagnosing and fixing vars issues.</p>
-<h2 id="common-issues">Common Issues</h2>
-<h3 id="generator-script-fails">Generator Script Fails</h3>
+<h3 id="common-issues">Common Issues</h3>
+<h4 id="generator-script-fails">Generator Script Fails</h4>
 <p><strong>Symptom</strong>: Error during <code>clan vars generate</code> or deployment</p>
 <p><strong>Possible causes and solutions</strong>:</p>
 <ol>
@@ -2567,7 +2594,7 @@
 </code></pre></div></p>
 </li>
 </ol>
-<h3 id="cannot-access-generated-files">Cannot Access Generated Files</h3>
+<h4 id="cannot-access-generated-files">Cannot Access Generated Files</h4>
 <p><strong>Symptom</strong>: "attribute 'value' missing" or file not found</p>
 <p><strong>Solutions</strong>:</p>
 <ol>
@@ -2594,7 +2621,7 @@
 </code></pre></div></p>
 </li>
 </ol>
-<h3 id="dependencies-not-available">Dependencies Not Available</h3>
+<h4 id="dependencies-not-available">Dependencies Not Available</h4>
 <p><strong>Symptom</strong>: "No such file or directory" when accessing <code>$in/...</code></p>
 <p><strong>Solution</strong>: Declare dependencies correctly
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">child</span> <span class="o">=</span> <span class="p">{</span>
@@ -2610,7 +2637,7 @@
 <a href="#__codelineno-5-11" id="__codelineno-5-11" name="__codelineno-5-11"></a><span class="s s-Multiline">  ''</span><span class="p">;</span>
 <a href="#__codelineno-5-12" id="__codelineno-5-12" name="__codelineno-5-12"></a><span class="p">};</span>
 </code></pre></div></p>
-<h3 id="permission-denied">Permission Denied</h3>
+<h4 id="permission-denied">Permission Denied</h4>
 <p><strong>Symptom</strong>: Service cannot read generated secret file</p>
 <p><strong>Solution</strong>: Set correct ownership and permissions
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>files<span class="o">.</span><span class="s2">"service.key"</span> <span class="o">=</span> <span class="p">{</span>
@@ -2620,12 +2647,12 @@
 <a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a>  <span class="ss">mode</span> <span class="o">=</span> <span class="s2">"0400"</span><span class="p">;</span>       <span class="c1"># Read-only for owner</span>
 <a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="p">};</span>
 </code></pre></div></p>
-<h3 id="vars-not-regenerating">Vars Not Regenerating</h3>
+<h4 id="vars-not-regenerating">Vars Not Regenerating</h4>
 <p><strong>Symptom</strong>: Changes to generator script don't trigger regeneration</p>
 <p><strong>Solution</strong>: Use <code>--regenerate</code> flag
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>generate<span class="w"> </span>my-machine<span class="w"> </span>--generator<span class="w"> </span>my-generator<span class="w"> </span>--regenerate
 </code></pre></div></p>
-<h3 id="prompts-not-working">Prompts Not Working</h3>
+<h4 id="prompts-not-working">Prompts Not Working</h4>
 <p><strong>Symptom</strong>: Script fails with "No such file or directory" for prompts</p>
 <p><strong>Solution</strong>: Access prompts correctly
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="c1"># Wrong</span>
@@ -2639,19 +2666,19 @@
 <a href="#__codelineno-8-9" id="__codelineno-8-9" name="__codelineno-8-9"></a><span class="s s-Multiline">  cat $prompts/password &gt; $out/file</span>
 <a href="#__codelineno-8-10" id="__codelineno-8-10" name="__codelineno-8-10"></a><span class="s s-Multiline">''</span><span class="p">;</span>
 </code></pre></div></p>
-<h2 id="debugging-techniques">Debugging Techniques</h2>
-<h3 id="1-check-generator-status">1. Check Generator Status</h3>
+<h3 id="debugging-techniques">Debugging Techniques</h3>
+<h4 id="1-check-generator-status">1. Check Generator Status</h4>
 <p>See what vars are set:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>list<span class="w"> </span>my-machine
 </code></pre></div></p>
-<h3 id="2-inspect-generated-files">2. Inspect Generated Files</h3>
+<h4 id="2-inspect-generated-files">2. Inspect Generated Files</h4>
 <p>For shared vars:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>vars/shared/my-generator/
 </code></pre></div></p>
 <p>For per-machine vars:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>vars/per-machine/my-machine/my-generator/
 </code></pre></div></p>
-<h3 id="3-test-generators-locally">3. Test Generators Locally</h3>
+<h4 id="3-test-generators-locally">3. Test Generators Locally</h4>
 <p>Create a test script to debug:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a><span class="c1"># test-generator.nix</span>
 <a href="#__codelineno-12-2" id="__codelineno-12-2" name="__codelineno-12-2"></a><span class="p">{</span> pkgs <span class="o">?</span> <span class="nb">import</span> <span class="l">&lt;nixpkgs&gt;</span> <span class="p">{}</span> <span class="p">}:</span>
@@ -2669,17 +2696,17 @@
 <p>Run with:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>nix-build<span class="w"> </span>test-generator.nix
 </code></pre></div></p>
-<h3 id="4-enable-debug-logging">4. Enable Debug Logging</h3>
+<h4 id="4-enable-debug-logging">4. Enable Debug Logging</h4>
 <p>Set debug mode:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>clan<span class="w"> </span>--debug<span class="w"> </span>vars<span class="w"> </span>generate<span class="w"> </span>my-machine
 </code></pre></div></p>
-<h3 id="5-check-file-permissions">5. Check File Permissions</h3>
+<h4 id="5-check-file-permissions">5. Check File Permissions</h4>
 <p>Verify generated secret permissions:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="c1"># On the target machine</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="c1"># On the target device</span>
 <a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a>ls<span class="w"> </span>-la<span class="w"> </span>/run/secrets/
 </code></pre></div></p>
-<h2 id="recovery-procedures">Recovery Procedures</h2>
-<h3 id="regenerate-all-vars">Regenerate All Vars</h3>
+<h3 id="recovery-procedures">Recovery Procedures</h3>
+<h4 id="regenerate-all-vars">Regenerate All Vars</h4>
 <p>If vars are corrupted or need refresh:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="c1"># Regenerate all for a machine</span>
 <a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a>clan<span class="w"> </span>vars<span class="w"> </span>generate<span class="w"> </span>my-machine<span class="w"> </span>--regenerate
@@ -2687,12 +2714,12 @@
 <a href="#__codelineno-16-4" id="__codelineno-16-4" name="__codelineno-16-4"></a><span class="c1"># Regenerate specific generator</span>
 <a href="#__codelineno-16-5" id="__codelineno-16-5" name="__codelineno-16-5"></a>clan<span class="w"> </span>vars<span class="w"> </span>generate<span class="w"> </span>my-machine<span class="w"> </span>--generator<span class="w"> </span>my-generator<span class="w"> </span>--regenerate
 </code></pre></div></p>
-<h3 id="manual-secret-injection">Manual Secret Injection</h3>
+<h4 id="manual-secret-injection">Manual Secret Injection</h4>
 <p>For recovery or testing:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="c1"># Set a var manually (bypass generator)</span>
 <a href="#__codelineno-17-2" id="__codelineno-17-2" name="__codelineno-17-2"></a><span class="nb">echo</span><span class="w"> </span><span class="s2">"temporary-secret"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>clan<span class="w"> </span>vars<span class="w"> </span><span class="nb">set</span><span class="w"> </span>my-machine<span class="w"> </span>my-generator/my-file
 </code></pre></div></p>
-<h3 id="restore-from-backup">Restore from Backup</h3>
+<h4 id="restore-from-backup">Restore from Backup</h4>
 <p>Vars are stored in the repository:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="c1"># Restore previous version</span>
 <a href="#__codelineno-18-2" id="__codelineno-18-2" name="__codelineno-18-2"></a>git<span class="w"> </span>checkout<span class="w"> </span>HEAD~1<span class="w"> </span>--<span class="w"> </span>vars/
@@ -2700,8 +2727,8 @@
 <a href="#__codelineno-18-4" id="__codelineno-18-4" name="__codelineno-18-4"></a><span class="c1"># Check and regenerate if needed</span>
 <a href="#__codelineno-18-5" id="__codelineno-18-5" name="__codelineno-18-5"></a>clan<span class="w"> </span>vars<span class="w"> </span>list<span class="w"> </span>my-machine
 </code></pre></div></p>
-<h2 id="storage-backend-issues">Storage Backend Issues</h2>
-<h3 id="sops-decryption-fails">SOPS Decryption Fails</h3>
+<h3 id="storage-backend-issues">Storage Backend Issues</h3>
+<h4 id="sops-decryption-fails">SOPS Decryption Fails</h4>
 <p><strong>Symptom</strong>: "Failed to decrypt" or permission errors</p>
 <p><strong>Solution</strong>: Ensure your user/machine has the correct age keys configured. Clan manages encryption keys automatically based on the configured users and machines in your flake.</p>
 <p>Check that:</p>
@@ -2716,13 +2743,13 @@
 <p>The age key is available in the expected location</p>
 </li>
 </ol>
-<h3 id="password-store-issues">Password Store Issues</h3>
+<h4 id="password-store-issues">Password Store Issues</h4>
 <p><strong>Symptom</strong>: "pass: store not initialized"</p>
 <p><strong>Solution</strong>: Initialize password store:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="nb">export</span><span class="w"> </span><span class="nv">PASSWORD_STORE_DIR</span><span class="o">=</span>/path/to/clan/vars
 <a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a>pass<span class="w"> </span>init<span class="w"> </span>your-gpg-key
 </code></pre></div></p>
-<h2 id="getting-help">Getting Help</h2>
+<h3 id="getting-help">Getting Help</h3>
 <p>If these solutions don't resolve your issue:</p>
 <ol>
 <li>Check the <a href="https://git.clan.lol/clan/clan-core/issues">clan-core issue tracker</a></li>

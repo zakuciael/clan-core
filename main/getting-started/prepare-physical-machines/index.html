@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -452,7 +452,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -1105,7 +1105,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1129,7 +1129,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1141,7 +1141,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1753,7 +1753,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2298,8 +2298,8 @@
 </a>
 <h1>Prepare physical machines</h1>
 <h2 id="summary">Summary</h2>
-<p>To install Clan on physical machines, you need to start our custom installer image from a boot device.
-The minimal system will then be reachable by your setup machine and a deployment can be triggered remotely.</p>
+<p>To install Clan on physical devices, you need to start our custom installer image from a boot device.
+The minimal system will then be reachable by your setup device and a deployment can be triggered remotely.</p>
 <p>If you only plan to use virtual machines, you can skip this step.</p>
 <details class="info">
 <summary>Why nixos-anywhere Doesn't Work on Physical Hardware?</summary>
@@ -2313,9 +2313,9 @@ The minimal system will then be reachable by your setup machine and a deployment
 <ul>
 <li>Estimated time for this step: 20 minutes</li>
 <li>A USB drive with at least 1.5GB total space (!! all data will be lost !!)</li>
-<li>A Linux/NixOS machine with internet access to create the boot stick. You can use your setup device or any other machine for this step.</li>
+<li>A Linux/NixOS device with internet access to create the boot stick. You can use your setup device or any other device for this step.</li>
 <li>
-<p>One or more physical target machines (!! all data will be lost !!)</p>
+<p>One or more physical target devices (!! all data will be lost !!)</p>
 <p>Minimum target
 system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface</p>
 </li>
@@ -2377,7 +2377,7 @@ Replace <code>/dev/$DISK_DEVICE</code> with the drive path you want to flash</p>
 <li>
 <p><strong>SSH-Pubkey Option</strong></p>
 <p>To add an ssh public key into the installer image append the option:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>--ssh-pubkey $PUBKEY_PATH
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>--ssh-pubkey<span class="w"> </span><span class="nv">$PUBKEY_PATH</span>
 </code></pre></div>
 If you do not have an ssh key yet, you can generate one with <code>ssh-keygen -t ed25519</code> command.
 This ssh key will be installed into the root user.</p>
@@ -2386,18 +2386,18 @@ This ssh key will be installed into the root user.</p>
 <p><strong>Connect to the installer</strong></p>
 <p>On boot, the installer will display on-screen the IP address it received from the network.
 If you need to configure Wi-Fi first, refer to the next section.
-If Multicast-DNS (Avahi) is enabled on your own machine, you can also access the installer using the <code>flash-installer.local</code> address.</p>
+If Multicast-DNS (Avahi) is enabled on your own device, you can also access the installer using the <code>flash-installer.local</code> address.</p>
 </li>
 <li>
 <p><strong>List Keymaps</strong></p>
 <p>You can get a list of all keymaps with the following command:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>clan flash list keymaps
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>clan<span class="w"> </span>flash<span class="w"> </span>list<span class="w"> </span>keymaps
 </code></pre></div></p>
 </li>
 <li>
 <p><strong>List Languages</strong></p>
 <p>You can get a list of all languages with the following command:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>clan flash list languages
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>clan<span class="w"> </span>flash<span class="w"> </span>list<span class="w"> </span>languages
 </code></pre></div></p>
 </li>
 </ul>
@@ -2421,10 +2421,10 @@ If Multicast-DNS (Avahi) is enabled on your own machine, you can also access the
 <p>For example if the USB device is <code>sdb</code> use <code>of=/dev/sdb</code> (on macOS it will look more like /dev/disk1)</p>
 </div>
 <p>On Linux, you can use the <code>lsblk</code> utility to identify the correct disko</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>lsblk --output NAME,ID-LINK,FSTYPE,SIZE,MOUNTPOINT
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>lsblk<span class="w"> </span>--output<span class="w"> </span>NAME,ID-LINK,FSTYPE,SIZE,MOUNTPOINT
 </code></pre></div>
 <p>On macOS use <code>diskutil</code>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>diskutil list
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>diskutil<span class="w"> </span>list
 </code></pre></div>
 <p>Use the <code>dd</code> utility to write the NixOS installer image to your USB drive.
 Replace <code>/dev/$DISK_DEVICE</code> with your external drive from above.</p>
@@ -2435,7 +2435,7 @@ Replace <code>/dev/$DISK_DEVICE</code> with your external drive from above.</p>
 </ul>
 <p>On boot, the installer will display on-screen the IP address it received from the network.
   If you need to configure Wi-Fi first, refer to the next section.
-  If Multicast-DNS (Avahi) is enabled on your own machine, you can also access the installer using the <code>nixos-installer.local</code> address.</p>
+  If Multicast-DNS (Avahi) is enabled on your own device, you can also access the installer using the <code>nixos-installer.local</code> address.</p>
 </div>
 </div>
 </input></input></div>
@@ -2533,19 +2533,19 @@ This is an example of the booted installer.
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p><strong>Password</strong>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a>clan machines init-hardware-config $MACHINE_NAME \
-<a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a>    --target-host root@192.168.XXX.XXX
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>init-hardware-config<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a><span class="w">    </span>--target-host<span class="w"> </span>root@192.168.XXX.XXX
 </code></pre></div></p>
 </div>
 <div class="tabbed-block">
 <p><strong>QR Code</strong>
 <strong>Using a JSON String or File Path</strong>:
 Copy the JSON string contained in the QR Code and provide its path or paste it directly:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a>clan machines init-hardware-config $MACHINE_NAME --json $JSON
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>init-hardware-config<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--json<span class="w"> </span><span class="nv">$JSON</span>
 </code></pre></div>
 <strong>Using an Image Containing the QR Code</strong>:
 Provide the path to an image file containing the QR code displayed by the installer:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a>clan machines init-hardware-config $MACHINE_NAME --png $PATH
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>init-hardware-config<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--png<span class="w"> </span><span class="nv">$PATH</span>
 </code></pre></div></p>
 </div>
 </div>

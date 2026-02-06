@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -461,7 +461,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -1114,7 +1114,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1138,7 +1138,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1150,7 +1150,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1762,7 +1762,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2323,7 +2323,7 @@ and how to define a remote builder for your machine closures.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li><strong>Expected time for this step</strong>: 15min</li>
-<li><strong>A Setup Device</strong>: Any machine that is part of your Clan and that you have root access to, or the Setup Device you used during the previous steps.</li>
+<li><strong>A Setup Device</strong>: Any device that is part of your Clan and that you have root access to, or the setup device you used during the previous steps.</li>
 </ul>
 <h2 id="setting-targethost">Setting <code>targetHost</code></h2>
 <p>Set the machine’s <code>targetHost</code> to the reachable IP address of the new machine.
@@ -2385,7 +2385,7 @@ During an update, Clan will ssh into the <code>buildHost</code> and run <code>ni
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Make sure the CPU architecture of the <code>buildHost</code> matches that of the <code>targetHost</code></p>
-<p>For example, if deploying to a macOS machine with an ARM64-Darwin architecture, you need a second macOS machine with the same architecture to build it.</p>
+<p>For example, if deploying to a macOS device with an ARM64-Darwin architecture, you need a second macOS device with the same architecture to build it.</p>
 </div>
 <h3 id="excluding-a-machine-from-clan-machine-update">Excluding a machine from <code>clan machine update</code></h3>
 <p>To exclude machines from being updated when running <code>clan machines update</code> without any machines specified,
@@ -2402,12 +2402,12 @@ one can set the <code>clan.core.deployment.requireExplicitUpdate</code> option t
 <h3 id="uploading-flake-inputs">Uploading Flake Inputs</h3>
 <p>When updating remote machines, flake inputs are usually fetched by the build host.
 However, if flake inputs require authentication (e.g., private repositories),</p>
-<p>Use the <code>--upload-inputs</code> flag to upload all inputs from your local machine:</p>
+<p>Use the <code>--upload-inputs</code> flag to upload all inputs from your local device:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>update<span class="w"> </span>jon<span class="w"> </span>--upload-inputs
 </code></pre></div>
 <p>This is particularly useful when:
 - The Flake references private git repositories
-- Authentication credentials are only available on local machine
+- Authentication credentials are only available on the local device
 - The build host doesn't have access to certain network resources</p>
 <h2 id="up-next">Up Next</h2>
 <p>Feel free to check out some of our recommendations and ideas for the future of your Clan adventure.</p>
@@ -2432,13 +2432,13 @@ However, if flake inputs require authentication (e.g., private repositories),</p
               </div>
 </div>
 </a>
-<a aria-label="Next: What's next?" class="md-footer__link md-footer__link--next" href="../whats-next/">
+<a aria-label="Next: Whats next" class="md-footer__link md-footer__link--next" href="../whats-next/">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                What's next?
+                Whats next
               </div>
 </div>
 <div class="md-footer__button md-icon">

@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -403,7 +403,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -1056,7 +1056,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1080,7 +1080,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1092,7 +1092,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1704,7 +1704,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2200,7 +2200,7 @@
 </a>
 <h1>Prepare virtual machines</h1>
 <h2 id="summary">Summary</h2>
-<p>In this step, we will prepare your virtual machines to be deployed from your setup machine and integrated into your Clan automatically.</p>
+<p>In this step, we will prepare your virtual machines to be deployed from your setup device and integrated into your Clan automatically.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li><strong>Setup Device</strong>: The same setup device you were using during the previous steps.</li>
@@ -2226,10 +2226,10 @@
 <p><strong>Machine configuration</strong>: In the previous steps, we defined a Clan, at least one user (e.g. jon) and at least one machine (e.g. jon-machine). These are the minimum requirements for the following VM preparations.</p>
 </li>
 <li>
-<p><strong>Network Root Access</strong>: Target and setup machine need to be able to reach each other, root access is required on both, and SSH access needs to be available on the targets (configured already if you followed all optional steps up to this point).</p>
+<p><strong>Network Root Access</strong>: Target and setup device need to be able to reach each other, root access is required on both, and SSH access needs to be available on the targets (configured already if you followed all optional steps up to this point).</p>
 </li>
 <li>
-<p><strong>kexec</strong>: Clan supports any cloud machine if it supports <code>kexec</code>.</p>
+<p><strong>kexec</strong>: Clan supports any cloud device if it supports <code>kexec</code>.</p>
 </li>
 </ul>
 <details class="tip">
@@ -2237,24 +2237,22 @@
 <p>If on Linode: Make sure that the system uses "Direct Disk boot kernel" (found in the configuration panel)</p>
 </details>
 <h2 id="generating-hardware-reports">Generating Hardware Reports</h2>
-<p>A hardware report needs to  be created on each target machine before the actual deployment.</p>
+<p>A hardware report needs to be created on each target device before the actual deployment.</p>
 <p>The following command will generate the hardware report with <a href="https://github.com/nix-community/nixos-facter">nixos-facter</a> and write it back into the respective machine folder on your setup device. </p>
 <p>The command will use <a href="https://wiki.archlinux.org/title/Kexec">kexec</a> to boot the target into a minimal NixOS environment to gather the hardware information.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>clan machines init-hardware-config $MACHINE_NAME \
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  --target-host myuser@$TARGET_IP
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>init-hardware-config<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">  </span>--target-host<span class="w"> </span>myuser@<span class="nv">$TARGET_IP</span>
 </code></pre></div>
-<p>This command may take a while. You will be prompted to enter the target machine's root password during the process.</p>
-<p>Do <em>not</em> reboot your target machine at this point! The system needs to stay in this kexec state for the remote deployment process.</p>
+<p>This command may take a while. You will be prompted to enter the target device's root password during the process.</p>
+<p>Do <em>not</em> reboot your target device at this point! The system needs to stay in this kexec state for the remote deployment process.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>After running the above command, be aware that the SSH login user changes from <code>myuser</code> to <code>root</code>. For subsequent SSH connections to the target machine, use <code>root</code> as the login user. This change occurs because the system switches to the NixOS kernel using <code>kexec</code>.</p>
+<p>After running the above command, be aware that the SSH login user changes from <code>myuser</code> to <code>root</code>. For subsequent SSH connections to the target device, use <code>root</code> as the login user. This change occurs because the system switches to the NixOS kernel using <code>kexec</code>.</p>
 </div>
 <h2 id="checkpoint-confirming-the-hardware-reports">Checkpoint: Confirming the Hardware Reports</h2>
-<p>For each machine, check if the hardware report was saved under 
-<code>machines/$MACHINE_NAME/facter.json</code>
- on your setup device.</p>
+<p>For each machine, check if the hardware report was saved under <code>machines/$MACHINE_NAME/facter.json</code> on your setup device.</p>
 <h2 id="up-next">Up Next</h2>
-<p>After the report is generated for all target machines, we will configure the disk layout in the next step and then deploy the machines remotely.</p>
+<p>After the report is generated for all target devices, we will configure the disk layout in the next step and then deploy the machines remotely.</p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>

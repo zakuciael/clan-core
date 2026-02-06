@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -498,6 +498,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#exports">
+<span class="md-ellipsis">
+      
+        Exports
+      
+    </span>
+</a>
+<nav aria-label="Exports" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#overview">
 <span class="md-ellipsis">
       
@@ -639,6 +649,9 @@
       
     </span>
 </a>
+</li>
+</ul>
+</nav>
 </li>
 </ul>
 </nav>
@@ -1154,7 +1167,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1178,7 +1191,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1190,7 +1203,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1802,7 +1815,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2242,6 +2255,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#exports">
+<span class="md-ellipsis">
+      
+        Exports
+      
+    </span>
+</a>
+<nav aria-label="Exports" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#overview">
 <span class="md-ellipsis">
       
@@ -2386,6 +2409,9 @@
 </li>
 </ul>
 </nav>
+</li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
@@ -2394,15 +2420,16 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/guides/services/exports.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="exports">Exports</h1>
+<h1>Exports</h1>
+<h2 id="exports">Exports</h2>
 <div class="admonition danger">
 <p class="admonition-title">Experimental</p>
 <p>This feature is still experimental and will change in the future.</p>
 </div>
-<h2 id="overview">Overview</h2>
+<h3 id="overview">Overview</h3>
 <p>Exports are a mechanism for services to share structured data.</p>
 <p>They provide a way for different machines and service instances to discover and access information they need from each other,</p>
-<h2 id="use-cases">Use Cases</h2>
+<h3 id="use-cases">Use Cases</h3>
 <p>Exports are useful when you need to:</p>
 <ul>
 <li>Share network configuration (IP addresses, ports, etc.) between service components</li>
@@ -2416,7 +2443,7 @@
 <li>A database cluster where replicas need the primary's connection string</li>
 <li>A monitoring system where agents need the metrics collector's address</li>
 </ul>
-<h2 id="how-exports-work">How Exports Work</h2>
+<h3 id="how-exports-work">How Exports Work</h3>
 <p>Exports use a scope-based system to publish data.
 Each export is tagged with a scope that identifies its source:</p>
 <ul>
@@ -2437,7 +2464,7 @@ Each export is tagged with a scope that identifies its source:</p>
 <p>Exports are stored internally using scope keys, therefore you should always use the <code>clanLib</code> helper functions to work with them.</p>
 <p>The internal format is subject to change.</p>
 </div>
-<h2 id="defining-exports-in-your-service">Defining Exports in Your Service</h2>
+<h3 id="defining-exports-in-your-service">Defining Exports in Your Service</h3>
 <p>To export data from your service, use the <code>mkExports</code> helper function available in the <code>perInstance</code> or <code>perMachine</code> context:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span> clanLib<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  roles<span class="o">.</span><span class="ss">peer</span> <span class="o">=</span> <span class="p">{</span>
@@ -2454,9 +2481,9 @@ Each export is tagged with a scope that identifies its source:</p>
 <a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="p">}</span>
 </code></pre></div>
 <p>The <code>mkExports</code> function automatically creates the appropriate scope for your exports based on the current service, instance, role, and machine context.</p>
-<h2 id="accessing-exports">Accessing Exports</h2>
+<h3 id="accessing-exports">Accessing Exports</h3>
 <p>Within your service module, you can access exports using the <code>clanLib.exports</code> helper functions.</p>
-<h3 id="selectexports-query-multiple-exports"><code>selectExports</code> - Query Multiple Exports</h3>
+<h4 id="selectexports-query-multiple-exports"><code>selectExports</code> - Query Multiple Exports</h4>
 <p>Get all exports matching specific criteria</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">{</span> exports<span class="p">,</span> clanLib<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>  <span class="ss">perInstance</span> <span class="o">=</span> <span class="p">{</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
@@ -2477,9 +2504,9 @@ Each export is tagged with a scope that identifies its source:</p>
 <li><code>machine</code> - Filter by machine name</li>
 </ul>
 <p>Returns an attribute set where keys are scope identifiers and values are the exported data.</p>
-<h2 id="helper-functions">Helper Functions</h2>
+<h3 id="helper-functions">Helper Functions</h3>
 <p><code>clanLib</code> provides several helper functions for working with exports:</p>
-<h3 id="buildscopekey"><code>buildScopeKey</code></h3>
+<h4 id="buildscopekey"><code>buildScopeKey</code></h4>
 <p>Build a scope key string from components:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>clanLib<span class="o">.</span>buildScopeKey <span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  <span class="ss">serviceName</span> <span class="o">=</span> <span class="s2">"myservice"</span><span class="p">;</span>
@@ -2489,7 +2516,7 @@ Each export is tagged with a scope that identifies its source:</p>
 <a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a><span class="p">}</span>
 <a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="c1"># =&gt; "myservice:prod:server:backend01" (internal information)</span>
 </code></pre></div>
-<h3 id="parsescope"><code>parseScope</code></h3>
+<h4 id="parsescope"><code>parseScope</code></h4>
 <p>Parse a scope string into its components:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clanLib<span class="o">.</span>parseScope <span class="s2">"myservice:prod:server:backend01"</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="c1"># =&gt; {</span>
@@ -2499,14 +2526,14 @@ Each export is tagged with a scope that identifies its source:</p>
 <a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="c1">#   machineName = "backend01";</span>
 <a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a><span class="c1"># }</span>
 </code></pre></div>
-<h3 id="getexport"><code>getExport</code></h3>
+<h4 id="getexport"><code>getExport</code></h4>
 <p>Retrieve a single export by scope:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>clanLib<span class="o">.</span>getExport
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>  <span class="p">{</span> <span class="ss">serviceName</span> <span class="o">=</span> <span class="s2">"myservice"</span><span class="p">;</span> <span class="ss">machineName</span> <span class="o">=</span> <span class="s2">"backend01"</span><span class="p">;</span> <span class="p">}</span>
 <a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>  exports
 <a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="c1"># =&gt; &lt;some data&gt;</span>
 </code></pre></div>
-<h3 id="selectexports"><code>selectExports</code></h3>
+<h4 id="selectexports"><code>selectExports</code></h4>
 <p>Filter exports matching specific criteria:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c1"># Get all exports for a specific service</span>
 <a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>clanLib<span class="o">.</span>selectExports
@@ -2524,7 +2551,7 @@ Each export is tagged with a scope that identifies its source:</p>
 <a href="#__codelineno-5-14" id="__codelineno-5-14" name="__codelineno-5-14"></a><span class="c1">#   &lt;scopes&gt; :: &lt;some data&gt;</span>
 <a href="#__codelineno-5-15" id="__codelineno-5-15" name="__codelineno-5-15"></a><span class="c1"># }</span>
 </code></pre></div>
-<h2 id="export-scope-rules">Export Scope Rules</h2>
+<h3 id="export-scope-rules">Export Scope Rules</h3>
 <p>When defining exports, certain restrictions apply based on context:</p>
 <ol>
 <li><strong><code>perInstance</code></strong>: Can only export to the matching scope.</li>
@@ -2536,7 +2563,7 @@ Each export is tagged with a scope that identifies its source:</p>
 </li>
 </ol>
 <p>These restrictions prevent accidental conflicts and maintain clear data ownership.</p>
-<h2 id="best-practices">Best Practices</h2>
+<h3 id="best-practices">Best Practices</h3>
 <ol>
 <li>
 <p><strong>Use the helper functions</strong>: Always use <code>clanLib.*</code> functions instead of accessing the internal format directly</p>
@@ -2549,9 +2576,9 @@ Each export is tagged with a scope that identifies its source:</p>
 </ul>
 </li>
 </ol>
-<h2 id="examples">Examples</h2>
+<h3 id="examples">Examples</h3>
 <p>For real-world use cases, see the <a href="https://git.clan.lol/clan/clan-core/src/branch/main/clanServices">clan-services</a></p>
-<h2 id="further-reading">Further Reading</h2>
+<h3 id="further-reading">Further Reading</h3>
 <ul>
 <li><a href="../../../reference/options/clan_service/">Service Author Reference</a></li>
 <li><a href="../introduction-to-services/">Introduction to clanServices</a></li>

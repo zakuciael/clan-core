@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -631,6 +631,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#using-age-plugins-with-clan-vars">
+<span class="md-ellipsis">
+      
+        Using Age Plugins with Clan Vars
+      
+    </span>
+</a>
+<nav aria-label="Using Age Plugins with Clan Vars" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#supported-age-plugins">
 <span class="md-ellipsis">
       
@@ -656,6 +666,9 @@
       
     </span>
 </a>
+</li>
+</ul>
+</nav>
 </li>
 </ul>
 </nav>
@@ -1038,7 +1051,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1062,7 +1075,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1074,7 +1087,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1686,7 +1699,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2126,6 +2139,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#using-age-plugins-with-clan-vars">
+<span class="md-ellipsis">
+      
+        Using Age Plugins with Clan Vars
+      
+    </span>
+</a>
+<nav aria-label="Using Age Plugins with Clan Vars" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#supported-age-plugins">
 <span class="md-ellipsis">
       
@@ -2154,6 +2177,9 @@
 </li>
 </ul>
 </nav>
+</li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
@@ -2162,11 +2188,12 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/guides/vars/sops/age-plugins.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="using-age-plugins-with-clan-vars">Using Age Plugins with Clan Vars</h1>
+<h1>Yubikeys &amp; Age Plugins</h1>
+<h2 id="using-age-plugins-with-clan-vars">Using Age Plugins with Clan Vars</h2>
 <p>This guide explains how to set up YubiKey and other plugins for <code>clan vars</code> secrets.</p>
 <p>By default the <code>clan vars</code> subcommand uses the <code>age</code> encryption tool, which supports various plugins.</p>
 <hr/>
-<h2 id="supported-age-plugins">Supported Age Plugins</h2>
+<h3 id="supported-age-plugins">Supported Age Plugins</h3>
 <p>Below is a <a href="https://github.com/FiloSottile/awesome-age?tab=readme-ov-file#plugins">list of popular <code>age</code> plugins</a> you can use with Clan. (Last updated: <strong>September 12, 2025</strong>)</p>
 <ul>
 <li>⭐️ <a href="https://github.com/str4d/age-plugin-yubikey"><strong>age-plugin-yubikey</strong></a>: YubiKey (and other PIV tokens) plugin.</li>
@@ -2184,7 +2211,7 @@
 <p><strong>Note:</strong> Plugins marked with 🧪 are experimental. Plugins marked with ⭐️ are official.</p>
 </blockquote>
 <hr/>
-<h2 id="using-plugin-generated-keys">Using Plugin-Generated Keys</h2>
+<h3 id="using-plugin-generated-keys">Using Plugin-Generated Keys</h3>
 <p>If you want to use <code>fido2 tokens</code> to encrypt your secret instead of the normal age secret key then you need to prefix your age secret key with the corresponding plugin name. In our case we want to use the <code>age-plugin-fido2-hmac</code> plugin so we replace <code>AGE-SECRET-KEY</code> with <code>AGE-PLUGIN-FIDO2-HMAC</code>.</p>
 <details class="tip">
 <summary>Tip</summary>
@@ -2201,7 +2228,7 @@
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a># public key: age1zdy49ek6z60q9r34vf5mmzkx6u43pr9haqdh5lqdg7fh5tpwlfwqea356l
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="hll">AGE-PLUGIN-FIDO2-HMAC-1QQPQZRFR7ZZ2WCV...
 </span></code></pre></div></p>
-<h2 id="configuring-plugins-in-flakenix">Configuring Plugins in <code>flake.nix</code></h2>
+<h3 id="configuring-plugins-in-flakenix">Configuring Plugins in <code>flake.nix</code></h3>
 <p>To use <code>age</code> plugins with Clan, you need to configure them in your <code>flake.nix</code> file.</p>
 <p>Each plugin entry can be either:</p>
 <ul>

@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -942,6 +942,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#migrate-modules-from-facts-to-vars">
+<span class="md-ellipsis">
+      
+        Migrate modules from facts to vars
+      
+    </span>
+</a>
+<nav aria-label="Migrate modules from facts to vars" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#keep-existing-values-historical">
 <span class="md-ellipsis">
       
@@ -976,6 +986,9 @@
       
     </span>
 </a>
+</li>
+</ul>
+</nav>
 </li>
 </ul>
 </nav>
@@ -1047,7 +1060,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1071,7 +1084,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1083,7 +1096,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1695,7 +1708,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2135,6 +2148,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#migrate-modules-from-facts-to-vars">
+<span class="md-ellipsis">
+      
+        Migrate modules from facts to vars
+      
+    </span>
+</a>
+<nav aria-label="Migrate modules from facts to vars" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#keep-existing-values-historical">
 <span class="md-ellipsis">
       
@@ -2172,6 +2195,9 @@
 </li>
 </ul>
 </nav>
+</li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
@@ -2180,7 +2206,8 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/guides/migrations/migration-facts-vars.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="migrate-modules-from-facts-to-vars">Migrate modules from <code>facts</code> to <code>vars</code></h1>
+<h1>Facts to Vars</h1>
+<h2 id="migrate-modules-from-facts-to-vars">Migrate modules from <code>facts</code> to <code>vars</code></h2>
 <p>For a high level overview about <code>vars</code> see our <a href="https://clan.lol/blog/vars/">blog post</a>.</p>
 <p>This guide will help you migrate your modules that still use our <a href="./"><code>facts</code></a> backend
 to the <a href="../../vars/vars-overview/"><code>vars</code></a> backend.</p>
@@ -2196,11 +2223,11 @@ This guide is kept for historical reference, but you must now manually migrate y
 <p>Alternative:
 Roll back to a clan-core version before December 2025 and use the automatic migration feature.</p>
 </div>
-<h2 id="keep-existing-values-historical">Keep Existing Values (Historical)</h2>
+<h3 id="keep-existing-values-historical">Keep Existing Values (Historical)</h3>
 <p><strong>Note:</strong> This section describes the automatic migration feature that has been removed.</p>
 <p>In order to keep existing values and move them from <code>facts</code> to <code>vars</code>
 we used to be able to set the corresponding option in the vars module:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>migrateFact = "fact-name"
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="ss">migrateFact</span> <span class="o">=</span> <span class="s2">"fact-name"</span>
 </code></pre></div>
 <p>This would check on <code>vars</code> generation if there is an existing <code>fact</code> with the
 name already present and if that was the case would migrate it to <code>vars</code>.</p>
@@ -2214,7 +2241,7 @@ In order to migrate this fact, we would have needed the following <code>vars</co
 <a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a><span class="p">};</span>
 </code></pre></div>
 <p>And this would have read as follows: The vaultwarden <code>vars</code> module generates the admin file.</p>
-<h2 id="prompts">Prompts</h2>
+<h3 id="prompts">Prompts</h3>
 <p>Because prompts can be a necessity for certain systems <code>vars</code> have a shorthand for defining them.
 A prompt is a request for user input. Let us look how user input used to be handled in facts:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>facts<span class="o">.</span>services<span class="o">.</span><span class="ss">forgejo-api</span> <span class="o">=</span> <span class="p">{</span>
@@ -2239,7 +2266,7 @@ A more analogous way to the <code>fact</code> method is available, in case the m
 <a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a>    <span class="ss">script</span> <span class="o">=</span> <span class="s2">"cp $prompts/&lt;name&gt; $out/&lt;name&gt;"</span><span class="p">;</span>
 <a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="p">};</span>
 </code></pre></div>
-<h2 id="migration-of-a-complete-module">Migration of a complete module</h2>
+<h3 id="migration-of-a-complete-module">Migration of a complete module</h3>
 <p>Let us look closer at how we would migrate an existing generator for syncthing.
 This is the <code>fact</code> module of syncthing:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>facts<span class="o">.</span>services<span class="o">.</span><span class="ss">syncthing</span> <span class="o">=</span> <span class="p">{</span>
@@ -2286,7 +2313,7 @@ This is the <code>fact</code> module of syncthing:</p>
 <p>Most of the usage patterns stay the same, but <code>vars</code> have a more ergonomic interface.
 There are not two different ways to define files anymore (public/secret).
 Now files are defined under the <code>files</code> attribute and are secret by default.</p>
-<h2 id="happy-migration">Happy Migration</h2>
+<h3 id="happy-migration">Happy Migration</h3>
 <p>We hope this gives you a clear path to start and finish your migration from <code>facts</code> to <code>vars</code>.
 Please do not hesitate reaching out if something is still unclear - either through <a href="https://matrix.to/#/#clan:clan.lol">matrix</a> or through our git <a href="https://git.clan.lol/clan/clan-core">forge</a>.</p>
 </article>

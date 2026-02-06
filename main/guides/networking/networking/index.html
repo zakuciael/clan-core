@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -758,6 +758,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#connecting-to-your-machines">
+<span class="md-ellipsis">
+      
+        Connecting to Your Machines
+      
+    </span>
+</a>
+<nav aria-label="Connecting to Your Machines" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#option-1-automatic-networking-with-fallback-recommended">
 <span class="md-ellipsis">
       
@@ -854,6 +864,9 @@
       
     </span>
 </a>
+</li>
+</ul>
+</nav>
 </li>
 </ul>
 </nav>
@@ -1109,7 +1122,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1133,7 +1146,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1145,7 +1158,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1757,7 +1770,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2197,6 +2210,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#connecting-to-your-machines">
+<span class="md-ellipsis">
+      
+        Connecting to Your Machines
+      
+    </span>
+</a>
+<nav aria-label="Connecting to Your Machines" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#option-1-automatic-networking-with-fallback-recommended">
 <span class="md-ellipsis">
       
@@ -2296,6 +2319,9 @@
 </li>
 </ul>
 </nav>
+</li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
@@ -2304,11 +2330,12 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/guides/networking/networking.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="connecting-to-your-machines">Connecting to Your Machines</h1>
+<h1>Introduction to Networking</h1>
+<h2 id="connecting-to-your-machines">Connecting to Your Machines</h2>
 <p>Clan provides automatic networking with fallback mechanisms to reliably connect to your machines.</p>
-<h2 id="option-1-automatic-networking-with-fallback-recommended">Option 1: Automatic Networking with Fallback (Recommended)</h2>
+<h3 id="option-1-automatic-networking-with-fallback-recommended">Option 1: Automatic Networking with Fallback (Recommended)</h3>
 <p>Clan's networking module automatically manages connections through various network technologies with intelligent fallback. When you run <code>clan ssh</code> or <code>clan machines update</code>, Clan tries each configured network by priority until one succeeds.</p>
-<h3 id="basic-setup-with-internet-service">Basic Setup with Internet Service</h3>
+<h4 id="basic-setup-with-internet-service">Basic Setup with Internet Service</h4>
 <p>For machines with public IPs or DNS names, use the <code>internet</code> service to configure direct SSH while keeping fallback options:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
@@ -2337,7 +2364,7 @@
 <a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a>    <span class="p">};</span>
 <a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a><span class="p">}</span>
 </code></pre></div>
-<h3 id="advanced-setup-with-multiple-networks">Advanced Setup with Multiple Networks</h3>
+<h4 id="advanced-setup-with-multiple-networks">Advanced Setup with Multiple Networks</h4>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">{</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>    <span class="k">let</span>
@@ -2368,14 +2395,14 @@
 <a href="#__codelineno-1-28" id="__codelineno-1-28" name="__codelineno-1-28"></a>    <span class="p">};</span>
 <a href="#__codelineno-1-29" id="__codelineno-1-29" name="__codelineno-1-29"></a><span class="p">}</span>
 </code></pre></div>
-<h3 id="how-it-works">How It Works</h3>
+<h4 id="how-it-works">How It Works</h4>
 <p>Clan automatically tries networks in order of priority:
 1. Direct internet connections (if configured)
 2. VPN networks (ZeroTier, Tailscale, etc.)
 3. Tor hidden services
 4. Any other configured networks</p>
 <p>If one network fails, Clan automatically tries the next.</p>
-<h3 id="useful-commands">Useful Commands</h3>
+<h4 id="useful-commands">Useful Commands</h4>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1"># View all configured networks and their status</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>clan<span class="w"> </span>network<span class="w"> </span>list
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>
@@ -2385,12 +2412,12 @@
 <a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="c1"># Show complete network topology</span>
 <a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>clan<span class="w"> </span>network<span class="w"> </span>overview
 </code></pre></div>
-<h2 id="option-2-manual-targethost-bypasses-fallback">Option 2: Manual targetHost (Bypasses Fallback!)</h2>
+<h3 id="option-2-manual-targethost-bypasses-fallback">Option 2: Manual targetHost (Bypasses Fallback!)</h3>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Setting <code>targetHost</code> directly <strong>disables all automatic networking and fallback</strong>. Only use this if you need complete control and don't want Clan's intelligent connection management.</p>
 </div>
-<h3 id="using-inventory-for-static-addresses">Using Inventory (For Static Addresses)</h3>
+<h4 id="using-inventory-for-static-addresses">Using Inventory (For Static Addresses)</h4>
 <p>Use inventory-level <code>targetHost</code> when the address is <strong>static</strong> and doesn't depend on NixOS configuration:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
@@ -2412,7 +2439,7 @@
 - Static IP addresses: <code>"root@192.168.XXX.XXX"</code>
 - DNS names: <code>"user@server.example.com"</code>
 - Any address that doesn't change based on machine configuration</p>
-<h3 id="using-nixos-configuration-for-dynamic-addresses">Using NixOS Configuration (For Dynamic Addresses)</h3>
+<h4 id="using-nixos-configuration-for-dynamic-addresses">Using NixOS Configuration (For Dynamic Addresses)</h4>
 <p>Use machine-level <code>targetHost</code> when you need to <strong>interpolate values from the NixOS configuration</strong>:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="p">{</span>
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
@@ -2439,7 +2466,7 @@
 <p><strong>Inventory-level</strong> (<code>deploy.targetHost</code>) is evaluated immediately and works with static strings.
 <strong>Machine-level</strong> (<code>clan.core.networking.targetHost</code>) is evaluated after NixOS configuration and can access <code>config.*</code> values.</p>
 </div>
-<h2 id="quick-decision-guide">Quick Decision Guide</h2>
+<h3 id="quick-decision-guide">Quick Decision Guide</h3>
 <table>
 <thead>
 <tr>
@@ -2476,7 +2503,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="command-line-override">Command-Line Override</h2>
+<h3 id="command-line-override">Command-Line Override</h3>
 <p>The <code>--target-host</code> flag bypasses ALL networking configuration:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c1"># Emergency access - ignores all networking config</span>
 <a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>clan<span class="w"> </span>machines<span class="w"> </span>update<span class="w"> </span>server<span class="w"> </span>--target-host<span class="w"> </span>root@backup-ip.com

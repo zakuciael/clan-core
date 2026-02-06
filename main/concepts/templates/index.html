@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -856,6 +856,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#how-templates-work">
+<span class="md-ellipsis">
+      
+        How Templates work
+      
+    </span>
+</a>
+<nav aria-label="How Templates work" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#using-builtin-templates">
 <span class="md-ellipsis">
       
@@ -881,6 +891,9 @@
       
     </span>
 </a>
+</li>
+</ul>
+</nav>
 </li>
 </ul>
 </nav>
@@ -1038,7 +1051,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1062,7 +1075,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1074,7 +1087,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1686,7 +1699,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2126,6 +2139,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#how-templates-work">
+<span class="md-ellipsis">
+      
+        How Templates work
+      
+    </span>
+</a>
+<nav aria-label="How Templates work" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#using-builtin-templates">
 <span class="md-ellipsis">
       
@@ -2154,6 +2177,9 @@
 </li>
 </ul>
 </nav>
+</li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
@@ -2162,7 +2188,8 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/concepts/templates.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="how-templates-work">How Templates work</h1>
+<h1>Introduction to Templates</h1>
+<h2 id="how-templates-work">How Templates work</h2>
 <p>Clan offers the ability to use templates for creating different resources.
 It comes with some <code>&lt;builtin&gt;</code> templates and discovers all exposed templates from its flake's <code>inputs</code></p>
 <p>For example, one can list all current templates like this:</p>
@@ -2193,19 +2220,19 @@ It comes with some <code>&lt;builtin&gt;</code> templates and discovers all expo
 <a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a>    ├── new-machine: Initialize a new machine
 <a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a>    └── test-morph-template: Morph a machine
 </code></pre></div>
-<h2 id="using-builtin-templates">Using <code>&lt;builtin&gt;</code> Templates</h2>
+<h3 id="using-builtin-templates">Using <code>&lt;builtin&gt;</code> Templates</h3>
 <p>Templates are referenced via the <code>--template</code> <code>selector</code></p>
 <p>clan-core ships its native/builtin templates. Those are referenced if the selector is a plain string ( without <code>#</code> or <code>./.</code> )</p>
 <p>For example:</p>
 <p><code>clan init --template=flake-parts</code></p>
 <p>would use the native <code>&lt;builtin&gt;.flake-parts</code> template</p>
-<h2 id="selectors-follow-nix-flake-referenceattribute-syntax">Selectors follow nix flake <code>reference#attribute</code> syntax</h2>
+<h3 id="selectors-follow-nix-flake-referenceattribute-syntax">Selectors follow nix flake <code>reference#attribute</code> syntax</h3>
 <p>Selectors follow a very similar pattern as Nix's native attribute selection behavior.</p>
 <p>Just like <code>nix build .</code> would build <code>packages.x86-linux.default</code> of the flake in <code>./.</code></p>
 <p><code>clan init --template=.</code> would create a Clan from your <strong>local</strong> <code>default</code> Clan template (<code>templates.clan.default</code>).</p>
 <p>In fact this command would be equivalent, just make it more explicit</p>
 <p><code>clan init --template=.#clan.templates.clan.default</code> (explicit path)</p>
-<h2 id="remote-templates">Remote templates</h2>
+<h3 id="remote-templates">Remote templates</h3>
 <p>Just like with Nix you could specify a remote URL or path to the flake containing the template</p>
 <p><code>clan init --template=github:owner/repo#foo</code></p>
 <div class="admonition note">

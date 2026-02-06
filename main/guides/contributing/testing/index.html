@@ -10,7 +10,7 @@
 <link href="../styleguide/" rel="next"/>
 <link href="https://clan.lol/favicon.svg" rel="icon"/>
 <meta content="mkdocs-1.6.1, mkdocs-material-9.7.0" name="generator"/>
-<title>Testing your contributions - Documentation</title>
+<title>Testing - Documentation</title>
 <link href="../../../assets/stylesheets/main.618322db.min.css" rel="stylesheet"/>
 <link href="../../../assets/stylesheets/palette.ab4e12ef.min.css" rel="stylesheet"/>
 <link href="../../../static/extra.css" rel="stylesheet"/>
@@ -54,7 +54,7 @@
 <div class="md-header__topic" data-md-component="header-topic">
 <span class="md-ellipsis">
             
-              Testing your contributions
+              Testing
             
           </span>
 </div>
@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -991,7 +991,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1016,7 +1016,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1027,7 +1027,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1039,6 +1039,16 @@
       On this page
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#testing-your-contributions">
+<span class="md-ellipsis">
+      
+        Testing your contributions
+      
+    </span>
+</a>
+<nav aria-label="Testing your contributions" class="md-nav">
+<ul class="md-nav__list">
 <li class="md-nav__item">
 <a class="md-nav__link" href="#nixos-vm-tests">
 <span class="md-ellipsis">
@@ -1434,12 +1444,15 @@
 </ul>
 </nav>
 </li>
+</ul>
+</nav>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="../styleguide/">
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -2051,7 +2064,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2491,6 +2504,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#testing-your-contributions">
+<span class="md-ellipsis">
+      
+        Testing your contributions
+      
+    </span>
+</a>
+<nav aria-label="Testing your contributions" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#nixos-vm-tests">
 <span class="md-ellipsis">
       
@@ -2884,6 +2907,9 @@
 </li>
 </ul>
 </nav>
+</li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
@@ -2892,7 +2918,8 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/guides/contributing/testing.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="testing-your-contributions">Testing your contributions</h1>
+<h1>Testing</h1>
+<h2 id="testing-your-contributions">Testing your contributions</h2>
 <p>Each feature added to Clan should be tested extensively via automated tests.</p>
 <p>This document covers different methods of automated testing, including creating, running and debugging such tests.</p>
 <p>In order to test the behavior of Clan, different testing frameworks are used depending on the concern:</p>
@@ -2902,25 +2929,25 @@
 <li>Python tests via pytest: for unit tests and integration tests</li>
 <li>Nix eval tests: for Nix functions, libraries, modules, etc.</li>
 </ul>
-<h2 id="nixos-vm-tests">NixOS VM Tests</h2>
+<h3 id="nixos-vm-tests">NixOS VM Tests</h3>
 <p>The <a href="https://nixos.org/manual/nixos/stable/index.html#sec-nixos-tests">NixOS VM Testing Framework</a> is used to create high level integration tests, by running one or more VMs generated from a specified config. Commands can be executed on the booted machine(s) to verify a deployment of a service works as expected. All machines within a test are connected by a virtual network. Internet access is not available.</p>
-<h3 id="when-to-use-vm-tests">When to use VM tests</h3>
+<h4 id="when-to-use-vm-tests">When to use VM tests</h4>
 <ul>
 <li>testing that a service defined through a Clan module works as expected after deployment</li>
 <li>testing Clan CLI subcommands which require accessing a remote machine</li>
 </ul>
-<h3 id="when-not-to-use-vm-tests">When not to use VM tests</h3>
+<h4 id="when-not-to-use-vm-tests">When not to use VM tests</h4>
 <p>NixOS VM Tests are slow and expensive. They should only be used for testing high level integration of components.
 VM tests should be avoided wherever it is possible to implement a cheaper unit test instead.</p>
 <ul>
 <li>testing detailed behavior of a certain Clan CLI command -&gt; use unit testing via pytest instead</li>
 <li>regression testing -&gt; add a unit test</li>
 </ul>
-<h3 id="finding-examples-for-vm-tests">Finding examples for VM tests</h3>
+<h4 id="finding-examples-for-vm-tests">Finding examples for VM tests</h4>
 <p>Existing NixOS VM tests in clan-core can be found by using ripgrep:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>rg self.clanLib.test.baseTest
 </code></pre></div></p>
-<h3 id="locating-definitions-of-failing-vm-tests">Locating definitions of failing VM tests</h3>
+<h4 id="locating-definitions-of-failing-vm-tests">Locating definitions of failing VM tests</h4>
 <p>All NixOS VM tests in Clan are exported as individual flake outputs under <code>checks.x86_64-linux.{test-attr-name}</code>.
 If a test fails in CI:</p>
 <ul>
@@ -2935,28 +2962,28 @@ If a test fails in CI:</p>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>44-            wayland-proxy-virtwl = self.clanLib.test.baseTest ./wayland-proxy-virtwl nixosTestArgs;
 </code></pre></div>
 <p>-&gt; the location of that test is <code>/checks/flake-module.nix</code> line <code>41</code>.</p>
-<h3 id="adding-vm-tests">Adding vm tests</h3>
+<h4 id="adding-vm-tests">Adding vm tests</h4>
 <p>Create a NixOS test module under <code>/checks/{name}/default.nix</code> and import it in <code>/checks/flake-module.nix</code>.</p>
-<h3 id="running-vm-tests">Running VM tests</h3>
+<h4 id="running-vm-tests">Running VM tests</h4>
 <p><div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>nix build .#checks.x86_64-linux.{test-attr-name}
 </code></pre></div>
 (replace <code>{test-attr-name}</code> with the name of the test)</p>
-<h3 id="testing-services-with-vars">Testing services with vars</h3>
+<h4 id="testing-services-with-vars">Testing services with vars</h4>
 <p>Services that define their own vars (using <code>clan.core.vars.generators</code>) require generating test vars before running the tests.</p>
-<h4 id="understanding-the-clandirectory-setting">Understanding the <code>clan.directory</code> setting</h4>
+<h5 id="understanding-the-clandirectory-setting">Understanding the <code>clan.directory</code> setting</h5>
 <p>The <code>clan.directory</code> option is critical for vars generation and loading in tests. This setting determines:</p>
 <ol>
 <li><strong>Where vars are generated</strong>: When you run <code>update-vars</code>, it creates <code>vars/</code> and <code>sops/</code> directories inside the path specified by <code>clan.directory</code></li>
 <li><strong>Where vars are loaded from</strong>: During test execution, machines look for their vars and secrets relative to <code>clan.directory</code></li>
 </ol>
-<h4 id="generating-test-vars">Generating test vars</h4>
+<h5 id="generating-test-vars">Generating test vars</h5>
 <p>For services that define vars, you must first run:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>nix run .#checks.x86_64-linux.{test-attr-name}.update-vars
 </code></pre></div>
 <p>This generates the necessary var files in the directory specified by <code>clan.directory</code>. After running this command, you can run the test normally:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>nix run .#checks.x86_64-linux.{test-attr-name}
 </code></pre></div>
-<h4 id="example-service-dummy-test">Example: service-dummy-test</h4>
+<h5 id="example-service-dummy-test">Example: service-dummy-test</h5>
 <p>The <code>service-dummy-test</code> is a good example of a test that uses vars. To run it:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a># First, generate the test vars
 <a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>nix run .#checks.x86_64-linux.service-dummy-test.update-vars
@@ -2964,7 +2991,7 @@ If a test fails in CI:</p>
 <a href="#__codelineno-5-4" id="__codelineno-5-4" name="__codelineno-5-4"></a># Then run the test
 <a href="#__codelineno-5-5" id="__codelineno-5-5" name="__codelineno-5-5"></a>nix run .#checks.x86_64-linux.service-dummy-test
 </code></pre></div>
-<h4 id="common-issues">Common issues</h4>
+<h5 id="common-issues">Common issues</h5>
 <p>If <code>update-vars</code> fails, you may need to ensure that:</p>
 <ul>
 <li><strong><code>clan.directory</code> is set correctly</strong>: It should point to the directory where you want vars to be generated (typically <code>clan.directory = ./.;</code> in your test definition)</li>
@@ -2978,11 +3005,11 @@ If a test fails in CI:</p>
 <li>Ensure the generated files match the machines and generators defined in your test</li>
 </ul>
 <p>You can reference <code>/checks/service-dummy-test/</code> to see a complete working example of a test with vars, including the correct directory structure.</p>
-<h3 id="debugging-vm-tests">Debugging VM tests</h3>
+<h4 id="debugging-vm-tests">Debugging VM tests</h4>
 <p>The following techniques can be used to debug a VM test:</p>
-<h4 id="print-statements">Print Statements</h4>
+<h5 id="print-statements">Print Statements</h5>
 <p>Locate the definition (see above) and add print statements, like, for example <code>print(client.succeed("systemctl --failed"))</code>, then re-run the test via <code>nix build</code> (see above)</p>
-<h4 id="interactive-shell">Interactive Shell</h4>
+<h5 id="interactive-shell">Interactive Shell</h5>
 <ul>
 <li>Execute the vm test outside the Nix sandbox via the following command:
 <code>nix run .#checks.x86_64-linux.{test-attr-name}.driver -- --interactive</code></li>
@@ -2991,14 +3018,14 @@ If a test fails in CI:</p>
 <a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>  <span class="n">machine1</span><span class="o">.</span><span class="n">succeed</span><span class="p">(</span><span class="s2">"echo hello"</span><span class="p">)</span>
 </code></pre></div></li>
 </ul>
-<h4 id="breakpoints">Breakpoints</h4>
+<h5 id="breakpoints">Breakpoints</h5>
 <p>To get an interactive shell at a specific line in the VM test script, add a <code>breakpoint()</code> call before the line to debug, then run the test outside of the sandbox via:
 <code>nix run .#checks.x86_64-linux.{test-attr-name}.driver</code></p>
-<h2 id="nixos-container-tests">NixOS Container Tests</h2>
+<h3 id="nixos-container-tests">NixOS Container Tests</h3>
 <p>Those are very similar to NixOS VM tests, as in they run virtualized NixOS machines, but instead of using VMs, they use containers which are much cheaper to launch.
 As of now the container test driver is a downstream development in clan-core.
 Basically everything stated under the NixOS VM tests sections applies here, except some limitations.</p>
-<h3 id="using-container-tests-vs-vm-tests">Using Container Tests vs VM Tests</h3>
+<h4 id="using-container-tests-vs-vm-tests">Using Container Tests vs VM Tests</h4>
 <p>Container tests are <strong>enabled by default</strong> for all tests using the Clan testing framework.
 They offer significant performance advantages over VM tests:</p>
 <ul>
@@ -3020,7 +3047,7 @@ They offer significant performance advantages over VM tests:</p>
 <li>Testing hardware-specific features</li>
 <li>When you need full system isolation</li>
 </ul>
-<h3 id="system-requirements-for-container-tests">System Requirements for Container Tests</h3>
+<h4 id="system-requirements-for-container-tests">System Requirements for Container Tests</h4>
 <p>Container tests require the <strong><code>uid-range</code></strong> system feature** in the Nix sandbox.
 This feature allows Nix to allocate a range of UIDs for containers to use, enabling <code>systemd-nspawn</code> containers to run properly inside the Nix build sandbox.</p>
 <p><strong>Configuration:</strong></p>
@@ -3038,50 +3065,50 @@ This feature allows Nix to allocate a range of UIDs for containers to use, enabl
 <li>Container tests set <code>requiredSystemFeatures = [ "uid-range" ];</code> in their derivation (see <code>lib/test/container-test-driver/driver-module.nix:98</code>)</li>
 <li>Without this feature, containers cannot properly manage user namespaces and will fail to start</li>
 </ul>
-<h3 id="limitations">Limitations</h3>
+<h4 id="limitations">Limitations</h4>
 <ul>
 <li>Cannot run in interactive mode, however while the container test runs, it logs a nsenter command that can be used to log into each of the containers.</li>
 <li>Early implementation and limited by features.</li>
 </ul>
-<h3 id="where-to-find-examples-for-nixos-container-tests">Where to find examples for NixOS container tests</h3>
+<h4 id="where-to-find-examples-for-nixos-container-tests">Where to find examples for NixOS container tests</h4>
 <p>Existing NixOS container tests in clan-core can be found by using <code>ripgrep</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>rg self.clanLib.test.containerTest
 </code></pre></div>
-<h2 id="python-tests-via-pytest">Python tests via pytest</h2>
+<h3 id="python-tests-via-pytest">Python tests via pytest</h3>
 <p>Since the Clan CLI is written in python, the <code>pytest</code> framework is used to define unit tests and integration tests via python</p>
 <p>Due to superior efficiency,</p>
-<h3 id="when-to-use-python-tests">When to use python tests</h3>
+<h4 id="when-to-use-python-tests">When to use python tests</h4>
 <ul>
 <li>writing unit tests for python functions and modules, or bugfixes of such</li>
 <li>all integrations tests that do not require building or running a NixOS machine</li>
 <li>impure integrations tests that require internet access (very rare, try to avoid)</li>
 </ul>
-<h3 id="when-not-to-use-python-tests">When not to use python tests</h3>
+<h4 id="when-not-to-use-python-tests">When not to use python tests</h4>
 <ul>
 <li>integrations tests that require building or running a NixOS machine (use NixOS VM or container tests instead)</li>
 <li>testing behavior of a nix function or library (use nix eval tests instead)</li>
 </ul>
-<h3 id="finding-examples-of-python-tests">Finding examples of python tests</h3>
+<h4 id="finding-examples-of-python-tests">Finding examples of python tests</h4>
 <p>Existing python tests in clan-core can be found by using <code>ripgrep</code>:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>rg "import pytest"
 </code></pre></div></p>
-<h3 id="locating-definitions-of-failing-python-tests">Locating definitions of failing python tests</h3>
+<h4 id="locating-definitions-of-failing-python-tests">Locating definitions of failing python tests</h4>
 <p>If any python test fails in the CI pipeline, an error message like this can be found at the end of the log:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>...
+<div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>...
 <a href="#__codelineno-11-2" id="__codelineno-11-2" name="__codelineno-11-2"></a>FAILED tests/test_machines_cli.py::test_machine_delete - clan_lib.errors.ClanError: Template 'new-machine' not in 'inputs.clan-core
 <a href="#__codelineno-11-3" id="__codelineno-11-3" name="__codelineno-11-3"></a>...
 </code></pre></div></p>
 <p>In this case the test is defined in the file <code>/tests/test_machines_cli.py</code> via the test function <code>test_machine_delete</code>.</p>
-<h3 id="adding-python-tests">Adding python tests</h3>
+<h4 id="adding-python-tests">Adding python tests</h4>
 <p>If a specific python module is tested, the test should be located near the tested module in a subdirectory called <code>./tests</code>
 If the test is not clearly related to a specific module, put it in the top-level <code>./tests</code> directory of the tested python package. For <code>clan-cli</code> this would be <code>/pkgs/clan-cli/clan_cli/tests</code>.
 All filenames must be prefixed with <code>test_</code> and test functions prefixed with <code>test_</code> for pytest to discover them.</p>
-<h3 id="running-python-tests">Running python tests</h3>
-<h4 id="running-all-python-tests">Running all python tests</h4>
+<h4 id="running-python-tests">Running python tests</h4>
+<h5 id="running-all-python-tests">Running all python tests</h5>
 <p>To run all python tests which are executed in the CI pipeline locally, use this <code>nix build</code> command</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>nix build .#checks.x86_64-linux.clan-pytest-{with,without}-core
 </code></pre></div>
-<h4 id="running-a-specific-python-test">Running a specific python test</h4>
+<h5 id="running-a-specific-python-test">Running a specific python test</h5>
 <p>To run a specific python test outside the Nix sandbox</p>
 <ol>
 <li>Enter the development environment of the python package, by either:</li>
@@ -3091,14 +3118,14 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
   <code>pytest ./path/to/test_file.py:test_function_name -s -n0</code></li>
 </ol>
 <p>The flags <code>-sn0</code> are useful to forwards all stdout/stderr output to the terminal and be able to debug interactively via <code>breakpoint()</code>.</p>
-<h3 id="debugging-python-tests">Debugging python tests</h3>
+<h4 id="debugging-python-tests">Debugging python tests</h4>
 <p>To debug a specific python test, find its definition (see above) and make sure to enter the correct dev environment for that python package.</p>
 <p>Modify the test and add <code>breakpoint()</code> statements to it.</p>
 <p>Execute the test using the flags <code>-sn0</code> in order to get an interactive shell at the breakpoint:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>pytest ./path/to/test_file.py:test_function_name -sn0
 </code></pre></div>
-<h2 id="nix-eval-tests">Nix Eval Tests</h2>
-<h3 id="when-to-use-nix-eval-tests">When to use nix eval tests</h3>
+<h3 id="nix-eval-tests">Nix Eval Tests</h3>
+<h4 id="when-to-use-nix-eval-tests">When to use nix eval tests</h4>
 <p>Nix eval tests are good for testing any Nix logic, including</p>
 <ul>
 <li>Nix functions</li>
@@ -3111,11 +3138,11 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 <li>tests that require running programs written in other languages</li>
 <li>tests that require building or running NixOS machines</li>
 </ul>
-<h3 id="finding-examples-of-nix-eval-tests">Finding examples of nix eval tests</h3>
+<h4 id="finding-examples-of-nix-eval-tests">Finding examples of nix eval tests</h4>
 <p>Existing nix eval tests can be found via this <code>ripgrep</code> command:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>rg "nix-unit --eval-store"
 </code></pre></div>
-<h3 id="locating-definitions-of-failing-nix-eval-tests">Locating definitions of failing nix eval tests</h3>
+<h4 id="locating-definitions-of-failing-nix-eval-tests">Locating definitions of failing nix eval tests</h4>
 <p>Failing nix eval tests look like this:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>    &gt; ✅ test_attrsOf_attrsOf_submodule
 <a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a>    &gt; ✅ test_attrsOf_submodule
@@ -3142,7 +3169,7 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 <a href="#__codelineno-16-4" id="__codelineno-16-4" name="__codelineno-16-4"></a>grmpf@grmpf-nix ~/p/c/clan-core (test-docs)&gt;
 </code></pre></div>
 <p>In this case the test is defined in the file <code>lib/values/flake-module.nix</code> line 21</p>
-<h3 id="adding-nix-eval-tests">Adding nix eval tests</h3>
+<h4 id="adding-nix-eval-tests">Adding nix eval tests</h4>
 <p>In Clan core, the following pattern is usually followed:</p>
 <ul>
 <li>tests are put in a <code>test.nix</code> file</li>
@@ -3150,7 +3177,7 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 <li>that <code>flake-module.nix</code> is imported via the <code>flake.nix</code> at the root of the project</li>
 </ul>
 <p>For example, see <code>/lib/values/{test.nix,flake-module.nix}</code>.</p>
-<h3 id="running-nix-eval-tests">Running nix eval tests</h3>
+<h4 id="running-nix-eval-tests">Running nix eval tests</h4>
 <p>Since all nix eval tests are exposed via the flake outputs, they can be ran via <code>nix build</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a>nix build .#checks.x86_64-linux.{test-attr-name}
 </code></pre></div>
@@ -3158,11 +3185,11 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 Example:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a>nix-unit --flake .#legacyPackages.x86_64-linux.{test-attr-name}
 </code></pre></div>
-<h3 id="debugging-nix-eval-tests">Debugging nix eval tests</h3>
+<h4 id="debugging-nix-eval-tests">Debugging nix eval tests</h4>
 <p>Follow the instructions above to find the definition of the test, then use one of the following techniques:</p>
-<h4 id="print-debugging">Print debugging</h4>
+<h5 id="print-debugging">Print debugging</h5>
 <p>Add <code>lib.trace</code> or <code>lib.traceVal</code> statements in order to print some variables during evaluation</p>
-<h4 id="nix-repl">Nix repl</h4>
+<h5 id="nix-repl">Nix repl</h5>
 <p>Use <code>nix repl</code> to evaluate and inspect the test.</p>
 <p>Each test consists of an <code>expr</code> (expression) and an <code>expected</code> field. <code>nix-unit</code> simply checks if <code>expr == expected</code> and prints the diff if that's not the case.</p>
 <p><code>nix repl</code> can be used to inspect an <code>expr</code> manually, or any other variables that you choose to expose.</p>
@@ -3209,13 +3236,13 @@ Example:</p>
               </div>
 </div>
 </a>
-<a aria-label="Next: Style Guide for Documentation and Blog Posts" class="md-footer__link md-footer__link--next" href="../styleguide/">
+<a aria-label="Next: Styleguide" class="md-footer__link md-footer__link--next" href="../styleguide/">
 <div class="md-footer__title">
 <span class="md-footer__direction">
                 Next
               </span>
 <div class="md-ellipsis">
-                Style Guide for Documentation and Blog Posts
+                Styleguide
               </div>
 </div>
 <div class="md-footer__button md-icon">

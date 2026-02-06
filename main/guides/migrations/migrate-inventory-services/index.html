@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -930,6 +930,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#migrating-from-using-clanmodules-to-clanservices">
+<span class="md-ellipsis">
+      
+        Migrating from using clanModules to clanServices
+      
+    </span>
+</a>
+<nav aria-label="Migrating from using clanModules to clanServices" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#whats-changing">
 <span class="md-ellipsis">
       
@@ -1119,6 +1129,9 @@
 </ul>
 </nav>
 </li>
+</ul>
+</nav>
+</li>
 <li class="md-nav__item">
 <a class="md-nav__link" href="../migration-facts-vars/">
 <span class="md-ellipsis">
@@ -1198,7 +1211,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1222,7 +1235,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1234,7 +1247,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1846,7 +1859,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2286,6 +2299,16 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
+<a class="md-nav__link" href="#migrating-from-using-clanmodules-to-clanservices">
+<span class="md-ellipsis">
+      
+        Migrating from using clanModules to clanServices
+      
+    </span>
+</a>
+<nav aria-label="Migrating from using clanModules to clanServices" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
 <a class="md-nav__link" href="#whats-changing">
 <span class="md-ellipsis">
       
@@ -2474,6 +2497,9 @@
 </li>
 </ul>
 </nav>
+</li>
+</ul>
+</nav>
 </div>
 </div>
 </div>
@@ -2482,10 +2508,11 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/guides/migrations/migrate-inventory-services.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1 id="migrating-from-using-clanmodules-to-clanservices">Migrating from using <code>clanModules</code> to <code>clanServices</code></h1>
+<h1>Clan modules to clan services</h1>
+<h2 id="migrating-from-using-clanmodules-to-clanservices">Migrating from using <code>clanModules</code> to <code>clanServices</code></h2>
 <p><strong>Audience</strong>: This is a guide for <strong>people using <code>clanModules</code></strong>.
 If you are a <strong>module author</strong> and need to migrate your modules please consult our <strong>new</strong> <a href="../../services/community/">clanServices authoring guide</a></p>
-<h2 id="whats-changing">What's Changing?</h2>
+<h3 id="whats-changing">What's Changing?</h3>
 <p>Clan is transitioning from the legacy <code>clanModules</code> system to the <code>clanServices</code> system. This guide will help you migrate your service definitions from the old format (<code>inventory.services</code>) to the new format (<code>inventory.instances</code>).</p>
 <table>
 <thead>
@@ -2524,7 +2551,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 </tbody>
 </table>
 <hr/>
-<h2 id="before-old-services-definition">Before: Old <code>services</code> Definition</h2>
+<h3 id="before-old-services-definition">Before: Old <code>services</code> Definition</h3>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="ss">services</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>    <span class="ss">admin</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>        <span class="ss">simple</span> <span class="o">=</span> <span class="p">{</span>
@@ -2539,7 +2566,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>    <span class="p">};</span>
 <a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="p">};</span>
 </code></pre></div>
-<h3 id="complex-example-multi-service-setup">Complex Example: Multi-service Setup</h3>
+<h4 id="complex-example-multi-service-setup">Complex Example: Multi-service Setup</h4>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1"># Old format</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="ss">services</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>    borgbackup<span class="o">.</span><span class="ss">production</span> <span class="o">=</span> <span class="p">{</span>
@@ -2568,7 +2595,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-1-26" id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="p">};</span>
 </code></pre></div>
 <hr/>
-<h2 id="after-new-instances-definition-with-clanservices">✅ After: New <code>instances</code> Definition with <code>clanServices</code></h2>
+<h3 id="after-new-instances-definition-with-clanservices">✅ After: New <code>instances</code> Definition with <code>clanServices</code></h3>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>    <span class="c1"># The instance_name is arbitrary but must be unique</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>    <span class="c1"># We recommend to incorporate the module name in some kind to keep it clear</span>
@@ -2598,7 +2625,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-2-27" id="__codelineno-2-27" name="__codelineno-2-27"></a>    <span class="p">};</span>
 <a href="#__codelineno-2-28" id="__codelineno-2-28" name="__codelineno-2-28"></a><span class="p">};</span>
 </code></pre></div>
-<h3 id="complex-example-migrated">Complex Example Migrated</h3>
+<h4 id="complex-example-migrated">Complex Example Migrated</h4>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1"># New format</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>    <span class="ss">borgbackup-production</span> <span class="o">=</span> <span class="p">{</span>
@@ -2646,8 +2673,8 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-3-45" id="__codelineno-3-45" name="__codelineno-3-45"></a><span class="p">};</span>
 </code></pre></div>
 <hr/>
-<h2 id="steps-to-migrate">Steps to Migrate</h2>
-<h3 id="move-services-entries-to-instances">Move <code>services</code> entries to <code>instances</code></h3>
+<h3 id="steps-to-migrate">Steps to Migrate</h3>
+<h4 id="move-services-entries-to-instances">Move <code>services</code> entries to <code>instances</code></h4>
 <p>Check if a service that you use has been migrated <a href="../../../services/definition/">In our reference</a></p>
 <p>In your inventory, move it from:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="ss">services</span> <span class="o">=</span> <span class="p">{</span> <span class="o">...</span> <span class="p">};</span>
@@ -2657,7 +2684,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 </code></pre></div>
 <p>Each nested service-instance-pair becomes a flat key, like <code>borgbackup.simple → borgbackup-simple</code>.</p>
 <hr/>
-<h3 id="add-modulename-and-moduleinput">Add <code>module.name</code> and <code>module.input</code></h3>
+<h4 id="add-modulename-and-moduleinput">Add <code>module.name</code> and <code>module.input</code></h4>
 <p>Each instance must declare the module name and flake input it comes from:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="ss">module</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>  <span class="ss">name</span> <span class="o">=</span> <span class="s2">"borgbackup"</span><span class="p">;</span>
@@ -2669,7 +2696,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 </code></pre></div>
 <p>Then refer to it as <code>input = "clan-core"</code>.</p>
 <hr/>
-<h3 id="move-role-and-machine-config-under-roles">Move role and machine config under <code>roles</code></h3>
+<h4 id="move-role-and-machine-config-under-roles">Move role and machine config under <code>roles</code></h4>
 <p>In the new system:</p>
 <ul>
 <li>Use <code>roles.&lt;role&gt;.machines.&lt;hostname&gt;.settings</code> for machine-specific config.</li>
@@ -2681,7 +2708,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>  <span class="ss">packages</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"hello"</span> <span class="p">];</span>
 <a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="p">};</span>
 </code></pre></div>
-<h3 id="important-type-changes">Important Type Changes</h3>
+<h4 id="important-type-changes">Important Type Changes</h4>
 <p>The new <code>instances</code> format uses <strong>attribute sets</strong> instead of <strong>lists</strong> for tags and machines:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="c1"># ❌ Old format (lists)</span>
 <a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a>roles<span class="o">.</span>client<span class="o">.</span><span class="ss">tags</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"backup"</span> <span class="p">];</span>
@@ -2691,7 +2718,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-9-6" id="__codelineno-9-6" name="__codelineno-9-6"></a>roles<span class="o">.</span>client<span class="o">.</span>tags<span class="o">.</span><span class="ss">backup</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 <a href="#__codelineno-9-7" id="__codelineno-9-7" name="__codelineno-9-7"></a>roles<span class="o">.</span>server<span class="o">.</span>machines<span class="o">.</span><span class="ss">blob64</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 </code></pre></div>
-<h3 id="handling-multiple-machinestags">Handling Multiple Machines/Tags</h3>
+<h4 id="handling-multiple-machinestags">Handling Multiple Machines/Tags</h4>
 <p>When you need to assign multiple machines or tags to a role:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="c1"># ❌ Old format</span>
 <a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a>roles<span class="o">.</span>moon<span class="o">.</span><span class="ss">machines</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"eva"</span> <span class="s2">"eve"</span> <span class="p">];</span>
@@ -2701,7 +2728,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-10-6" id="__codelineno-10-6" name="__codelineno-10-6"></a>roles<span class="o">.</span>moon<span class="o">.</span>machines<span class="o">.</span><span class="ss">eve</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 </code></pre></div>
 <hr/>
-<h2 id="migration-status-of-clanmodules">Migration Status of clanModules</h2>
+<h3 id="migration-status-of-clanmodules">Migration Status of clanModules</h3>
 <p>The following table shows the migration status of each deprecated clanModule:</p>
 <table>
 <thead>
@@ -2923,29 +2950,29 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <li>Module authors should begin exporting service modules under the <code>clan.modules</code> attribute of their flake.</li>
 </ul>
 </div>
-<h2 id="troubleshooting-common-migration-errors">Troubleshooting Common Migration Errors</h2>
-<h3 id="error-not-of-type-attribute-set-of-submodule">Error: "not of type <code>attribute set of (submodule)</code>"</h3>
+<h3 id="troubleshooting-common-migration-errors">Troubleshooting Common Migration Errors</h3>
+<h4 id="error-not-of-type-attribute-set-of-submodule">Error: "not of type <code>attribute set of (submodule)</code>"</h4>
 <p>This error occurs when using lists instead of attribute sets for tags or machines:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>error: A definition for option `flake.clan.inventory.instances.borgbackup-blob64.roles.client.tags' is not of type `attribute set of (submodule)'.
+<div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>error: A definition for option `flake.clan.inventory.instances.borgbackup-blob64.roles.client.tags' is not of type `attribute set of (submodule)'.
 </code></pre></div>
 <p><strong>Solution</strong>: Convert lists to attribute sets as shown in the "Important Type Changes" section above.</p>
-<h3 id="error-unsupported-attribute-module">Error: "unsupported attribute <code>module</code>"</h3>
+<h4 id="error-unsupported-attribute-module">Error: "unsupported attribute <code>module</code>"</h4>
 <p>This error indicates the module structure is incorrect:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>error: Module ':anon-4:anon-1' has an unsupported attribute `module'.
+<div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>error: Module ':anon-4:anon-1' has an unsupported attribute `module'.
 </code></pre></div>
 <p><strong>Solution</strong>: Ensure the <code>module</code> attribute has exactly two fields: <code>name</code> and <code>input</code>.</p>
-<h3 id="error-attribute-pkgs-missing">Error: "attribute 'pkgs' missing"</h3>
+<h4 id="error-attribute-pkgs-missing">Error: "attribute 'pkgs' missing"</h4>
 <p>This suggests the instance configuration is trying to use imports incorrectly:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>error: attribute 'pkgs' missing
+<div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>error: attribute 'pkgs' missing
 </code></pre></div>
 <p><strong>Solution</strong>: Use the <code>module = { name = "..."; input = "..."; }</code> format instead of <code>imports</code>.</p>
-<h3 id="removed-features">Removed Features</h3>
+<h4 id="removed-features">Removed Features</h4>
 <p>The following features from the old <code>services</code> format are no longer supported in <code>instances</code>:</p>
 <ul>
 <li>Top-level <code>config</code> attribute (use <code>roles.&lt;role&gt;.settings</code> instead)</li>
 <li>Direct module imports (use the <code>module</code> declaration instead)</li>
 </ul>
-<h3 id="extramodules-support">extraModules Support</h3>
+<h4 id="extramodules-support">extraModules Support</h4>
 <p>The <code>extraModules</code> attribute is still supported in the new instances format! The key change is how modules are specified:</p>
 <p><strong>Old format (string paths relative to Clan root):</strong>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>roles<span class="o">.</span>client<span class="o">.</span><span class="ss">extraModules</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"nixosModules/borgbackup.nix"</span> <span class="p">];</span>
@@ -2976,7 +3003,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-16-7" id="__codelineno-16-7" name="__codelineno-16-7"></a>  <span class="p">};</span>
 <a href="#__codelineno-16-8" id="__codelineno-16-8" name="__codelineno-16-8"></a><span class="p">};</span>
 </code></pre></div>
-<h2 id="further-reference">Further reference</h2>
+<h3 id="further-reference">Further reference</h3>
 <ul>
 <li><a href="../../inventory/inventory/">Inventory Concept</a></li>
 <li><a href="../../services/community/">Authoring a 'clan.service' module</a></li>

@@ -218,7 +218,7 @@
 <span class="md-ellipsis">
     
   
-    Sovereign Infrastructure by Design
+    Index
   
 
     
@@ -230,7 +230,7 @@
 <span class="md-ellipsis">
     
   
-    Creating your first Clan
+    Creating your first clan
   
 
     
@@ -338,7 +338,7 @@
 <span class="md-ellipsis">
     
   
-    What's next?
+    Whats next
   
 
     
@@ -1047,7 +1047,7 @@
 <span class="md-ellipsis">
     
   
-    Contributing to Clan
+    CONTRIBUTING
   
 
     
@@ -1071,7 +1071,7 @@
 <span class="md-ellipsis">
     
   
-    Testing your contributions
+    Testing
   
 
     
@@ -1083,7 +1083,7 @@
 <span class="md-ellipsis">
     
   
-    Style Guide for Documentation and Blog Posts
+    Styleguide
   
 
     
@@ -1695,7 +1695,7 @@
 <span class="md-ellipsis">
     
   
-    Release 25.11
+    25 11
   
 
     
@@ -2395,7 +2395,7 @@ You can find our your disk-id by executing:
 </input></input></div>
 <p>Below is the configuration for <code>initrd.nix</code>.
 Replace <code>$SSH_PUBLIC_KEY</code> with your SSH public key.
-Replace <code>kernelModules</code> with the ethernet module loaded on your target machine.
+Replace <code>kernelModules</code> with the ethernet module loaded on your target device.
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="p">{</span>
@@ -2424,7 +2424,7 @@ Replace <code>kernelModules</code> with the ethernet module loaded on your targe
 <a href="#__codelineno-3-26" id="__codelineno-3-26" name="__codelineno-3-26"></a>    <span class="s2">"xhci_pci"</span>
 <a href="#__codelineno-3-27" id="__codelineno-3-27" name="__codelineno-3-27"></a>  <span class="p">];</span>
 <a href="#__codelineno-3-28" id="__codelineno-3-28" name="__codelineno-3-28"></a>
-<a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="hll">  <span class="c1"># Find out the required network card driver by running `nix shell nixpkgs#pciutils -c lspci -k` on the target machine</span>
+<a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="hll">  <span class="c1"># Find out the required network card driver by running `nix shell nixpkgs#pciutils -c lspci -k` on the target device</span>
 </span><a href="#__codelineno-3-30" id="__codelineno-3-30" name="__codelineno-3-30"></a>  boot<span class="o">.</span>initrd<span class="o">.</span><span class="ss">kernelModules</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"r8169"</span> <span class="p">];</span>
 <a href="#__codelineno-3-31" id="__codelineno-3-31" name="__codelineno-3-31"></a><span class="p">}</span>
 </code></pre></div></p>
@@ -2501,7 +2501,7 @@ Replace <code>kernelModules</code> with the ethernet module loaded on your targe
 <a href="#__codelineno-15-6" id="__codelineno-15-6" name="__codelineno-15-6"></a>zpool<span class="w"> </span><span class="nb">export</span><span class="w"> </span>zroot
 </code></pre></div>
 <ol>
-<li>Perform a reboot of the machine and remove the USB installer.</li>
+<li>Perform a reboot of the device and remove the USB installer.</li>
 </ol>
 <h2 id="accessing-the-initial-ramdisk-initrd-environment">Accessing the Initial Ramdisk (initrd) Environment</h2>
 <ol>
