@@ -2316,14 +2316,14 @@
 </a>
 <h1>Update machines</h1>
 <h2 id="summary">Summary</h2>
-<p>Your Clan is deployed. For changes to the existing clan, you will use the machine update workflow from now on.</p>
+<p>Your Clan is deployed. For changes to the existing Clan, you will use the machine update workflow from now on.</p>
 <p>The Clan command line interface enables you to update machines remotely over SSH.
 In this guide we will teach you how to set a <code>targetHost</code> in Nix,
 and how to define a remote builder for your machine closures.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li><strong>Expected time for this step</strong>: 15min</li>
-<li><strong>A setup device</strong>: Any machine that is part of your clan and that you have root access to, or the setup machine you used during the previous steps.</li>
+<li><strong>A Setup Device</strong>: Any machine that is part of your Clan and that you have root access to, or the Setup Device you used during the previous steps.</li>
 </ul>
 <h2 id="setting-targethost">Setting <code>targetHost</code></h2>
 <p>Set the machine’s <code>targetHost</code> to the reachable IP address of the new machine.
@@ -2359,7 +2359,7 @@ Ensure that the root login is secured and only used when necessary.</p>
 <h3 id="setting-buildhost">Setting <code>buildHost</code></h3>
 <p>If the machine does not have enough resources to run the NixOS <strong>evaluation</strong> or <strong>build</strong> itself,
 it is also possible to specify a <code>buildHost</code> instead.
-During an update, clan will ssh into the <code>buildHost</code> and run <code>nixos-rebuild</code> from there.</p>
+During an update, Clan will ssh into the <code>buildHost</code> and run <code>nixos-rebuild</code> from there.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>The <code>buildHost</code> option should be set directly within your machine’s Nix configuration, <strong>not</strong> under <code>inventory.machines</code>.</p>
@@ -2406,7 +2406,7 @@ However, if flake inputs require authentication (e.g., private repositories),</p
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>update<span class="w"> </span>jon<span class="w"> </span>--upload-inputs
 </code></pre></div>
 <p>This is particularly useful when:
-- The flake references private Git repositories
+- The Flake references private git repositories
 - Authentication credentials are only available on local machine
 - The build host doesn't have access to certain network resources</p>
 <h2 id="up-next">Up Next</h2>

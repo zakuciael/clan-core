@@ -2256,7 +2256,7 @@
 <li>store the hash in a file</li>
 <li>expose the file path to the NixOS configuration</li>
 </ul>
-<p>Create a new nix file <code>root-password.nix</code> with the following content and import it into your <code>configuration.nix</code>
+<p>Create a new Nix file <code>root-password.nix</code> with the following content and import it into your <code>configuration.nix</code>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>
 <a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>  clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">root-password</span> <span class="o">=</span> <span class="p">{</span>
@@ -2304,7 +2304,7 @@
 <h2 id="observe-the-changes">Observe the changes</h2>
 <p>With the last step, a new file was created in your repository:
 <code>vars/per-machine/my-machine/root-password/password-hash/value</code></p>
-<p>If the repository is a Git repository, a commit was created automatically:
+<p>If the repository is a git repository, a commit was created automatically:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>$ git log -n1
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>commit ... (HEAD -&gt; master)
 <a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>Author: ...
@@ -2316,7 +2316,7 @@
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>update<span class="w"> </span>my_machine
 </code></pre></div>
 <h2 id="share-root-password-between-machines">Share root password between machines</h2>
-<p>If we just imported the <code>root-password.nix</code> from above into more machines, clan would ask for a new password for each additional machine.</p>
+<p>If we just imported the <code>root-password.nix</code> from above into more machines, Clan would ask for a new password for each additional machine.</p>
 <p>If the root password instead should only be entered once and shared across all machines, the generator defined above needs to be declared as <code>shared</code>, by adding <code>share = true</code> to it:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
 <a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>  clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">root-password</span> <span class="o">=</span> <span class="p">{</span>

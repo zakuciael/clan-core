@@ -2211,7 +2211,7 @@
 </li>
 </ul>
 <h2 id="configuring-target-disks">Configuring Target Disks</h2>
-<p>By default clan uses <a href="https://github.com/nix-community/disko">disko</a> which allows for declarative disk partitioning.</p>
+<p>By default Clan uses <a href="https://github.com/nix-community/disko">disko</a> which allows for declarative disk partitioning.</p>
 <p>To see what disk templates are available, run <code>clan templates list</code>:</p>
 <div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>Available 'clan' templates
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>├── &lt;builtin&gt;
@@ -2231,7 +2231,7 @@
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>For advanced partitioning, see <a href="https://github.com/nix-community/disko-templates">Disko templates</a> or <a href="https://github.com/nix-community/disko/tree/master/example">Disko examples</a>.
-You can also <a href="https://docs.clan.lol/guides/disko-templates/community/">contribute a disk template to clan core</a></p>
+You can also <a href="https://docs.clan.lol/guides/disko-templates/community/">contribute a disk template to Clan core</a></p>
 </div>
 <p>To setup a disk schema for a machine run</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>single-disk<span class="w"> </span>YOUR-MACHINE-NAME<span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">""</span>

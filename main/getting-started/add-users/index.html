@@ -2247,11 +2247,11 @@ We are seeking contributions to improve this pattern, so please contact us if yo
 </div>
 <h2 id="summary">Summary</h2>
 <p>The users we define in this step will be the users that can actually log in to your previously created machines. You can define which user has access to which machine in detail, but in this example all users can log into all machines.</p>
-<p>Defining users can be done in many different ways. We will highlight a few approaches here and recommend using clan's <a href="../../services/official/users/">users</a> service.</p>
+<p>Defining users can be done in many different ways. We will highlight a few approaches here and recommend using Clan's <a href="../../services/official/users/">users</a> service.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li>Estimated time: 30min</li>
-<li>A working clan setup with at least one machine</li>
+<li>A working Clan setup with at least one machine</li>
 </ul>
 <h2 id="recommended-adding-users-via-the-users-service">Recommended: Adding Users via the <a href="../../services/official/users/">users</a> service</h2>
 <p>To add a first <em>user</em> this guide will be leveraging two things:</p>
@@ -2308,9 +2308,9 @@ Which can be imported into individual machines to make the user available on tha
 <a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>│<span class="w">   </span>│<span class="w">   </span>└──<span class="w"> </span>default.nix
 </code></pre></div>
 <h2 id="alternative-2-using-home-manager">Alternative 2: Using <a href="https://github.com/nix-community/home-manager">home-manager</a></h2>
-<p>When using clan's <code>users</code> service, it is possible to define extraModules.
-In fact this is always possible when using clan's services.</p>
-<p>We can use this property of clan services to bind a nixosModule to the user, which configures home-manager.</p>
+<p>When using Clan's <code>users</code> service, it is possible to define extraModules.
+In fact this is always possible when using Clan's services.</p>
+<p>We can use this property of Clan services to bind a NixOS module to the user, which configures home-manager.</p>
 <div class="highlight"><span class="filename">clan.nix</span><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>    inventory<span class="o">.</span><span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>        <span class="ss">jon</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
@@ -2360,7 +2360,7 @@ In fact this is always possible when using clan's services.</p>
 If the command does not return any errors and asks you to select a password, you can ctrl-c out of it at this point.</p>
 </div>
 <h2 id="up-next">Up Next</h2>
-<p>In the next step, we will add a few recommended services to your clan setup.</p>
+<p>In the next step, we will add a few recommended services to your Clan setup.</p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>

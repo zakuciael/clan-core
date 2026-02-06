@@ -2287,13 +2287,13 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1 id="can-i-still-use-nixos-rebuild">Can I still use <code>nixos-rebuild</code>?</h1>
-<p><strong>Yes, you can still use <code>nixos-rebuild</code> with clan!</strong></p>
+<p><strong>Yes, you can still use <code>nixos-rebuild</code> with Clan!</strong></p>
 <p>Clan is built on top of standard <code>NixOS</code> and uses <code>nixos-rebuild</code> internally.
 However, there are important considerations when using <code>nixos-rebuild</code> directly instead of <code>clan machines update</code>.</p>
 <h2 id="important-considerations">Important Considerations</h2>
 <div class="admonition warning">
 <p class="admonition-title">Vars Must Be Uploaded First</p>
-<p>If your configuration uses clan vars, failing to run <code>clan vars upload</code> before <code>nixos-rebuild</code> will result in missing secrets and potentially broken services.</p>
+<p>If your configuration uses Clan vars, failing to run <code>clan vars upload</code> before <code>nixos-rebuild</code> will result in missing secrets and potentially broken services.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Build Host Configuration</p>
@@ -2301,18 +2301,18 @@ However, there are important considerations when using <code>nixos-rebuild</code
 When using <code>nixos-rebuild</code> manually, you need to specify <code>--build-host</code> and <code>--target-host</code> options yourself.</p>
 </div>
 <h2 id="how-clan-uses-nixos-rebuild">How Clan Uses nixos-rebuild</h2>
-<p>Clan doesn't replace <code>nixos-rebuild</code> - it enhances it. When you run <code>clan machines update</code>, clan:</p>
+<p>Clan doesn't replace <code>nixos-rebuild</code> - it enhances it. When you run <code>clan machines update</code>, Clan:</p>
 <ol>
 <li>Generates and uploads secrets/variables (if any)</li>
 <li>Uploads the flake source to the target/build host (if needed)</li>
 <li>Runs <code>nixos-rebuild switch</code> with the appropriate options</li>
 <li>Handles remote building and deployment automatically</li>
 </ol>
-<p>Under the hood, clan executes commands like:</p>
+<p>Under the hood, Clan executes commands like:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>nixos-rebuild<span class="w"> </span>switch<span class="w"> </span>--fast<span class="w"> </span>--build-host<span class="w"> </span>buildHost<span class="w"> </span>--flake<span class="w"> </span>/path/to/flake#machine-name
 </code></pre></div>
 <h2 id="when-you-need-clan-vars-upload">When You Need <code>clan vars upload</code></h2>
-<p>If your clan configuration uses <strong>variables (vars)</strong> - generated secrets, keys, or configuration values - you <strong>must</strong> run <code>clan vars upload</code> before using <code>nixos-rebuild</code> directly.</p>
+<p>If your Clan configuration uses <strong>variables (vars)</strong> - generated secrets, keys, or configuration values - you <strong>must</strong> run <code>clan vars upload</code> before using <code>nixos-rebuild</code> directly.</p>
 <h3 id="systems-that-use-vars-include">Systems that use vars include:</h3>
 <ul>
 <li>Any <code>clanModules</code> with generated secrets (zerotier, borgbackup, etc.)</li>
@@ -2336,7 +2336,7 @@ When using <code>nixos-rebuild</code> manually, you need to specify <code>--buil
 </code></pre></div>
 <h2 id="related-documentation">Related Documentation</h2>
 <ul>
-<li><a href="../../getting-started/update-machines/">Update Your Machines</a> - Using clan's update command</li>
+<li><a href="../../getting-started/update-machines/">Update Your Machines</a> - Using Clan's update command</li>
 <li><a href="../vars/vars-overview/">Variables (Vars)</a> - Understanding the vars system</li>
 </ul>
 </article>

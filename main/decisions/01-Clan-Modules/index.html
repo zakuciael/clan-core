@@ -2463,7 +2463,7 @@ Currently we merge options and config together but that may produce conflicts. T
 </ol>
 <h2 id="proposed-change">Proposed Change</h2>
 <p>We will create a new module class which is defined by <code>_class = "clan.service"</code> (<a href="https://nixos.org/manual/nixpkgs/stable/#module-system-lib-evalModules-param-class">documented here</a>).</p>
-<p>Existing clan modules will still work by continuing to be plain NixOS modules. All new modules can set <code>_class = "clan.service";</code> to use the proposed features.</p>
+<p>Existing Clan modules will still work by continuing to be plain NixOS modules. All new modules can set <code>_class = "clan.service";</code> to use the proposed features.</p>
 <p>In short the change introduces a new module class that makes the currently necessary folding of <code>clan.service</code>s <code>instances</code> and <code>roles</code> a common operation. The module author can define the inner function of the fold operations which is called a <code>clan.service</code> module.</p>
 <p>There are the following attributes of such a module:</p>
 <h3 id="rolesrolenameinterface"><code>roles.&lt;roleName&gt;.interface</code></h3>

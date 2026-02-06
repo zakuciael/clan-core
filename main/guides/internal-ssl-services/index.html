@@ -2317,30 +2317,30 @@
 only reachable within your clan.</p>
 <p>This guide explains how to set up such secure, clan-internal web services using
 a custom top-level domain (TLD) with SSL certificates.</p>
-<p>Your services will be accessible only within your clan network and secured with
-proper SSL certificates that all clan machines trust.</p>
+<p>Your services will be accessible only within your Clan network and secured with
+proper SSL certificates that all Clan machines trust.</p>
 <h2 id="overview">Overview</h2>
-<p>By combining the <code>coredns</code> and <code>certificates</code> clan services, you can:</p>
+<p>By combining the <code>coredns</code> and <code>certificates</code> Clan services, you can:</p>
 <ul>
-<li>Create a custom TLD for your clan (e.g. <code>.c</code>)</li>
+<li>Create a custom TLD for your Clan (e.g. <code>.c</code>)</li>
 <li>Host internal web services accessible via HTTPS (e.g. <code>https://api.c</code>, <code>https://dashboard.c</code>)</li>
-<li>Automatically provision and trust SSL certificates across all clan machines</li>
+<li>Automatically provision and trust SSL certificates across all Clan machines</li>
 <li>Keep internal services secure and isolated from the public internet</li>
 </ul>
-<p>The setup uses two clan services working together:</p>
+<p>The setup uses two Clan services working together:</p>
 <ul>
-<li><strong>coredns service</strong>: Provides DNS resolution for your custom TLD within the clan</li>
+<li><strong>coredns service</strong>: Provides DNS resolution for your custom TLD within the Clan</li>
 <li><strong>certificates service</strong>: Creates a certificate authority (CA) and issues SSL certificates for your TLD</li>
 </ul>
 <h3 id="dns-resolution-flow">DNS Resolution Flow</h3>
 <ol>
-<li>A clan machine tries to access <code>https://service.c</code></li>
+<li>A Clan machine tries to access <code>https://service.c</code></li>
 <li>The machine queries its local DNS resolver (unbound)</li>
-<li>For <code>.c</code> domains, the query is forwarded to your clan's CoreDNS server. All
+<li>For <code>.c</code> domains, the query is forwarded to your Clan's CoreDNS server. All
    other domains will be resolved as usual.</li>
 <li>CoreDNS returns the IP address of the machine hosting the service</li>
 <li>The machine connects directly to the service over HTTPS</li>
-<li>The SSL certificate is trusted because all machines trust your clan's CA</li>
+<li>The SSL certificate is trusted because all machines trust your Clan's CA</li>
 </ol>
 <h2 id="step-by-step-setup">Step-by-Step Setup</h2>
 <p>The following setup assumes you have a VPN (e.g. ZeroTier) already running. The

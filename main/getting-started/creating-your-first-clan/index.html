@@ -2255,7 +2255,7 @@
 <h1 id="creating-your-first-clan">Creating your first Clan</h1>
 <h2 id="summary">Summary</h2>
 <p>Ready to manage your fleet of machines?</p>
-<p>In this guide, we will create a declarative infrastructure using <strong>clan</strong>, <strong>Git</strong>, and <strong>nix flakes</strong>.</p>
+<p>In this guide, we will create a declarative infrastructure using <strong>Clan</strong>, <strong>git</strong>, and <strong>Nix Flakes</strong>.</p>
 <p>At the end of this getting started guide, you will have a centrally managed fleet of Clan devices at your disposal.</p>
 <p>If you want to <a href="../../guides/migrations/convert-existing-NixOS-configuration/">migrate your existing systems</a> instead of following this guide for a completely fresh setup, please find the corresponding links in our Guides database instead. Note that you can also always migrate your existing systems into the new Clan after following this getting started guide, too.</p>
 <h2 id="requirements">Requirements</h2>
@@ -2408,7 +2408,7 @@ or for zsh:
 </code></pre></div>
 </li>
 <li>
-<p>Create a new clan flake:</p>
+<p>Create a new Clan flake:</p>
 <p><strong>Note:</strong> This creates a new directory in your current location. Depending on your connection speed, this step may take a few minutes.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>nix run "https://git.clan.lol/clan/clan-core/archive/main.tar.gz#clan-cli" --refresh -- init
 </code></pre></div>
@@ -2470,12 +2470,12 @@ or for zsh:
 </span><a href="#__codelineno-20-6" id="__codelineno-20-6" name="__codelineno-20-6"></a>
 <a href="#__codelineno-20-7" id="__codelineno-20-7" name="__codelineno-20-7"></a><span class="p">}</span>
 </code></pre></div>
-<p>See <a href="../../reference/options/clan/">clan options</a> for all available options.</p>
+<p>See <a href="../../reference/options/clan/">Clan options</a> for all available options.</p>
 <h2 id="checkpoint">Checkpoint</h2>
-<p>Once your <a href="#activating-the-environment">environment is active</a>, verify that the clan command is available by running:</p>
+<p>Once your <a href="#activating-the-environment">environment is active</a>, verify that the Clan command is available by running:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a>clan show
 </code></pre></div>
-<p>You should see the default metadata for your new clan:</p>
+<p>You should see the default metadata for your new Clan:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-22-1" id="__codelineno-22-1" name="__codelineno-22-1"></a>Name: MY-NEW-CLAN
 <a href="#__codelineno-22-2" id="__codelineno-22-2" name="__codelineno-22-2"></a>Description: My selfhosted homelab
 <a href="#__codelineno-22-3" id="__codelineno-22-3" name="__codelineno-22-3"></a>Domain: mydomain
@@ -2483,7 +2483,7 @@ or for zsh:
 <p>This confirms your setup is working correctly.</p>
 <p>If you receive an error message for <code>clan show</code>, check for syntax errors in your clan.nix file first.</p>
 <h2 id="up-next">Up Next</h2>
-<p>We will add machines to your freshly created clan during the next step.</p>
+<p>We will add machines to your freshly created Clan during the next step.</p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
