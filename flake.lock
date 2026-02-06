@@ -13,11 +13,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1770222022,
-        "narHash": "sha256-IfQsvunBPaMs9Bc5oI1sMLCn9yVw7MqmkqdtSvATgpQ=",
-        "rev": "514b5411fa3afa8f6250c0bdf1d7cc19229b2234",
+        "lastModified": 1770381869,
+        "narHash": "sha256-lOl7VUGbg1KRTDCNOv7vKAfAqyac0sVu2IWKfGKxwcg=",
+        "rev": "bb809f8f3aa780ee0c218b8c1871241b12d9d6a3",
         "type": "tarball",
-        "url": "https://git.clan.lol/api/v1/repos/clan/data-mesher/archive/514b5411fa3afa8f6250c0bdf1d7cc19229b2234.tar.gz"
+        "url": "https://git.clan.lol/api/v1/repos/clan/data-mesher/archive/bb809f8f3aa780ee0c218b8c1871241b12d9d6a3.tar.gz"
       },
       "original": {
         "type": "tarball",
