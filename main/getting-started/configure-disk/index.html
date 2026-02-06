@@ -2207,7 +2207,7 @@
 <p>SSH access from your setup device to all target devices</p>
 </li>
 <li>
-<p>Double check that each machine has a hardware report saved under <code>machines/YOUR-MACHINE-NAME/facter.json</code></p>
+<p>Double check that each machine has a hardware report saved under <code>machines/$MACHINE_NAME/facter.json</code></p>
 </li>
 </ul>
 <h2 id="configuring-target-disks">Configuring Target Disks</h2>
@@ -2234,19 +2234,19 @@
 You can also <a href="https://docs.clan.lol/guides/disko-templates/community/">contribute a disk template to Clan core</a></p>
 </div>
 <p>To setup a disk schema for a machine run</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>single-disk<span class="w"> </span>YOUR-MACHINE-NAME<span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">""</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>single-disk<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">""</span>
 </code></pre></div>
 <p>Which should fail and give the valid options for the specific hardware:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>Invalid value  for placeholder mainDisk - Valid options:
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>/dev/disk/by-id/nvme-WD_PC_SN740_SDDQNQD-512G-1201_232557804368
 </code></pre></div>
 <p>Re-run the command with the correct disk:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>single-disk<span class="w"> </span>YOUR-MACHINE-NAME<span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">"/dev/disk/by-id/nvme-WD_PC_SN740_SDDQNQD-512G-1201_232557804368"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>single-disk<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">"/dev/disk/by-id/nvme-WD_PC_SN740_SDDQNQD-512G-1201_232557804368"</span>
 </code></pre></div>
 <p>It should now be successful, in our example for jon-machine with an output like:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>Applied disk template 'single-disk' to machine 'jon-machine'
 </code></pre></div>
-<p>A disko.nix file is created in <code>machines/YOUR-MACHINE-NAME</code> at this point-
+<p>A disko.nix file is created in <code>machines/$MACHINE_NAME</code> at this point.
 You can have a look and customize it if needed.</p>
 <div class="admonition danger">
 <p class="admonition-title">Danger</p>

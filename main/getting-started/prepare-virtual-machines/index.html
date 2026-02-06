@@ -2240,8 +2240,8 @@
 <p>A hardware report needs to  be created on each target machine before the actual deployment.</p>
 <p>The following command will generate the hardware report with <a href="https://github.com/nix-community/nixos-facter">nixos-facter</a> and write it back into the respective machine folder on your setup device. </p>
 <p>The command will use <a href="https://wiki.archlinux.org/title/Kexec">kexec</a> to boot the target into a minimal NixOS environment to gather the hardware information.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>clan machines init-hardware-config [YOUR-MACHINE-NAME] \
-<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  --target-host myuser@&lt;IP&gt;
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>clan machines init-hardware-config $MACHINE_NAME \
+<a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  --target-host myuser@$TARGET_IP
 </code></pre></div>
 <p>This command may take a while. You will be prompted to enter the target machine's root password during the process.</p>
 <p>Do <em>not</em> reboot your target machine at this point! The system needs to stay in this kexec state for the remote deployment process.</p>
@@ -2251,7 +2251,7 @@
 </div>
 <h2 id="checkpoint-confirming-the-hardware-reports">Checkpoint: Confirming the Hardware Reports</h2>
 <p>For each machine, check if the hardware report was saved under 
-<code>machines/YOUR-MACHINE-NAME/facter.json</code>
+<code>machines/$MACHINE_NAME/facter.json</code>
  on your setup device.</p>
 <h2 id="up-next">Up Next</h2>
 <p>After the report is generated for all target machines, we will configure the disk layout in the next step and then deploy the machines remotely.</p>

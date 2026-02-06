@@ -2169,27 +2169,25 @@
 <a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a>  disko<span class="o">.</span><span class="ss">devices</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a>    <span class="ss">disk</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a>      <span class="s2">"main"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a>        <span class="c1"># suffix is to prevent disk name collisions</span>
+<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a>        <span class="c1"># suffix prevents disk name collisions</span>
 <a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a>        <span class="ss">name</span> <span class="o">=</span> <span class="s2">"main-"</span> <span class="o">+</span> suffix<span class="p">;</span>
 <a href="#__codelineno-0-25" id="__codelineno-0-25" name="__codelineno-0-25"></a>        <span class="ss">type</span> <span class="o">=</span> <span class="s2">"disk"</span><span class="p">;</span>
 <a href="#__codelineno-0-26" id="__codelineno-0-26" name="__codelineno-0-26"></a>        <span class="c1"># Set the following in flake.nix for each machine:</span>
-<a href="#__codelineno-0-27" id="__codelineno-0-27" name="__codelineno-0-27"></a>        <span class="c1"># device = &lt;uuid&gt;;</span>
+<a href="#__codelineno-0-27" id="__codelineno-0-27" name="__codelineno-0-27"></a>        <span class="c1"># device = $DISK_UUID;</span>
 <a href="#__codelineno-0-28" id="__codelineno-0-28" name="__codelineno-0-28"></a>        <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-29" id="__codelineno-0-29" name="__codelineno-0-29"></a>          <span class="c1"># edlied</span>
-<a href="#__codelineno-0-30" id="__codelineno-0-30" name="__codelineno-0-30"></a>        <span class="p">};</span>
-<a href="#__codelineno-0-31" id="__codelineno-0-31" name="__codelineno-0-31"></a>      <span class="p">};</span>
-<a href="#__codelineno-0-32" id="__codelineno-0-32" name="__codelineno-0-32"></a>    <span class="p">};</span>
-<a href="#__codelineno-0-33" id="__codelineno-0-33" name="__codelineno-0-33"></a>  <span class="p">};</span>
-<a href="#__codelineno-0-34" id="__codelineno-0-34" name="__codelineno-0-34"></a><span class="p">}</span>
+<a href="#__codelineno-0-29" id="__codelineno-0-29" name="__codelineno-0-29"></a>        <span class="p">};</span>
+<a href="#__codelineno-0-30" id="__codelineno-0-30" name="__codelineno-0-30"></a>      <span class="p">};</span>
+<a href="#__codelineno-0-31" id="__codelineno-0-31" name="__codelineno-0-31"></a>    <span class="p">};</span>
+<a href="#__codelineno-0-32" id="__codelineno-0-32" name="__codelineno-0-32"></a>  <span class="p">};</span>
+<a href="#__codelineno-0-33" id="__codelineno-0-33" name="__codelineno-0-33"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="step-1-retrieve-your-disk-id">Step 1: Retrieve your <code>disk-id</code></h2>
 <p>Run the following command to retrieve the generated disk ID for your machine:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>list<span class="w"> </span>&lt;machineName&gt;
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>list<span class="w"> </span><span class="nv">$MACHINE_NAME</span>
 </code></pre></div>
 <p>Which should print the generated <code>disk-id/diskId</code> value in clear text
 You should see output like:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>disk-id/diskId: fcef30a749f8451d8f60c46e1ead726f
-<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a># …
 </code></pre></div>
 <p>Copy this value — you'll need it in the next step.</p>
 <h2 id="step-2-replace-dynamic-configuration-with-static-values">✍️ Step 2: Replace Dynamic Configuration with Static Values</h2>
@@ -2214,12 +2212,10 @@ You should see output like:</p>
 </span><a href="#__codelineno-3-12" id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="hll">        <span class="c1"># disko.devices.disk.main.device = "/dev/disk/by-id/__CHANGE_ME__";</span>
 </span><a href="#__codelineno-3-13" id="__codelineno-3-13" name="__codelineno-3-13"></a><span class="hll">        <span class="c1">#        ↓ Copy the '/dev/disk/by-id' into here instead</span>
 </span><a href="#__codelineno-3-14" id="__codelineno-3-14" name="__codelineno-3-14"></a><span class="hll">        <span class="ss">device</span> <span class="o">=</span> <span class="s2">"/dev/disk/by-id/nvme-eui.e8238fa6bf530001001b448b4aec2929"</span><span class="p">;</span>
-</span><a href="#__codelineno-3-15" id="__codelineno-3-15" name="__codelineno-3-15"></a>
-<a href="#__codelineno-3-16" id="__codelineno-3-16" name="__codelineno-3-16"></a>        <span class="c1"># edlied;</span>
-<a href="#__codelineno-3-17" id="__codelineno-3-17" name="__codelineno-3-17"></a>      <span class="p">};</span>
-<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a>    <span class="p">};</span>
-<a href="#__codelineno-3-19" id="__codelineno-3-19" name="__codelineno-3-19"></a>  <span class="p">};</span>
-<a href="#__codelineno-3-20" id="__codelineno-3-20" name="__codelineno-3-20"></a><span class="p">}</span>
+</span><a href="#__codelineno-3-15" id="__codelineno-3-15" name="__codelineno-3-15"></a>      <span class="p">};</span>
+<a href="#__codelineno-3-16" id="__codelineno-3-16" name="__codelineno-3-16"></a>    <span class="p">};</span>
+<a href="#__codelineno-3-17" id="__codelineno-3-17" name="__codelineno-3-17"></a>  <span class="p">};</span>
+<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="p">}</span>
 </code></pre></div>
 <p>These steps are only needed for existing configurations that depend on the <code>diskId</code> module.</p>
 <p>For newer machines Clan offers simple <em>disk templates</em> via its <a href="../../../reference/cli/templates/">templates CLI</a></p>

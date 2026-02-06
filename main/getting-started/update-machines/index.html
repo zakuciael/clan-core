@@ -2336,7 +2336,7 @@ This eliminates the need to specify <code>--target-host</code> in CLI commands.<
 <a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>        <span class="c1"># Define machines here.</span>
 <a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>        <span class="c1"># The machine name will be used as the hostname.</span>
 <a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>        <span class="ss">jon</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>            deploy<span class="o">.</span><span class="ss">targetHost</span> <span class="o">=</span> <span class="s2">"root@192.168.192.4"</span><span class="p">;</span> <span class="c1"># (1)</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>            deploy<span class="o">.</span><span class="ss">targetHost</span> <span class="o">=</span> <span class="s2">"root@192.168.XXX.XXX"</span><span class="p">;</span> <span class="c1"># (1)</span>
 <a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="hll">        <span class="p">};</span>
 </span><a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>    <span class="p">};</span>
 <a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>
@@ -2367,7 +2367,7 @@ During an update, Clan will ssh into the <code>buildHost</code> and run <code>ni
 <div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan <span class="p">{</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>    <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>        <span class="s2">"jon"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>            clan<span class="o">.</span>core<span class="o">.</span>networking<span class="o">.</span><span class="ss">buildHost</span> <span class="o">=</span> <span class="s2">"root@&lt;host_or_ip&gt;"</span><span class="p">;</span>
+<a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>            clan<span class="o">.</span>core<span class="o">.</span>networking<span class="o">.</span><span class="ss">buildHost</span> <span class="o">=</span> <span class="s2">"root@$BUILD_HOST"</span><span class="p">;</span>
 <a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="hll">        <span class="p">};</span>
 </span><a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a>    <span class="p">};</span>
 <a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>
@@ -2377,7 +2377,7 @@ During an update, Clan will ssh into the <code>buildHost</code> and run <code>ni
 <p><code>buildHost</code> / <code>targetHost</code>, and other network settings can be temporarily overridden for a single command:</p>
 <p>For the full list of flags refer to the <a href="../../reference/cli/">Clan CLI</a></p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="c1"># Build on a remote host</span>
-<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>clan<span class="w"> </span>machines<span class="w"> </span>update<span class="w"> </span>jon<span class="w"> </span>--build-host<span class="w"> </span>root@192.168.1.10
+<a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>clan<span class="w"> </span>machines<span class="w"> </span>update<span class="w"> </span>jon<span class="w"> </span>--build-host<span class="w"> </span>root@192.168.XXX.XXX
 <a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>
 <a href="#__codelineno-4-4" id="__codelineno-4-4" name="__codelineno-4-4"></a><span class="c1"># Build locally (useful for testing or when the target has limited resources)</span>
 <a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a>clan<span class="w"> </span>machines<span class="w"> </span>update<span class="w"> </span>jon<span class="w"> </span>--build-host<span class="w"> </span><span class="nb">local</span>

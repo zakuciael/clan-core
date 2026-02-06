@@ -2394,8 +2394,8 @@ You can find our your disk-id by executing:
 </div>
 </input></input></div>
 <p>Below is the configuration for <code>initrd.nix</code>.
-Replace <code>&lt;yourkey&gt;</code> with your SSH public key.
-Replace <code>kernelModules</code> with the ethernet module loaded one on your target machine.
+Replace <code>$SSH_PUBLIC_KEY</code> with your SSH public key.
+Replace <code>kernelModules</code> with the ethernet module loaded on your target machine.
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="p">{</span>
@@ -2413,7 +2413,7 @@ Replace <code>kernelModules</code> with the ethernet module loaded one on your t
 <a href="#__codelineno-3-15" id="__codelineno-3-15" name="__codelineno-3-15"></a>    <span class="ss">ssh</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-3-16" id="__codelineno-3-16" name="__codelineno-3-16"></a>      <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
 <a href="#__codelineno-3-17" id="__codelineno-3-17" name="__codelineno-3-17"></a>      <span class="ss">port</span> <span class="o">=</span> <span class="mi">7172</span><span class="p">;</span>
-<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="hll">      <span class="ss">authorizedKeys</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"&lt;yourkey&gt;"</span> <span class="p">];</span>
+<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="hll">      <span class="ss">authorizedKeys</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"$SSH_PUBLIC_KEY"</span> <span class="p">];</span>
 </span><a href="#__codelineno-3-19" id="__codelineno-3-19" name="__codelineno-3-19"></a>      <span class="ss">hostKeys</span> <span class="o">=</span> <span class="p">[</span>
 <a href="#__codelineno-3-20" id="__codelineno-3-20" name="__codelineno-3-20"></a>        <span class="s2">"/var/lib/initrd_host_ed25519_key"</span>
 <a href="#__codelineno-3-21" id="__codelineno-3-21" name="__codelineno-3-21"></a>        <span class="s2">"/var/lib/initrd_host_rsa_key"</span>
@@ -2449,7 +2449,7 @@ Replace <code>kernelModules</code> with the ethernet module loaded one on your t
 <ol>
 <li>Discard the old disk partition data:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>blkdiscard<span class="w"> </span>/dev/disk/by-id/&lt;installdisk&gt;
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>blkdiscard<span class="w"> </span>/dev/disk/by-id/<span class="nv">$DISK_ID</span>
 </code></pre></div>
 <ol>
 <li>Run <code>clan</code> machines install, only running kexec and disko, with the following command:</li>
@@ -2507,7 +2507,7 @@ Replace <code>kernelModules</code> with the ethernet module loaded one on your t
 <ol>
 <li>SSH into the initrd environment using the <code>initrd_rsa_key</code> and provided port:</li>
 </ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">7172</span><span class="w"> </span>root@192.168.178.141
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">7172</span><span class="w"> </span>root@192.168.XXX.XXX
 </code></pre></div>
 <ol>
 <li>Run the <code>systemd-tty-ask-password-agent</code> utility to query a password:</li>
@@ -2515,7 +2515,7 @@ Replace <code>kernelModules</code> with the ethernet module loaded one on your t
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a>systemd-tty-ask-password-agent
 </code></pre></div>
 <p>After completing these steps, your NixOS should be successfully installed and ready for use.</p>
-<p><strong>Note:</strong> Replace <code>root@nixos-installer.local</code> and <code>192.168.178.141</code> with the appropriate user and IP addresses for your setup. Also, adjust <code>&lt;SYS_PATH&gt;</code> to reflect the correct system path for your environment.</p>
+<p><strong>Note:</strong> Replace <code>root@nixos-installer.local</code> and <code>192.168.XXX.XXX</code> with the appropriate user and IP addresses for your setup.</p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>

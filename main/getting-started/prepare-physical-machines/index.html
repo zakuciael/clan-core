@@ -2361,13 +2361,13 @@ system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface</p>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a><span class="w">  </span>--ssh-pubkey<span class="w"> </span><span class="nv">$HOME</span>/.ssh/id_ed25519.pub<span class="w"> </span><span class="se">\</span>
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="w">  </span>--keymap<span class="w"> </span>us<span class="w"> </span><span class="se">\</span>
 <a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="w">  </span>--language<span class="w"> </span>en_US.UTF-8<span class="w"> </span><span class="se">\</span>
-<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">  </span>--disk<span class="w"> </span>main<span class="w"> </span>/dev/sd&lt;X&gt;<span class="w"> </span><span class="se">\</span>
+<a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a><span class="w">  </span>--disk<span class="w"> </span>main<span class="w"> </span>/dev/<span class="nv">$DISK_DEVICE</span><span class="w"> </span><span class="se">\</span>
 <a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="w">  </span>flash-installer
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>Replace <code>$HOME/.ssh/id_ed25519.pub</code> with a path to your SSH public key.
-Replace <code>/dev/sd&lt;X&gt;</code> with the drive path you want to flash</p>
+Replace <code>/dev/$DISK_DEVICE</code> with the drive path you want to flash</p>
 </div>
 <div class="admonition danger">
 <p class="admonition-title">Specifying the wrong device can lead to unrecoverable data loss.</p>
@@ -2377,7 +2377,7 @@ Replace <code>/dev/sd&lt;X&gt;</code> with the drive path you want to flash</p>
 <li>
 <p><strong>SSH-Pubkey Option</strong></p>
 <p>To add an ssh public key into the installer image append the option:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>--ssh-pubkey &lt;pubkey_path&gt;
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>--ssh-pubkey $PUBKEY_PATH
 </code></pre></div>
 If you do not have an ssh key yet, you can generate one with <code>ssh-keygen -t ed25519</code> command.
 This ssh key will be installed into the root user.</p>
@@ -2427,8 +2427,8 @@ If Multicast-DNS (Avahi) is enabled on your own machine, you can also access the
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>diskutil list
 </code></pre></div>
 <p>Use the <code>dd</code> utility to write the NixOS installer image to your USB drive.
-Replace <code>/dev/sd&lt;X&gt;</code> with your external drive from above.</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>sudo dd bs=4M conv=fsync status=progress if=./nixos-installer-x86_64-linux.iso of=/dev/sd&lt;X&gt;
+Replace <code>/dev/$DISK_DEVICE</code> with your external drive from above.</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>sudo dd bs=4M conv=fsync status=progress if=./nixos-installer-x86_64-linux.iso of=/dev/$DISK_DEVICE
 </code></pre></div>
 <ul>
 <li>**Connect to the installer</li>
@@ -2468,7 +2468,7 @@ Replace <code>/dev/sd&lt;X&gt;</code> with your external drive from above.</p>
 <p>If the connection was successful, you should see something like this:</p>
 <div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>State                 connected
 <a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a>Connected network     FRITZ!Box (Your router device)
-<a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a>IPv4 address          192.168.188.50 (Your new local ip)
+<a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a>IPv4 address          192.168.XXX.XXX
 </code></pre></div>
 <p>Press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span> to exit <code>IWD</code>.</p>
 <div class="admonition important">
@@ -2497,7 +2497,7 @@ This is an example of the booted installer.
 <a href="#__codelineno-16-16" id="__codelineno-16-16" name="__codelineno-16-16"></a>│<span class="w"> </span>┌─────────────────────────────────────────────────────────────────────────────────┐<span class="w"> </span>│
 <a href="#__codelineno-16-17" id="__codelineno-16-17" name="__codelineno-16-17"></a>│<span class="w"> </span>│Root<span class="w"> </span>password:<span class="w"> </span>cheesy-capital-unwell<span class="w">  </span><span class="c1"># password (2)                             │ │</span>
 <a href="#__codelineno-16-18" id="__codelineno-16-18" name="__codelineno-16-18"></a>│<span class="w"> </span>│Local<span class="w"> </span>network<span class="w"> </span>addresses:<span class="w">                                                         </span>│<span class="w"> </span>│
-<a href="#__codelineno-16-19" id="__codelineno-16-19" name="__codelineno-16-19"></a>│<span class="w"> </span>│enp1s0<span class="w">           </span>UP<span class="w">    </span><span class="m">192</span>.168.178.169/24<span class="w"> </span>metric<span class="w"> </span><span class="m">1024</span><span class="w"> </span>fe80::21e:6ff:fe45:3c92/64<span class="w"> </span>│<span class="w"> </span>│
+<a href="#__codelineno-16-19" id="__codelineno-16-19" name="__codelineno-16-19"></a>│<span class="w"> </span>│enp1s0<span class="w">           </span>UP<span class="w">    </span><span class="m">192</span>.168.XXX.XXX/24<span class="w"> </span>metric<span class="w"> </span><span class="m">1024</span><span class="w"> </span>fe80::21e:6ff:fe45:3c92/64<span class="w"> </span>│<span class="w"> </span>│
 <a href="#__codelineno-16-20" id="__codelineno-16-20" name="__codelineno-16-20"></a>│<span class="w"> </span>│enp2s0<span class="w">           </span>DOWN<span class="w">                                                            </span>│<span class="w"> </span>│
 <a href="#__codelineno-16-21" id="__codelineno-16-21" name="__codelineno-16-21"></a>│<span class="w"> </span>│wlan0<span class="w">            </span>DOWN<span class="w"> </span><span class="c1"># connect to wlan (3)                                      │ │</span>
 <a href="#__codelineno-16-22" id="__codelineno-16-22" name="__codelineno-16-22"></a>│<span class="w"> </span>│Onion<span class="w"> </span>address:<span class="w"> </span>6evxy5yhzytwpnhc2vpscrbti3iktxdhpnf6yim6bbs25p4v6beemzyd.onion<span class="w">    </span>│<span class="w"> </span>│
@@ -2533,24 +2533,24 @@ This is an example of the booted installer.
 <div class="tabbed-content">
 <div class="tabbed-block">
 <p><strong>Password</strong>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a>clan machines init-hardware-config [MACHINE] \
-<a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a>    --target-host root@192.168.178.169
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a>clan machines init-hardware-config $MACHINE_NAME \
+<a href="#__codelineno-19-2" id="__codelineno-19-2" name="__codelineno-19-2"></a>    --target-host root@192.168.XXX.XXX
 </code></pre></div></p>
 </div>
 <div class="tabbed-block">
 <p><strong>QR Code</strong>
 <strong>Using a JSON String or File Path</strong>:
 Copy the JSON string contained in the QR Code and provide its path or paste it directly:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a>clan machines init-hardware-config [MACHINE] --json [JSON]
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-20-1" id="__codelineno-20-1" name="__codelineno-20-1"></a>clan machines init-hardware-config $MACHINE_NAME --json $JSON
 </code></pre></div>
 <strong>Using an Image Containing the QR Code</strong>:
 Provide the path to an image file containing the QR code displayed by the installer:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a>clan machines init-hardware-config [MACHINE] --png [PATH]
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a>clan machines init-hardware-config $MACHINE_NAME --png $PATH
 </code></pre></div></p>
 </div>
 </div>
 </input></input></div>
-<p>If you are using our template <code>[MACHINE]</code> would be <code>jon</code></p>
+<p>If you are using our template, <code>$MACHINE_NAME</code> would be <code>jon</code>.</p>
 <h2 id="up-next">Up Next</h2>
 <p>If all your machines are physical, you can continue with disk preparations here:</p>
 <p><a class="md-button md-button--primary" href="../configure-disk/">Next Step (Choose Disk Format)</a></p>
