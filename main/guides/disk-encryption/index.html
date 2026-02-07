@@ -28,7 +28,7 @@
 <input autocomplete="off" class="md-toggle" data-md-toggle="search" id="__search" type="checkbox"/>
 <label class="md-overlay" for="__drawer"></label>
 <div data-md-component="skip">
-<a class="md-skip" href="#copying-ssh-public-key">
+<a class="md-skip" href="#disk-encryption">
           Skip to content
         </a>
 </div>
@@ -969,37 +969,59 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#copying-ssh-public-key">
+<a class="md-nav__link" href="#disk-layout-configuration">
 <span class="md-ellipsis">
       
-        Copying SSH Public Key
+        Disk Layout Configuration
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#prepare-secret-key-and-partition-disks">
+<a class="md-nav__link" href="#initrd-ssh-configuration">
 <span class="md-ellipsis">
       
-        Prepare Secret Key and Partition Disks
+        Initrd SSH Configuration
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#zfs-pool-import-and-system-installation">
+<a class="md-nav__link" href="#installation">
 <span class="md-ellipsis">
       
-        ZFS Pool Import and System Installation
+        Installation
+      
+    </span>
+</a>
+<nav aria-label="Installation" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#copy-ssh-public-key">
+<span class="md-ellipsis">
+      
+        Copy SSH Public Key
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#accessing-the-initial-ramdisk-initrd-environment">
+<a class="md-nav__link" href="#prepare-disks-and-install">
 <span class="md-ellipsis">
       
-        Accessing the Initial Ramdisk (initrd) Environment
+        Prepare Disks and Install
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#remote-decryption">
+<span class="md-ellipsis">
+      
+        Remote Decryption
       
     </span>
 </a>
@@ -2135,37 +2157,59 @@
     </label>
 <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#copying-ssh-public-key">
+<a class="md-nav__link" href="#disk-layout-configuration">
 <span class="md-ellipsis">
       
-        Copying SSH Public Key
+        Disk Layout Configuration
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#prepare-secret-key-and-partition-disks">
+<a class="md-nav__link" href="#initrd-ssh-configuration">
 <span class="md-ellipsis">
       
-        Prepare Secret Key and Partition Disks
+        Initrd SSH Configuration
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#zfs-pool-import-and-system-installation">
+<a class="md-nav__link" href="#installation">
 <span class="md-ellipsis">
       
-        ZFS Pool Import and System Installation
+        Installation
+      
+    </span>
+</a>
+<nav aria-label="Installation" class="md-nav">
+<ul class="md-nav__list">
+<li class="md-nav__item">
+<a class="md-nav__link" href="#copy-ssh-public-key">
+<span class="md-ellipsis">
+      
+        Copy SSH Public Key
       
     </span>
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#accessing-the-initial-ramdisk-initrd-environment">
+<a class="md-nav__link" href="#prepare-disks-and-install">
 <span class="md-ellipsis">
       
-        Accessing the Initial Ramdisk (initrd) Environment
+        Prepare Disks and Install
+      
+    </span>
+</a>
+</li>
+</ul>
+</nav>
+</li>
+<li class="md-nav__item">
+<a class="md-nav__link" href="#remote-decryption">
+<span class="md-ellipsis">
+      
+        Remote Decryption
       
     </span>
 </a>
@@ -2180,223 +2224,319 @@
 <a class="md-content__button md-icon" href="https://git.clan.lol/clan/clan-core/_edit/main/docs/site/guides/disk-encryption.md" rel="edit" title="Edit this page">
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
-<h1>Disk Encryption</h1>
-<p>Set up a ZFS-encrypted disk with remote unlock over SSH, so you can decrypt your server after a reboot without physical access.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>This configuration only applies to <code>systemd-boot</code> enabled systems and <strong>requires</strong> UEFI booting.</p>
-</div>
+<h1 id="disk-encryption">Disk Encryption</h1>
+<p>This guide walks you through setting up a ZFS system with native encryption and remote decryption via SSH. After completing this guide, your machine's root filesystem will be encrypted, and you will be able to unlock it remotely over the network during boot.</p>
 <div class="admonition info">
 <p class="admonition-title">Secure Boot</p>
 <p>This guide is compatible with systems that have <a href="../secure-boot/">secure boot disabled</a>. If you encounter boot issues, check if secure boot needs to be disabled in your UEFI settings.</p>
 </div>
-<p>Replace the highlighted lines with your own disk-id.
-You can find our your disk-id by executing:
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>lsblk<span class="w"> </span>--output<span class="w"> </span>NAME,ID-LINK,FSTYPE,SIZE,MOUNTPOINT
+<h2 id="disk-layout-configuration">Disk Layout Configuration</h2>
+<p>Replace the highlighted lines below with your own disk ID.
+You can find out your disk ID by running:
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>ssh<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>lsblk<span class="w"> </span>--output<span class="w"> </span>NAME,ID-LINK,FSTYPE,SIZE,MOUNTPOINT
 </code></pre></div></p>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1"><strong>Single Disk</strong></label><label for="__tabbed_1_2"><strong>Raid 1</strong></label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<p>Below is the configuration for <code>disko.nix</code>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>  <span class="p">{</span>
-<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>    lib<span class="p">,</span>
-<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>    <span class="o">...</span>
-<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>  <span class="p">}:</span>
-<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>  <span class="k">let</span>
-<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>    <span class="ss">mirrorBoot</span> <span class="o">=</span> idx<span class="p">:</span> <span class="p">{</span>
-<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a>      <span class="c1"># suffix is to prevent disk name collisions</span>
-<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a>      <span class="ss">name</span> <span class="o">=</span> idx<span class="p">;</span>
-<a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a>      <span class="ss">type</span> <span class="o">=</span> <span class="s2">"disk"</span><span class="p">;</span>
-<a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a>      <span class="ss">device</span> <span class="o">=</span> <span class="s2">"/dev/disk/by-id/</span><span class="si">${</span>idx<span class="si">}</span><span class="s2">"</span><span class="p">;</span>
-<a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a>      <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a>        <span class="ss">type</span> <span class="o">=</span> <span class="s2">"gpt"</span><span class="p">;</span>
-<a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a>        <span class="ss">partitions</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a>          <span class="s2">"boot"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1M"</span><span class="p">;</span>
-<a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF02"</span><span class="p">;</span> <span class="c1"># for grub MBR</span>
-<a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a>            <span class="ss">priority</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
-<a href="#__codelineno-1-18" id="__codelineno-1-18" name="__codelineno-1-18"></a>          <span class="p">};</span>
-<a href="#__codelineno-1-19" id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="hll">          <span class="s2">"ESP"</span> <span class="o">=</span> lib<span class="o">.</span>mkIf <span class="p">(</span><span class="ss">idx</span> <span class="o">==</span> <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">)</span> <span class="p">{</span>
-</span><a href="#__codelineno-1-20" id="__codelineno-1-20" name="__codelineno-1-20"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1G"</span><span class="p">;</span>
-<a href="#__codelineno-1-21" id="__codelineno-1-21" name="__codelineno-1-21"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF00"</span><span class="p">;</span>
-<a href="#__codelineno-1-22" id="__codelineno-1-22" name="__codelineno-1-22"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-23" id="__codelineno-1-23" name="__codelineno-1-23"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"filesystem"</span><span class="p">;</span>
-<a href="#__codelineno-1-24" id="__codelineno-1-24" name="__codelineno-1-24"></a>              <span class="ss">format</span> <span class="o">=</span> <span class="s2">"vfat"</span><span class="p">;</span>
-<a href="#__codelineno-1-25" id="__codelineno-1-25" name="__codelineno-1-25"></a>              <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/boot"</span><span class="p">;</span>
-<a href="#__codelineno-1-26" id="__codelineno-1-26" name="__codelineno-1-26"></a>              <span class="ss">mountOptions</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"nofail"</span> <span class="p">];</span>
-<a href="#__codelineno-1-27" id="__codelineno-1-27" name="__codelineno-1-27"></a>            <span class="p">};</span>
-<a href="#__codelineno-1-28" id="__codelineno-1-28" name="__codelineno-1-28"></a>          <span class="p">};</span>
-<a href="#__codelineno-1-29" id="__codelineno-1-29" name="__codelineno-1-29"></a>          <span class="s2">"root"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-30" id="__codelineno-1-30" name="__codelineno-1-30"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"100%"</span><span class="p">;</span>
-<a href="#__codelineno-1-31" id="__codelineno-1-31" name="__codelineno-1-31"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-32" id="__codelineno-1-32" name="__codelineno-1-32"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs"</span><span class="p">;</span>
-<a href="#__codelineno-1-33" id="__codelineno-1-33" name="__codelineno-1-33"></a>              <span class="ss">pool</span> <span class="o">=</span> <span class="s2">"zroot"</span><span class="p">;</span>
-<a href="#__codelineno-1-34" id="__codelineno-1-34" name="__codelineno-1-34"></a>            <span class="p">};</span>
-<a href="#__codelineno-1-35" id="__codelineno-1-35" name="__codelineno-1-35"></a>          <span class="p">};</span>
-<a href="#__codelineno-1-36" id="__codelineno-1-36" name="__codelineno-1-36"></a>        <span class="p">};</span>
-<a href="#__codelineno-1-37" id="__codelineno-1-37" name="__codelineno-1-37"></a>      <span class="p">};</span>
-<a href="#__codelineno-1-38" id="__codelineno-1-38" name="__codelineno-1-38"></a>    <span class="p">};</span>
-<a href="#__codelineno-1-39" id="__codelineno-1-39" name="__codelineno-1-39"></a>  <span class="k">in</span>
-<a href="#__codelineno-1-40" id="__codelineno-1-40" name="__codelineno-1-40"></a>  <span class="p">{</span>
-<a href="#__codelineno-1-41" id="__codelineno-1-41" name="__codelineno-1-41"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> <span class="p">];</span>
-<a href="#__codelineno-1-42" id="__codelineno-1-42" name="__codelineno-1-42"></a>
-<a href="#__codelineno-1-43" id="__codelineno-1-43" name="__codelineno-1-43"></a>    <span class="ss">config</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-44" id="__codelineno-1-44" name="__codelineno-1-44"></a>      boot<span class="o">.</span>loader<span class="o">.</span>systemd-boot<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<ul>
+<li>Copy the configuration below into <code>machines/&lt;mymachine&gt;/disko.nix</code>.</li>
+<li>Don't forget to <code>git add machines/&lt;mymachine&gt;/disko.nix</code> so that Nix sees the file.</li>
+</ul>
+<div class="highlight"><span class="filename">disko.nix</span><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>  <span class="p">{</span>
+<a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>    config<span class="p">,</span>
+<a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>    lib<span class="p">,</span>
+<a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>    pkgs<span class="p">,</span>
+<a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>    <span class="o">...</span>
+<a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>  <span class="p">}:</span>
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a>  <span class="k">let</span>
+<a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a>    <span class="ss">mirrorBoot</span> <span class="o">=</span> idx<span class="p">:</span> <span class="p">{</span>
+<a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a>      <span class="c1"># suffix is to prevent disk name collisions</span>
+<a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a>      <span class="ss">name</span> <span class="o">=</span> idx<span class="p">;</span>
+<a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a>      <span class="ss">type</span> <span class="o">=</span> <span class="s2">"disk"</span><span class="p">;</span>
+<a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a>      <span class="ss">device</span> <span class="o">=</span> <span class="s2">"/dev/disk/by-id/</span><span class="si">${</span>idx<span class="si">}</span><span class="s2">"</span><span class="p">;</span>
+<a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a>      <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a>        <span class="ss">type</span> <span class="o">=</span> <span class="s2">"gpt"</span><span class="p">;</span>
+<a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a>        <span class="ss">partitions</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a>          <span class="s2">"boot"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1M"</span><span class="p">;</span>
+<a href="#__codelineno-1-18" id="__codelineno-1-18" name="__codelineno-1-18"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF02"</span><span class="p">;</span> <span class="c1"># for grub MBR</span>
+<a href="#__codelineno-1-19" id="__codelineno-1-19" name="__codelineno-1-19"></a>            <span class="ss">priority</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<a href="#__codelineno-1-20" id="__codelineno-1-20" name="__codelineno-1-20"></a>          <span class="p">};</span>
+<a href="#__codelineno-1-21" id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="hll">          <span class="s2">"ESP"</span> <span class="o">=</span> lib<span class="o">.</span>mkIf <span class="p">(</span><span class="ss">idx</span> <span class="o">==</span> <span class="s2">"ata-HGST_HUS726020ALE610_K5HEJXVD"</span><span class="p">)</span> <span class="p">{</span>
+</span><a href="#__codelineno-1-22" id="__codelineno-1-22" name="__codelineno-1-22"></a>            <span class="c1"># (1)</span>
+<a href="#__codelineno-1-23" id="__codelineno-1-23" name="__codelineno-1-23"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1G"</span><span class="p">;</span>
+<a href="#__codelineno-1-24" id="__codelineno-1-24" name="__codelineno-1-24"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF00"</span><span class="p">;</span>
+<a href="#__codelineno-1-25" id="__codelineno-1-25" name="__codelineno-1-25"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-26" id="__codelineno-1-26" name="__codelineno-1-26"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"filesystem"</span><span class="p">;</span>
+<a href="#__codelineno-1-27" id="__codelineno-1-27" name="__codelineno-1-27"></a>              <span class="ss">format</span> <span class="o">=</span> <span class="s2">"vfat"</span><span class="p">;</span>
+<a href="#__codelineno-1-28" id="__codelineno-1-28" name="__codelineno-1-28"></a>              <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/boot"</span><span class="p">;</span>
+<a href="#__codelineno-1-29" id="__codelineno-1-29" name="__codelineno-1-29"></a>              <span class="ss">mountOptions</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"nofail"</span> <span class="p">];</span>
+<a href="#__codelineno-1-30" id="__codelineno-1-30" name="__codelineno-1-30"></a>            <span class="p">};</span>
+<a href="#__codelineno-1-31" id="__codelineno-1-31" name="__codelineno-1-31"></a>          <span class="p">};</span>
+<a href="#__codelineno-1-32" id="__codelineno-1-32" name="__codelineno-1-32"></a>          <span class="s2">"root"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-33" id="__codelineno-1-33" name="__codelineno-1-33"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"100%"</span><span class="p">;</span>
+<a href="#__codelineno-1-34" id="__codelineno-1-34" name="__codelineno-1-34"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-35" id="__codelineno-1-35" name="__codelineno-1-35"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs"</span><span class="p">;</span>
+<a href="#__codelineno-1-36" id="__codelineno-1-36" name="__codelineno-1-36"></a>              <span class="ss">pool</span> <span class="o">=</span> <span class="s2">"zroot"</span><span class="p">;</span>
+<a href="#__codelineno-1-37" id="__codelineno-1-37" name="__codelineno-1-37"></a>            <span class="p">};</span>
+<a href="#__codelineno-1-38" id="__codelineno-1-38" name="__codelineno-1-38"></a>          <span class="p">};</span>
+<a href="#__codelineno-1-39" id="__codelineno-1-39" name="__codelineno-1-39"></a>        <span class="p">};</span>
+<a href="#__codelineno-1-40" id="__codelineno-1-40" name="__codelineno-1-40"></a>      <span class="p">};</span>
+<a href="#__codelineno-1-41" id="__codelineno-1-41" name="__codelineno-1-41"></a>    <span class="p">};</span>
+<a href="#__codelineno-1-42" id="__codelineno-1-42" name="__codelineno-1-42"></a>  <span class="k">in</span>
+<a href="#__codelineno-1-43" id="__codelineno-1-43" name="__codelineno-1-43"></a>  <span class="p">{</span>
+<a href="#__codelineno-1-44" id="__codelineno-1-44" name="__codelineno-1-44"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> <span class="p">];</span>
 <a href="#__codelineno-1-45" id="__codelineno-1-45" name="__codelineno-1-45"></a>
-<a href="#__codelineno-1-46" id="__codelineno-1-46" name="__codelineno-1-46"></a>      disko<span class="o">.</span><span class="ss">devices</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-47" id="__codelineno-1-47" name="__codelineno-1-47"></a>        <span class="ss">disk</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-48" id="__codelineno-1-48" name="__codelineno-1-48"></a><span class="hll">          <span class="ss">x</span> <span class="o">=</span> mirrorBoot <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">;</span>
-</span><a href="#__codelineno-1-49" id="__codelineno-1-49" name="__codelineno-1-49"></a>        <span class="p">};</span>
-<a href="#__codelineno-1-50" id="__codelineno-1-50" name="__codelineno-1-50"></a>        <span class="ss">zpool</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-51" id="__codelineno-1-51" name="__codelineno-1-51"></a>          <span class="ss">zroot</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-52" id="__codelineno-1-52" name="__codelineno-1-52"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zpool"</span><span class="p">;</span>
-<a href="#__codelineno-1-53" id="__codelineno-1-53" name="__codelineno-1-53"></a>            <span class="ss">rootFsOptions</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-54" id="__codelineno-1-54" name="__codelineno-1-54"></a>              <span class="ss">compression</span> <span class="o">=</span> <span class="s2">"lz4"</span><span class="p">;</span>
-<a href="#__codelineno-1-55" id="__codelineno-1-55" name="__codelineno-1-55"></a>              <span class="ss">acltype</span> <span class="o">=</span> <span class="s2">"posixacl"</span><span class="p">;</span>
-<a href="#__codelineno-1-56" id="__codelineno-1-56" name="__codelineno-1-56"></a>              <span class="ss">xattr</span> <span class="o">=</span> <span class="s2">"sa"</span><span class="p">;</span>
-<a href="#__codelineno-1-57" id="__codelineno-1-57" name="__codelineno-1-57"></a>              <span class="s2">"com.sun:auto-snapshot"</span> <span class="o">=</span> <span class="s2">"true"</span><span class="p">;</span>
-<a href="#__codelineno-1-58" id="__codelineno-1-58" name="__codelineno-1-58"></a>              <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">;</span>
-<a href="#__codelineno-1-59" id="__codelineno-1-59" name="__codelineno-1-59"></a>            <span class="p">};</span>
-<a href="#__codelineno-1-60" id="__codelineno-1-60" name="__codelineno-1-60"></a>            <span class="ss">datasets</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-61" id="__codelineno-1-61" name="__codelineno-1-61"></a>              <span class="s2">"root"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-62" id="__codelineno-1-62" name="__codelineno-1-62"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
-<a href="#__codelineno-1-63" id="__codelineno-1-63" name="__codelineno-1-63"></a>                <span class="ss">options</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-64" id="__codelineno-1-64" name="__codelineno-1-64"></a>                  <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">;</span>
-<a href="#__codelineno-1-65" id="__codelineno-1-65" name="__codelineno-1-65"></a>                  <span class="ss">encryption</span> <span class="o">=</span> <span class="s2">"aes-256-gcm"</span><span class="p">;</span>
-<a href="#__codelineno-1-66" id="__codelineno-1-66" name="__codelineno-1-66"></a>                  <span class="ss">keyformat</span> <span class="o">=</span> <span class="s2">"passphrase"</span><span class="p">;</span>
-<a href="#__codelineno-1-67" id="__codelineno-1-67" name="__codelineno-1-67"></a>                  <span class="ss">keylocation</span> <span class="o">=</span> <span class="s2">"file:///tmp/secret.key"</span><span class="p">;</span>
-<a href="#__codelineno-1-68" id="__codelineno-1-68" name="__codelineno-1-68"></a>                <span class="p">};</span>
-<a href="#__codelineno-1-69" id="__codelineno-1-69" name="__codelineno-1-69"></a>              <span class="p">};</span>
-<a href="#__codelineno-1-70" id="__codelineno-1-70" name="__codelineno-1-70"></a>              <span class="s2">"root/nixos"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-71" id="__codelineno-1-71" name="__codelineno-1-71"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
-<a href="#__codelineno-1-72" id="__codelineno-1-72" name="__codelineno-1-72"></a>                options<span class="o">.</span><span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">;</span>
-<a href="#__codelineno-1-73" id="__codelineno-1-73" name="__codelineno-1-73"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">;</span>
-<a href="#__codelineno-1-74" id="__codelineno-1-74" name="__codelineno-1-74"></a>              <span class="p">};</span>
-<a href="#__codelineno-1-75" id="__codelineno-1-75" name="__codelineno-1-75"></a>              <span class="s2">"root/home"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-76" id="__codelineno-1-76" name="__codelineno-1-76"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
-<a href="#__codelineno-1-77" id="__codelineno-1-77" name="__codelineno-1-77"></a>                options<span class="o">.</span><span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/home"</span><span class="p">;</span>
-<a href="#__codelineno-1-78" id="__codelineno-1-78" name="__codelineno-1-78"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/home"</span><span class="p">;</span>
-<a href="#__codelineno-1-79" id="__codelineno-1-79" name="__codelineno-1-79"></a>              <span class="p">};</span>
-<a href="#__codelineno-1-80" id="__codelineno-1-80" name="__codelineno-1-80"></a>              <span class="s2">"root/tmp"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-81" id="__codelineno-1-81" name="__codelineno-1-81"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
-<a href="#__codelineno-1-82" id="__codelineno-1-82" name="__codelineno-1-82"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/tmp"</span><span class="p">;</span>
-<a href="#__codelineno-1-83" id="__codelineno-1-83" name="__codelineno-1-83"></a>                <span class="ss">options</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-84" id="__codelineno-1-84" name="__codelineno-1-84"></a>                  <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/tmp"</span><span class="p">;</span>
-<a href="#__codelineno-1-85" id="__codelineno-1-85" name="__codelineno-1-85"></a>                  <span class="ss">sync</span> <span class="o">=</span> <span class="s2">"disabled"</span><span class="p">;</span>
-<a href="#__codelineno-1-86" id="__codelineno-1-86" name="__codelineno-1-86"></a>                <span class="p">};</span>
-<a href="#__codelineno-1-87" id="__codelineno-1-87" name="__codelineno-1-87"></a>              <span class="p">};</span>
-<a href="#__codelineno-1-88" id="__codelineno-1-88" name="__codelineno-1-88"></a>            <span class="p">};</span>
-<a href="#__codelineno-1-89" id="__codelineno-1-89" name="__codelineno-1-89"></a>          <span class="p">};</span>
-<a href="#__codelineno-1-90" id="__codelineno-1-90" name="__codelineno-1-90"></a>        <span class="p">};</span>
-<a href="#__codelineno-1-91" id="__codelineno-1-91" name="__codelineno-1-91"></a>      <span class="p">};</span>
-<a href="#__codelineno-1-92" id="__codelineno-1-92" name="__codelineno-1-92"></a>    <span class="p">};</span>
-<a href="#__codelineno-1-93" id="__codelineno-1-93" name="__codelineno-1-93"></a>  <span class="p">}</span>
-</code></pre></div></p>
+<a href="#__codelineno-1-46" id="__codelineno-1-46" name="__codelineno-1-46"></a>    <span class="ss">config</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-47" id="__codelineno-1-47" name="__codelineno-1-47"></a>
+<a href="#__codelineno-1-48" id="__codelineno-1-48" name="__codelineno-1-48"></a>      <span class="c1"># generates the encryption key</span>
+<a href="#__codelineno-1-49" id="__codelineno-1-49" name="__codelineno-1-49"></a>      clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">zfs</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-50" id="__codelineno-1-50" name="__codelineno-1-50"></a>        files<span class="o">.</span>key<span class="o">.</span><span class="ss">neededFor</span> <span class="o">=</span> <span class="s2">"partitioning"</span><span class="p">;</span> <span class="c1"># (2)</span>
+<a href="#__codelineno-1-51" id="__codelineno-1-51" name="__codelineno-1-51"></a>        <span class="ss">runtimeInputs</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-1-52" id="__codelineno-1-52" name="__codelineno-1-52"></a>          pkgs<span class="o">.</span>xkcdpass
+<a href="#__codelineno-1-53" id="__codelineno-1-53" name="__codelineno-1-53"></a>        <span class="p">];</span>
+<a href="#__codelineno-1-54" id="__codelineno-1-54" name="__codelineno-1-54"></a>        <span class="ss">script</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<a href="#__codelineno-1-55" id="__codelineno-1-55" name="__codelineno-1-55"></a><span class="s s-Multiline">          xkcdpass -d - -n 8 | tr -d '\n' &gt; $out/key</span>
+<a href="#__codelineno-1-56" id="__codelineno-1-56" name="__codelineno-1-56"></a><span class="s s-Multiline">        ''</span><span class="p">;</span>
+<a href="#__codelineno-1-57" id="__codelineno-1-57" name="__codelineno-1-57"></a>      <span class="p">};</span>
+<a href="#__codelineno-1-58" id="__codelineno-1-58" name="__codelineno-1-58"></a>
+<a href="#__codelineno-1-59" id="__codelineno-1-59" name="__codelineno-1-59"></a>      <span class="c1"># service that waits for the zfs key</span>
+<a href="#__codelineno-1-60" id="__codelineno-1-60" name="__codelineno-1-60"></a>      boot<span class="o">.</span>initrd<span class="o">.</span>systemd<span class="o">.</span>services<span class="o">.</span><span class="ss">zfs-import-zroot</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-61" id="__codelineno-1-61" name="__codelineno-1-61"></a>        <span class="c1"># (3)</span>
+<a href="#__codelineno-1-62" id="__codelineno-1-62" name="__codelineno-1-62"></a>        <span class="ss">preStart</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<a href="#__codelineno-1-63" id="__codelineno-1-63" name="__codelineno-1-63"></a><span class="s s-Multiline">          while [ ! -f </span><span class="si">${</span>config<span class="o">.</span>clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span>zfs<span class="o">.</span>files<span class="o">.</span>key<span class="o">.</span>path<span class="si">}</span><span class="s s-Multiline"> ]; do </span>
+<a href="#__codelineno-1-64" id="__codelineno-1-64" name="__codelineno-1-64"></a><span class="s s-Multiline">            sleep 1</span>
+<a href="#__codelineno-1-65" id="__codelineno-1-65" name="__codelineno-1-65"></a><span class="s s-Multiline">          done</span>
+<a href="#__codelineno-1-66" id="__codelineno-1-66" name="__codelineno-1-66"></a><span class="s s-Multiline">        ''</span><span class="p">;</span>
+<a href="#__codelineno-1-67" id="__codelineno-1-67" name="__codelineno-1-67"></a>        <span class="ss">unitConfig</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-68" id="__codelineno-1-68" name="__codelineno-1-68"></a>          <span class="ss">StartLimitIntervalSec</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<a href="#__codelineno-1-69" id="__codelineno-1-69" name="__codelineno-1-69"></a>        <span class="p">};</span>
+<a href="#__codelineno-1-70" id="__codelineno-1-70" name="__codelineno-1-70"></a>        <span class="ss">serviceConfig</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-71" id="__codelineno-1-71" name="__codelineno-1-71"></a>          <span class="ss">RestartSec</span> <span class="o">=</span> <span class="s2">"1s"</span><span class="p">;</span>
+<a href="#__codelineno-1-72" id="__codelineno-1-72" name="__codelineno-1-72"></a>          <span class="ss">Restart</span> <span class="o">=</span> <span class="s2">"on-failure"</span><span class="p">;</span>
+<a href="#__codelineno-1-73" id="__codelineno-1-73" name="__codelineno-1-73"></a>        <span class="p">};</span>
+<a href="#__codelineno-1-74" id="__codelineno-1-74" name="__codelineno-1-74"></a>      <span class="p">};</span>
+<a href="#__codelineno-1-75" id="__codelineno-1-75" name="__codelineno-1-75"></a>
+<a href="#__codelineno-1-76" id="__codelineno-1-76" name="__codelineno-1-76"></a>      boot<span class="o">.</span>loader<span class="o">.</span><span class="ss">grub</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-77" id="__codelineno-1-77" name="__codelineno-1-77"></a>        <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-1-78" id="__codelineno-1-78" name="__codelineno-1-78"></a>        <span class="ss">efiSupport</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-1-79" id="__codelineno-1-79" name="__codelineno-1-79"></a>        <span class="ss">efiInstallAsRemovable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-1-80" id="__codelineno-1-80" name="__codelineno-1-80"></a>        <span class="ss">devices</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-1-81" id="__codelineno-1-81" name="__codelineno-1-81"></a><span class="hll">          <span class="s2">"/dev/disk/by-id/ata-HGST_HUS726020ALE610_K5HEJXVD"</span> <span class="c1"># (5)</span>
+</span><a href="#__codelineno-1-82" id="__codelineno-1-82" name="__codelineno-1-82"></a>        <span class="p">];</span>
+<a href="#__codelineno-1-83" id="__codelineno-1-83" name="__codelineno-1-83"></a>      <span class="p">};</span>
+<a href="#__codelineno-1-84" id="__codelineno-1-84" name="__codelineno-1-84"></a>
+<a href="#__codelineno-1-85" id="__codelineno-1-85" name="__codelineno-1-85"></a>      disko<span class="o">.</span><span class="ss">devices</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-86" id="__codelineno-1-86" name="__codelineno-1-86"></a>        <span class="ss">disk</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-87" id="__codelineno-1-87" name="__codelineno-1-87"></a><span class="hll">          <span class="ss">x</span> <span class="o">=</span> mirrorBoot <span class="s2">"ata-HGST_HUS726020ALE610_K5HEJXVD"</span><span class="p">;</span>
+</span><a href="#__codelineno-1-88" id="__codelineno-1-88" name="__codelineno-1-88"></a>        <span class="p">};</span>
+<a href="#__codelineno-1-89" id="__codelineno-1-89" name="__codelineno-1-89"></a>        <span class="ss">zpool</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-90" id="__codelineno-1-90" name="__codelineno-1-90"></a>          <span class="ss">zroot</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-91" id="__codelineno-1-91" name="__codelineno-1-91"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zpool"</span><span class="p">;</span>
+<a href="#__codelineno-1-92" id="__codelineno-1-92" name="__codelineno-1-92"></a>            <span class="ss">rootFsOptions</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-93" id="__codelineno-1-93" name="__codelineno-1-93"></a>              <span class="ss">compression</span> <span class="o">=</span> <span class="s2">"lz4"</span><span class="p">;</span>
+<a href="#__codelineno-1-94" id="__codelineno-1-94" name="__codelineno-1-94"></a>              <span class="ss">acltype</span> <span class="o">=</span> <span class="s2">"posixacl"</span><span class="p">;</span>
+<a href="#__codelineno-1-95" id="__codelineno-1-95" name="__codelineno-1-95"></a>              <span class="ss">xattr</span> <span class="o">=</span> <span class="s2">"sa"</span><span class="p">;</span>
+<a href="#__codelineno-1-96" id="__codelineno-1-96" name="__codelineno-1-96"></a>              <span class="s2">"com.sun:auto-snapshot"</span> <span class="o">=</span> <span class="s2">"true"</span><span class="p">;</span>
+<a href="#__codelineno-1-97" id="__codelineno-1-97" name="__codelineno-1-97"></a>              <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">;</span>
+<a href="#__codelineno-1-98" id="__codelineno-1-98" name="__codelineno-1-98"></a>            <span class="p">};</span>
+<a href="#__codelineno-1-99" id="__codelineno-1-99" name="__codelineno-1-99"></a>            <span class="ss">datasets</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-100" id="__codelineno-1-100" name="__codelineno-1-100"></a>              <span class="s2">"root"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-101" id="__codelineno-1-101" name="__codelineno-1-101"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
+<a href="#__codelineno-1-102" id="__codelineno-1-102" name="__codelineno-1-102"></a>                <span class="ss">options</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-103" id="__codelineno-1-103" name="__codelineno-1-103"></a>                  <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">;</span>
+<a href="#__codelineno-1-104" id="__codelineno-1-104" name="__codelineno-1-104"></a>                  <span class="ss">encryption</span> <span class="o">=</span> <span class="s2">"aes-256-gcm"</span><span class="p">;</span>
+<a href="#__codelineno-1-105" id="__codelineno-1-105" name="__codelineno-1-105"></a>                  <span class="ss">keyformat</span> <span class="o">=</span> <span class="s2">"passphrase"</span><span class="p">;</span>
+<a href="#__codelineno-1-106" id="__codelineno-1-106" name="__codelineno-1-106"></a>                  <span class="ss">keylocation</span> <span class="o">=</span> <span class="s2">"file://</span><span class="si">${</span>config<span class="o">.</span>clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span>zfs<span class="o">.</span>files<span class="o">.</span>key<span class="o">.</span>path<span class="si">}</span><span class="s2">"</span><span class="p">;</span> <span class="c1"># (4)</span>
+<a href="#__codelineno-1-107" id="__codelineno-1-107" name="__codelineno-1-107"></a>                <span class="p">};</span>
+<a href="#__codelineno-1-108" id="__codelineno-1-108" name="__codelineno-1-108"></a>              <span class="p">};</span>
+<a href="#__codelineno-1-109" id="__codelineno-1-109" name="__codelineno-1-109"></a>              <span class="s2">"root/nixos"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-110" id="__codelineno-1-110" name="__codelineno-1-110"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
+<a href="#__codelineno-1-111" id="__codelineno-1-111" name="__codelineno-1-111"></a>                options<span class="o">.</span><span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">;</span>
+<a href="#__codelineno-1-112" id="__codelineno-1-112" name="__codelineno-1-112"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">;</span>
+<a href="#__codelineno-1-113" id="__codelineno-1-113" name="__codelineno-1-113"></a>              <span class="p">};</span>
+<a href="#__codelineno-1-114" id="__codelineno-1-114" name="__codelineno-1-114"></a>              <span class="s2">"root/home"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-115" id="__codelineno-1-115" name="__codelineno-1-115"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
+<a href="#__codelineno-1-116" id="__codelineno-1-116" name="__codelineno-1-116"></a>                options<span class="o">.</span><span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/home"</span><span class="p">;</span>
+<a href="#__codelineno-1-117" id="__codelineno-1-117" name="__codelineno-1-117"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/home"</span><span class="p">;</span>
+<a href="#__codelineno-1-118" id="__codelineno-1-118" name="__codelineno-1-118"></a>              <span class="p">};</span>
+<a href="#__codelineno-1-119" id="__codelineno-1-119" name="__codelineno-1-119"></a>              <span class="s2">"root/tmp"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-120" id="__codelineno-1-120" name="__codelineno-1-120"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
+<a href="#__codelineno-1-121" id="__codelineno-1-121" name="__codelineno-1-121"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/tmp"</span><span class="p">;</span>
+<a href="#__codelineno-1-122" id="__codelineno-1-122" name="__codelineno-1-122"></a>                <span class="ss">options</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-1-123" id="__codelineno-1-123" name="__codelineno-1-123"></a>                  <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/tmp"</span><span class="p">;</span>
+<a href="#__codelineno-1-124" id="__codelineno-1-124" name="__codelineno-1-124"></a>                  <span class="ss">sync</span> <span class="o">=</span> <span class="s2">"disabled"</span><span class="p">;</span>
+<a href="#__codelineno-1-125" id="__codelineno-1-125" name="__codelineno-1-125"></a>                <span class="p">};</span>
+<a href="#__codelineno-1-126" id="__codelineno-1-126" name="__codelineno-1-126"></a>              <span class="p">};</span>
+<a href="#__codelineno-1-127" id="__codelineno-1-127" name="__codelineno-1-127"></a>            <span class="p">};</span>
+<a href="#__codelineno-1-128" id="__codelineno-1-128" name="__codelineno-1-128"></a>          <span class="p">};</span>
+<a href="#__codelineno-1-129" id="__codelineno-1-129" name="__codelineno-1-129"></a>        <span class="p">};</span>
+<a href="#__codelineno-1-130" id="__codelineno-1-130" name="__codelineno-1-130"></a>      <span class="p">};</span>
+<a href="#__codelineno-1-131" id="__codelineno-1-131" name="__codelineno-1-131"></a>    <span class="p">};</span>
+<a href="#__codelineno-1-132" id="__codelineno-1-132" name="__codelineno-1-132"></a>  <span class="p">}</span>
+</code></pre></div>
+<ol>
+<li>Hardcodes this disk as a bootable disk</li>
+<li>Marks the generated secret as needed during the partitioning phase, so it will be uploaded during installation</li>
+<li>Stalls the boot process until the decryption secret file appears at the expected location</li>
+<li>Tells ZFS to read the decryption passphrase from a file</li>
+<li>Replace with the disk ID from the <code>lsblk</code> output above</li>
+</ol>
 </div>
 <div class="tabbed-block">
-<p>Below is the configuration for <code>disko.nix</code>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>  <span class="p">{</span>
-<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>    lib<span class="p">,</span>
-<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>    <span class="o">...</span>
-<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>  <span class="p">}:</span>
-<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>  <span class="k">let</span>
-<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>    <span class="ss">mirrorBoot</span> <span class="o">=</span> idx<span class="p">:</span> <span class="p">{</span>
-<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a>      <span class="c1"># suffix is to prevent disk name collisions</span>
-<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>      <span class="ss">name</span> <span class="o">=</span> idx<span class="p">;</span>
-<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a>      <span class="ss">type</span> <span class="o">=</span> <span class="s2">"disk"</span><span class="p">;</span>
-<a href="#__codelineno-2-10" id="__codelineno-2-10" name="__codelineno-2-10"></a>      <span class="ss">device</span> <span class="o">=</span> <span class="s2">"/dev/disk/by-id/</span><span class="si">${</span>idx<span class="si">}</span><span class="s2">"</span><span class="p">;</span>
-<a href="#__codelineno-2-11" id="__codelineno-2-11" name="__codelineno-2-11"></a>      <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-12" id="__codelineno-2-12" name="__codelineno-2-12"></a>        <span class="ss">type</span> <span class="o">=</span> <span class="s2">"gpt"</span><span class="p">;</span>
-<a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a>        <span class="ss">partitions</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>          <span class="s2">"boot"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-15" id="__codelineno-2-15" name="__codelineno-2-15"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1M"</span><span class="p">;</span>
-<a href="#__codelineno-2-16" id="__codelineno-2-16" name="__codelineno-2-16"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF02"</span><span class="p">;</span> <span class="c1"># for grub MBR</span>
-<a href="#__codelineno-2-17" id="__codelineno-2-17" name="__codelineno-2-17"></a>            <span class="ss">priority</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
-<a href="#__codelineno-2-18" id="__codelineno-2-18" name="__codelineno-2-18"></a>          <span class="p">};</span>
-<a href="#__codelineno-2-19" id="__codelineno-2-19" name="__codelineno-2-19"></a><span class="hll">          <span class="s2">"ESP"</span> <span class="o">=</span> lib<span class="o">.</span>mkIf <span class="p">(</span><span class="ss">idx</span> <span class="o">==</span> <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">)</span> <span class="p">{</span>
-</span><a href="#__codelineno-2-20" id="__codelineno-2-20" name="__codelineno-2-20"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1G"</span><span class="p">;</span>
-<a href="#__codelineno-2-21" id="__codelineno-2-21" name="__codelineno-2-21"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF00"</span><span class="p">;</span>
-<a href="#__codelineno-2-22" id="__codelineno-2-22" name="__codelineno-2-22"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-23" id="__codelineno-2-23" name="__codelineno-2-23"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"filesystem"</span><span class="p">;</span>
-<a href="#__codelineno-2-24" id="__codelineno-2-24" name="__codelineno-2-24"></a>              <span class="ss">format</span> <span class="o">=</span> <span class="s2">"vfat"</span><span class="p">;</span>
-<a href="#__codelineno-2-25" id="__codelineno-2-25" name="__codelineno-2-25"></a>              <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/boot"</span><span class="p">;</span>
-<a href="#__codelineno-2-26" id="__codelineno-2-26" name="__codelineno-2-26"></a>              <span class="ss">mountOptions</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"nofail"</span> <span class="p">];</span>
-<a href="#__codelineno-2-27" id="__codelineno-2-27" name="__codelineno-2-27"></a>            <span class="p">};</span>
-<a href="#__codelineno-2-28" id="__codelineno-2-28" name="__codelineno-2-28"></a>          <span class="p">};</span>
-<a href="#__codelineno-2-29" id="__codelineno-2-29" name="__codelineno-2-29"></a>          <span class="s2">"root"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-30" id="__codelineno-2-30" name="__codelineno-2-30"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"100%"</span><span class="p">;</span>
-<a href="#__codelineno-2-31" id="__codelineno-2-31" name="__codelineno-2-31"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-32" id="__codelineno-2-32" name="__codelineno-2-32"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs"</span><span class="p">;</span>
-<a href="#__codelineno-2-33" id="__codelineno-2-33" name="__codelineno-2-33"></a>              <span class="ss">pool</span> <span class="o">=</span> <span class="s2">"zroot"</span><span class="p">;</span>
-<a href="#__codelineno-2-34" id="__codelineno-2-34" name="__codelineno-2-34"></a>            <span class="p">};</span>
-<a href="#__codelineno-2-35" id="__codelineno-2-35" name="__codelineno-2-35"></a>          <span class="p">};</span>
-<a href="#__codelineno-2-36" id="__codelineno-2-36" name="__codelineno-2-36"></a>        <span class="p">};</span>
-<a href="#__codelineno-2-37" id="__codelineno-2-37" name="__codelineno-2-37"></a>      <span class="p">};</span>
-<a href="#__codelineno-2-38" id="__codelineno-2-38" name="__codelineno-2-38"></a>    <span class="p">};</span>
-<a href="#__codelineno-2-39" id="__codelineno-2-39" name="__codelineno-2-39"></a>  <span class="k">in</span>
-<a href="#__codelineno-2-40" id="__codelineno-2-40" name="__codelineno-2-40"></a>  <span class="p">{</span>
-<a href="#__codelineno-2-41" id="__codelineno-2-41" name="__codelineno-2-41"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> <span class="p">];</span>
-<a href="#__codelineno-2-42" id="__codelineno-2-42" name="__codelineno-2-42"></a>
-<a href="#__codelineno-2-43" id="__codelineno-2-43" name="__codelineno-2-43"></a>    <span class="ss">config</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-44" id="__codelineno-2-44" name="__codelineno-2-44"></a>      boot<span class="o">.</span>loader<span class="o">.</span>systemd-boot<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<ul>
+<li>Copy the configuration below into <code>machines/&lt;mymachine&gt;/disko.nix</code>.</li>
+<li>Don't forget to <code>git add machines/&lt;mymachine&gt;/disko.nix</code> so that Nix sees the file.</li>
+</ul>
+<div class="highlight"><span class="filename">disko.nix</span><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>  <span class="p">{</span>
+<a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>    config<span class="p">,</span>
+<a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>    lib<span class="p">,</span>
+<a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a>    pkgs<span class="p">,</span>
+<a href="#__codelineno-2-5" id="__codelineno-2-5" name="__codelineno-2-5"></a>    <span class="o">...</span>
+<a href="#__codelineno-2-6" id="__codelineno-2-6" name="__codelineno-2-6"></a>  <span class="p">}:</span>
+<a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a>  <span class="k">let</span>
+<a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>    <span class="ss">mirrorBoot</span> <span class="o">=</span> idx<span class="p">:</span> <span class="p">{</span>
+<a href="#__codelineno-2-9" id="__codelineno-2-9" name="__codelineno-2-9"></a>      <span class="c1"># suffix is to prevent disk name collisions</span>
+<a href="#__codelineno-2-10" id="__codelineno-2-10" name="__codelineno-2-10"></a>      <span class="ss">name</span> <span class="o">=</span> idx<span class="p">;</span>
+<a href="#__codelineno-2-11" id="__codelineno-2-11" name="__codelineno-2-11"></a>      <span class="ss">type</span> <span class="o">=</span> <span class="s2">"disk"</span><span class="p">;</span>
+<a href="#__codelineno-2-12" id="__codelineno-2-12" name="__codelineno-2-12"></a>      <span class="ss">device</span> <span class="o">=</span> <span class="s2">"/dev/disk/by-id/</span><span class="si">${</span>idx<span class="si">}</span><span class="s2">"</span><span class="p">;</span>
+<a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a>      <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a>        <span class="ss">type</span> <span class="o">=</span> <span class="s2">"gpt"</span><span class="p">;</span>
+<a href="#__codelineno-2-15" id="__codelineno-2-15" name="__codelineno-2-15"></a>        <span class="ss">partitions</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-16" id="__codelineno-2-16" name="__codelineno-2-16"></a>          <span class="s2">"boot"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-17" id="__codelineno-2-17" name="__codelineno-2-17"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1M"</span><span class="p">;</span>
+<a href="#__codelineno-2-18" id="__codelineno-2-18" name="__codelineno-2-18"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF02"</span><span class="p">;</span> <span class="c1"># for grub MBR</span>
+<a href="#__codelineno-2-19" id="__codelineno-2-19" name="__codelineno-2-19"></a>            <span class="ss">priority</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<a href="#__codelineno-2-20" id="__codelineno-2-20" name="__codelineno-2-20"></a>          <span class="p">};</span>
+<a href="#__codelineno-2-21" id="__codelineno-2-21" name="__codelineno-2-21"></a><span class="hll">          <span class="s2">"ESP"</span> <span class="o">=</span> lib<span class="o">.</span>mkIf <span class="p">(</span><span class="ss">idx</span> <span class="o">==</span> <span class="s2">"ata-HGST_HUS726020ALE610_K5HEJXVD"</span><span class="p">)</span> <span class="p">{</span>
+</span><a href="#__codelineno-2-22" id="__codelineno-2-22" name="__codelineno-2-22"></a>            <span class="c1"># (1)</span>
+<a href="#__codelineno-2-23" id="__codelineno-2-23" name="__codelineno-2-23"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"1G"</span><span class="p">;</span>
+<a href="#__codelineno-2-24" id="__codelineno-2-24" name="__codelineno-2-24"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"EF00"</span><span class="p">;</span>
+<a href="#__codelineno-2-25" id="__codelineno-2-25" name="__codelineno-2-25"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-26" id="__codelineno-2-26" name="__codelineno-2-26"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"filesystem"</span><span class="p">;</span>
+<a href="#__codelineno-2-27" id="__codelineno-2-27" name="__codelineno-2-27"></a>              <span class="ss">format</span> <span class="o">=</span> <span class="s2">"vfat"</span><span class="p">;</span>
+<a href="#__codelineno-2-28" id="__codelineno-2-28" name="__codelineno-2-28"></a>              <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/boot"</span><span class="p">;</span>
+<a href="#__codelineno-2-29" id="__codelineno-2-29" name="__codelineno-2-29"></a>              <span class="ss">mountOptions</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"nofail"</span> <span class="p">];</span>
+<a href="#__codelineno-2-30" id="__codelineno-2-30" name="__codelineno-2-30"></a>            <span class="p">};</span>
+<a href="#__codelineno-2-31" id="__codelineno-2-31" name="__codelineno-2-31"></a>          <span class="p">};</span>
+<a href="#__codelineno-2-32" id="__codelineno-2-32" name="__codelineno-2-32"></a>          <span class="s2">"root"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-33" id="__codelineno-2-33" name="__codelineno-2-33"></a>            <span class="ss">size</span> <span class="o">=</span> <span class="s2">"100%"</span><span class="p">;</span>
+<a href="#__codelineno-2-34" id="__codelineno-2-34" name="__codelineno-2-34"></a>            <span class="ss">content</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-35" id="__codelineno-2-35" name="__codelineno-2-35"></a>              <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs"</span><span class="p">;</span>
+<a href="#__codelineno-2-36" id="__codelineno-2-36" name="__codelineno-2-36"></a>              <span class="ss">pool</span> <span class="o">=</span> <span class="s2">"zroot"</span><span class="p">;</span>
+<a href="#__codelineno-2-37" id="__codelineno-2-37" name="__codelineno-2-37"></a>            <span class="p">};</span>
+<a href="#__codelineno-2-38" id="__codelineno-2-38" name="__codelineno-2-38"></a>          <span class="p">};</span>
+<a href="#__codelineno-2-39" id="__codelineno-2-39" name="__codelineno-2-39"></a>        <span class="p">};</span>
+<a href="#__codelineno-2-40" id="__codelineno-2-40" name="__codelineno-2-40"></a>      <span class="p">};</span>
+<a href="#__codelineno-2-41" id="__codelineno-2-41" name="__codelineno-2-41"></a>    <span class="p">};</span>
+<a href="#__codelineno-2-42" id="__codelineno-2-42" name="__codelineno-2-42"></a>  <span class="k">in</span>
+<a href="#__codelineno-2-43" id="__codelineno-2-43" name="__codelineno-2-43"></a>  <span class="p">{</span>
+<a href="#__codelineno-2-44" id="__codelineno-2-44" name="__codelineno-2-44"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> <span class="p">];</span>
 <a href="#__codelineno-2-45" id="__codelineno-2-45" name="__codelineno-2-45"></a>
-<a href="#__codelineno-2-46" id="__codelineno-2-46" name="__codelineno-2-46"></a>      disko<span class="o">.</span><span class="ss">devices</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-47" id="__codelineno-2-47" name="__codelineno-2-47"></a>        <span class="ss">disk</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-48" id="__codelineno-2-48" name="__codelineno-2-48"></a><span class="hll">          <span class="ss">x</span> <span class="o">=</span> mirrorBoot <span class="s2">"nvme-eui.002538b931b59865"</span><span class="p">;</span>
-</span><a href="#__codelineno-2-49" id="__codelineno-2-49" name="__codelineno-2-49"></a><span class="hll">          <span class="ss">y</span> <span class="o">=</span> mirrorBoot <span class="s2">"my-other-disk"</span><span class="p">;</span>
-</span><a href="#__codelineno-2-50" id="__codelineno-2-50" name="__codelineno-2-50"></a>        <span class="p">};</span>
-<a href="#__codelineno-2-51" id="__codelineno-2-51" name="__codelineno-2-51"></a>        <span class="ss">zpool</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-52" id="__codelineno-2-52" name="__codelineno-2-52"></a>          <span class="ss">zroot</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-53" id="__codelineno-2-53" name="__codelineno-2-53"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zpool"</span><span class="p">;</span>
-<a href="#__codelineno-2-54" id="__codelineno-2-54" name="__codelineno-2-54"></a>            <span class="ss">rootFsOptions</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-55" id="__codelineno-2-55" name="__codelineno-2-55"></a>              <span class="ss">compression</span> <span class="o">=</span> <span class="s2">"lz4"</span><span class="p">;</span>
-<a href="#__codelineno-2-56" id="__codelineno-2-56" name="__codelineno-2-56"></a>              <span class="ss">acltype</span> <span class="o">=</span> <span class="s2">"posixacl"</span><span class="p">;</span>
-<a href="#__codelineno-2-57" id="__codelineno-2-57" name="__codelineno-2-57"></a>              <span class="ss">xattr</span> <span class="o">=</span> <span class="s2">"sa"</span><span class="p">;</span>
-<a href="#__codelineno-2-58" id="__codelineno-2-58" name="__codelineno-2-58"></a>              <span class="s2">"com.sun:auto-snapshot"</span> <span class="o">=</span> <span class="s2">"true"</span><span class="p">;</span>
-<a href="#__codelineno-2-59" id="__codelineno-2-59" name="__codelineno-2-59"></a>              <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">;</span>
-<a href="#__codelineno-2-60" id="__codelineno-2-60" name="__codelineno-2-60"></a>            <span class="p">};</span>
-<a href="#__codelineno-2-61" id="__codelineno-2-61" name="__codelineno-2-61"></a>            <span class="ss">datasets</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-62" id="__codelineno-2-62" name="__codelineno-2-62"></a>              <span class="s2">"root"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-63" id="__codelineno-2-63" name="__codelineno-2-63"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
-<a href="#__codelineno-2-64" id="__codelineno-2-64" name="__codelineno-2-64"></a>                <span class="ss">options</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-65" id="__codelineno-2-65" name="__codelineno-2-65"></a>                  <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">;</span>
-<a href="#__codelineno-2-66" id="__codelineno-2-66" name="__codelineno-2-66"></a>                  <span class="ss">encryption</span> <span class="o">=</span> <span class="s2">"aes-256-gcm"</span><span class="p">;</span>
-<a href="#__codelineno-2-67" id="__codelineno-2-67" name="__codelineno-2-67"></a>                  <span class="ss">keyformat</span> <span class="o">=</span> <span class="s2">"passphrase"</span><span class="p">;</span>
-<a href="#__codelineno-2-68" id="__codelineno-2-68" name="__codelineno-2-68"></a>                  <span class="ss">keylocation</span> <span class="o">=</span> <span class="s2">"file:///tmp/secret.key"</span><span class="p">;</span>
-<a href="#__codelineno-2-69" id="__codelineno-2-69" name="__codelineno-2-69"></a>                <span class="p">};</span>
-<a href="#__codelineno-2-70" id="__codelineno-2-70" name="__codelineno-2-70"></a>              <span class="p">};</span>
-<a href="#__codelineno-2-71" id="__codelineno-2-71" name="__codelineno-2-71"></a>              <span class="s2">"root/nixos"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-72" id="__codelineno-2-72" name="__codelineno-2-72"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
-<a href="#__codelineno-2-73" id="__codelineno-2-73" name="__codelineno-2-73"></a>                options<span class="o">.</span><span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">;</span>
-<a href="#__codelineno-2-74" id="__codelineno-2-74" name="__codelineno-2-74"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">;</span>
-<a href="#__codelineno-2-75" id="__codelineno-2-75" name="__codelineno-2-75"></a>              <span class="p">};</span>
-<a href="#__codelineno-2-76" id="__codelineno-2-76" name="__codelineno-2-76"></a>              <span class="s2">"root/home"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-77" id="__codelineno-2-77" name="__codelineno-2-77"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
-<a href="#__codelineno-2-78" id="__codelineno-2-78" name="__codelineno-2-78"></a>                options<span class="o">.</span><span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/home"</span><span class="p">;</span>
-<a href="#__codelineno-2-79" id="__codelineno-2-79" name="__codelineno-2-79"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/home"</span><span class="p">;</span>
-<a href="#__codelineno-2-80" id="__codelineno-2-80" name="__codelineno-2-80"></a>              <span class="p">};</span>
-<a href="#__codelineno-2-81" id="__codelineno-2-81" name="__codelineno-2-81"></a>              <span class="s2">"root/tmp"</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-82" id="__codelineno-2-82" name="__codelineno-2-82"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
-<a href="#__codelineno-2-83" id="__codelineno-2-83" name="__codelineno-2-83"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/tmp"</span><span class="p">;</span>
-<a href="#__codelineno-2-84" id="__codelineno-2-84" name="__codelineno-2-84"></a>                <span class="ss">options</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-2-85" id="__codelineno-2-85" name="__codelineno-2-85"></a>                  <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/tmp"</span><span class="p">;</span>
-<a href="#__codelineno-2-86" id="__codelineno-2-86" name="__codelineno-2-86"></a>                  <span class="ss">sync</span> <span class="o">=</span> <span class="s2">"disabled"</span><span class="p">;</span>
-<a href="#__codelineno-2-87" id="__codelineno-2-87" name="__codelineno-2-87"></a>                <span class="p">};</span>
-<a href="#__codelineno-2-88" id="__codelineno-2-88" name="__codelineno-2-88"></a>              <span class="p">};</span>
-<a href="#__codelineno-2-89" id="__codelineno-2-89" name="__codelineno-2-89"></a>            <span class="p">};</span>
-<a href="#__codelineno-2-90" id="__codelineno-2-90" name="__codelineno-2-90"></a>          <span class="p">};</span>
-<a href="#__codelineno-2-91" id="__codelineno-2-91" name="__codelineno-2-91"></a>        <span class="p">};</span>
-<a href="#__codelineno-2-92" id="__codelineno-2-92" name="__codelineno-2-92"></a>      <span class="p">};</span>
-<a href="#__codelineno-2-93" id="__codelineno-2-93" name="__codelineno-2-93"></a>    <span class="p">};</span>
-<a href="#__codelineno-2-94" id="__codelineno-2-94" name="__codelineno-2-94"></a>  <span class="p">}</span>
-</code></pre></div></p>
+<a href="#__codelineno-2-46" id="__codelineno-2-46" name="__codelineno-2-46"></a>    <span class="ss">config</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-47" id="__codelineno-2-47" name="__codelineno-2-47"></a>
+<a href="#__codelineno-2-48" id="__codelineno-2-48" name="__codelineno-2-48"></a>      <span class="c1"># generates the encryption key</span>
+<a href="#__codelineno-2-49" id="__codelineno-2-49" name="__codelineno-2-49"></a>      clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">zfs</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-50" id="__codelineno-2-50" name="__codelineno-2-50"></a>        files<span class="o">.</span>key<span class="o">.</span><span class="ss">neededFor</span> <span class="o">=</span> <span class="s2">"partitioning"</span><span class="p">;</span> <span class="c1"># (2)</span>
+<a href="#__codelineno-2-51" id="__codelineno-2-51" name="__codelineno-2-51"></a>        <span class="ss">runtimeInputs</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-2-52" id="__codelineno-2-52" name="__codelineno-2-52"></a>          pkgs<span class="o">.</span>xkcdpass
+<a href="#__codelineno-2-53" id="__codelineno-2-53" name="__codelineno-2-53"></a>        <span class="p">];</span>
+<a href="#__codelineno-2-54" id="__codelineno-2-54" name="__codelineno-2-54"></a>        <span class="ss">script</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<a href="#__codelineno-2-55" id="__codelineno-2-55" name="__codelineno-2-55"></a><span class="s s-Multiline">          xkcdpass -d - -n 8 | tr -d '\n' &gt; $out/key</span>
+<a href="#__codelineno-2-56" id="__codelineno-2-56" name="__codelineno-2-56"></a><span class="s s-Multiline">        ''</span><span class="p">;</span>
+<a href="#__codelineno-2-57" id="__codelineno-2-57" name="__codelineno-2-57"></a>      <span class="p">};</span>
+<a href="#__codelineno-2-58" id="__codelineno-2-58" name="__codelineno-2-58"></a>
+<a href="#__codelineno-2-59" id="__codelineno-2-59" name="__codelineno-2-59"></a>      <span class="c1"># service that waits for the zfs key</span>
+<a href="#__codelineno-2-60" id="__codelineno-2-60" name="__codelineno-2-60"></a>      boot<span class="o">.</span>initrd<span class="o">.</span>systemd<span class="o">.</span>services<span class="o">.</span><span class="ss">zfs-import-zroot</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-61" id="__codelineno-2-61" name="__codelineno-2-61"></a>        <span class="c1"># (3)</span>
+<a href="#__codelineno-2-62" id="__codelineno-2-62" name="__codelineno-2-62"></a>        <span class="ss">preStart</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<a href="#__codelineno-2-63" id="__codelineno-2-63" name="__codelineno-2-63"></a><span class="s s-Multiline">          while [ ! -f </span><span class="si">${</span>config<span class="o">.</span>clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span>zfs<span class="o">.</span>files<span class="o">.</span>key<span class="o">.</span>path<span class="si">}</span><span class="s s-Multiline"> ]; do</span>
+<a href="#__codelineno-2-64" id="__codelineno-2-64" name="__codelineno-2-64"></a><span class="s s-Multiline">            sleep 1</span>
+<a href="#__codelineno-2-65" id="__codelineno-2-65" name="__codelineno-2-65"></a><span class="s s-Multiline">          done</span>
+<a href="#__codelineno-2-66" id="__codelineno-2-66" name="__codelineno-2-66"></a><span class="s s-Multiline">        ''</span><span class="p">;</span>
+<a href="#__codelineno-2-67" id="__codelineno-2-67" name="__codelineno-2-67"></a>        <span class="ss">unitConfig</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-68" id="__codelineno-2-68" name="__codelineno-2-68"></a>          <span class="ss">StartLimitIntervalSec</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span>
+<a href="#__codelineno-2-69" id="__codelineno-2-69" name="__codelineno-2-69"></a>        <span class="p">};</span>
+<a href="#__codelineno-2-70" id="__codelineno-2-70" name="__codelineno-2-70"></a>        <span class="ss">serviceConfig</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-71" id="__codelineno-2-71" name="__codelineno-2-71"></a>          <span class="ss">RestartSec</span> <span class="o">=</span> <span class="s2">"1s"</span><span class="p">;</span>
+<a href="#__codelineno-2-72" id="__codelineno-2-72" name="__codelineno-2-72"></a>          <span class="ss">Restart</span> <span class="o">=</span> <span class="s2">"on-failure"</span><span class="p">;</span>
+<a href="#__codelineno-2-73" id="__codelineno-2-73" name="__codelineno-2-73"></a>        <span class="p">};</span>
+<a href="#__codelineno-2-74" id="__codelineno-2-74" name="__codelineno-2-74"></a>      <span class="p">};</span>
+<a href="#__codelineno-2-75" id="__codelineno-2-75" name="__codelineno-2-75"></a>
+<a href="#__codelineno-2-76" id="__codelineno-2-76" name="__codelineno-2-76"></a>      boot<span class="o">.</span>loader<span class="o">.</span><span class="ss">grub</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-77" id="__codelineno-2-77" name="__codelineno-2-77"></a>        <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-2-78" id="__codelineno-2-78" name="__codelineno-2-78"></a>        <span class="ss">efiSupport</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-2-79" id="__codelineno-2-79" name="__codelineno-2-79"></a>        <span class="ss">efiInstallAsRemovable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-2-80" id="__codelineno-2-80" name="__codelineno-2-80"></a>        <span class="ss">devices</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-2-81" id="__codelineno-2-81" name="__codelineno-2-81"></a><span class="hll">          <span class="s2">"/dev/disk/by-id/ata-HGST_HUS726020ALE610_K5HEJXVD"</span> <span class="c1"># (5)</span>
+</span><a href="#__codelineno-2-82" id="__codelineno-2-82" name="__codelineno-2-82"></a><span class="hll">          <span class="s2">"/dev/disk/by-id/ata-HGST_HUS722T2TALA600_WMC6N0L89MU9"</span>
+</span><a href="#__codelineno-2-83" id="__codelineno-2-83" name="__codelineno-2-83"></a>        <span class="p">];</span>
+<a href="#__codelineno-2-84" id="__codelineno-2-84" name="__codelineno-2-84"></a>      <span class="p">};</span>
+<a href="#__codelineno-2-85" id="__codelineno-2-85" name="__codelineno-2-85"></a>
+<a href="#__codelineno-2-86" id="__codelineno-2-86" name="__codelineno-2-86"></a>      disko<span class="o">.</span><span class="ss">devices</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-87" id="__codelineno-2-87" name="__codelineno-2-87"></a>        <span class="ss">disk</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-88" id="__codelineno-2-88" name="__codelineno-2-88"></a><span class="hll">          <span class="ss">x</span> <span class="o">=</span> mirrorBoot <span class="s2">"ata-HGST_HUS726020ALE610_K5HEJXVD"</span><span class="p">;</span>
+</span><a href="#__codelineno-2-89" id="__codelineno-2-89" name="__codelineno-2-89"></a><span class="hll">          <span class="ss">y</span> <span class="o">=</span> mirrorBoot <span class="s2">"ata-HGST_HUS722T2TALA600_WMC6N0L89MU9"</span><span class="p">;</span>
+</span><a href="#__codelineno-2-90" id="__codelineno-2-90" name="__codelineno-2-90"></a>        <span class="p">};</span>
+<a href="#__codelineno-2-91" id="__codelineno-2-91" name="__codelineno-2-91"></a>        <span class="ss">zpool</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-92" id="__codelineno-2-92" name="__codelineno-2-92"></a>          <span class="ss">zroot</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-93" id="__codelineno-2-93" name="__codelineno-2-93"></a>            <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zpool"</span><span class="p">;</span>
+<a href="#__codelineno-2-94" id="__codelineno-2-94" name="__codelineno-2-94"></a>            <span class="ss">rootFsOptions</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-95" id="__codelineno-2-95" name="__codelineno-2-95"></a>              <span class="ss">compression</span> <span class="o">=</span> <span class="s2">"lz4"</span><span class="p">;</span>
+<a href="#__codelineno-2-96" id="__codelineno-2-96" name="__codelineno-2-96"></a>              <span class="ss">acltype</span> <span class="o">=</span> <span class="s2">"posixacl"</span><span class="p">;</span>
+<a href="#__codelineno-2-97" id="__codelineno-2-97" name="__codelineno-2-97"></a>              <span class="ss">xattr</span> <span class="o">=</span> <span class="s2">"sa"</span><span class="p">;</span>
+<a href="#__codelineno-2-98" id="__codelineno-2-98" name="__codelineno-2-98"></a>              <span class="s2">"com.sun:auto-snapshot"</span> <span class="o">=</span> <span class="s2">"true"</span><span class="p">;</span>
+<a href="#__codelineno-2-99" id="__codelineno-2-99" name="__codelineno-2-99"></a>              <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">;</span>
+<a href="#__codelineno-2-100" id="__codelineno-2-100" name="__codelineno-2-100"></a>            <span class="p">};</span>
+<a href="#__codelineno-2-101" id="__codelineno-2-101" name="__codelineno-2-101"></a>            <span class="ss">datasets</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-102" id="__codelineno-2-102" name="__codelineno-2-102"></a>              <span class="s2">"root"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-103" id="__codelineno-2-103" name="__codelineno-2-103"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
+<a href="#__codelineno-2-104" id="__codelineno-2-104" name="__codelineno-2-104"></a>                <span class="ss">options</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-105" id="__codelineno-2-105" name="__codelineno-2-105"></a>                  <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"none"</span><span class="p">;</span>
+<a href="#__codelineno-2-106" id="__codelineno-2-106" name="__codelineno-2-106"></a>                  <span class="ss">encryption</span> <span class="o">=</span> <span class="s2">"aes-256-gcm"</span><span class="p">;</span>
+<a href="#__codelineno-2-107" id="__codelineno-2-107" name="__codelineno-2-107"></a>                  <span class="ss">keyformat</span> <span class="o">=</span> <span class="s2">"passphrase"</span><span class="p">;</span>
+<a href="#__codelineno-2-108" id="__codelineno-2-108" name="__codelineno-2-108"></a>                  <span class="ss">keylocation</span> <span class="o">=</span> <span class="s2">"file://</span><span class="si">${</span>config<span class="o">.</span>clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span>zfs<span class="o">.</span>files<span class="o">.</span>key<span class="o">.</span>path<span class="si">}</span><span class="s2">"</span><span class="p">;</span> <span class="c1"># (4)</span>
+<a href="#__codelineno-2-109" id="__codelineno-2-109" name="__codelineno-2-109"></a>                <span class="p">};</span>
+<a href="#__codelineno-2-110" id="__codelineno-2-110" name="__codelineno-2-110"></a>              <span class="p">};</span>
+<a href="#__codelineno-2-111" id="__codelineno-2-111" name="__codelineno-2-111"></a>              <span class="s2">"root/nixos"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-112" id="__codelineno-2-112" name="__codelineno-2-112"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
+<a href="#__codelineno-2-113" id="__codelineno-2-113" name="__codelineno-2-113"></a>                options<span class="o">.</span><span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">;</span>
+<a href="#__codelineno-2-114" id="__codelineno-2-114" name="__codelineno-2-114"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/"</span><span class="p">;</span>
+<a href="#__codelineno-2-115" id="__codelineno-2-115" name="__codelineno-2-115"></a>              <span class="p">};</span>
+<a href="#__codelineno-2-116" id="__codelineno-2-116" name="__codelineno-2-116"></a>              <span class="s2">"root/home"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-117" id="__codelineno-2-117" name="__codelineno-2-117"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
+<a href="#__codelineno-2-118" id="__codelineno-2-118" name="__codelineno-2-118"></a>                options<span class="o">.</span><span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/home"</span><span class="p">;</span>
+<a href="#__codelineno-2-119" id="__codelineno-2-119" name="__codelineno-2-119"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/home"</span><span class="p">;</span>
+<a href="#__codelineno-2-120" id="__codelineno-2-120" name="__codelineno-2-120"></a>              <span class="p">};</span>
+<a href="#__codelineno-2-121" id="__codelineno-2-121" name="__codelineno-2-121"></a>              <span class="s2">"root/tmp"</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-122" id="__codelineno-2-122" name="__codelineno-2-122"></a>                <span class="ss">type</span> <span class="o">=</span> <span class="s2">"zfs_fs"</span><span class="p">;</span>
+<a href="#__codelineno-2-123" id="__codelineno-2-123" name="__codelineno-2-123"></a>                <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/tmp"</span><span class="p">;</span>
+<a href="#__codelineno-2-124" id="__codelineno-2-124" name="__codelineno-2-124"></a>                <span class="ss">options</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-2-125" id="__codelineno-2-125" name="__codelineno-2-125"></a>                  <span class="ss">mountpoint</span> <span class="o">=</span> <span class="s2">"/tmp"</span><span class="p">;</span>
+<a href="#__codelineno-2-126" id="__codelineno-2-126" name="__codelineno-2-126"></a>                  <span class="ss">sync</span> <span class="o">=</span> <span class="s2">"disabled"</span><span class="p">;</span>
+<a href="#__codelineno-2-127" id="__codelineno-2-127" name="__codelineno-2-127"></a>                <span class="p">};</span>
+<a href="#__codelineno-2-128" id="__codelineno-2-128" name="__codelineno-2-128"></a>              <span class="p">};</span>
+<a href="#__codelineno-2-129" id="__codelineno-2-129" name="__codelineno-2-129"></a>            <span class="p">};</span>
+<a href="#__codelineno-2-130" id="__codelineno-2-130" name="__codelineno-2-130"></a>          <span class="p">};</span>
+<a href="#__codelineno-2-131" id="__codelineno-2-131" name="__codelineno-2-131"></a>        <span class="p">};</span>
+<a href="#__codelineno-2-132" id="__codelineno-2-132" name="__codelineno-2-132"></a>      <span class="p">};</span>
+<a href="#__codelineno-2-133" id="__codelineno-2-133" name="__codelineno-2-133"></a>    <span class="p">};</span>
+<a href="#__codelineno-2-134" id="__codelineno-2-134" name="__codelineno-2-134"></a>  <span class="p">}</span>
+</code></pre></div>
+<ol>
+<li>Hardcodes this disk as a bootable disk</li>
+<li>Marks the generated secret as needed during the partitioning phase, so it will be uploaded during installation</li>
+<li>Stalls the boot process until the decryption secret file appears at the expected location</li>
+<li>Tells ZFS to read the decryption passphrase from a file</li>
+<li>Replace with the disk IDs from the <code>lsblk</code> output above</li>
+</ol>
 </div>
 </div>
 </input></input></div>
-<p>Below is the configuration for <code>initrd.nix</code>.
-Replace <code>$SSH_PUBLIC_KEY</code> with your SSH public key.
-Replace <code>kernelModules</code> with the ethernet module loaded on your target device.
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span>
+<h2 id="initrd-ssh-configuration">Initrd SSH Configuration</h2>
+<p>Next, copy the configuration below into <code>machines/&lt;mymachine&gt;/initrd.nix</code> and include it in your <code>configuration.nix</code>.
+Don't forget to <code>git add machines/&lt;mymachine&gt;/initrd.nix</code> so that Nix sees the file.</p>
+<div class="highlight"><span class="filename">initrd.nix</span><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span> config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a><span class="p">{</span>
 <a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>
@@ -2404,118 +2544,111 @@ Replace <code>kernelModules</code> with the ethernet module loaded on your targe
 <a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a>    <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
 <a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>  <span class="p">};</span>
 <a href="#__codelineno-3-8" id="__codelineno-3-8" name="__codelineno-3-8"></a>
-<a href="#__codelineno-3-9" id="__codelineno-3-9" name="__codelineno-3-9"></a>  <span class="c1"># uncomment this if you want to be asked for the decryption password on login</span>
-<a href="#__codelineno-3-10" id="__codelineno-3-10" name="__codelineno-3-10"></a>  <span class="c1">#users.root.shell = "/bin/systemd-tty-ask-password-agent";</span>
-<a href="#__codelineno-3-11" id="__codelineno-3-11" name="__codelineno-3-11"></a>
-<a href="#__codelineno-3-12" id="__codelineno-3-12" name="__codelineno-3-12"></a>  boot<span class="o">.</span>initrd<span class="o">.</span><span class="ss">network</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-13" id="__codelineno-3-13" name="__codelineno-3-13"></a>    <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-<a href="#__codelineno-3-14" id="__codelineno-3-14" name="__codelineno-3-14"></a>
-<a href="#__codelineno-3-15" id="__codelineno-3-15" name="__codelineno-3-15"></a>    <span class="ss">ssh</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-16" id="__codelineno-3-16" name="__codelineno-3-16"></a>      <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-<a href="#__codelineno-3-17" id="__codelineno-3-17" name="__codelineno-3-17"></a>      <span class="ss">port</span> <span class="o">=</span> <span class="mi">7172</span><span class="p">;</span>
-<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="hll">      <span class="ss">authorizedKeys</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"$SSH_PUBLIC_KEY"</span> <span class="p">];</span>
-</span><a href="#__codelineno-3-19" id="__codelineno-3-19" name="__codelineno-3-19"></a>      <span class="ss">hostKeys</span> <span class="o">=</span> <span class="p">[</span>
-<a href="#__codelineno-3-20" id="__codelineno-3-20" name="__codelineno-3-20"></a>        <span class="s2">"/var/lib/initrd_host_ed25519_key"</span>
-<a href="#__codelineno-3-21" id="__codelineno-3-21" name="__codelineno-3-21"></a>        <span class="s2">"/var/lib/initrd_host_rsa_key"</span>
-<a href="#__codelineno-3-22" id="__codelineno-3-22" name="__codelineno-3-22"></a>      <span class="p">];</span>
-<a href="#__codelineno-3-23" id="__codelineno-3-23" name="__codelineno-3-23"></a>    <span class="p">};</span>
-<a href="#__codelineno-3-24" id="__codelineno-3-24" name="__codelineno-3-24"></a>  <span class="p">};</span>
-<a href="#__codelineno-3-25" id="__codelineno-3-25" name="__codelineno-3-25"></a>  boot<span class="o">.</span>initrd<span class="o">.</span><span class="ss">availableKernelModules</span> <span class="o">=</span> <span class="p">[</span>
-<a href="#__codelineno-3-26" id="__codelineno-3-26" name="__codelineno-3-26"></a>    <span class="s2">"xhci_pci"</span>
-<a href="#__codelineno-3-27" id="__codelineno-3-27" name="__codelineno-3-27"></a>  <span class="p">];</span>
-<a href="#__codelineno-3-28" id="__codelineno-3-28" name="__codelineno-3-28"></a>
-<a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="hll">  <span class="c1"># Find out the required network card driver by running `nix shell nixpkgs#pciutils -c lspci -k` on the target device</span>
-</span><a href="#__codelineno-3-30" id="__codelineno-3-30" name="__codelineno-3-30"></a>  boot<span class="o">.</span>initrd<span class="o">.</span><span class="ss">kernelModules</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"r8169"</span> <span class="p">];</span>
-<a href="#__codelineno-3-31" id="__codelineno-3-31" name="__codelineno-3-31"></a><span class="p">}</span>
-</code></pre></div></p>
-<h2 id="copying-ssh-public-key">Copying SSH Public Key</h2>
-<p>Before starting the installation process, ensure that the SSH public key is copied to the NixOS installer.</p>
+<a href="#__codelineno-3-9" id="__codelineno-3-9" name="__codelineno-3-9"></a>  <span class="c1"># generates host keys for the initrd ssh daemon</span>
+<a href="#__codelineno-3-10" id="__codelineno-3-10" name="__codelineno-3-10"></a>  clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">initrd-ssh</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-11" id="__codelineno-3-11" name="__codelineno-3-11"></a>    files<span class="o">.</span><span class="s2">"id_ed25519"</span><span class="o">.</span><span class="ss">neededFor</span> <span class="o">=</span> <span class="s2">"activation"</span><span class="p">;</span> <span class="c1"># (3)</span>
+<a href="#__codelineno-3-12" id="__codelineno-3-12" name="__codelineno-3-12"></a>    files<span class="o">.</span><span class="s2">"id_ed25519.pub"</span><span class="o">.</span><span class="ss">secret</span> <span class="o">=</span> <span class="no">false</span><span class="p">;</span>
+<a href="#__codelineno-3-13" id="__codelineno-3-13" name="__codelineno-3-13"></a>    <span class="ss">runtimeInputs</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-3-14" id="__codelineno-3-14" name="__codelineno-3-14"></a>      pkgs<span class="o">.</span>coreutils
+<a href="#__codelineno-3-15" id="__codelineno-3-15" name="__codelineno-3-15"></a>      pkgs<span class="o">.</span>openssh
+<a href="#__codelineno-3-16" id="__codelineno-3-16" name="__codelineno-3-16"></a>    <span class="p">];</span>
+<a href="#__codelineno-3-17" id="__codelineno-3-17" name="__codelineno-3-17"></a>    <span class="ss">script</span> <span class="o">=</span> <span class="s s-Multiline">''</span>
+<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a><span class="s s-Multiline">      ssh-keygen -t ed25519 -N "" -f $out/id_ed25519</span>
+<a href="#__codelineno-3-19" id="__codelineno-3-19" name="__codelineno-3-19"></a><span class="s s-Multiline">    ''</span><span class="p">;</span>
+<a href="#__codelineno-3-20" id="__codelineno-3-20" name="__codelineno-3-20"></a>  <span class="p">};</span>
+<a href="#__codelineno-3-21" id="__codelineno-3-21" name="__codelineno-3-21"></a>
+<a href="#__codelineno-3-22" id="__codelineno-3-22" name="__codelineno-3-22"></a>  boot<span class="o">.</span>initrd<span class="o">.</span><span class="ss">network</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-23" id="__codelineno-3-23" name="__codelineno-3-23"></a>    <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-3-24" id="__codelineno-3-24" name="__codelineno-3-24"></a>
+<a href="#__codelineno-3-25" id="__codelineno-3-25" name="__codelineno-3-25"></a>    <span class="ss">ssh</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-26" id="__codelineno-3-26" name="__codelineno-3-26"></a>      <span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-3-27" id="__codelineno-3-27" name="__codelineno-3-27"></a>      <span class="ss">port</span> <span class="o">=</span> <span class="mi">7172</span><span class="p">;</span>
+<a href="#__codelineno-3-28" id="__codelineno-3-28" name="__codelineno-3-28"></a>      <span class="ss">authorizedKeys</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a><span class="hll">        <span class="s2">"&lt;My_SSH_Public_Key&gt;"</span> <span class="c1"># (1)</span>
+</span><a href="#__codelineno-3-30" id="__codelineno-3-30" name="__codelineno-3-30"></a>      <span class="p">];</span>
+<a href="#__codelineno-3-31" id="__codelineno-3-31" name="__codelineno-3-31"></a>      <span class="ss">hostKeys</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-3-32" id="__codelineno-3-32" name="__codelineno-3-32"></a>        config<span class="o">.</span>clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span>initrd-ssh<span class="o">.</span>files<span class="o">.</span>id_ed25519<span class="o">.</span>path
+<a href="#__codelineno-3-33" id="__codelineno-3-33" name="__codelineno-3-33"></a>      <span class="p">];</span>
+<a href="#__codelineno-3-34" id="__codelineno-3-34" name="__codelineno-3-34"></a>    <span class="p">};</span>
+<a href="#__codelineno-3-35" id="__codelineno-3-35" name="__codelineno-3-35"></a>  <span class="p">};</span>
+<a href="#__codelineno-3-36" id="__codelineno-3-36" name="__codelineno-3-36"></a>
+<a href="#__codelineno-3-37" id="__codelineno-3-37" name="__codelineno-3-37"></a>  boot<span class="o">.</span>initrd<span class="o">.</span><span class="ss">availableKernelModules</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-3-38" id="__codelineno-3-38" name="__codelineno-3-38"></a>    <span class="s2">"xhci_pci"</span>
+<a href="#__codelineno-3-39" id="__codelineno-3-39" name="__codelineno-3-39"></a>  <span class="p">];</span>
+<a href="#__codelineno-3-40" id="__codelineno-3-40" name="__codelineno-3-40"></a>
+<a href="#__codelineno-3-41" id="__codelineno-3-41" name="__codelineno-3-41"></a><span class="hll">  <span class="c1"># Find out the required network card driver by running `nix shell nixpkgs#pciutils -c lspci -k` on the target machine</span>
+</span><a href="#__codelineno-3-42" id="__codelineno-3-42" name="__codelineno-3-42"></a>  boot<span class="o">.</span>initrd<span class="o">.</span><span class="ss">kernelModules</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"e1000e"</span> <span class="p">];</span> <span class="c1"># (2)</span>
+<a href="#__codelineno-3-43" id="__codelineno-3-43" name="__codelineno-3-43"></a><span class="p">}</span>
+</code></pre></div>
 <ol>
-<li>Copy your public SSH key to the installer, if it has not been copied already:</li>
+<li>Replace <code>&lt;My_SSH_Public_Key&gt;</code> with your SSH public key.</li>
+<li>Replace with the network driver used by the target device. You can find the correct module by running <code>nix shell nixpkgs#pciutils -c lspci -k</code> on the target.</li>
+<li>Marks the generated secret as needed during the activation phase, so it will be available in the initrd.</li>
 </ol>
+<h2 id="installation">Installation</h2>
+<h3 id="copy-ssh-public-key">Copy SSH Public Key</h3>
+<p>Before starting the installation, ensure that your SSH public key is on the NixOS installer.</p>
+<p>Copy your public SSH key to the installer if you have not done so already:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>ssh-copy-id<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>-i<span class="w"> </span>~/.config/clan/nixos-anywhere/keys/id_ed25519
 </code></pre></div>
-<h2 id="prepare-secret-key-and-partition-disks">Prepare Secret Key and Partition Disks</h2>
+<h3 id="prepare-disks-and-install">Prepare Disks and Install</h3>
 <ol>
-<li>Access the installer using SSH:</li>
-</ol>
+<li>
+<p>SSH into the installer:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>ssh<span class="w"> </span>root@nixos-installer.local
 </code></pre></div>
-<ol>
-<li>Create a <code>secret.key</code> file in <code>/tmp</code> using <code>nano</code> or another text editor:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>nano<span class="w"> </span>/tmp/secret.key
-</code></pre></div>
-<ol>
-<li>Discard the old disk partition data:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>blkdiscard<span class="w"> </span>/dev/disk/by-id/<span class="nv">$DISK_ID</span>
-</code></pre></div>
-<ol>
-<li>Run <code>clan</code> machines install, only running kexec and disko, with the following command:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>install<span class="w"> </span>gchq-local<span class="w"> </span>--target-host<span class="w"> </span>root@nixos-installer<span class="w"> </span>--phases<span class="w"> </span>kexec,disko
-</code></pre></div>
-<h2 id="zfs-pool-import-and-system-installation">ZFS Pool Import and System Installation</h2>
-<ol>
-<li>SSH into the installer once again:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>ssh<span class="w"> </span>root@nixos-installer.local
-</code></pre></div>
-<ol>
-<li>Run the following command on the remote installation environment:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>zfs<span class="w"> </span><span class="nb">set</span><span class="w"> </span><span class="nv">keylocation</span><span class="o">=</span>prompt<span class="w"> </span>zroot/root
-</code></pre></div>
-<ol>
-<li>Disconnect from the SSH session:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>CTRL+D
-</code></pre></div>
-<ol>
-<li>Locally generate SSH host keys. You only need to generate ones for the algorithms you're using in <code>authorizedKeys</code>.</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>ssh-keygen<span class="w"> </span>-q<span class="w"> </span>-N<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-C<span class="w"> </span><span class="s2">""</span><span class="w"> </span>-t<span class="w"> </span>ed25519<span class="w"> </span>-f<span class="w"> </span>./initrd_host_ed25519_key
-</code></pre></div>
-<ol>
-<li>Securely copy your local initrd SSH host keys to the installer's <code>/mnt</code> directory:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>ssh<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/mnt/var/lib/
-<a href="#__codelineno-13-2" id="__codelineno-13-2" name="__codelineno-13-2"></a>scp<span class="w"> </span>./initrd_host*<span class="w"> </span>root@nixos-installer.local:/mnt/var/lib/
-</code></pre></div>
-<ol>
-<li>
-<p>Install NixOS to the mounted partitions
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>install<span class="w"> </span>gchq-local<span class="w"> </span>--target-host<span class="w"> </span>root@nixos-installer<span class="w"> </span>--phases<span class="w"> </span>install
-</code></pre></div></p>
 </li>
 <li>
-<p>After the installation process, unmount <code>/mnt/boot</code>, change the ZFS mountpoints and unmount all the ZFS volumes by exporting the zpool:</p>
+<p>Wipe the existing partition table from the target disk:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>blkdiscard<span class="w"> </span>/dev/disk/by-id/&lt;installdisk&gt;
+</code></pre></div>
+</li>
+<li>
+<p>Run kexec and partition the disks:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>install<span class="w"> </span>&lt;mymachine&gt;<span class="w"> </span>--target-host<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>--phases<span class="w"> </span>kexec,disko
+</code></pre></div>
+</li>
+<li>
+<p>Check the logs for errors before proceeding.</p>
+</li>
+<li>
+<p>Install NixOS onto the partitioned disks:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>install<span class="w"> </span>&lt;mymachine&gt;<span class="w"> </span>--target-host<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>--phases<span class="w"> </span>install
+</code></pre></div>
+</li>
+<li>
+<p>Reboot the machine and remove the USB installer.</p>
 </li>
 </ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>umount<span class="w"> </span>/mnt/boot
-<a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="nb">cd</span><span class="w"> </span>/
-<a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a>zfs<span class="w"> </span><span class="nb">set</span><span class="w"> </span>-u<span class="w"> </span><span class="nv">mountpoint</span><span class="o">=</span>/<span class="w"> </span>zroot/root/nixos
-<a href="#__codelineno-15-4" id="__codelineno-15-4" name="__codelineno-15-4"></a>zfs<span class="w"> </span><span class="nb">set</span><span class="w"> </span>-u<span class="w"> </span><span class="nv">mountpoint</span><span class="o">=</span>/tmp<span class="w"> </span>zroot/root/tmp
-<a href="#__codelineno-15-5" id="__codelineno-15-5" name="__codelineno-15-5"></a>zfs<span class="w"> </span><span class="nb">set</span><span class="w"> </span>-u<span class="w"> </span><span class="nv">mountpoint</span><span class="o">=</span>/home<span class="w"> </span>zroot/root/home
-<a href="#__codelineno-15-6" id="__codelineno-15-6" name="__codelineno-15-6"></a>zpool<span class="w"> </span><span class="nb">export</span><span class="w"> </span>zroot
+<h2 id="remote-decryption">Remote Decryption</h2>
+<p>After rebooting, the machine will pause in the initrd and wait for the encryption key before continuing to boot. You can verify connectivity by SSHing into the initrd environment:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>ssh<span class="w"> </span>root@&lt;your-machines-ip&gt;<span class="w"> </span>-p<span class="w"> </span><span class="m">7172</span>
+</code></pre></div>
+<p>To automate the decryption step, create the following script:</p>
+<ul>
+<li>Save it as <code>machines/&lt;mymachine&gt;/decrypt.sh</code>.</li>
+<li>Make it executable with <code>chmod +x machines/&lt;mymachine&gt;/decrypt.sh</code>.</li>
+<li>Run it whenever the machine boots to deliver the encryption key.</li>
+</ul>
+<div class="highlight"><span class="filename">decrypt.sh</span><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="ch">#!/usr/bin/env bash</span>
+<a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a><span class="nb">set</span><span class="w"> </span>-euxo<span class="w"> </span>pipefail
+<a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a>
+<a href="#__codelineno-10-4" id="__codelineno-10-4" name="__codelineno-10-4"></a><span class="hll"><span class="nv">HOST</span><span class="o">=</span><span class="s2">"192.0.2.1"</span><span class="w"> </span><span class="c1"># (1)</span>
+</span><a href="#__codelineno-10-5" id="__codelineno-10-5" name="__codelineno-10-5"></a><span class="hll"><span class="nv">MACHINE</span><span class="o">=</span><span class="s2">"&lt;mymachine&gt;"</span><span class="w"> </span><span class="c1"># (2)</span>
+</span><a href="#__codelineno-10-6" id="__codelineno-10-6" name="__codelineno-10-6"></a><span class="k">while</span><span class="w"> </span>!<span class="w"> </span>ping<span class="w"> </span>-W<span class="w"> </span><span class="m">1</span><span class="w"> </span>-c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="s2">"</span><span class="nv">$HOST</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a href="#__codelineno-10-7" id="__codelineno-10-7" name="__codelineno-10-7"></a><span class="w">  </span>sleep<span class="w"> </span><span class="m">1</span>
+<a href="#__codelineno-10-8" id="__codelineno-10-8" name="__codelineno-10-8"></a><span class="k">done</span>
+<a href="#__codelineno-10-9" id="__codelineno-10-9" name="__codelineno-10-9"></a><span class="k">while</span><span class="w"> </span>!<span class="w"> </span>timeout<span class="w"> </span>--foreground<span class="w"> </span><span class="m">10</span><span class="w"> </span>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">7172</span><span class="w"> </span><span class="s2">"root@</span><span class="nv">$HOST</span><span class="s2">"</span><span class="w"> </span>true<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<a href="#__codelineno-10-10" id="__codelineno-10-10" name="__codelineno-10-10"></a><span class="w">  </span>sleep<span class="w"> </span><span class="m">1</span>
+<a href="#__codelineno-10-11" id="__codelineno-10-11" name="__codelineno-10-11"></a><span class="k">done</span>
+<a href="#__codelineno-10-12" id="__codelineno-10-12" name="__codelineno-10-12"></a>
+<a href="#__codelineno-10-13" id="__codelineno-10-13" name="__codelineno-10-13"></a><span class="c1"># Ensure that /run/partitioning-secrets/zfs/key only ever exists with the full key</span>
+<a href="#__codelineno-10-14" id="__codelineno-10-14" name="__codelineno-10-14"></a>clan<span class="w"> </span>vars<span class="w"> </span>get<span class="w"> </span><span class="s2">"</span><span class="nv">$MACHINE</span><span class="s2">"</span><span class="w"> </span>zfs/key<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">7172</span><span class="w"> </span><span class="s2">"root@</span><span class="si">${</span><span class="nv">HOST</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="s2">"mkdir -p /run/partitioning-secrets/zfs &amp;&amp; cat &gt; /run/partitioning-secrets/zfs/key.tmp &amp;&amp; mv /run/partitioning-secrets/zfs/key.tmp /run/partitioning-secrets/zfs/key"</span>
 </code></pre></div>
 <ol>
-<li>Perform a reboot of the device and remove the USB installer.</li>
+<li>Replace with your machine's IP address</li>
+<li>Replace with your machine's name</li>
 </ol>
-<h2 id="accessing-the-initial-ramdisk-initrd-environment">Accessing the Initial Ramdisk (initrd) Environment</h2>
-<ol>
-<li>SSH into the initrd environment using the <code>initrd_rsa_key</code> and provided port:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>ssh<span class="w"> </span>-p<span class="w"> </span><span class="m">7172</span><span class="w"> </span>root@192.168.XXX.XXX
-</code></pre></div>
-<ol>
-<li>Run the <code>systemd-tty-ask-password-agent</code> utility to query a password:</li>
-</ol>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a>systemd-tty-ask-password-agent
-</code></pre></div>
-<p>After completing these steps, your NixOS should be successfully installed and ready for use.</p>
-<p><strong>Note:</strong> Replace <code>root@nixos-installer.local</code> and <code>192.168.XXX.XXX</code> with the appropriate user and IP addresses for your setup.</p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
