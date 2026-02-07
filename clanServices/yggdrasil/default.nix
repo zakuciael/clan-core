@@ -14,6 +14,9 @@
     "networking"
     "peer"
   ];
+  manifest.exports.inputs = [
+    "peer"
+  ];
 
   exports = lib.mapAttrs' (instanceName: _: {
     name = clanLib.buildScopeKey {

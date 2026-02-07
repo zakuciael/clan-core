@@ -14,6 +14,7 @@
 let
   inherit (lib) mkOption types;
   inherit (types) attrsWith submoduleWith;
+
 in
 {
   # TODO: merge these options into clan options
@@ -25,17 +26,35 @@ in
         elemType = submoduleWith {
           class = "clan.service";
           specialArgs = {
-            clanLib = specialArgs.clanLib;
             inherit
-              exports
               directory
               ;
+            clanLib = specialArgs.clanLib;
           };
           modules = [
             (
-              { name, ... }:
+              { name, config, ... }:
+              let
+                filterEnabledInputs =
+                  enabled: exportsSet:
+                  lib.mapAttrs (
+                    k: v:
+                    lib.mapAttrs (
+                      name: v:
+                      if builtins.elem name enabled then
+                        v
+                      else
+                        throw ''
+                          Service: '${config.manifest.name}' doesn't declare dependency on '${name}'
+
+                          - Add 'manifest.exports.inputs = [ "${name}" ]' to the service
+                        ''
+                    ) v
+                  ) exportsSet;
+              in
               {
                 _module.args._ctx = [ name ];
+                _module.args.exports = filterEnabledInputs config.manifest.exports.inputs exports;
               }
             )
             ./service-module.nix

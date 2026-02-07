@@ -79,6 +79,13 @@
                   machineClass = "darwin";
                 };
               };
+              instances.internet = {
+                roles.default.tags = [ "all" ];
+              };
+              instances.yggdrasil = {
+                roles.default.tags = [ "all" ];
+              };
+
             };
             # Allows downstream users to inject "unsupported" nixpkgs versions
             checks.minNixpkgsVersion.ignore = true;
