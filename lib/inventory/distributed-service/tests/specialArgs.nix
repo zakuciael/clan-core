@@ -36,7 +36,6 @@ in
     expected = [
       "clanLib"
       "directory"
-      "exports"
     ];
   };
 }
