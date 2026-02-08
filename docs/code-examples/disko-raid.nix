@@ -110,19 +110,19 @@ in
             };
             "root/nixos" = {
               type = "zfs_fs";
-              options.mountpoint = "/";
+              options.mountpoint = "legacy";
               mountpoint = "/";
             };
             "root/home" = {
               type = "zfs_fs";
-              options.mountpoint = "/home";
+              options.mountpoint = "legacy";
               mountpoint = "/home";
             };
             "root/tmp" = {
               type = "zfs_fs";
               mountpoint = "/tmp";
               options = {
-                mountpoint = "/tmp";
+                mountpoint = "legacy";
                 sync = "disabled";
               };
             };
