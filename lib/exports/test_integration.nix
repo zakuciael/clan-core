@@ -78,6 +78,7 @@
           {
             manifest.name = "B";
             manifest.exports.output = [ "bar" ];
+            manifest.exports.inputs = [ "networking" ];
 
             roles.default = {
               perInstance =
