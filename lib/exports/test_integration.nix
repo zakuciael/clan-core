@@ -38,7 +38,7 @@
           { ... }:
           {
             manifest.name = "A";
-            manifest.exports.out = [
+            manifest.exports.output = [
               "networking"
             ];
 
@@ -77,7 +77,7 @@
           { exports, ... }:
           {
             manifest.name = "B";
-            manifest.exports.out = [ "bar" ];
+            manifest.exports.output = [ "bar" ];
 
             roles.default = {
               perInstance =

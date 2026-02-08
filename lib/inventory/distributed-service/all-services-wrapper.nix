@@ -38,7 +38,7 @@ in
                 filterEnabledInputs =
                   enabled: exportsSet:
                   lib.mapAttrs (
-                    k: v:
+                    _k: v:
                     lib.mapAttrs (
                       name: v:
                       if builtins.elem name enabled then
@@ -100,17 +100,17 @@ in
                   Export interface: '${t}' doesn't exist
                   Service: '${manifest.name}'
 
-                  - Remove it from 'manifest.exports.out'
+                  - Remove it from 'manifest.exports.output'
                   - Add it to 'clan.exportInterfaces.${t}'
 
                   ${availableContract}
                 '')
-              ) manifest.exports.out;
+              ) manifest.exports.output;
 
-              throwEnableTraits = lib.throwIf (lib.length manifest.exports.out == 0) ''
+              throwEnableTraits = lib.throwIf (lib.length manifest.exports.output == 0) ''
                 Service: '${manifest.name}' doesn't allow exports
 
-                - Add 'manifest.exports.out = [ ]' to the service
+                - Add 'manifest.exports.output = [ ]' to the service
 
                 ${availableContract}
               '';

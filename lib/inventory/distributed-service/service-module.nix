@@ -345,7 +345,7 @@ in
               };
 
               # TODO: Restrict?
-              exports.out = mkOption {
+              exports.output = mkOption {
                 type = types.listOf types.str;
                 default = [ ];
                 description = "List of export interface this service adds.";

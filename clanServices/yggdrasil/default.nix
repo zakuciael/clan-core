@@ -10,7 +10,7 @@
   manifest.name = "clan-core/yggdrasil";
   manifest.description = "Yggdrasil encrypted IPv6 routing overlay network";
   manifest.readme = builtins.readFile ./README.md;
-  manifest.exports.out = [
+  manifest.exports.output = [
     "networking"
     "peer"
   ];

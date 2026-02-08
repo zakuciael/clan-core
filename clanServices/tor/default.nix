@@ -14,7 +14,7 @@
     "Network"
   ];
   manifest.readme = builtins.readFile ./README.md;
-  manifest.exports.out = [
+  manifest.exports.output = [
     "networking"
     "peer"
   ];
