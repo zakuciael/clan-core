@@ -369,6 +369,10 @@
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
+         <loc>https://docs.clan.lol/main/services/official/dm-dns/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
          <loc>https://docs.clan.lol/main/services/official/dyndns/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
@@ -418,6 +422,10 @@
     </url>
     <url>
          <loc>https://docs.clan.lol/main/services/official/packages/</loc>
+         <lastmod>1980-01-01</lastmod>
+    </url>
+    <url>
+         <loc>https://docs.clan.lol/main/services/official/pki/</loc>
          <lastmod>1980-01-01</lastmod>
     </url>
     <url>
