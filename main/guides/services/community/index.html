@@ -2414,64 +2414,65 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a>
 <a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a>    <span class="c1"># Define what roles exist</span>
 <a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a>    roles<span class="o">.</span><span class="ss">peer</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>        <span class="ss">interface</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-7" id="__codelineno-3-7" name="__codelineno-3-7"></a>        <span class="ss">interface</span> <span class="o">=</span> <span class="p">{</span> meta<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
 <a href="#__codelineno-3-8" id="__codelineno-3-8" name="__codelineno-3-8"></a>            <span class="c1"># These options can be set via 'roles.client.settings'</span>
-<a href="#__codelineno-3-9" id="__codelineno-3-9" name="__codelineno-3-9"></a>            options<span class="o">.</span><span class="ss">ipRanges</span> <span class="o">=</span> mkOption <span class="p">{</span> <span class="ss">type</span> <span class="o">=</span> listOf str<span class="p">;</span> <span class="p">};</span>
-<a href="#__codelineno-3-10" id="__codelineno-3-10" name="__codelineno-3-10"></a>        <span class="p">};</span>
-<a href="#__codelineno-3-11" id="__codelineno-3-11" name="__codelineno-3-11"></a>
-<a href="#__codelineno-3-12" id="__codelineno-3-12" name="__codelineno-3-12"></a>        <span class="c1"># Maps over all instances and produces one result per instance.</span>
-<a href="#__codelineno-3-13" id="__codelineno-3-13" name="__codelineno-3-13"></a>        <span class="ss">perInstance</span> <span class="o">=</span> <span class="p">{</span> instanceName<span class="p">,</span> settings<span class="p">,</span> machine<span class="p">,</span> roles<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
-<a href="#__codelineno-3-14" id="__codelineno-3-14" name="__codelineno-3-14"></a>        <span class="c1"># Analog to 'perSystem' of flake-parts.</span>
-<a href="#__codelineno-3-15" id="__codelineno-3-15" name="__codelineno-3-15"></a>            <span class="c1"># For every instance of this service we will add a nixosModule to a peer-machine</span>
-<a href="#__codelineno-3-16" id="__codelineno-3-16" name="__codelineno-3-16"></a>            <span class="ss">nixosModule</span> <span class="o">=</span> <span class="p">{</span> config<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
-<a href="#__codelineno-3-17" id="__codelineno-3-17" name="__codelineno-3-17"></a>                <span class="c1"># Interaction examples what you could do here:</span>
-<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a>                <span class="c1"># - Get some settings of this machine</span>
-<a href="#__codelineno-3-19" id="__codelineno-3-19" name="__codelineno-3-19"></a>                <span class="c1"># settings.ipRanges</span>
-<a href="#__codelineno-3-20" id="__codelineno-3-20" name="__codelineno-3-20"></a>                <span class="c1">#</span>
-<a href="#__codelineno-3-21" id="__codelineno-3-21" name="__codelineno-3-21"></a>                <span class="c1"># - Get all controller names:</span>
-<a href="#__codelineno-3-22" id="__codelineno-3-22" name="__codelineno-3-22"></a>                <span class="c1"># allControllerNames = lib.attrNames roles.controller.machines</span>
-<a href="#__codelineno-3-23" id="__codelineno-3-23" name="__codelineno-3-23"></a>                <span class="c1">#</span>
-<a href="#__codelineno-3-24" id="__codelineno-3-24" name="__codelineno-3-24"></a>                <span class="c1"># - Get all roles of the machine:</span>
-<a href="#__codelineno-3-25" id="__codelineno-3-25" name="__codelineno-3-25"></a>                <span class="c1"># machine.roles</span>
-<a href="#__codelineno-3-26" id="__codelineno-3-26" name="__codelineno-3-26"></a>                <span class="c1">#</span>
-<a href="#__codelineno-3-27" id="__codelineno-3-27" name="__codelineno-3-27"></a>                <span class="c1"># - Get the settings that where applied to a specific controller machine:</span>
-<a href="#__codelineno-3-28" id="__codelineno-3-28" name="__codelineno-3-28"></a>                <span class="c1"># roles.controller.machines.jon.settings</span>
-<a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a>                <span class="c1">#</span>
-<a href="#__codelineno-3-30" id="__codelineno-3-30" name="__codelineno-3-30"></a>                <span class="c1"># Add one systemd service for every instance</span>
-<a href="#__codelineno-3-31" id="__codelineno-3-31" name="__codelineno-3-31"></a>                systemd<span class="o">.</span>services<span class="o">.</span>zerotier-client-<span class="si">${</span>instanceName<span class="si">}</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-32" id="__codelineno-3-32" name="__codelineno-3-32"></a>
-<a href="#__codelineno-3-33" id="__codelineno-3-33" name="__codelineno-3-33"></a>                <span class="p">};</span>
-<a href="#__codelineno-3-34" id="__codelineno-3-34" name="__codelineno-3-34"></a>            <span class="p">};</span>
-<a href="#__codelineno-3-35" id="__codelineno-3-35" name="__codelineno-3-35"></a>        <span class="p">}</span>
-<a href="#__codelineno-3-36" id="__codelineno-3-36" name="__codelineno-3-36"></a>    <span class="p">};</span>
-<a href="#__codelineno-3-37" id="__codelineno-3-37" name="__codelineno-3-37"></a>    roles<span class="o">.</span><span class="ss">controller</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-38" id="__codelineno-3-38" name="__codelineno-3-38"></a>        <span class="ss">interface</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-3-39" id="__codelineno-3-39" name="__codelineno-3-39"></a>            <span class="c1"># These options can be set via 'roles.server.settings'</span>
-<a href="#__codelineno-3-40" id="__codelineno-3-40" name="__codelineno-3-40"></a>            options<span class="o">.</span>dynamicIp<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> mkOption <span class="p">{</span> <span class="ss">type</span> <span class="o">=</span> bool<span class="p">;</span> <span class="p">};</span>
-<a href="#__codelineno-3-41" id="__codelineno-3-41" name="__codelineno-3-41"></a>        <span class="p">};</span>
-<a href="#__codelineno-3-42" id="__codelineno-3-42" name="__codelineno-3-42"></a>        <span class="ss">perInstance</span> <span class="o">=</span> <span class="p">{</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{};</span>
-<a href="#__codelineno-3-43" id="__codelineno-3-43" name="__codelineno-3-43"></a>    <span class="p">};</span>
-<a href="#__codelineno-3-44" id="__codelineno-3-44" name="__codelineno-3-44"></a>
-<a href="#__codelineno-3-45" id="__codelineno-3-45" name="__codelineno-3-45"></a>    <span class="c1"># Maps over all machines and produces one result per machine.</span>
-<a href="#__codelineno-3-46" id="__codelineno-3-46" name="__codelineno-3-46"></a>    <span class="ss">perMachine</span> <span class="o">=</span> <span class="p">{</span> instances<span class="p">,</span> machine<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
-<a href="#__codelineno-3-47" id="__codelineno-3-47" name="__codelineno-3-47"></a>    <span class="c1"># Analog to 'perSystem' of flake-parts.</span>
-<a href="#__codelineno-3-48" id="__codelineno-3-48" name="__codelineno-3-48"></a>        <span class="c1"># For every machine of this service we will add exactly one nixosModule to a machine</span>
-<a href="#__codelineno-3-49" id="__codelineno-3-49" name="__codelineno-3-49"></a>        <span class="ss">nixosModule</span> <span class="o">=</span> <span class="p">{</span> config<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
-<a href="#__codelineno-3-50" id="__codelineno-3-50" name="__codelineno-3-50"></a>            <span class="c1"># Interaction examples what you could do here:</span>
-<a href="#__codelineno-3-51" id="__codelineno-3-51" name="__codelineno-3-51"></a>            <span class="c1"># - Get the name of this machine</span>
-<a href="#__codelineno-3-52" id="__codelineno-3-52" name="__codelineno-3-52"></a>            <span class="c1"># machine.name</span>
-<a href="#__codelineno-3-53" id="__codelineno-3-53" name="__codelineno-3-53"></a>            <span class="c1">#</span>
-<a href="#__codelineno-3-54" id="__codelineno-3-54" name="__codelineno-3-54"></a>            <span class="c1"># - Get all roles of this machine across all instances:</span>
-<a href="#__codelineno-3-55" id="__codelineno-3-55" name="__codelineno-3-55"></a>            <span class="c1"># machine.roles</span>
-<a href="#__codelineno-3-56" id="__codelineno-3-56" name="__codelineno-3-56"></a>            <span class="c1">#</span>
-<a href="#__codelineno-3-57" id="__codelineno-3-57" name="__codelineno-3-57"></a>            <span class="c1"># - Get the settings of a specific instance of a specific machine</span>
-<a href="#__codelineno-3-58" id="__codelineno-3-58" name="__codelineno-3-58"></a>            <span class="c1"># instances.foo.roles.peer.machines.jon.settings</span>
-<a href="#__codelineno-3-59" id="__codelineno-3-59" name="__codelineno-3-59"></a>            <span class="c1">#</span>
-<a href="#__codelineno-3-60" id="__codelineno-3-60" name="__codelineno-3-60"></a>            <span class="c1"># Globally enable something</span>
-<a href="#__codelineno-3-61" id="__codelineno-3-61" name="__codelineno-3-61"></a>            networking<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
-<a href="#__codelineno-3-62" id="__codelineno-3-62" name="__codelineno-3-62"></a>        <span class="p">};</span>
-<a href="#__codelineno-3-63" id="__codelineno-3-63" name="__codelineno-3-63"></a>    <span class="p">};</span>
-<a href="#__codelineno-3-64" id="__codelineno-3-64" name="__codelineno-3-64"></a><span class="p">}</span>
+<a href="#__codelineno-3-9" id="__codelineno-3-9" name="__codelineno-3-9"></a>            <span class="c1"># 'meta' is available here (e.g. meta.domain, meta.name)</span>
+<a href="#__codelineno-3-10" id="__codelineno-3-10" name="__codelineno-3-10"></a>            options<span class="o">.</span><span class="ss">ipRanges</span> <span class="o">=</span> mkOption <span class="p">{</span> <span class="ss">type</span> <span class="o">=</span> listOf str<span class="p">;</span> <span class="p">};</span>
+<a href="#__codelineno-3-11" id="__codelineno-3-11" name="__codelineno-3-11"></a>        <span class="p">};</span>
+<a href="#__codelineno-3-12" id="__codelineno-3-12" name="__codelineno-3-12"></a>
+<a href="#__codelineno-3-13" id="__codelineno-3-13" name="__codelineno-3-13"></a>        <span class="c1"># Maps over all instances and produces one result per instance.</span>
+<a href="#__codelineno-3-14" id="__codelineno-3-14" name="__codelineno-3-14"></a>        <span class="ss">perInstance</span> <span class="o">=</span> <span class="p">{</span> instanceName<span class="p">,</span> settings<span class="p">,</span> machine<span class="p">,</span> roles<span class="p">,</span> meta<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
+<a href="#__codelineno-3-15" id="__codelineno-3-15" name="__codelineno-3-15"></a>        <span class="c1"># Analog to 'perSystem' of flake-parts.</span>
+<a href="#__codelineno-3-16" id="__codelineno-3-16" name="__codelineno-3-16"></a>            <span class="c1"># For every instance of this service we will add a nixosModule to a peer-machine</span>
+<a href="#__codelineno-3-17" id="__codelineno-3-17" name="__codelineno-3-17"></a>            <span class="ss">nixosModule</span> <span class="o">=</span> <span class="p">{</span> config<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
+<a href="#__codelineno-3-18" id="__codelineno-3-18" name="__codelineno-3-18"></a>                <span class="c1"># Interaction examples what you could do here:</span>
+<a href="#__codelineno-3-19" id="__codelineno-3-19" name="__codelineno-3-19"></a>                <span class="c1"># - Get some settings of this machine</span>
+<a href="#__codelineno-3-20" id="__codelineno-3-20" name="__codelineno-3-20"></a>                <span class="c1"># settings.ipRanges</span>
+<a href="#__codelineno-3-21" id="__codelineno-3-21" name="__codelineno-3-21"></a>                <span class="c1">#</span>
+<a href="#__codelineno-3-22" id="__codelineno-3-22" name="__codelineno-3-22"></a>                <span class="c1"># - Get all controller names:</span>
+<a href="#__codelineno-3-23" id="__codelineno-3-23" name="__codelineno-3-23"></a>                <span class="c1"># allControllerNames = lib.attrNames roles.controller.machines</span>
+<a href="#__codelineno-3-24" id="__codelineno-3-24" name="__codelineno-3-24"></a>                <span class="c1">#</span>
+<a href="#__codelineno-3-25" id="__codelineno-3-25" name="__codelineno-3-25"></a>                <span class="c1"># - Get all roles of the machine:</span>
+<a href="#__codelineno-3-26" id="__codelineno-3-26" name="__codelineno-3-26"></a>                <span class="c1"># machine.roles</span>
+<a href="#__codelineno-3-27" id="__codelineno-3-27" name="__codelineno-3-27"></a>                <span class="c1">#</span>
+<a href="#__codelineno-3-28" id="__codelineno-3-28" name="__codelineno-3-28"></a>                <span class="c1"># - Get the settings that where applied to a specific controller machine:</span>
+<a href="#__codelineno-3-29" id="__codelineno-3-29" name="__codelineno-3-29"></a>                <span class="c1"># roles.controller.machines.jon.settings</span>
+<a href="#__codelineno-3-30" id="__codelineno-3-30" name="__codelineno-3-30"></a>                <span class="c1">#</span>
+<a href="#__codelineno-3-31" id="__codelineno-3-31" name="__codelineno-3-31"></a>                <span class="c1"># Add one systemd service for every instance</span>
+<a href="#__codelineno-3-32" id="__codelineno-3-32" name="__codelineno-3-32"></a>                systemd<span class="o">.</span>services<span class="o">.</span>zerotier-client-<span class="si">${</span>instanceName<span class="si">}</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-33" id="__codelineno-3-33" name="__codelineno-3-33"></a>
+<a href="#__codelineno-3-34" id="__codelineno-3-34" name="__codelineno-3-34"></a>                <span class="p">};</span>
+<a href="#__codelineno-3-35" id="__codelineno-3-35" name="__codelineno-3-35"></a>            <span class="p">};</span>
+<a href="#__codelineno-3-36" id="__codelineno-3-36" name="__codelineno-3-36"></a>        <span class="p">}</span>
+<a href="#__codelineno-3-37" id="__codelineno-3-37" name="__codelineno-3-37"></a>    <span class="p">};</span>
+<a href="#__codelineno-3-38" id="__codelineno-3-38" name="__codelineno-3-38"></a>    roles<span class="o">.</span><span class="ss">controller</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-39" id="__codelineno-3-39" name="__codelineno-3-39"></a>        <span class="ss">interface</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-3-40" id="__codelineno-3-40" name="__codelineno-3-40"></a>            <span class="c1"># These options can be set via 'roles.server.settings'</span>
+<a href="#__codelineno-3-41" id="__codelineno-3-41" name="__codelineno-3-41"></a>            options<span class="o">.</span>dynamicIp<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> mkOption <span class="p">{</span> <span class="ss">type</span> <span class="o">=</span> bool<span class="p">;</span> <span class="p">};</span>
+<a href="#__codelineno-3-42" id="__codelineno-3-42" name="__codelineno-3-42"></a>        <span class="p">};</span>
+<a href="#__codelineno-3-43" id="__codelineno-3-43" name="__codelineno-3-43"></a>        <span class="ss">perInstance</span> <span class="o">=</span> <span class="p">{</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{};</span>
+<a href="#__codelineno-3-44" id="__codelineno-3-44" name="__codelineno-3-44"></a>    <span class="p">};</span>
+<a href="#__codelineno-3-45" id="__codelineno-3-45" name="__codelineno-3-45"></a>
+<a href="#__codelineno-3-46" id="__codelineno-3-46" name="__codelineno-3-46"></a>    <span class="c1"># Maps over all machines and produces one result per machine.</span>
+<a href="#__codelineno-3-47" id="__codelineno-3-47" name="__codelineno-3-47"></a>    <span class="ss">perMachine</span> <span class="o">=</span> <span class="p">{</span> instances<span class="p">,</span> machine<span class="p">,</span> meta<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
+<a href="#__codelineno-3-48" id="__codelineno-3-48" name="__codelineno-3-48"></a>    <span class="c1"># Analog to 'perSystem' of flake-parts.</span>
+<a href="#__codelineno-3-49" id="__codelineno-3-49" name="__codelineno-3-49"></a>        <span class="c1"># For every machine of this service we will add exactly one nixosModule to a machine</span>
+<a href="#__codelineno-3-50" id="__codelineno-3-50" name="__codelineno-3-50"></a>        <span class="ss">nixosModule</span> <span class="o">=</span> <span class="p">{</span> config<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>
+<a href="#__codelineno-3-51" id="__codelineno-3-51" name="__codelineno-3-51"></a>            <span class="c1"># Interaction examples what you could do here:</span>
+<a href="#__codelineno-3-52" id="__codelineno-3-52" name="__codelineno-3-52"></a>            <span class="c1"># - Get the name of this machine</span>
+<a href="#__codelineno-3-53" id="__codelineno-3-53" name="__codelineno-3-53"></a>            <span class="c1"># machine.name</span>
+<a href="#__codelineno-3-54" id="__codelineno-3-54" name="__codelineno-3-54"></a>            <span class="c1">#</span>
+<a href="#__codelineno-3-55" id="__codelineno-3-55" name="__codelineno-3-55"></a>            <span class="c1"># - Get all roles of this machine across all instances:</span>
+<a href="#__codelineno-3-56" id="__codelineno-3-56" name="__codelineno-3-56"></a>            <span class="c1"># machine.roles</span>
+<a href="#__codelineno-3-57" id="__codelineno-3-57" name="__codelineno-3-57"></a>            <span class="c1">#</span>
+<a href="#__codelineno-3-58" id="__codelineno-3-58" name="__codelineno-3-58"></a>            <span class="c1"># - Get the settings of a specific instance of a specific machine</span>
+<a href="#__codelineno-3-59" id="__codelineno-3-59" name="__codelineno-3-59"></a>            <span class="c1"># instances.foo.roles.peer.machines.jon.settings</span>
+<a href="#__codelineno-3-60" id="__codelineno-3-60" name="__codelineno-3-60"></a>            <span class="c1">#</span>
+<a href="#__codelineno-3-61" id="__codelineno-3-61" name="__codelineno-3-61"></a>            <span class="c1"># Globally enable something</span>
+<a href="#__codelineno-3-62" id="__codelineno-3-62" name="__codelineno-3-62"></a>            networking<span class="o">.</span><span class="ss">enable</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+<a href="#__codelineno-3-63" id="__codelineno-3-63" name="__codelineno-3-63"></a>        <span class="p">};</span>
+<a href="#__codelineno-3-64" id="__codelineno-3-64" name="__codelineno-3-64"></a>    <span class="p">};</span>
+<a href="#__codelineno-3-65" id="__codelineno-3-65" name="__codelineno-3-65"></a><span class="p">}</span>
 </code></pre></div>
 <h3 id="using-values-from-a-nixos-machine-inside-the-module">Using values from a NixOS machine inside the module</h3>
 <div class="admonition example">

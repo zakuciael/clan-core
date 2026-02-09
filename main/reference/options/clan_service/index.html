@@ -2868,7 +2868,8 @@ It defines how the service should behave in the context of the clan.</p>
 </code></pre></div>
 <p>Note:</p>
 <ul>
-<li><code>machine.config</code> is not available here, since the role is definition is abstract.</li>
+<li><code>machine.config</code> is not available here, since the role definition is abstract.</li>
+<li><code>meta</code> is available as a module argument (e.g. for option defaults and examples).</li>
 <li><em>defaults</em> that depend on the <em>machine</em> or <em>instance</em> should be added to <em>settings</em> later in 'perInstance' or 'perMachine'</li>
 </ul>
 <p><strong>Type</strong>: <code>module</code></p>
@@ -2915,7 +2916,11 @@ The 'function' takes the <code>instance-name</code> and some other <code>argumen
 <a href="#__codelineno-25-3" id="__codelineno-25-3" name="__codelineno-25-3"></a><span class="p">}</span>
 </code></pre></div></p>
 </li>
-<li><code>extendSettings</code>: A function that takes a module and returns a new module with extended settings.
+<li>
+<p><code>meta</code>: The inventory meta configuration, including <code>meta.domain</code> and <code>meta.name</code>.</p>
+</li>
+<li>
+<p><code>extendSettings</code>: A function that takes a module and returns a new module with extended settings.
   <div class="highlight"><pre><span></span><code><a href="#__codelineno-26-1" id="__codelineno-26-1" name="__codelineno-26-1"></a>extendSettings <span class="p">{</span>
 <a href="#__codelineno-26-2" id="__codelineno-26-2" name="__codelineno-26-2"></a>  <span class="ss">timeout</span> <span class="o">=</span> mkForce <span class="mi">60</span><span class="p">;</span>
 <a href="#__codelineno-26-3" id="__codelineno-26-3" name="__codelineno-26-3"></a><span class="p">};</span>
@@ -2923,7 +2928,8 @@ The 'function' takes the <code>instance-name</code> and some other <code>argumen
 <a href="#__codelineno-26-5" id="__codelineno-26-5" name="__codelineno-26-5"></a><span class="p">{</span>
 <a href="#__codelineno-26-6" id="__codelineno-26-6" name="__codelineno-26-6"></a>  <span class="ss">timeout</span> <span class="o">=</span> <span class="mi">60</span><span class="p">;</span>
 <a href="#__codelineno-26-7" id="__codelineno-26-7" name="__codelineno-26-7"></a><span class="p">}</span>
-</code></pre></div></li>
+</code></pre></div></p>
+</li>
 </ul>
 <p><em>Returns</em> an <code>attribute set</code> containing:</p>
 <ul>
