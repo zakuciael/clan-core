@@ -4025,6 +4025,12 @@
                           "name": {
                             "type": "string"
                           },
+                          "machines": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
                           "secret": {
                             "type": "boolean"
                           },
@@ -4050,6 +4056,7 @@
                           "deploy",
                           "group",
                           "id",
+                          "machines",
                           "mode",
                           "name",
                           "needed_for",
@@ -4160,12 +4167,6 @@
                     "validation_hash": {
                       "type": "string",
                       "nullable": true
-                    },
-                    "machines": {
-                      "type": "array",
-                      "items": {
-                        "type": "string"
-                      }
                     }
                   },
                   "required": [
@@ -4177,7 +4178,6 @@
                     "dependencies",
                     "files",
                     "key",
-                    "machines",
                     "prompts",
                     "validation_hash"
                   ],
