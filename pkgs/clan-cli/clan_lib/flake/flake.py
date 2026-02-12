@@ -110,12 +110,9 @@ def is_pure_store_path(path: str) -> bool:
 
 
 class SetSelectorType(StrEnum):
-    """enum for the type of selector in a set.
-    For now this is either a string or a maybe selector.
-    """
+    """enum for the type of selector in a set."""
 
     STR = "str"
-    MAYBE = "maybe"
 
 
 @dataclass
@@ -134,13 +131,12 @@ class SetSelector:
 
 class SelectorType(StrEnum):
     """enum for the type of a selector
-    this can be all, string, set or maybe
+    this can be all, string, or set
     """
 
     ALL = "all"
     STR = "str"
     SET = "set"
-    MAYBE = "maybe"
 
 
 @dataclass
@@ -150,7 +146,6 @@ class Selector:
 
     if the type is all, no value is needed, since it selects all elements.
     if the type is str, the value is a string, which is the key in a dict.
-    if the type is maybe the value is a string, which is the key in a dict.
     if the type is set, the value is a list of SetSelector objects.
     """
 
@@ -173,13 +168,55 @@ class Selector:
                 msg = f"Expected str for STR selector, got {type(self.value)}"
                 raise ClanError(msg)
             return {"type": self.type.value, "value": self.value}
-        if self.type == SelectorType.MAYBE:
-            if not isinstance(self.value, str):
-                msg = f"Expected str for MAYBE selector, got {type(self.value)}"
-                raise ClanError(msg)
-            return {"type": self.type.value, "value": self.value}
         msg = f"Invalid selector type: {self.type}"
         raise ValueError(msg)
+
+
+@dataclass
+class SelectError:
+    """Error marker returned when a selector fails during unwrap.
+
+    This is NOT an exception - it's a marker value that gets inserted into
+    results when selectors encounter missing keys or evaluation failures.
+    Use filter_errors() to remove these from results.
+    """
+
+    path: str
+    reason: str
+    selector_str: str
+    flake_identifier: str
+
+
+def filter_errors(result: Any, depth: int = 0) -> Any:
+    """Filter out SelectError markers from a result at a given depth.
+
+    Args:
+        result: The result from unwrap_tryeval_result
+        depth: How many levels deep to filter. 0 means filter at current level,
+               1 means filter one level down, etc.
+
+    Returns:
+        The result with SelectError markers removed at the specified depth.
+
+    """
+    if depth < 0:
+        return result
+
+    if depth == 0:
+        if isinstance(result, SelectError):
+            return None
+        if isinstance(result, dict):
+            return {k: v for k, v in result.items() if not isinstance(v, SelectError)}
+        if isinstance(result, list):
+            return [v for v in result if not isinstance(v, SelectError)]
+        return result
+
+    # depth > 0: recurse into structure
+    if isinstance(result, dict):
+        return {k: filter_errors(v, depth - 1) for k, v in result.items()}
+    if isinstance(result, list):
+        return [filter_errors(v, depth - 1) for v in result]
+    return result
 
 
 class ClanSelectError(ClanError):
@@ -232,6 +269,203 @@ def selectors_as_json(selectors: list[Selector]) -> str:
     return json.dumps(selectors_as_dict(selectors))
 
 
+def to_tryeval_selector(selector: str) -> str:
+    """Transform a selector to use tryEval (!) for each attribute access.
+
+    The ? prefix is stripped (it has no special meaning).
+
+    Examples:
+        foo.bar -> !foo.!bar
+        foo.*.bar -> !foo.*.!bar
+        foo.{a,b}.bar -> !foo.{!a,!b}.!bar
+        foo.?bar -> !foo.!bar  (? stripped)
+
+    """
+    result = []
+    i = 0
+    while i < len(selector):
+        c = selector[i]
+        if c == ".":
+            result.append(".")
+            i += 1
+        elif c == "*":
+            result.append("*")
+            i += 1
+        elif c == "?":
+            # Strip ? prefix (no special meaning)
+            i += 1
+        elif c == "{":
+            result.append("{")
+            i += 1
+            while i < len(selector) and selector[i] != "}":
+                if selector[i] == ",":
+                    result.append(",")
+                    i += 1
+                elif selector[i] == "?":
+                    # Strip ? prefix (no special meaning)
+                    i += 1
+                elif selector[i] == '"':
+                    result.append("!")
+                    result.append('"')
+                    i += 1
+                    while i < len(selector) and selector[i] != '"':
+                        if selector[i] == "\\":
+                            result.append(selector[i])
+                            i += 1
+                            if i < len(selector):
+                                result.append(selector[i])
+                                i += 1
+                        else:
+                            result.append(selector[i])
+                            i += 1
+                    if i < len(selector):
+                        result.append('"')
+                        i += 1
+                else:
+                    result.append("!")
+                    while i < len(selector) and selector[i] not in ",}":
+                        result.append(selector[i])
+                        i += 1
+            if i < len(selector):
+                result.append("}")
+                i += 1
+        elif c == '"':
+            result.append("!")
+            result.append('"')
+            i += 1
+            while i < len(selector) and selector[i] != '"':
+                if selector[i] == "\\":
+                    result.append(selector[i])
+                    i += 1
+                    if i < len(selector):
+                        result.append(selector[i])
+                        i += 1
+                else:
+                    result.append(selector[i])
+                    i += 1
+            if i < len(selector):
+                result.append('"')
+                i += 1
+        else:
+            result.append("!")
+            while i < len(selector) and selector[i] not in ".{":
+                result.append(selector[i])
+                i += 1
+    return "".join(result)
+
+
+def unwrap_tryeval_result(
+    result: Any,
+    selectors: list[Selector],
+    selector_str: str,
+    flake_identifier: str,
+    depth: int = 0,
+    path: str = "",
+) -> Any:
+    """Unwrap tryEval results from nix-select, guided by parsed selectors.
+
+    Each !attr in nix produces { attr: { success: bool, value?: any } }.
+    This function unwraps based on selector type:
+    - STR: success → raw value, failure → SelectError
+    - ALL: iterate keys, recurse, failure → SelectError
+    - SET: iterate set keys with tryEval per key, missing/failure → SelectError
+
+    Returns SelectError markers for failures. Use filter_errors() to remove them.
+    """
+    if depth >= len(selectors):
+        return result
+
+    selector = selectors[depth]
+
+    if selector.type == SelectorType.STR:
+        if not isinstance(result, dict) or len(result) != 1:
+            return result
+        key = next(iter(result))
+        inner = result[key]
+        if not (isinstance(inner, dict) and "success" in inner):
+            return result
+        new_path = f"{path}.{key}" if path else key
+        if inner["success"]:
+            return unwrap_tryeval_result(
+                inner["value"],
+                selectors,
+                selector_str,
+                flake_identifier,
+                depth + 1,
+                new_path,
+            )
+        return SelectError(
+            path=new_path,
+            reason="evaluation failed",
+            selector_str=selector_str,
+            flake_identifier=flake_identifier,
+        )
+
+    if selector.type == SelectorType.ALL:
+        if not isinstance(result, dict):
+            return result
+        out = {}
+        for key, value in result.items():
+            new_path = f"{path}.{key}" if path else key
+            out[key] = unwrap_tryeval_result(
+                value,
+                selectors,
+                selector_str,
+                flake_identifier,
+                depth + 1,
+                new_path,
+            )
+        return out
+
+    if selector.type == SelectorType.SET:
+        if not isinstance(result, dict):
+            return result
+        if not isinstance(selector.value, list):
+            return result
+        out = {}
+        for subselector in selector.value:
+            key = subselector.value
+            new_path = f"{path}.{key}" if path else key
+            if key not in result:
+                out[key] = SelectError(
+                    path=new_path,
+                    reason="missing key",
+                    selector_str=selector_str,
+                    flake_identifier=flake_identifier,
+                )
+                continue
+            inner = result[key]
+            if isinstance(inner, dict) and "success" in inner:
+                if inner["success"]:
+                    out[key] = unwrap_tryeval_result(
+                        inner["value"],
+                        selectors,
+                        selector_str,
+                        flake_identifier,
+                        depth + 1,
+                        new_path,
+                    )
+                else:
+                    out[key] = SelectError(
+                        path=new_path,
+                        reason="evaluation failed",
+                        selector_str=selector_str,
+                        flake_identifier=flake_identifier,
+                    )
+            else:
+                out[key] = unwrap_tryeval_result(
+                    inner,
+                    selectors,
+                    selector_str,
+                    flake_identifier,
+                    depth + 1,
+                    new_path,
+                )
+        return out
+
+    return result
+
+
 def parse_selector(selector: str) -> list[Selector]:
     """Takes a string and returns a list of selectors.
 
@@ -268,7 +502,8 @@ def parse_selector(selector: str) -> list[Selector]:
                 stack.append("end")
                 selectors.append(Selector(type=SelectorType.ALL))
             elif c == "?":
-                stack.append("maybe")
+                # ? is stripped, treated as a regular string selector
+                stack.append("str")
             elif c == '"':
                 stack += ["str", "quote"]
             elif c == "{":
@@ -281,7 +516,8 @@ def parse_selector(selector: str) -> list[Selector]:
 
         elif mode == "set":
             if submode == "" and c == "?":
-                submode = "maybe"
+                # ? is stripped, treated as a regular string selector
+                submode = "str"
             elif c == "\\":
                 stack.append("escape")
                 if submode == "":
@@ -291,22 +527,16 @@ def parse_selector(selector: str) -> list[Selector]:
                 if submode == "":
                     submode = "str"
             elif c == ",":
-                if submode == "maybe":
-                    set_select_type = SetSelectorType.MAYBE
-                else:
-                    set_select_type = SetSelectorType.STR
-                acc_selectors.append(SetSelector(type=set_select_type, value=acc_str))
+                acc_selectors.append(
+                    SetSelector(type=SetSelectorType.STR, value=acc_str)
+                )
                 submode = ""
                 acc_str = ""
             elif c == "}":
                 # Only append selector if we have accumulated content
                 if acc_str != "" or submode != "":
-                    if submode == "maybe":
-                        set_select_type = SetSelectorType.MAYBE
-                    else:
-                        set_select_type = SetSelectorType.STR
                     acc_selectors.append(
-                        SetSelector(type=set_select_type, value=acc_str),
+                        SetSelector(type=SetSelectorType.STR, value=acc_str),
                     )
                 # Check for invalid multiselect patterns with outPath
                 for subselector in acc_selectors:
@@ -343,14 +573,10 @@ def parse_selector(selector: str) -> list[Selector]:
             stack.pop()
             acc_str += c
 
-        elif mode in {"str", "maybe"}:
+        elif mode == "str":
             if c == ".":
                 stack.pop()
-                if mode == "maybe":
-                    select_type = SelectorType.MAYBE
-                else:
-                    select_type = SelectorType.STR
-                selectors.append(Selector(type=select_type, value=acc_str))
+                selectors.append(Selector(type=SelectorType.STR, value=acc_str))
                 acc_str = ""
             elif c == "\\":
                 stack.append("escape")
@@ -358,12 +584,8 @@ def parse_selector(selector: str) -> list[Selector]:
                 acc_str += c
 
     if stack != []:
-        if stack[-1] == "str" or stack[-1] == "maybe":
-            if stack[-1] == "maybe":
-                select_type = SelectorType.MAYBE
-            else:
-                select_type = SelectorType.STR
-            selectors.append(Selector(type=select_type, value=acc_str))
+        if stack[-1] == "str":
+            selectors.append(Selector(type=SelectorType.STR, value=acc_str))
         elif stack[-1] == "end":
             pass
         else:
@@ -379,13 +601,11 @@ class FlakeCacheEntry:
     consists of a dict with the keys being the selectors and the values being FlakeCacheEntry objects.
 
     is_list is used to check if the value is a list.
-    exists is used to check if the value exists, which can be false if it was selected via maybe.
     fetched_all is used to check if we have all keys on the current level.
     """
 
     value: str | float | dict[str, Any] | None = field(default_factory=dict)
     is_list: bool = False
-    exists: bool = True
     fetched_all: bool = False
 
     def insert(
@@ -417,29 +637,11 @@ class FlakeCacheEntry:
                 self.value[selector.value] = FlakeCacheEntry()
             self.value[selector.value].insert(value, selectors[1:])
 
-        # if we get a MAYBE, check if the selector is in the output, if not we create a entry with exists = False
-        # otherwise we just insert the value into the current dict
-        # we can skip creating the non existing entry if we already fetched all keys
-        elif selector.type == SelectorType.MAYBE:
-            if not isinstance(self.value, dict):
-                msg = f"Expected dict for cache value in MAYBE, got {type(self.value)}"
-                raise ClanError(msg)
-            if not isinstance(value, dict):
-                msg = f"Expected dict for value in MAYBE, got {type(value)}"
-                raise ClanError(msg)
-            if not isinstance(selector.value, str):
-                msg = (
-                    f"Expected str for MAYBE selector value, got {type(selector.value)}"
-                )
-                raise ClanError(msg)
-            if selector.value in value:
-                if selector.value not in self.value:
-                    self.value[selector.value] = FlakeCacheEntry()
-                self.value[selector.value].insert(value[selector.value], selectors[1:])
-            elif not self.fetched_all:
-                if selector.value not in self.value:
-                    self.value[selector.value] = FlakeCacheEntry()
-                self.value[selector.value].exists = False
+        # Handle SelectError - store it directly as the value
+        # SelectError can occur at any depth when evaluation fails, so we store it
+        # regardless of remaining selectors (the error represents the result for that path)
+        elif isinstance(value, SelectError):
+            self.value = value
 
         # insert a dict is pretty straight forward
         elif isinstance(value, dict):
@@ -535,6 +737,10 @@ class FlakeCacheEntry:
         if isinstance(self.value, str | float | int | None):
             return True
 
+        # SelectError is always cached (it represents a known failure)
+        if isinstance(self.value, SelectError):
+            return True
+
         selector = Selector(type=SelectorType.ALL) if selectors == [] else selectors[0]
 
         # we just fetch all subkeys, so we need to check of we inserted all keys at this level before
@@ -557,28 +763,22 @@ class FlakeCacheEntry:
                 if val not in self.value:
                     # if we fetched all keys and we are not in the dict, we can assume we are cached
                     return self.fetched_all
-                # if a key does not exist from a previous fetch, we can assume it is cached
-                if self.value[val].exists is False:
-                    return True
                 if not self.value[val].is_cached(selectors[1:]):
                     return False
 
             return True
 
-        # string and maybe work the same for cache checking
-        if (selector.type in (SelectorType.STR, SelectorType.MAYBE)) and isinstance(
+        if selector.type == SelectorType.STR and isinstance(
             self.value,
             dict,
         ):
             if not isinstance(selector.value, str):
-                msg = f"Expected str for STR/MAYBE selector value in caching, got {type(selector.value)}"
+                msg = f"Expected str for STR selector value in caching, got {type(selector.value)}"
                 raise ClanError(msg)
             val = selector.value
             if val not in self.value:
                 # if we fetched all keys and we are not in there, refetching won't help, so we can assume we are cached
                 return self.fetched_all
-            if self.value[val].exists is False:
-                return True
             return self.value[val].is_cached(selectors[1:])
 
         return False
@@ -595,35 +795,16 @@ class FlakeCacheEntry:
         if selectors == [] and isinstance(self.value, str | float | int | None):
             return self.value
 
+        # if we have a SelectError stored, return it
+        if isinstance(self.value, SelectError):
+            return self.value
+
         # if we fetch a specific key, we return the recurse into that value in the dict
         if selector.type == SelectorType.STR and isinstance(self.value, dict):
             if not isinstance(selector.value, str):
                 msg = f"Expected str for STR selector value in select, got {type(selector.value)}"
                 raise ClanError(msg)
-            # If the entry was previously marked as non-existent by a MAYBE selector,
-            # we should raise KeyError for STR selectors
-            if selector.value in self.value and not self.value[selector.value].exists:
-                raise KeyError(selector.value)
             return self.value[selector.value].select(selectors[1:])
-
-        # if we are a MAYBE selector, we check if the key exists in the dict
-        if selector.type == SelectorType.MAYBE:
-            if not isinstance(selector.value, str):
-                msg = f"Expected str for MAYBE selector value in select, got {type(selector.value)}"
-                raise ClanError(msg)
-            if isinstance(self.value, dict):
-                if selector.value in self.value:
-                    if self.value[selector.value].exists:
-                        return {
-                            selector.value: self.value[selector.value].select(
-                                selectors[1:],
-                            ),
-                        }
-                    return {}
-                # Key not found, return empty dict for MAYBE selector
-                return {}
-            # Non-dict value (including None), return empty dict for MAYBE selector
-            return {}
 
         # Handle SET selector on non-dict values
         if selector.type == SelectorType.SET and not isinstance(self.value, dict):
@@ -632,43 +813,26 @@ class FlakeCacheEntry:
                     f"Expected list for SET selector value, got {type(selector.value)}"
                 )
                 raise ClanError(msg)
-            # Empty set or all sub-selectors are MAYBE
             if len(selector.value) == 0:
-                # Empty set, return empty dict
                 return {}
-            all_maybe = all(
-                subselector.type == SetSelectorType.MAYBE
-                for subselector in selector.value
-            )
-            if all_maybe:
-                # All sub-selectors are MAYBE, return empty dict for non-dict values
-                return {}
-            # Not all sub-selectors are MAYBE, fall through to raise KeyError
 
         # otherwise we return a list or a dict
         if isinstance(self.value, dict):
             keys_to_select: list[str] = []
             # if we want to select all keys, we take all existing sub elements
             if selector.type == SelectorType.ALL:
-                keys_to_select.extend(
-                    key for key in self.value if self.value[key].exists
-                )
+                keys_to_select.extend(self.value)
 
             # if we want to select a set of keys, we take the keys from the selector
             if selector.type == SelectorType.SET:
                 if not isinstance(selector.value, list):
                     msg = f"Expected list for SET selector value in select, got {type(selector.value)}"
                     raise ClanError(msg)
-                for subselector in selector.value:
-                    # make sure the keys actually exist if we have a maybe selector
-                    if subselector.type == SetSelectorType.MAYBE:
-                        if (
-                            subselector.value in self.value
-                            and self.value[subselector.value].exists
-                        ):
-                            keys_to_select.append(subselector.value)
-                    else:
-                        keys_to_select.append(subselector.value)
+                keys_to_select.extend(
+                    subselector.value
+                    for subselector in selector.value
+                    if subselector.value in self.value
+                )
 
             # if we are a list, return a list
             if self.is_list:
@@ -680,13 +844,7 @@ class FlakeCacheEntry:
             # otherwise return a dict
             result_dict: dict[str, Any] = {}
             for key in keys_to_select:
-                value = self.value[key].select(selectors[1:])
-                if self.value[key].exists and not (
-                    isinstance(value, dict)
-                    and len(value) == 0
-                    and self.value[key].value is None
-                ):
-                    result_dict[key] = value
+                result_dict[key] = self.value[key].select(selectors[1:])
             return result_dict
 
         # return a KeyError if we cannot fetch the key
@@ -718,11 +876,18 @@ class FlakeCacheEntry:
             value = json_data["value"] = {}
             for k, v in self.value.items():
                 value[k] = v.as_json()
+        elif isinstance(self.value, SelectError):
+            json_data["value"] = {
+                "_type": "SelectError",
+                "path": self.value.path,
+                "reason": self.value.reason,
+                "selector_str": self.value.selector_str,
+                "flake_identifier": self.value.flake_identifier,
+            }
         else:  # == str | float | None
             json_data["value"] = self.value
 
         json_data["is_list"] = self.is_list
-        json_data["exists"] = self.exists
         json_data["fetched_all"] = self.fetched_all
         return json_data
 
@@ -730,20 +895,26 @@ class FlakeCacheEntry:
     def from_json(json_data: dict[str, Any]) -> "FlakeCacheEntry":
         raw_value = json_data.get("value")
         if isinstance(raw_value, dict):
-            value: Any = {}
-            for k, v in raw_value.items():
-                value[k] = FlakeCacheEntry.from_json(v)
+            if raw_value.get("_type") == "SelectError":
+                value: Any = SelectError(
+                    path=raw_value["path"],
+                    reason=raw_value["reason"],
+                    selector_str=raw_value["selector_str"],
+                    flake_identifier=raw_value["flake_identifier"],
+                )
+            else:
+                value = {}
+                for k, v in raw_value.items():
+                    value[k] = FlakeCacheEntry.from_json(v)
         else:  # == str | float | None
             value = raw_value
 
         is_list = json_data.get("is_list", False)
-        exists = json_data.get("exists", True)
         fetched_all = json_data.get("fetched_all", False)
 
         return FlakeCacheEntry(
             value=value,
             is_list=is_list,
-            exists=exists,
             fetched_all=fetched_all,
         )
 
@@ -865,10 +1036,9 @@ class Flake:
     def get_input_names(self) -> list[str]:
         log.debug("flake.get_input_names is deprecated and will be removed")
         # inputs with flake = false do not have a _type attribute
-        flakes = self.select("inputs.*.?_type")
+        flakes = self.select("inputs.*._type")
 
-        #  filter out keys that do not have a _type attribute
-        return list(filter(lambda key: "_type" in flakes[key], flakes.keys()))
+        return list(flakes.keys())
 
     @property
     def path(self) -> Path:
@@ -1005,9 +1175,7 @@ class Flake:
 
         nix_options = self.nix_options[:] if self.nix_options is not None else []
 
-        str_selectors = [
-            selectors_as_json(parse_selector(selector)) for selector in selectors
-        ]
+        tryeval_selectors = [to_tryeval_selector(selector) for selector in selectors]
 
         config = nix_config()
 
@@ -1034,8 +1202,8 @@ class Flake:
                 result = builtins.toJSON [
                     {" ".join(
                         [
-                            f"(selectLib.applySelectors (builtins.fromJSON ''{attr}'') flake)"
-                            for attr in str_selectors
+                            f"(selectLib.select ''{attr}'' flake)"
+                            for attr in tryeval_selectors
                         ]
                     )}
                 ];
@@ -1094,7 +1262,11 @@ class Flake:
             raise ClanError(msg)
         self.load_cache()
         for i, selector in enumerate(selectors):
-            self._cache.insert(outputs[i], selector)
+            parsed = parse_selector(selector)
+            unwrapped = unwrap_tryeval_result(
+                outputs[i], parsed, selector, self.identifier
+            )
+            self._cache.insert(unwrapped, selector)
         if self.flake_cache_path:
             self._cache.save_to_file(self.flake_cache_path)
 

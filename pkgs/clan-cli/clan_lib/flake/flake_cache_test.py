@@ -7,10 +7,10 @@ import pytest
 from clan_cli.tests.fixtures_flakes import ClanFlake, create_test_machine_config
 
 from clan_lib.flake.flake import (
-    ClanSelectError,
     Flake,
     FlakeCache,
     FlakeCacheEntry,
+    SelectError,
     Selector,
     find_store_references,
     get_physical_store_path,
@@ -69,8 +69,8 @@ def test_insert_and_iscached() -> None:
     assert test_cache.is_cached(parse_selector("x.y.z.1"))
     assert not test_cache.is_cached(parse_selector("x.*.z"))
     assert test_cache.is_cached(parse_selector("x.{y}.z"))
-    assert test_cache.is_cached(parse_selector("x.?y.z"))
-    assert not test_cache.is_cached(parse_selector("x.?z.z"))
+    assert test_cache.is_cached(parse_selector("x.y.z"))
+    assert not test_cache.is_cached(parse_selector("x.z.z"))
 
     test_cache = FlakeCacheEntry()
     selectors = parse_selector("x.*.z")
@@ -82,9 +82,8 @@ def test_insert_and_iscached() -> None:
     assert test_cache.is_cached(parse_selector("x.y.z.1"))
     assert test_cache.is_cached(parse_selector("x.{y}.z"))
     assert test_cache.is_cached(parse_selector("x.{y,z}.z"))
-    assert test_cache.is_cached(parse_selector("x.{y,?z}.z"))
-    assert test_cache.is_cached(parse_selector("x.?y.z"))
-    assert test_cache.is_cached(parse_selector("x.?z.z"))
+    assert test_cache.is_cached(parse_selector("x.y.z"))
+    assert test_cache.is_cached(parse_selector("x.z.z"))
 
     test_cache = FlakeCacheEntry()
     selectors = parse_selector("x.{y}.z")
@@ -95,33 +94,8 @@ def test_insert_and_iscached() -> None:
     assert test_cache.is_cached(parse_selector("x.y.z.1"))
     assert not test_cache.is_cached(parse_selector("x.*.z"))
     assert test_cache.is_cached(parse_selector("x.{y}.z"))
-    assert test_cache.is_cached(parse_selector("x.?y.z"))
-    assert not test_cache.is_cached(parse_selector("x.?z.z"))
-
-    test_cache = FlakeCacheEntry()
-    selectors = parse_selector("x.?y.z")
-    test_cache.insert({"y": "x"}, selectors)
-    assert test_cache["x"]["y"]["z"].value == "x"
-    assert test_cache.is_cached(selectors)
-    assert not test_cache.is_cached(parse_selector("x.y"))
-    assert test_cache.is_cached(parse_selector("x.y.z.1"))
-    assert not test_cache.is_cached(parse_selector("x.*.z"))
-    assert test_cache.is_cached(parse_selector("x.{y}.z"))
-    assert test_cache.is_cached(parse_selector("x.?y.z"))
-    assert not test_cache.is_cached(parse_selector("x.?z.z"))
-
-    test_cache = FlakeCacheEntry()
-    selectors = parse_selector("x.?y.z")
-    test_cache.insert({}, selectors)
-    assert test_cache["x"]["y"].exists is False
-    assert test_cache.is_cached(selectors)
-    assert test_cache.is_cached(parse_selector("x.y"))
-    assert test_cache.is_cached(parse_selector("x.y.z.1"))
-    assert test_cache.is_cached(parse_selector("x.?y.z.1"))
-    assert not test_cache.is_cached(parse_selector("x.*.z"))
-    assert test_cache.is_cached(parse_selector("x.{y}.z"))
-    assert test_cache.is_cached(parse_selector("x.?y.abc"))
-    assert not test_cache.is_cached(parse_selector("x.?z.z"))
+    assert test_cache.is_cached(parse_selector("x.y.z"))
+    assert not test_cache.is_cached(parse_selector("x.z.z"))
 
     test_cache = FlakeCacheEntry()
     selectors = parse_selector("x.{y,z}.z")
@@ -133,8 +107,8 @@ def test_insert_and_iscached() -> None:
     assert test_cache.is_cached(parse_selector("x.y.z.1"))
     assert not test_cache.is_cached(parse_selector("x.*.z"))
     assert test_cache.is_cached(parse_selector("x.{y}.z"))
-    assert not test_cache.is_cached(parse_selector("x.?y.abc"))
-    assert test_cache.is_cached(parse_selector("x.?z.z"))
+    assert not test_cache.is_cached(parse_selector("x.y.abc"))
+    assert test_cache.is_cached(parse_selector("x.z.z"))
 
     test_cache = FlakeCacheEntry()
     selectors = parse_selector("x.y")
@@ -147,9 +121,9 @@ def test_insert_and_iscached() -> None:
     assert test_cache.is_cached(parse_selector("x.y.z.1"))
     assert not test_cache.is_cached(parse_selector("x.*.z"))
     assert test_cache.is_cached(parse_selector("x.{y}.z"))
-    assert test_cache.is_cached(parse_selector("x.?y.abc"))
-    assert test_cache.is_cached(parse_selector("x.?z.z"))
-    assert not test_cache.is_cached(parse_selector("x.?x.z"))
+    assert test_cache.is_cached(parse_selector("x.y.abc"))
+    assert test_cache.is_cached(parse_selector("x.z.z"))
+    assert not test_cache.is_cached(parse_selector("x.x.z"))
 
     test_cache = FlakeCacheEntry()
     selectors = parse_selector("x.y.z")
@@ -548,12 +522,10 @@ def test_reinserting_store_path_value() -> None:
 
 @pytest.mark.broken_on_darwin
 @pytest.mark.with_core
-def test_get_nonexistent_after_maybe(flake: ClanFlake) -> None:
-    """Test that if a nonexistent value is cached,
-    that the cache miss is not falsely stored as the value.
-    """
+def test_get_nonexistent_returns_error(flake: ClanFlake) -> None:
+    """Test that selecting a nonexistent attribute returns SelectError."""
     my_flake = Flake(str(flake.path))
 
-    my_flake.select("?nonExist")
-    with pytest.raises(ClanSelectError):
-        my_flake.select("nonExist")
+    result = my_flake.select("nonExist")
+    assert isinstance(result, SelectError)
+    assert result.reason == "evaluation failed"

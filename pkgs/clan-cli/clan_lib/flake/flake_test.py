@@ -10,8 +10,12 @@ from clan_lib.flake.flake import (
     Flake,
     FlakeCache,
     FlakeCacheEntry,
+    SelectError,
+    filter_errors,
     parse_selector,
     selectors_as_dict,
+    to_tryeval_selector,
+    unwrap_tryeval_result,
 )
 
 log = logging.getLogger(__name__)
@@ -24,7 +28,7 @@ def test_parse_selector() -> None:
     ]
     selectors = parse_selector("?x")
     assert selectors_as_dict(selectors) == [
-        {"type": "maybe", "value": "x"},
+        {"type": "str", "value": "x"},
     ]
     selectors = parse_selector('"x"')
     assert selectors_as_dict(selectors) == [
@@ -89,12 +93,12 @@ def test_parse_selector() -> None:
     selectors = parse_selector("x.?zzz.{y,?z,x,*}")
     assert selectors_as_dict(selectors) == [
         {"type": "str", "value": "x"},
-        {"type": "maybe", "value": "zzz"},
+        {"type": "str", "value": "zzz"},
         {
             "type": "set",
             "value": [
                 {"type": "str", "value": "y"},
-                {"type": "maybe", "value": "z"},
+                {"type": "str", "value": "z"},
                 {"type": "str", "value": "x"},
                 {"type": "str", "value": "*"},
             ],
@@ -105,7 +109,7 @@ def test_parse_selector() -> None:
     assert selectors_as_dict(selectors) == [
         {"type": "str", "value": "x"},
         {"type": "str", "value": "?zzz"},
-        {"type": "maybe", "value": "zzz.asd"},
+        {"type": "str", "value": "zzz.asd"},
         {"type": "str", "value": ""},
         {
             "type": "set",
@@ -126,10 +130,6 @@ def test_select() -> None:
     assert test_cache.select(parse_selector("a.b.c")) == "bla"
     assert test_cache.select(parse_selector("a.b")) == {"c": "bla"}
     assert test_cache.select(parse_selector("a")) == {"b": {"c": "bla"}}
-    assert test_cache.select(parse_selector("a.b.?c")) == {"c": "bla"}
-    assert test_cache.select(parse_selector("a.?b.?c")) == {"b": {"c": "bla"}}
-    assert test_cache.select(parse_selector("a.?c")) == {}
-    assert test_cache.select(parse_selector("a.?x.c")) == {}
     assert test_cache.select(parse_selector("a.*")) == {"b": {"c": "bla"}}
     assert test_cache.select(parse_selector("a.*.*")) == {"b": {"c": "bla"}}
     assert test_cache.select(parse_selector("a.*.c")) == {"b": "bla"}
@@ -137,14 +137,12 @@ def test_select() -> None:
     assert test_cache.select(parse_selector("a.{b}.c")) == {"b": "bla"}
     assert test_cache.select(parse_selector("a.{b}.{c}")) == {"b": {"c": "bla"}}
     assert test_cache.select(parse_selector("a.b.{c}")) == {"c": "bla"}
-    assert test_cache.select(parse_selector("a.{?b}.c")) == {"b": "bla"}
-    assert test_cache.select(parse_selector("a.{?b,?x}.c")) == {"b": "bla"}
     with pytest.raises(KeyError):
         test_cache.select(parse_selector("a.b.x"))
     with pytest.raises(KeyError):
         test_cache.select(parse_selector("a.b.c.x"))
-    with pytest.raises(KeyError):
-        test_cache.select(parse_selector("a.{b,x}.c"))
+    # SET skips keys not in the cache
+    assert test_cache.select(parse_selector("a.{b,x}.c")) == {"b": "bla"}
 
     testdict = {"x": {"y": [123, 345, 456], "z": "bla"}}
     test_cache.insert(testdict, parse_selector("testdict"))
@@ -163,17 +161,13 @@ def test_select() -> None:
     testdict2 = {"x": {"y": {"a": 1, "b": 2}, "z": None}, "n": {}}
     test_cache.insert(testdict2, parse_selector("testdict2"))
     assert test_cache.select(parse_selector("testdict2.n")) == {}
-    assert test_cache.select(parse_selector("testdict2.?n")) == {"n": {}}
-    assert test_cache.select(parse_selector("testdict2.x.*.?a")) == {"y": {"a": 1}}
-    assert test_cache.select(parse_selector("testdict2.x.z.?a")) == {}
-    assert test_cache.select(parse_selector("testdict2.x.z.{?a}")) == {}
     assert test_cache.select(parse_selector("testdict2.x.z.{}")) == {}
     with pytest.raises(KeyError):
         test_cache.select(parse_selector("testdict2.x.z.a"))
     with pytest.raises(KeyError):
         test_cache.select(parse_selector("testdict2.x.z.{a}"))
     with pytest.raises(KeyError):
-        test_cache.select(parse_selector("testdict2.x.z.{a,?b}"))
+        test_cache.select(parse_selector("testdict2.x.z.{a,b}"))
 
 
 def test_out_path() -> None:
@@ -200,6 +194,118 @@ def test_out_path_in_multiselect_raises_exception() -> None:
         parse_selector("{?outPath}")
 
 
+def test_to_tryeval_selector() -> None:
+    assert to_tryeval_selector("foo.bar") == "!foo.!bar"
+    assert to_tryeval_selector("foo.*.bar") == "!foo.*.!bar"
+    assert to_tryeval_selector("foo.{a,b}.bar") == "!foo.{!a,!b}.!bar"
+    # ? is stripped, ! is added
+    assert to_tryeval_selector("?foo.bar") == "!foo.!bar"
+    assert to_tryeval_selector("foo.?bar") == "!foo.!bar"
+    assert to_tryeval_selector("foo.{?a,b}") == "!foo.{!a,!b}"
+    assert to_tryeval_selector("?foo.{?a,?b}.?baz") == "!foo.{!a,!b}.!baz"
+    # quoted strings
+    assert to_tryeval_selector('"foo".bar') == '!"foo".!bar'
+
+
+def test_unwrap_tryeval_result_str_success() -> None:
+    # !a.!b with both succeeding -> returns raw value
+    nix_result = {
+        "a": {"success": True, "value": {"b": {"success": True, "value": 42}}}
+    }
+    selectors = parse_selector("a.b")
+    assert unwrap_tryeval_result(nix_result, selectors, "a.b", "test-flake") == 42
+
+
+def test_unwrap_tryeval_result_str_failure() -> None:
+    # !a where a fails -> returns SelectError
+    nix_result = {"a": {"success": False}}
+    selectors = parse_selector("a.b")
+    result = unwrap_tryeval_result(nix_result, selectors, "a.b", "test-flake")
+    assert isinstance(result, SelectError)
+    assert result.path == "a"
+    assert result.reason == "evaluation failed"
+
+
+def test_unwrap_tryeval_result_wildcard() -> None:
+    # !a.*.!c -> iterate keys, unwrap each
+    nix_result = {
+        "a": {
+            "success": True,
+            "value": {
+                "x": {"c": {"success": True, "value": 1}},
+                "y": {"c": {"success": True, "value": 2}},
+            },
+        }
+    }
+    selectors = parse_selector("a.*.c")
+    assert unwrap_tryeval_result(nix_result, selectors, "a.*.c", "test-flake") == {
+        "x": 1,
+        "y": 2,
+    }
+
+
+def test_unwrap_tryeval_result_set_failure() -> None:
+    # {!a,!b} where b fails -> returns SelectError for b
+    nix_result = {
+        "a": {"success": True, "value": 1},
+        "b": {"success": False},
+    }
+    selectors = parse_selector("{a,b}")
+    result = unwrap_tryeval_result(nix_result, selectors, "{a,b}", "test-flake")
+    assert result["a"] == 1
+    assert isinstance(result["b"], SelectError)
+    assert result["b"].path == "b"
+    assert result["b"].reason == "evaluation failed"
+
+
+def test_unwrap_tryeval_result_set_missing() -> None:
+    # {!a,!b} where b is missing -> returns SelectError for b
+    nix_result = {
+        "a": {"success": True, "value": 1},
+    }
+    selectors = parse_selector("{a,b}")
+    result = unwrap_tryeval_result(nix_result, selectors, "{a,b}", "test-flake")
+    assert result["a"] == 1
+    assert isinstance(result["b"], SelectError)
+    assert result["b"].path == "b"
+    assert result["b"].reason == "missing key"
+
+
+def test_filter_errors_depth_0() -> None:
+    # Filter at depth 0 removes SelectError values from dict
+    err = SelectError(
+        path="b", reason="missing", selector_str="{a,b}", flake_identifier="test"
+    )
+    result = {"a": 1, "b": err, "c": 3}
+    filtered = filter_errors(result, depth=0)
+    assert filtered == {"a": 1, "c": 3}
+
+
+def test_filter_errors_depth_1() -> None:
+    # Filter at depth 1 removes SelectError values one level down
+    err = SelectError(
+        path="x.b", reason="missing", selector_str="*.{a,b}", flake_identifier="test"
+    )
+    result = {
+        "x": {"a": 1, "b": err},
+        "y": {"a": 2, "b": 3},
+    }
+    filtered = filter_errors(result, depth=1)
+    assert filtered == {
+        "x": {"a": 1},
+        "y": {"a": 2, "b": 3},
+    }
+
+
+def test_filter_errors_top_level_error() -> None:
+    # Filter at depth 0 on a SelectError returns None
+    err = SelectError(
+        path="a", reason="failed", selector_str="a", flake_identifier="test"
+    )
+    filtered = filter_errors(err, depth=0)
+    assert filtered is None
+
+
 @pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_conditional_all_selector(flake: ClanFlake) -> None:
@@ -215,10 +321,10 @@ def test_conditional_all_selector(flake: ClanFlake) -> None:
 
     assert flake1.get_input_names() == ["clan-core", "nixpkgs"]
     log.info("First select")
-    res1 = flake1.select("inputs.*.{?clan,?missing}.templates.*.*.description")
+    res1 = flake1.select("inputs.*.{clan}.templates.*.*.description")
 
     log.info("Second (cached) select")
-    res2 = flake1.select("inputs.*.{?clan,?missing}.templates.*.*.description")
+    res2 = flake1.select("inputs.*.{clan}.templates.*.*.description")
 
     assert res1 == res2
     assert res1["clan-core"].get("clan") is not None
