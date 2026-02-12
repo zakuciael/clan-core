@@ -21,7 +21,7 @@
     treefmt-nix.url = "github:numtide/treefmt-nix";
     treefmt-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-select.url = "https://git.clan.lol/clan/nix-select/archive/main.tar.gz";
+    nix-select.url = "https://git.clan.lol/clan/nix-select/archive/tryeval-operator.tar.gz";
 
     data-mesher = {
       url = "https://git.clan.lol/clan/data-mesher/archive/main.tar.gz";
