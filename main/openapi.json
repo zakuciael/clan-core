@@ -4173,7 +4173,6 @@
                     "_flake",
                     "_previous_values",
                     "_public_store",
-                    "_secret_cache",
                     "_secret_store",
                     "dependencies",
                     "files",
