@@ -616,6 +616,28 @@ class LogManager:
 
         return None
 
+    def _resolve_day_dir(self, date_day: str | None) -> LogDayDir | None:
+        """Resolve a date string to a LogDayDir, or use the most recent day.
+
+        Returns None if no valid day directory can be found.
+        """
+        if date_day is None:
+            days = self.list_log_days()
+            return days[0] if days else None
+
+        if not is_correct_day_format(date_day):
+            return None
+        try:
+            day_dir = LogDayDir(
+                date_day=date_day,
+                _base_dir=self.base_dir,
+            )
+        except ValueError:
+            return None
+        if not day_dir.get_dir_path().exists():
+            return None
+        return day_dir
+
     def filter(
         self,
         selector: list[str] | None = None,
@@ -638,24 +660,9 @@ class LogManager:
         if selector is None:
             selector = []
 
-        # Get the day to search in
-        if date_day is None:
-            days = self.list_log_days()
-            if not days:
-                return []
-            day_dir = days[0]  # Most recent day
-        else:
-            if not is_correct_day_format(date_day):
-                return []
-            try:
-                day_dir = LogDayDir(
-                    date_day=date_day,
-                    _base_dir=self.base_dir,
-                )
-                if not day_dir.get_dir_path().exists():
-                    return []
-            except ValueError:
-                return []
+        day_dir = self._resolve_day_dir(date_day)
+        if day_dir is None:
+            return []
 
         # Empty path means list top-level groups
         if not selector:
@@ -672,12 +679,8 @@ class LogManager:
         if not dir_path.exists() or not dir_path.is_dir():
             return []
 
-        # List directories and decode their names
-        folder_names = []
-        for subdir_path in dir_path.iterdir():
-            if subdir_path.is_dir():
-                # Decode the directory name
-                decoded_name = urllib.parse.unquote(subdir_path.name)
-                folder_names.append(decoded_name)
-
-        return sorted(folder_names)
+        return sorted(
+            urllib.parse.unquote(subdir_path.name)
+            for subdir_path in dir_path.iterdir()
+            if subdir_path.is_dir()
+        )

@@ -111,6 +111,260 @@ def is_total(typed_dict_class: type) -> bool:
     return getattr(typed_dict_class, "__total__", True)  # Default to True if not set
 
 
+def _dataclass_to_schema(
+    t: Any,
+    scope: list[str],
+    type_map: dict[TypeVar, type],
+) -> dict:
+    """Convert a dataclass type to a JSON Schema dict."""
+    fields = dataclasses.fields(t)
+    properties = {}
+    for f in fields:
+        if f.name.startswith("_"):
+            continue
+        if isinstance(f.type, str):
+            msg = f"Expected field type to be a type, got {f.type}, Have you imported `from __future__ import annotations`?"
+            raise JSchemaTypeError(msg)
+        properties[f.metadata.get("alias", f.name)] = type_to_dict(
+            f.type,
+            [*scope, f"{t.__name__}.{f.name}"],  # type: ignore[union-attr]
+            type_map,  # type: ignore[misc]
+        )
+
+    required_fields = {
+        f.name
+        for f in fields
+        # If first item is return, we are dealing with the return type
+        if next(iter(scope), None) == "return"
+        or (f.default is MISSING and f.default_factory is MISSING)
+    }
+
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": sorted(required_fields),
+        # Dataclasses can only have the specified properties
+        "additionalProperties": False,
+    }
+
+
+def _typed_dict_to_schema(
+    t: Any,
+    scope: list[str],
+    type_map: dict[TypeVar, type],
+) -> dict:
+    """Convert a TypedDict type to a JSON Schema dict."""
+    dict_fields = get_typed_dict_fields(t, scope)
+    dict_properties: dict = {}
+    explicit_optional: set[str] = set()
+    explicit_required: set[str] = set()
+    for field_name, field_type in dict_fields.items():
+        if get_origin(field_type) is NotRequired:
+            explicit_optional.add(field_name)
+        if get_origin(field_type) is Required:
+            explicit_required.add(field_name)
+
+        dict_properties[field_name] = type_to_dict(
+            field_type,
+            [*scope, f"{t.__name__}.{field_name}"],
+            type_map,
+        )
+
+    optional = set(dict_fields) - explicit_optional
+    return {
+        "type": "object",
+        "properties": dict_properties,
+        "required": sorted(optional) if is_total(t) else sorted(explicit_required),
+        "additionalProperties": False,
+    }
+
+
+def _generic_type_to_schema(
+    t: Any,
+    scope: list[str],
+    type_map: dict[TypeVar, type],
+) -> dict:
+    """Convert a parameterized generic type (list[X], dict[K,V], etc.) to JSON Schema."""
+    origin = get_origin(t)
+
+    if origin is None:
+        msg = f"{scope} Unhandled Type: "
+        raise JSchemaTypeError(msg, origin)
+
+    if origin is Literal:
+        return {
+            "type": "string",
+            "enum": list(get_args(t)),  # assumes all args are strings
+        }
+
+    if origin is Annotated:
+        base_type, *metadata = get_args(t)
+        schema = type_to_dict(base_type, scope)
+        return apply_annotations(schema, metadata)
+
+    # Sequences and TypedDict field wrappers both just recurse into the first arg
+    if origin in {list, set, frozenset, tuple}:
+        return {
+            "type": "array",
+            "items": type_to_dict(t.__args__[0], scope, type_map),
+        }
+
+    if origin in {NotRequired, Required, ReadOnly}:
+        return type_to_dict(t.__args__[0], scope, type_map)
+
+    if issubclass(origin, dict):
+        value_type = t.__args__[1]
+        additional = (
+            True if value_type is Any else type_to_dict(value_type, scope, type_map)
+        )
+        return {"type": "object", "additionalProperties": additional}
+
+    # Generic dataclass with type parameters — mimic TypeVar scoping via a stack
+    if dataclasses.is_dataclass(origin):
+        new_map = copy.deepcopy(type_map)
+        new_map.update(inspect_dataclass_fields(t))
+        return type_to_dict(origin, scope, new_map)
+
+    msg = f"{scope} - Error api type not yet supported {t!s}"
+    raise JSchemaTypeError(msg)
+
+
+_PRIMITIVE_TYPE_MAP: dict[type, str] = {
+    str: "string",
+    int: "integer",
+    float: "number",
+    bool: "boolean",
+    object: "object",
+    NoneType: "null",
+}
+
+
+def _concrete_type_to_schema(t: type, scope: list[str]) -> dict:
+    """Convert a concrete (non-generic) type to JSON Schema."""
+    schema_type = _PRIMITIVE_TYPE_MAP.get(t)
+    if schema_type is not None:
+        return {"type": schema_type}
+
+    if type(t) is EnumType:
+        return {
+            "type": "string",
+            "enum": [dataclass_to_dict(t(value)) for value in t],  # type: ignore[var-annotated]
+        }
+
+    if t is Any:
+        msg = f"{' '.join(scope)} - Usage of the Any type is not supported for API functions. In: {scope}"
+        raise JSchemaTypeError(msg)
+
+    if t is pathlib.Path:
+        return {"type": "string"}
+
+    if t is dict:
+        msg = f"{' '.join(scope)} - Generic 'dict' type not supported. Use dict[str, Any] or any more expressive type."
+        raise JSchemaTypeError(msg)
+
+    msg = f"{' '.join(scope)} - Basic type '{t!s}' is not supported"
+    raise JSchemaTypeError(msg)
+
+
+def _forward_ref_to_schema(
+    t: ForwardRef,
+    scope: list[str],
+    type_map: dict[TypeVar, type],
+    narrow_unsupported_union_types: bool,
+) -> dict:
+    """Resolve a ForwardRef and convert it to JSON Schema."""
+    module_name = getattr(t, "__forward_module__", None)
+    type_name = getattr(t, "__forward_arg__", None)
+
+    if module_name and type_name:
+        try:
+            module = importlib.import_module(module_name)
+            namespace = {**vars(module), "__builtins__": __builtins__}
+            resolved_type = eval(type_name, namespace)  # noqa: S307
+            return type_to_dict(
+                resolved_type, scope, type_map, narrow_unsupported_union_types
+            )
+        except (ImportError, NameError, AttributeError, SyntaxError) as e:
+            msg = f"{' '.join(scope)} - Could not resolve ForwardRef('{type_name}', module='{module_name}'): {e}"
+            raise JSchemaTypeError(msg) from e
+
+    msg = f"{' '.join(scope)} - ForwardRef without module or type name: {t}"
+    raise JSchemaTypeError(msg)
+
+
+def _union_to_schema(
+    t: Any,
+    scope: list[str],
+    type_map: dict[TypeVar, type],
+    narrow_unsupported_union_types: bool,
+) -> dict:
+    """Convert a Union type to JSON Schema (oneOf)."""
+    supported = []
+    for arg in get_args(t):
+        try:
+            supported.append(
+                type_to_dict(arg, scope, type_map, narrow_unsupported_union_types),
+            )
+        except JSchemaTypeError:
+            if narrow_unsupported_union_types:
+                continue
+            raise
+
+    if len(supported) == 0:
+        msg = f"{' '.join(scope)} - No supported types in Union {t!s}, type_map: {type_map}"
+        raise JSchemaTypeError(msg)
+    if len(supported) == 1:
+        return supported[0]
+    return {"oneOf": supported}
+
+
+def _unwrap_indirect_type(
+    t: Any,
+    scope: list[str],
+    type_map: dict[TypeVar, type],
+    narrow_unsupported_union_types: bool,
+) -> dict | None:
+    """Resolve TypeVar, NewType, and TypeAliasType by recursing into the underlying type.
+
+    Returns None if `t` is not one of these wrapper types.
+    """
+    if isinstance(t, TypeVar):
+        resolved = type_map.get(t)
+        if not resolved:
+            msg = f"{' '.join(scope)} - TypeVar {t} not found in type_map, map: {type_map}"
+            raise JSchemaTypeError(msg)
+        return type_to_dict(resolved, scope, type_map)
+
+    if isinstance(t, NewType):
+        return type_to_dict(t.__supertype__, scope, type_map)
+
+    if isinstance(t, TypeAliasType):
+        if t is AnyJson:
+            return {}
+        return type_to_dict(
+            t.__value__, scope, type_map, narrow_unsupported_union_types
+        )
+
+    return None
+
+
+def _resolve_sentinel_type(t: Any, scope: list[str]) -> dict | None:
+    """Return a fixed schema for sentinel types (None, string annotations, Unknown).
+
+    Returns None if `t` is not a sentinel type.
+    """
+    if t is None:
+        return {"type": "null"}
+    if isinstance(t, str):
+        if t == "JSONValue":
+            return {}  # Permissive schema — recursive type can't use $ref here
+        msg = f"{' '.join(scope)} - String type annotation '{t}' cannot be resolved. This may indicate a forward reference or recursive type."
+        raise JSchemaTypeError(msg)
+    if inspect.isclass(t) and t.__name__ == "Unknown":
+        return {}
+    return None
+
+
 def type_to_dict(
     t: Any,
     scope: list[str] | None = None,
@@ -119,270 +373,55 @@ def type_to_dict(
 ) -> dict:
     if scope is None:
         scope = []
-
     if type_map is None:
         type_map = {}
-    if t is None:
-        return {"type": "null"}
 
-    # Handle string type annotations (forward references represented as strings)
-    if isinstance(t, str):
-        # Special case for JSONValue which represents arbitrary JSON values
-        # This is a recursive type that can't be fully represented in JSON Schema without $ref
-        if t == "JSONValue":
-            # Return a permissive schema that allows any JSON-compatible value
-            # This matches the intent of JSONValue = str | int | float | bool | None | list[JSONValue] | dict[str, JSONValue]
-            return {}  # Empty schema allows any type
+    # Sentinel types that map to a fixed schema
+    sentinel = _resolve_sentinel_type(t, scope)
+    if sentinel is not None:
+        return sentinel
 
-        msg = f"{' '.join(scope)} - String type annotation '{t}' cannot be resolved. This may indicate a forward reference or recursive type."
-        raise JSchemaTypeError(msg)
-
-    if inspect.isclass(t) and t.__name__ == "Unknown":
-        # Empty should represent unknown
-        # We don't know anything about this type
-        # Nor about the nested fields, if there are any
-        return {}
-
+    # Structured types (dataclass, TypedDict)
     if dataclasses.is_dataclass(t):
-        fields = dataclasses.fields(t)
-        properties = {}
-        for f in fields:
-            if f.name.startswith("_"):
-                continue
-            if isinstance(f.type, str):
-                msg = f"Expected field type to be a type, got {f.type}, Have you imported `from __future__ import annotations`?"
-                raise JSchemaTypeError(msg)
-            properties[f.metadata.get("alias", f.name)] = type_to_dict(
-                f.type,
-                [*scope, f"{t.__name__}.{f.name}"],  # type: ignore[union-attr]
-                type_map,  # type: ignore[misc]
-            )
-
-        required = set()
-        for pn, pv in properties.items():
-            if pv.get("type") is not None:
-                if "null" not in pv["type"]:
-                    required.add(pn)
-
-            elif pv.get("oneOf") is not None and "null" not in [
-                i.get("type") for i in pv.get("oneOf", [])
-            ]:
-                required.add(pn)
-
-        required_fields = {
-            f.name
-            for f in fields
-            # If first item is return, we are dealing with the return type
-            if next(iter(scope), None) == "return"
-            or (f.default is MISSING and f.default_factory is MISSING)
-        }
-
-        # TODO: figure out why we needed to do this
-        # intersection = required_fields & required
-
-        return {
-            "type": "object",
-            "properties": properties,
-            "required": sorted(required_fields),
-            # Dataclasses can only have the specified properties
-            "additionalProperties": False,
-        }
-
+        return _dataclass_to_schema(t, scope, type_map)
     if is_typed_dict(t):
-        dict_fields = get_typed_dict_fields(t, scope)
-        dict_properties: dict = {}
-        explicit_optional: set[str] = set()
-        explicit_required: set[str] = set()
-        for field_name, field_type in dict_fields.items():
-            # Unwrap special case for "NotRequired" and "Required"
-            # A field type that only exist for TypedDicts
-            if get_origin(field_type) is NotRequired:
-                explicit_optional.add(field_name)
+        return _typed_dict_to_schema(t, scope, type_map)
 
-            if get_origin(field_type) is Required:
-                explicit_required.add(field_name)
-
-            dict_properties[field_name] = type_to_dict(
-                field_type,
-                [*scope, f"{t.__name__}.{field_name}"],
-                type_map,
-            )
-
-        optional = set(dict_fields) - explicit_optional
-        return {
-            "type": "object",
-            "properties": dict_properties,
-            "required": sorted(optional) if is_total(t) else sorted(explicit_required),
-            "additionalProperties": False,
-        }
-
+    # Union types
     origin = get_origin(t)
-    # UnionTypes
     if type(t) is UnionType or origin is Union:
-        supported = []
-        for arg in get_args(t):
-            try:
-                supported.append(
-                    type_to_dict(arg, scope, type_map, narrow_unsupported_union_types),
-                )
-            except JSchemaTypeError:
-                if narrow_unsupported_union_types:
-                    # If we are narrowing unsupported union types, we skip the error
-                    continue
-                raise
+        return _union_to_schema(t, scope, type_map, narrow_unsupported_union_types)
 
-        if len(supported) == 0:
-            msg = f"{' '.join(scope)} - No supported types in Union {t!s}, type_map: {type_map}"
-            raise JSchemaTypeError(msg)
+    # Indirect type wrappers (TypeVar, NewType, TypeAliasType)
+    unwrapped = _unwrap_indirect_type(
+        t, scope, type_map, narrow_unsupported_union_types
+    )
+    if unwrapped is not None:
+        return unwrapped
 
-        if len(supported) == 1:
-            # If there's only one supported type, return it directly
-            return supported[0]
+    return _dispatch_by_metatype(t, scope, type_map, narrow_unsupported_union_types)
 
-        # TODO: it would maybe be better to return 'anyOf' this should work for typescript
-        # But is more correct for JSON Schema validation
-        # i.e. 42 would match all of "int | float" which would be an invalid value for that using "oneOf"
 
-        # If there are multiple supported types, return them as oneOf
-        return {
-            "oneOf": supported,
-        }
+def _dispatch_by_metatype(
+    t: Any,
+    scope: list[str],
+    type_map: dict[TypeVar, type],
+    narrow_unsupported_union_types: bool,
+) -> dict:
+    """Dispatch to the correct schema converter based on the Python metatype of `t`."""
+    # Parameterized generics (list[X], dict[K,V], Annotated, etc.)
+    if hasattr(t, "__origin__"):
+        return _generic_type_to_schema(t, scope, type_map)
 
-    if isinstance(t, TypeVar):
-        # if t is a TypeVar, look up the type in the type_map
-        # And return the resolved type instead of the TypeVar
-        resolved = type_map.get(t)
-        if not resolved:
-            msg = f"{' '.join(scope)} - TypeVar {t} not found in type_map, map: {type_map}"
-            raise JSchemaTypeError(msg)
-        return type_to_dict(type_map.get(t), scope, type_map)
-
-    if isinstance(t, NewType):
-        origtype = t.__supertype__
-        return type_to_dict(origtype, scope, type_map)
-
-    if isinstance(t, TypeAliasType):
-        if t is AnyJson:
-            return {}
-        # Handle PEP 695 type aliases (type X = Y syntax)
-        return type_to_dict(
-            t.__value__, scope, type_map, narrow_unsupported_union_types
-        )
-
-    if hasattr(t, "__origin__"):  # Check if it's a generic type
-        origin = get_origin(t)
-        args = get_args(t)
-
-        if origin is None:
-            # Non-generic user-defined or built-in type
-            # TODO: handle custom types
-            msg = f"{scope} Unhandled Type: "
-            raise JSchemaTypeError(msg, origin)
-
-        if origin is Literal:
-            # Handle Literal values for enums in JSON Schema
-            return {
-                "type": "string",
-                "enum": list(args),  # assumes all args are strings
-            }
-
-        if origin is Annotated:
-            base_type, *metadata = get_args(t)
-            schema = type_to_dict(base_type, scope)  # Generate schema for the base type
-            return apply_annotations(schema, metadata)
-
-        if origin in {list, set, frozenset, tuple}:
-            return {
-                "type": "array",
-                "items": type_to_dict(t.__args__[0], scope, type_map),
-            }
-
-        # Used to mark optional fields in TypedDict
-        # Here we just unwrap the type and return the schema for the inner type
-        if origin is NotRequired or origin is Required or origin is ReadOnly:
-            return type_to_dict(t.__args__[0], scope, type_map)
-
-        if issubclass(origin, dict):
-            value_type = t.__args__[1]
-            if value_type is Any:
-                return {"type": "object", "additionalProperties": True}
-            return {
-                "type": "object",
-                "additionalProperties": type_to_dict(value_type, scope, type_map),
-            }
-        # Generic dataclass with type parameters
-        if dataclasses.is_dataclass(origin):
-            # This behavior should mimic the scoping of typeVars in dataclasses
-            # Once type_to_dict() encounters a TypeVar, it will look up the type in the type_map
-            # When type_to_dict() returns the map goes out of scope.
-            # This behaves like a stack, where the type_map is pushed and popped as we traverse the dataclass fields
-            new_map = copy.deepcopy(type_map)
-            new_map.update(inspect_dataclass_fields(t))
-            return type_to_dict(origin, scope, new_map)
-
-        msg = f"{scope} - Error api type not yet supported {t!s}"
-        raise JSchemaTypeError(msg)
-
+    # Concrete types (str, int, bool, Enum, Path, etc.)
     if isinstance(t, type):
-        if t is str:
-            return {"type": "string"}
-        if t is int:
-            return {"type": "integer"}
-        if t is float:
-            return {"type": "number"}
-        if t is bool:
-            return {"type": "boolean"}
-        if t is object:
-            return {"type": "object"}
-        if type(t) is EnumType:
-            return {
-                "type": "string",
-                # Construct every enum value and use the same method as the serde module for converting it into the same literal string
-                "enum": [dataclass_to_dict(t(value)) for value in t],  # type: ignore[var-annotated]
-            }
-        if t is Any:
-            msg = f"{' '.join(scope)} - Usage of the Any type is not supported for API functions. In: {scope}"
-            raise JSchemaTypeError(msg)
-        if t is pathlib.Path:
-            return {
-                # TODO: maybe give it a pattern for URI
-                "type": "string",
-            }
-        if t is dict:
-            msg = f"{' '.join(scope)} - Generic 'dict' type not supported. Use dict[str, Any] or any more expressive type."
-            raise JSchemaTypeError(msg)
+        return _concrete_type_to_schema(t, scope)
 
-        # Optional[T] gets internally transformed Union[T,NoneType]
-        if t is NoneType:
-            return {"type": "null"}
-
-        msg = f"{' '.join(scope)} - Basic type '{t!s}' is not supported"
-        raise JSchemaTypeError(msg)
-
-    # Handle ForwardRef types by resolving them to their actual types
+    # Forward references
     if isinstance(t, ForwardRef):
-        # Get the module name and type name from the forward ref
-        module_name = getattr(t, "__forward_module__", None)
-        type_name = getattr(t, "__forward_arg__", None)
-
-        if module_name and type_name:
-            try:
-                # Import the module to get its namespace
-                module = importlib.import_module(module_name)
-                namespace = {**vars(module), "__builtins__": __builtins__}
-
-                # Evaluate the type string in the namespace (handles both module types and builtins)
-                resolved_type = eval(type_name, namespace)  # noqa: S307
-                return type_to_dict(
-                    resolved_type, scope, type_map, narrow_unsupported_union_types
-                )
-
-            except (ImportError, NameError, AttributeError, SyntaxError) as e:
-                msg = f"{' '.join(scope)} - Could not resolve ForwardRef('{type_name}', module='{module_name}'): {e}"
-                raise JSchemaTypeError(msg) from e
-
-        msg = f"{' '.join(scope)} - ForwardRef without module or type name: {t}"
-        raise JSchemaTypeError(msg)
+        return _forward_ref_to_schema(
+            t, scope, type_map, narrow_unsupported_union_types
+        )
 
     msg = f"{' '.join(scope)} - Type '{t!s}' is not supported"
     raise JSchemaTypeError(msg)

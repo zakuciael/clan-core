@@ -521,191 +521,183 @@ class FlakeCacheEntry:
                 msg = f"Cannot insert {value} into cache, already have {self.value}"
                 raise TypeError(msg)
 
-    def is_cached(self, selectors: list[Selector]) -> bool:
-        selector: Selector
+    def _is_cached_all(self, selectors: list[Selector]) -> bool:
+        if not isinstance(self.value, dict):
+            msg = f"Expected dict for ALL selector caching, got {type(self.value)}"
+            raise ClanError(msg)
+        if self.fetched_all:
+            return all(self.value[sel].is_cached(selectors[1:]) for sel in self.value)
+        return False
 
-        # for store paths we have to check if they still exist, otherwise they have to be rebuild and are thus not cached
+    def _is_cached_set(self, selectors: list[Selector], selector: Selector) -> bool:
+        if not (isinstance(selector.value, list) and isinstance(self.value, dict)):
+            return False
+        for requested_selector in selector.value:
+            val = requested_selector.value
+            if val not in self.value:
+                return self.fetched_all
+            if self.value[val].exists is False:
+                return True
+            if not self.value[val].is_cached(selectors[1:]):
+                return False
+        return True
+
+    def _is_cached_str_or_maybe(
+        self, selectors: list[Selector], selector: Selector
+    ) -> bool:
+        if not isinstance(self.value, dict):
+            return False
+        if not isinstance(selector.value, str):
+            msg = f"Expected str for STR/MAYBE selector value in caching, got {type(selector.value)}"
+            raise ClanError(msg)
+        val = selector.value
+        if val not in self.value:
+            return self.fetched_all
+        if self.value[val].exists is False:
+            return True
+        return self.value[val].is_cached(selectors[1:])
+
+    def is_cached(self, selectors: list[Selector]) -> bool:
+        # For store paths check if they still exist, otherwise they must be rebuilt
         if isinstance(self.value, str):
             store_refs = find_store_references(self.value)
             if store_refs:
-                # Check if all store references exist at their physical location
                 return all(get_physical_store_path(ref).exists() for ref in store_refs)
 
-        # if self.value is not dict but we request more selectors, we assume we are cached and an error will be thrown in the select function
+        # Scalars are always considered cached
         if isinstance(self.value, str | float | int | None):
             return True
 
         selector = Selector(type=SelectorType.ALL) if selectors == [] else selectors[0]
 
-        # we just fetch all subkeys, so we need to check of we inserted all keys at this level before
         if selector.type == SelectorType.ALL:
-            if not isinstance(self.value, dict):
-                msg = f"Expected dict for ALL selector caching, got {type(self.value)}"
-                raise ClanError(msg)
-            if self.fetched_all:
-                return all(
-                    self.value[sel].is_cached(selectors[1:]) for sel in self.value
-                )
-            return False
-        if (
-            selector.type == SelectorType.SET
-            and isinstance(selector.value, list)
-            and isinstance(self.value, dict)
-        ):
-            for requested_selector in selector.value:
-                val = requested_selector.value
-                if val not in self.value:
-                    # if we fetched all keys and we are not in the dict, we can assume we are cached
-                    return self.fetched_all
-                # if a key does not exist from a previous fetch, we can assume it is cached
-                if self.value[val].exists is False:
-                    return True
-                if not self.value[val].is_cached(selectors[1:]):
-                    return False
-
-            return True
-
-        # string and maybe work the same for cache checking
-        if (selector.type in (SelectorType.STR, SelectorType.MAYBE)) and isinstance(
-            self.value,
-            dict,
-        ):
-            if not isinstance(selector.value, str):
-                msg = f"Expected str for STR/MAYBE selector value in caching, got {type(selector.value)}"
-                raise ClanError(msg)
-            val = selector.value
-            if val not in self.value:
-                # if we fetched all keys and we are not in there, refetching won't help, so we can assume we are cached
-                return self.fetched_all
-            if self.value[val].exists is False:
-                return True
-            return self.value[val].is_cached(selectors[1:])
-
+            return self._is_cached_all(selectors)
+        if selector.type == SelectorType.SET:
+            return self._is_cached_set(selectors, selector)
+        if selector.type in (SelectorType.STR, SelectorType.MAYBE):
+            return self._is_cached_str_or_maybe(selectors, selector)
         return False
 
-    def select(self, selectors: list[Selector]) -> Any:
-        selector: Selector
-        selector = Selector(type=SelectorType.ALL) if selectors == [] else selectors[0]
-
-        # mirror nix behavior where we return outPath if no further selector is specified
-        if selectors == [] and isinstance(self.value, dict) and "outPath" in self.value:
+    def _select_leaf(self) -> Any:
+        """Handle select when we're at the end of the selector chain."""
+        if isinstance(self.value, dict) and "outPath" in self.value:
             return self.value["outPath"].value
+        return self.value
 
-        # if we are at the end of the selector chain, we return the value
-        if selectors == [] and isinstance(self.value, str | float | int | None):
-            return self.value
+    def _select_str(self, selectors: list[Selector], selector: Selector) -> Any:
+        """Select a specific key from a dict value."""
+        if not isinstance(selector.value, str):
+            msg = f"Expected str for STR selector value in select, got {type(selector.value)}"
+            raise ClanError(msg)
+        if selector.value in self.value and not self.value[selector.value].exists:  # type: ignore[union-attr]
+            raise KeyError(selector.value)
+        return self.value[selector.value].select(selectors[1:])  # type: ignore[union-attr]
 
-        # if we fetch a specific key, we return the recurse into that value in the dict
-        if selector.type == SelectorType.STR and isinstance(self.value, dict):
-            if not isinstance(selector.value, str):
-                msg = f"Expected str for STR selector value in select, got {type(selector.value)}"
-                raise ClanError(msg)
-            # If the entry was previously marked as non-existent by a MAYBE selector,
-            # we should raise KeyError for STR selectors
-            if selector.value in self.value and not self.value[selector.value].exists:
-                raise KeyError(selector.value)
-            return self.value[selector.value].select(selectors[1:])
-
-        # if we are a MAYBE selector, we check if the key exists in the dict
-        if selector.type == SelectorType.MAYBE:
-            if not isinstance(selector.value, str):
-                msg = f"Expected str for MAYBE selector value in select, got {type(selector.value)}"
-                raise ClanError(msg)
-            if isinstance(self.value, dict):
-                if selector.value in self.value:
-                    if self.value[selector.value].exists:
-                        return {
-                            selector.value: self.value[selector.value].select(
-                                selectors[1:],
-                            ),
-                        }
-                    return {}
-                # Key not found, return empty dict for MAYBE selector
-                return {}
-            # Non-dict value (including None), return empty dict for MAYBE selector
+    def _select_maybe(self, selectors: list[Selector], selector: Selector) -> Any:
+        """Select a key that may or may not exist, returning {} if absent."""
+        if not isinstance(selector.value, str):
+            msg = f"Expected str for MAYBE selector value in select, got {type(selector.value)}"
+            raise ClanError(msg)
+        if not isinstance(self.value, dict):
             return {}
+        if selector.value in self.value and self.value[selector.value].exists:
+            return {
+                selector.value: self.value[selector.value].select(selectors[1:]),
+            }
+        return {}
 
-        # Handle SET selector on non-dict values
-        if selector.type == SelectorType.SET and not isinstance(self.value, dict):
-            if not isinstance(selector.value, list):
-                msg = (
-                    f"Expected list for SET selector value, got {type(selector.value)}"
-                )
-                raise ClanError(msg)
-            # Empty set or all sub-selectors are MAYBE
-            if len(selector.value) == 0:
-                # Empty set, return empty dict
-                return {}
-            all_maybe = all(
-                subselector.type == SetSelectorType.MAYBE
-                for subselector in selector.value
-            )
-            if all_maybe:
-                # All sub-selectors are MAYBE, return empty dict for non-dict values
-                return {}
-            # Not all sub-selectors are MAYBE, fall through to raise KeyError
+    def _select_set_non_dict(self, selector: Selector) -> Any | None:
+        """Handle SET selector on non-dict values. Returns {} or None to fall through."""
+        if not isinstance(selector.value, list):
+            msg = f"Expected list for SET selector value, got {type(selector.value)}"
+            raise ClanError(msg)
+        if len(selector.value) == 0:
+            return {}
+        if all(
+            subselector.type == SetSelectorType.MAYBE for subselector in selector.value
+        ):
+            return {}
+        return None  # Fall through to KeyError
 
-        # otherwise we return a list or a dict
-        if isinstance(self.value, dict):
-            keys_to_select: list[str] = []
-            # if we want to select all keys, we take all existing sub elements
-            if selector.type == SelectorType.ALL:
-                keys_to_select.extend(
-                    key for key in self.value if self.value[key].exists
-                )
+    def _select_from_dict(self, selectors: list[Selector], selector: Selector) -> Any:
+        """Select keys from a dict value and return as list or dict."""
+        keys_to_select: list[str] = []
 
-            # if we want to select a set of keys, we take the keys from the selector
-            if selector.type == SelectorType.SET:
-                if not isinstance(selector.value, list):
-                    msg = f"Expected list for SET selector value in select, got {type(selector.value)}"
-                    raise ClanError(msg)
-                for subselector in selector.value:
-                    # make sure the keys actually exist if we have a maybe selector
-                    if subselector.type == SetSelectorType.MAYBE:
-                        if (
-                            subselector.value in self.value
-                            and self.value[subselector.value].exists
-                        ):
-                            keys_to_select.append(subselector.value)
-                    else:
-                        keys_to_select.append(subselector.value)
-
-            # if we are a list, return a list
-            if self.is_list:
-                result_list: list[Any] = [
-                    self.value[index].select(selectors[1:]) for index in keys_to_select
-                ]
-                return result_list
-
-            # otherwise return a dict
-            result_dict: dict[str, Any] = {}
-            for key in keys_to_select:
-                value = self.value[key].select(selectors[1:])
-                if self.value[key].exists and not (
-                    isinstance(value, dict)
-                    and len(value) == 0
-                    and self.value[key].value is None
-                ):
-                    result_dict[key] = value
-            return result_dict
-
-        # return a KeyError if we cannot fetch the key
-        str_selector: str
         if selector.type == SelectorType.ALL:
-            str_selector = "*"
-        elif selector.type == SelectorType.SET:
+            keys_to_select.extend(
+                key
+                for key in self.value
+                if self.value[key].exists  # type: ignore[union-attr]
+            )
+
+        if selector.type == SelectorType.SET:
+            if not isinstance(selector.value, list):
+                msg = f"Expected list for SET selector value in select, got {type(selector.value)}"
+                raise ClanError(msg)
+            for subselector in selector.value:
+                if subselector.type == SetSelectorType.MAYBE:
+                    if (
+                        subselector.value in self.value  # type: ignore[operator]
+                        and self.value[subselector.value].exists  # type: ignore[index]
+                    ):
+                        keys_to_select.append(subselector.value)
+                else:
+                    keys_to_select.append(subselector.value)
+
+        if self.is_list:
+            return [
+                self.value[index].select(selectors[1:])
+                for index in keys_to_select  # type: ignore[index]
+            ]
+
+        result_dict: dict[str, Any] = {}
+        for key in keys_to_select:
+            value = self.value[key].select(selectors[1:])  # type: ignore[index]
+            if self.value[key].exists and not (  # type: ignore[index]
+                isinstance(value, dict)
+                and len(value) == 0
+                and self.value[key].value is None  # type: ignore[index]
+            ):
+                result_dict[key] = value
+        return result_dict
+
+    @staticmethod
+    def _selector_to_str(selector: Selector) -> str:
+        """Format a selector as a human-readable string for error messages."""
+        if selector.type == SelectorType.ALL:
+            return "*"
+        if selector.type == SelectorType.SET:
             if not isinstance(selector.value, list):
                 msg = f"Expected list for SET selector value in error handling, got {type(selector.value)}"
                 raise ClanError(msg)
-            subselectors = [subselector.value for subselector in selector.value]
-            str_selector = "{" + ",".join(subselectors) + "}"
-        else:
-            if not isinstance(selector.value, str):
-                msg = f"Expected str for selector value in error handling, got {type(selector.value)}"
-                raise ClanError(msg)
-            str_selector = selector.value
+            return "{" + ",".join(s.value for s in selector.value) + "}"
+        if not isinstance(selector.value, str):
+            msg = f"Expected str for selector value in error handling, got {type(selector.value)}"
+            raise ClanError(msg)
+        return selector.value
 
-        raise KeyError(str_selector)
+    def select(self, selectors: list[Selector]) -> Any:
+        if selectors == []:
+            return self._select_leaf()
+
+        selector = selectors[0]
+
+        if selector.type == SelectorType.STR and isinstance(self.value, dict):
+            return self._select_str(selectors, selector)
+
+        if selector.type == SelectorType.MAYBE:
+            return self._select_maybe(selectors, selector)
+
+        if selector.type == SelectorType.SET and not isinstance(self.value, dict):
+            result = self._select_set_non_dict(selector)
+            if result is not None:
+                return result
+            # Fall through to KeyError
+
+        if isinstance(self.value, dict):
+            return self._select_from_dict(selectors, selector)
+
+        raise KeyError(self._selector_to_str(selector))
 
     def __getitem__(self, name: str) -> "FlakeCacheEntry":
         if isinstance(self.value, dict):

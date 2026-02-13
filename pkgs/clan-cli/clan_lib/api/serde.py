@@ -100,10 +100,10 @@ def dataclass_to_dict(obj: Any, *, use_alias: bool = True) -> Any:
     """
 
     def _to_dict(obj: Any) -> Any:
-        """Utility function to convert dataclasses to dictionaries
-        It converts all nested dataclasses, lists, tuples, and dictionaries to dictionaries
+        """Convert dataclasses to dictionaries.
 
-        It does NOT convert member functions.
+        Converts all nested dataclasses, lists, tuples, and dictionaries
+        to dictionaries. Does NOT convert member functions.
         """
         if is_enum(obj):
             return get_enum_value(obj)
@@ -123,10 +123,8 @@ def dataclass_to_dict(obj: Any, *, use_alias: bool = True) -> Any:
             return [_to_dict(item) for item in obj]
         if isinstance(obj, dict):
             return {sanitize_string(k): _to_dict(v) for k, v in obj.items()}
-        if isinstance(obj, Path):
+        if isinstance(obj, str | Path):
             return sanitize_string(str(obj))
-        if isinstance(obj, str):
-            return sanitize_string(obj)
         return obj
 
     return _to_dict(obj)
@@ -199,6 +197,129 @@ def unwrap_union_type(type_hint: type | UnionType) -> list[type]:
 JsonValue = str | float | dict[str, Any] | list[Any] | None
 
 
+def _construct_primitive(
+    t: type,
+    field_value: JsonValue,
+    loc: list[str],
+) -> Any:
+    """Construct a primitive value (str, int, float, bool) or Enum from a JSON value."""
+    if t is str:
+        if not isinstance(field_value, str):
+            msg = f"Expected string, got {field_value}"
+            raise ClanError(msg, location=f"{loc}")
+        return field_value
+
+    if t is int and not isinstance(field_value, str):
+        return int(field_value)  # type: ignore[arg-type]
+    if t is float and not isinstance(field_value, str):
+        return float(field_value)  # type: ignore[arg-type]
+    if t is bool and isinstance(field_value, bool):
+        return field_value  # type: ignore[misc]
+
+    # Bare Enum subclasses (e.g. MyEnum, not Generic[Enum])
+    if issubclass(t, Enum):
+        return _construct_enum(t, None, field_value, loc)
+
+    return NotImplemented
+
+
+def _construct_union(
+    t: type | UnionType | TypeAliasType,
+    field_value: JsonValue,
+    loc: list[str],
+) -> Any:
+    """Try each member of a union type until one succeeds."""
+    inner_types = unwrap_union_type(t)
+    errors = []
+    for inner_type in inner_types:
+        try:
+            return construct_value(inner_type, field_value, loc)
+        except ClanError as exc:
+            errors.append(exc)
+            continue
+    msg = f"Cannot construct field of type {t} while constructing a union type from value: {field_value}"
+    for e in errors:
+        traceback.print_exception(e)
+    raise ClanError(msg, location=f"{loc}")
+
+
+def _construct_enum(
+    t: type | UnionType | TypeAliasType,
+    origin: type | None,
+    field_value: JsonValue,
+    loc: list[str],
+) -> Any:
+    """Construct an Enum value, raising ClanError on failure."""
+    try:
+        return t(field_value)  # type: ignore[operator]
+    except ValueError:
+        if isinstance(t, type) and issubclass(t, Enum):
+            members_str = ", ".join(t.__members__)
+        else:
+            members_str = str(origin)
+        msg = f"Expected one of {members_str}, got {field_value}"
+        raise ClanError(msg, location=f"{loc}") from ValueError
+
+
+def _construct_generic(
+    t: type | UnionType | TypeAliasType,
+    origin: type,
+    field_value: JsonValue,
+    loc: list[str],
+) -> Any:
+    """Construct values for generic types (list, dict, Literal, Enum, Annotated)."""
+    if origin is list:
+        if not isinstance(field_value, list):
+            msg = f"Expected list, got {field_value}"
+            raise ClanError(msg, location=f"{loc}")
+        return [construct_value(get_args(t)[0], item) for item in field_value]
+
+    if origin is dict and isinstance(field_value, dict):
+        return {
+            key: construct_value(get_args(t)[1], value)
+            for key, value in field_value.items()
+        }
+
+    if origin is Literal:
+        valid_values = get_args(t)
+        if field_value not in valid_values:
+            msg = f"Expected one of {', '.join(valid_values)}, got {field_value}"
+            raise ClanError(msg, location=f"{loc}")
+        return field_value
+
+    if origin is Enum or (isinstance(t, type) and issubclass(t, Enum)):
+        return _construct_enum(t, origin, field_value, loc)
+
+    if origin is Annotated:
+        (base_type,) = get_args(t)
+        return construct_value(base_type, field_value)
+
+    return NotImplemented
+
+
+def _construct_structural(
+    t: type | UnionType | TypeAliasType,
+    field_value: JsonValue,
+    loc: list[str],
+) -> Any:
+    """Try to construct dataclass or Path values. Returns NotImplemented if not applicable."""
+    if is_dataclass(t) and isinstance(field_value, dict):
+        if not isinstance(t, type):
+            msg = f"Expected a type, got {t}"
+            raise ClanError(msg)
+        return construct_dataclass(t, field_value)
+
+    if is_type_in_union(t, Path):
+        if not isinstance(field_value, str):
+            msg = (
+                f"Expected string, cannot construct pathlib.Path() from: {field_value} "
+            )
+            raise ClanError(msg, location=f"{loc}")
+        return Path(field_value)
+
+    return NotImplemented
+
+
 def construct_value(
     t: type | UnionType | TypeAliasType,
     field_value: JsonValue,
@@ -232,108 +353,46 @@ def construct_value(
         msg = f"Trying to construct field of type None. But got: {field_value}. loc: {loc}"
         raise ClanError(msg, location=f"{loc}")
 
+    # Unwrap type aliases
     if isinstance(t, TypeAliasType):
         return construct_value(t.__value__, field_value, loc)
 
     if is_type_in_union(t, type(None)) and field_value is None:
-        # Sometimes the field value is None, which is valid if the type hint allows None
         return None
 
-    # If the field is another dataclass
-    # Field_value must be a dictionary
-    if is_dataclass(t) and isinstance(field_value, dict):
-        if not isinstance(t, type):
-            msg = f"Expected a type, got {t}"
-            raise ClanError(msg)
-        return construct_dataclass(t, field_value)
+    # Dataclass, Path, and primitive types (str, int, float, bool)
+    for dispatch in (
+        lambda: _construct_structural(t, field_value, loc),
+        lambda: (
+            _construct_primitive(t, field_value, loc)
+            if isinstance(t, type)
+            else NotImplemented
+        ),
+    ):
+        result = dispatch()
+        if result is not NotImplemented:
+            return result
 
-    # If the field expects a path
-    # Field_value must be a string
-    if is_type_in_union(t, Path):
-        if not isinstance(field_value, str):
-            msg = (
-                f"Expected string, cannot construct pathlib.Path() from: {field_value} "
-            )
-            raise ClanError(
-                msg,
-                location=f"{loc}",
-            )
-
-        return Path(field_value)
-
-    if t is str:
-        if not isinstance(field_value, str):
-            msg = f"Expected string, got {field_value}"
-            raise ClanError(msg, location=f"{loc}")
-
-        return field_value
-
-    if t is int and not isinstance(field_value, str):
-        return int(field_value)  # type: ignore[arg-type]
-    if t is float and not isinstance(field_value, str):
-        return float(field_value)  # type: ignore[arg-type]
-    if t is bool and isinstance(field_value, bool):
-        return field_value  # type: ignore[misc]
-
-    # Union types construct the first non-None type
+    # Union types: try each member until one succeeds
     if is_union_type(t):
-        # Unwrap the union type
-        inner_types = unwrap_union_type(t)
-        # Construct the field value
-        errors = []
-        for inner_type in inner_types:
-            try:
-                return construct_value(inner_type, field_value, loc)
-            except ClanError as exc:
-                errors.append(exc)
-                continue
-        msg = f"Cannot construct field of type {t} while constructing a union type from value: {field_value}"
-        for e in errors:
-            traceback.print_exception(e)
-        raise ClanError(msg, location=f"{loc}")
+        return _construct_union(t, field_value, loc)
 
-    # Nested types
-    # list
-    # dict
+    # Generic types (list, dict, Literal, Enum, Annotated)
     origin = get_origin(t)
-    if origin is list:
-        if not isinstance(field_value, list):
-            msg = f"Expected list, got {field_value}"
-            raise ClanError(msg, location=f"{loc}")
+    if origin is not None:
+        result = _construct_generic(t, origin, field_value, loc)
+        if result is not NotImplemented:
+            return result
 
-        return [construct_value(get_args(t)[0], item) for item in field_value]
-    if origin is dict and isinstance(field_value, dict):
-        return {
-            key: construct_value(get_args(t)[1], value)
-            for key, value in field_value.items()
-        }
-    if origin is Literal:
-        valid_values = get_args(t)
-        if field_value not in valid_values:
-            msg = f"Expected one of {', '.join(valid_values)}, got {field_value}"
-            raise ClanError(msg, location=f"{loc}")
-        return field_value
+    return _construct_fallback(t, field_value, loc)
 
-    # Enums
-    if origin is Enum:
-        try:
-            return t(field_value)  # type: ignore[operator]
-        except ValueError:
-            msg = f"Expected one of {', '.join(str(origin))}, got {field_value}"
-            raise ClanError(msg, location=f"{loc}") from ValueError
 
-    if isinstance(t, type) and issubclass(t, Enum):
-        try:
-            return t(field_value)  # type: ignore[operator]
-        except ValueError:
-            msg = f"Expected one of {', '.join(t.__members__)}, got {field_value}"
-            raise ClanError(msg, location=f"{loc}") from ValueError
-
-    if origin is Annotated:
-        (base_type,) = get_args(t)
-        return construct_value(base_type, field_value)
-
-    # elif get_origin(t) is Union:
+def _construct_fallback(
+    t: type | UnionType | TypeAliasType,
+    field_value: JsonValue,
+    loc: list[str],
+) -> Any:
+    """Handle Any, TypedDict, Unknown, and raise for unhandled types."""
     if t is Any:
         return field_value
 
@@ -341,11 +400,9 @@ def construct_value(
         if not isinstance(field_value, dict):
             msg = f"Expected TypedDict {t}, got {field_value}"
             raise ClanError(msg, location=f"{loc}")
-
         return t(field_value)  # type: ignore[call-arg,operator]
 
     if inspect.isclass(t) and t.__name__ == "Unknown":
-        # Return the field value as is
         return field_value
 
     msg = f"Unhandled field type {t} with value {field_value}"
