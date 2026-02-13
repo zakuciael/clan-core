@@ -111,6 +111,7 @@ def is_pure_store_path(path: str) -> bool:
 
 class SetSelectorType(StrEnum):
     """enum for the type of selector in a set.
+
     For now this is either a string or a maybe selector.
     """
 
@@ -121,6 +122,7 @@ class SetSelectorType(StrEnum):
 @dataclass
 class SetSelector:
     """Represents a selector used in a set.
+
     type: SetSelectorType = SetSelectorType.STR
     value: str = "".
 
@@ -133,7 +135,8 @@ class SetSelector:
 
 
 class SelectorType(StrEnum):
-    """enum for the type of a selector
+    """enum for the type of a selector.
+
     this can be all, string, set or maybe.
     """
 
@@ -146,6 +149,7 @@ class SelectorType(StrEnum):
 @dataclass
 class Selector:
     """A class to represent a selector, which selects nix elements one level down.
+
     consists of a SelectorType and a value.
 
     if the type is all, no value is needed, since it selects all elements.
@@ -376,6 +380,7 @@ def parse_selector(selector: str) -> list[Selector]:
 @dataclass
 class FlakeCacheEntry:
     """a recursive structure to store the cache.
+
     consists of a dict with the keys being the selectors and the values being FlakeCacheEntry objects.
 
     is_list is used to check if the value is a list.
@@ -783,6 +788,7 @@ class FlakeCache:
 @dataclass
 class Flake:
     """Represents a flake, and is used to interact with it.
+
     values can be accessed using the select method, which will fetch the value from the cache if it is present.
     """
 
@@ -1134,6 +1140,7 @@ class Flake:
         selector: str,
     ) -> Any:
         """Selects a value from the cache based on the provided selector string.
+
         Fetches it via nix_build if it is not already cached.
 
         Args:

@@ -55,6 +55,7 @@ def get_machine_names(repo_root: Path, check_attr: str, system: str) -> list[str
 
 class TestFlake(Flake):
     """Flake class which is able to deal with not having an actual flake.
+
     All nix build and eval calls will be forwarded to:
       clan-core#checks.<system>.<test_name>.
     """
@@ -96,6 +97,7 @@ class TestFlake(Flake):
 
 class TestMachine(Machine):
     """Machine class which is able to deal with not having an actual flake.
+
     All nix build and eval calls will be forwarded to:
       clan-core#checks.<system>.<test_name>.nodes.<machine_name>.<attr>.
     """

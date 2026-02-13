@@ -52,6 +52,7 @@ def inspect_dataclass_fields(t: type) -> dict[TypeVar, type]:
 
 def apply_annotations(schema: dict[str, Any], annotations: list[Any]) -> dict[str, Any]:
     """Add metadata from typing.annotations to the json Schema.
+
     The annotations can be a dict, a tuple, or a string and is directly applied to the schema as shown below.
     No further validation is done, the caller is responsible for following json-schema.
 
@@ -105,7 +106,8 @@ def is_type_in_union(union_type: type | UnionType, target_type: type) -> bool:
 
 
 def is_total(typed_dict_class: type) -> bool:
-    """Check if a TypedDict has total=true
+    """Check if a TypedDict has total=true.
+
     https://typing.readthedocs.io/en/latest/spec/typeddict.html#interaction-with-total-false.
     """
     return getattr(typed_dict_class, "__total__", True)  # Default to True if not set

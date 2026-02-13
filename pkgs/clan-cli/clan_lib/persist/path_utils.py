@@ -151,6 +151,7 @@ def flatten_data_structured(
     data: dict, parent_path: PathTuple = ()
 ) -> dict[PathTuple, Any]:
     """Flatten data using tuple keys instead of string concatenation.
+
     This eliminates ambiguity between literal dots in keys vs nested structure.
 
     Args:

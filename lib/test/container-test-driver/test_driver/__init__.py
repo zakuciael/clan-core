@@ -178,7 +178,8 @@ def pythonize_name(name: str) -> str:
 
 
 def retry(fn: Callable, timeout: int = 900) -> None:
-    """Call the given function repeatedly, with 1 second intervals,
+    """Call the given function repeatedly, with 1 second intervals,.
+
     until it returns True or a timeout is reached.
     """
     for _ in range(timeout):
@@ -376,7 +377,8 @@ class Machine:
         return self.logger.nested(msg, my_attrs)
 
     def systemctl(self, q: str) -> subprocess.CompletedProcess:
-        """Runs `systemctl` commands with optional support for
+        """Runs `systemctl` commands with optional support for.
+
         `systemctl --user`.
 
         ```py
@@ -392,6 +394,7 @@ class Machine:
 
     def wait_until_succeeds(self, command: str, timeout: int = 900) -> str:
         """Repeat a shell command with 1-second intervals until it succeeds.
+
         Has a default timeout of 900 seconds which can be modified, e.g.
         `wait_until_succeeds(cmd, timeout=10)`. See `execute` for details on
         command execution.
@@ -430,6 +433,7 @@ class Machine:
 
     def wait_for_unit(self, unit: str, timeout: int = 900) -> None:
         """Wait for a systemd unit to get into "active" state.
+
         Throws exceptions on "failed" and "inactive" states as well as after
         timing out.
         """
@@ -702,7 +706,8 @@ class Driver:
 
 
 def writeable_dir(arg: str) -> Path:
-    """Raises an ArgumentTypeError if the given argument isn't a writeable directory
+    """Raises an ArgumentTypeError if the given argument isn't a writeable directory.
+
     Note: We want to fail as early as possible if a directory isn't writeable,
     since an executed nixos-test could fail (very late) because of the test-driver
     writing in a directory without proper permissions.

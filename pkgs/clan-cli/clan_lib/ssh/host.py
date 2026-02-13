@@ -13,6 +13,7 @@ cmdlog = logging.getLogger(__name__)
 
 class Host(Protocol):
     """Abstract base class for host command execution.
+
     This provides a common interface for both local and remote hosts.
     """
 
@@ -71,6 +72,7 @@ class Host(Protocol):
     @abstractmethod
     def host_connection(self) -> Iterator["Host"]:
         """Context manager to manage host connections.
+
         For remote hosts, this manages SSH ControlMaster connections.
         For local hosts, this is a no-op that returns self.
         """
@@ -82,5 +84,6 @@ class Host(Protocol):
         control_master: bool = True,
     ) -> dict[str, str]:
         """Get environment variables for Nix operations.
+
         Remote hosts will add NIX_SSHOPTS, local hosts won't.
         """

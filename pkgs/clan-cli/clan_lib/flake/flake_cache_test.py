@@ -549,7 +549,8 @@ def test_reinserting_store_path_value() -> None:
 @pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_get_nonexistent_after_maybe(flake: ClanFlake) -> None:
-    """Test that if a nonexistent value is cached,
+    """Test that if a nonexistent value is cached,.
+
     that the cache miss is not falsely stored as the value.
     """
     my_flake = Flake(str(flake.path))

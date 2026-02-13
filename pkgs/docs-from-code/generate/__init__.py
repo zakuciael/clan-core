@@ -353,6 +353,7 @@ def produce_clan_service_docs() -> None:
 
 def split_options_by_root(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
     """Split the flat dictionary of options into a dict of which each entry will construct complete option trees.
+
     {
         "a": { Data }
         "a.b": { Data }

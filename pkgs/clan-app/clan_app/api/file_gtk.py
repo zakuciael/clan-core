@@ -27,6 +27,7 @@ RESULT: dict[str, SuccessDataClass[list[str] | None] | ErrorDataClass] = {}
 
 def get_clan_folder() -> SuccessDataClass[Flake] | ErrorDataClass:
     """Opens the clan folder using the GTK file dialog.
+
     Returns the path to the clan folder or an error if it fails.
     """
     file_request = FileRequest(

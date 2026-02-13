@@ -118,7 +118,8 @@ def run_machine_hardware_info_init(
     opts: HardwareGenerateOptions,
     target_host: Remote,
 ) -> HardwareConfig:
-    """Generate hardware information for a machine
+    """Generate hardware information for a machine.
+
     and place the resulting *.nix file in the machine's directory.
     """
     machine = opts.machine
@@ -196,7 +197,8 @@ def run_machine_hardware_info_update(
     opts: HardwareGenerateOptions,
     target_host: Remote,
 ) -> HardwareConfig:
-    """Generate hardware information for a machine
+    """Generate hardware information for a machine.
+
     and place the resulting *.nix file in the machine's directory.
     """
     machine = opts.machine

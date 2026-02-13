@@ -119,6 +119,7 @@ class Machine:
 
     def build_host(self) -> Remote | None:
         """The host where the machine is built and deployed from.
+
         Can be the same as the target host.
         """
         remote = get_machine_host(self.name, self.flake, field="buildHost")
@@ -132,7 +133,8 @@ class Machine:
         self,
         attr: str,
     ) -> Any:
-        """Select a nix attribute of the machine
+        """Select a nix attribute of the machine.
+
         @attr: the attribute to get.
         """
         system = current_system()

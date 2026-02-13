@@ -160,7 +160,8 @@ def merge_objects[T](
     merge_lists: bool = True,
     path: list[str] = empty,
 ) -> T:
-    """Updates values in curr by values of update
+    """Updates values in curr by values of update.
+
     The output contains values for all keys of curr and update together.
 
     Lists are deduplicated and appended almost like in the nix module system.

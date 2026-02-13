@@ -133,6 +133,7 @@ def convert_to_markdown_link(line: str) -> str:
 
 def indent_next(text: str, indent_size: int = 4) -> str:
     """Indent all lines in a string except the first line.
+
     This is useful for adding multiline texts a lists in Markdown.
     """
     indent = " " * indent_size
@@ -295,7 +296,8 @@ def collect_commands() -> list[Category]:
 
 
 def build_command_reference() -> None:
-    """Function that will build the reference
+    """Function that will build the reference.
+
     and write it to the out path.
     """
     cmds = collect_commands()

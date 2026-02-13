@@ -39,7 +39,8 @@ from clan_lib.persist.inventory_store import InventoryStore
 def test_inventory_deserialize_variants(
     test_flake_with_core: FlakeForTest,
 ) -> None:
-    """Testing different inventory deserializations
+    """Testing different inventory deserializations.
+
     Inventory should always be deserializable to a dict.
     """
     inventory_store = InventoryStore(Flake(str(test_flake_with_core.path)))

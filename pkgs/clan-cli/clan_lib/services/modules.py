@@ -77,6 +77,7 @@ class ModuleManifest:
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "ModuleManifest":
         """Create an instance of this class from a dictionary.
+
         Drops any keys that are not defined in the dataclass.
         """
         valid = {f.name for f in fields(cls)}

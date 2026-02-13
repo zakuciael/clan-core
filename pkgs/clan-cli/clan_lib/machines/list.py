@@ -58,7 +58,8 @@ def extract_header(c: str) -> str:
 # get machine returns the machine already
 @API.register
 def get_machine_details(machine: Machine) -> MachineDetails:
-    """Retrieve detailed information about a machine, including its inventory,
+    """Retrieve detailed information about a machine, including its inventory,.
+
     hardware configuration, and disk schema if available.
 
     Args:

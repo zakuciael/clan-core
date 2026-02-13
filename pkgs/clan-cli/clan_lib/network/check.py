@@ -63,7 +63,8 @@ def check_machine_ssh_reachable(
     remote: Remote,
     opts: ConnectionOptions | None = None,
 ) -> None:
-    """Checks if a remote machine is reachable via SSH by attempting to open a TCP connection
+    """Checks if a remote machine is reachable via SSH by attempting to open a TCP connection.
+
     to the specified address and port.
 
     Args:

@@ -22,6 +22,7 @@ def machine_template(
     dst_machine_name: str,
 ) -> Iterator[Path]:
     """Create a machine from a template.
+
     This function will copy the template files to the machine specific directory of the specified flake.
 
     :param flake: The flake to create the machine in.
@@ -111,6 +112,7 @@ def clan_template(
     post_process: Callable[[Path], None] | None = None,
 ) -> Iterator[Path]:
     """Create a clan from a template.
+
     This function will copy the template files to a new clan directory.
 
     :param flake: The flake to create the machine in.

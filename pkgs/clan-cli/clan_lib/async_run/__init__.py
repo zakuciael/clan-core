@@ -52,6 +52,7 @@ class AsyncResult[R]:
     @property
     def result(self) -> R:
         """Unwraps and returns the result if no exception occurred.
+
         Raises the exception otherwise.
         """
         if isinstance(self._result, Exception):
@@ -226,6 +227,7 @@ class AsyncRuntime:
         **kwargs: P.kwargs,
     ) -> AsyncFuture[R]:
         """Run the given function asynchronously in a thread with a specific name and arguments.
+
         The function's static typing is preserved.
         """
         if opts is None:
@@ -261,6 +263,7 @@ class AsyncRuntime:
         **kwargs: P.kwargs,
     ) -> AsyncFutureRef[R, Q]:
         """The same as async_run, but with an additional reference to an object.
+
         This is useful to keep track of the origin of the task.
         """
         future = self.async_run(opts, function, *args, **kwargs)
@@ -313,6 +316,7 @@ class AsyncRuntime:
         traceback: types.TracebackType | None,
     ) -> None:
         """Exit the runtime context related to this object.
+
         Sets async_ctx.cancel to True to signal cancellation.
         """
         for name, task in self.tasks.items():

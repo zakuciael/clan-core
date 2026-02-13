@@ -335,6 +335,7 @@ def complete_vars_for_machine(
     **_kwargs: Any,
 ) -> Iterable[str]:
     """Provides completion functionality for variable names for a specific machine.
+
     Only completes vars that already exist in the vars directory on disk.
     This is fast as it only scans the filesystem without any evaluation.
     """
@@ -491,6 +492,7 @@ def complete_build_host(
     **_kwargs: Any,
 ) -> Iterable[str]:
     """Provides completion functionality for build host.
+
     Returns 'localhost' as a suggestion while allowing arbitrary SSH addresses.
     """
     return dict.fromkeys(["localhost"], "build_host")
@@ -500,7 +502,8 @@ def add_dynamic_completer(
     action: argparse.Action,
     completer: Callable[..., Iterable[str]],
 ) -> None:
-    """Add a completion function to an argparse action, this will only be added,
+    """Add a completion function to an argparse action, this will only be added,.
+
     if the argcomplete module is loaded.
     """
     if argcomplete:

@@ -57,6 +57,7 @@ def unwrap_known_unknown(value: Any) -> Any:
 
 def sanitize(data: Any, whitelist_paths: list[str], current_path: list[str]) -> Any:
     """Recursively walks dicts only, unwraps matching values only on whitelisted paths.
+
     Throws error if a value would be transformed on non-whitelisted path.
     """
     if isinstance(data, dict):
@@ -145,6 +146,7 @@ class InventoryStore:
 
     def _load_merged_inventory(self) -> InventorySnapshot:
         """Loads the evaluated inventory.
+
         After all merge operations with eventual nix code in buildClan.
 
         Evaluates clanInternals.inventoryClass.inventorySerialization with nix. Which is performant.
@@ -170,7 +172,8 @@ class InventoryStore:
         )
 
     def _get_persisted(self) -> InventoryInput:
-        """Load the inventory FILE from the flake directory
+        """Load the inventory FILE from the flake directory.
+
         If no file is found, returns an empty dictionary.
         """
         # TODO: make this configurable
@@ -265,7 +268,8 @@ class InventoryStore:
         message: str,
         commit: bool = True,
     ) -> None:
-        """Write the inventory to the flake directory
+        """Write the inventory to the flake directory.
+
         and commit it to git with the given message.
         """
         persistence_info = self._get_persistence_info()

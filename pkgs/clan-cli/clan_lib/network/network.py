@@ -202,7 +202,10 @@ class BestRemoteContext:
         self._remote: Remote | None = None
 
     def __enter__(self) -> "Remote":
-        """Establish the best remote connection for a machine following this priority:
+        """Establish the best remote connection for a machine.
+
+        Tries connections in priority order:
+
         1. If machine has targetHost in inventory, return a direct connection
         2. Return the highest priority network where machine is reachable
         3. If no network works, try to get targetHost from machine nixos config.

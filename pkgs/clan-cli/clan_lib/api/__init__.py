@@ -320,6 +320,7 @@ def import_all_modules_from_package(pkg: ModuleType) -> None:
 
 def load_in_all_api_functions() -> None:
     """For the global API object, to have all functions available.
+
     We have to make sure python loads every wrapped function at least once.
     This is done by importing all modules from the clan_lib and clan_cli packages.
     """

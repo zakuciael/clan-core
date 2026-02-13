@@ -217,6 +217,7 @@ def test_none_or_string() -> None:
 
 def test_union_with_none_edge_cases() -> None:
     """Test various union types with None to ensure issubclass() error is avoided.
+
     This specifically tests the fix for the TypeError in is_type_in_union.
     """
     # Test basic types with None

@@ -40,7 +40,6 @@ lint.ignore = [
   "INP001",  # implicit-namespace-package
 
   # Maybe we can fix those
-  "D205",    # missing-blank-line-after-summary
   "PLR0912", # too-many-branches
   "PLR0913", # too-many-arguments
   "PLR0915", # too-many-statements

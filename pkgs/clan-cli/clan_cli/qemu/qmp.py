@@ -36,7 +36,8 @@ class QMPTimeoutError(QMPError):
 
 
 class QEMUMonitorProtocol:
-    """Provide an API to connect to QEMU via QEMU Monitor Protocol (QMP) and then
+    """Provide an API to connect to QEMU via QEMU Monitor Protocol (QMP) and then.
+
     allow to handle commands and events.
     """
 

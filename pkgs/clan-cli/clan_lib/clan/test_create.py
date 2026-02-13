@@ -17,7 +17,8 @@ if TYPE_CHECKING:
 @pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_create_simple(tmp_path: Path, offline_flake_hook: Any) -> None:
-    """Template = 'default'
+    """Template = 'default'.
+
     # All default params.
     """
     dest = tmp_path / "test_clan"
@@ -53,6 +54,7 @@ def test_can_handle_path_without_slash(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Tests for a regression, where it broke when the path is a single word like `foo`.
+
     The flake identifier was interpreted as an external flake.
     """
     monkeypatch.chdir(tmp_path)
@@ -73,7 +75,8 @@ def test_can_handle_path_without_slash(
 @pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_create_with_name(tmp_path: Path, offline_flake_hook: Any) -> None:
-    """Template = 'default'
+    """Template = 'default'.
+
     # All default params.
     """
     dest = tmp_path / "test_clan"
@@ -222,7 +225,8 @@ def test_default_cant_be_modified_by_api(
 
 @pytest.mark.with_core
 def test_create_invalid_name(tmp_path: Path, offline_flake_hook: Any) -> None:
-    """Template = 'default'
+    """Template = 'default'.
+
     # All default params.
     """
     dest = tmp_path / "test_clan"

@@ -92,6 +92,7 @@ def get_machine_disk_schemas(
     check_hw: bool = True,
 ) -> dict[str, DiskSchema]:
     """Get the available disk schemas.
+
     This function reads the disk schemas from the templates directory and returns them as a dictionary.
     Offering options based on the hardware report of the machine.
 

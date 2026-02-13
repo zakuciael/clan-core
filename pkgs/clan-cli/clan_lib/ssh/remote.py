@@ -138,6 +138,7 @@ class Remote:
     @contextmanager
     def host_connection(self) -> Iterator["Remote"]:
         """Context manager to manage SSH ControlMaster connections.
+
         This will create a temporary directory for the control socket.
         """
         directory = None
@@ -189,6 +190,7 @@ class Remote:
     @contextmanager
     def become_root(self) -> Iterator["Remote"]:
         """Context manager to set up sudo askpass proxy.
+
         This will set up a proxy for sudo password prompts.
         """
         if self.user == "root":
@@ -247,6 +249,7 @@ class Remote:
         control_master: bool = True,
     ) -> CmdOut:
         """Internal method to run a command on the host via ssh.
+
         `control_path_dir`: If provided, SSH ControlMaster options will be used.
         """
         if extra_env is None:
@@ -403,6 +406,7 @@ class Remote:
 
     def _check_sshpass_errorcode(self, res: subprocess.CompletedProcess) -> None:
         """Check the return code of the sshpass command and raise an error if it indicates a failure.
+
         Error codes are based on man sshpass(1) and may vary by version.
         """
         if res.returncode == 0:
@@ -480,6 +484,7 @@ def _parse_ssh_uri(
     address: str,
 ) -> "Remote":
     """Parses an SSH URI into a Remote object.
+
     The address can be in the form of:
     - `ssh://[user@]hostname[:port]?option=value&option2=value2`
     - `[user@]hostname[:port]`

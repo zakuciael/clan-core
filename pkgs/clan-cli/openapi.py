@@ -136,7 +136,8 @@ def fix_nullables(schema: dict) -> dict:
 
 
 def fix_empty_required(schema: dict) -> dict:
-    """Recursively remove "required: []" from schemas
+    """Recursively remove "required: []" from schemas.
+
     This is valid in json schema, but leads to errors in some OpenAPI 3.0 renderers.
     """
     if isinstance(schema, dict):

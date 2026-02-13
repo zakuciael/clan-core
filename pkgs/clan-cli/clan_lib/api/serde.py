@@ -170,6 +170,7 @@ def is_type_in_union(union_type: type | UnionType, target_type: type) -> bool:
 
 def unwrap_none_type(type_hint: type | UnionType) -> type:
     """Takes a type union and returns the first non-None type.
+
     None | str
     =>
     str.
@@ -183,6 +184,7 @@ def unwrap_none_type(type_hint: type | UnionType) -> type:
 
 def unwrap_union_type(type_hint: type | UnionType) -> list[type]:
     """Takes a type union and returns the first non-None type.
+
     None | str
     =>
     str.
@@ -414,7 +416,8 @@ def construct_dataclass[T: Any](
     data: dict[str, Any],
     path: list[str] | None = None,
 ) -> T:
-    """Type t MUST be a dataclass
+    """Type t MUST be a dataclass.
+
     Dynamically instantiate a data class from a dictionary, handling nested data classes.
 
     Constructs the field values from the data dictionary using 'construct_value'

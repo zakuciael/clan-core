@@ -188,6 +188,7 @@ def _ensure_healthy(
     generators: list[Generator] | None = None,
 ) -> None:
     """Run health checks on the provided generators.
+
     Fails if any of the generators' health checks fail.
     """
     if generators is None:

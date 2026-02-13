@@ -1260,7 +1260,8 @@ def test_shared_vars_regeneration(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Ensure that is a shared generator gets generated on one machine, dependents of that
+    """Ensure that is a shared generator gets generated on one machine, dependents of that.
+
     shared generator on other machines get re-generated as well.
     """
     flake = flake_with_sops
@@ -1335,7 +1336,8 @@ def test_multi_machine_shared_vars(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Ensure that shared vars are regenerated only when they should, and also can be
+    """Ensure that shared vars are regenerated only when they should, and also can be.
+
     accessed by all machines that should have access.
 
     Specifically:
@@ -1726,7 +1728,8 @@ def test_share_mode_switch_regenerates_secret(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Test that switching a generator from share=false to share=true
+    """Test that switching a generator from share=false to share=true.
+
     causes the secret to be regenerated with a new value.
     """
     flake = flake_with_sops
@@ -2107,7 +2110,8 @@ def test_shared_generator_conflicting_definition_raises_error(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Test that vars generation raises an error when two machines have different
+    """Test that vars generation raises an error when two machines have different.
+
     definitions for the same shared generator.
     """
     flake = flake_with_sops
@@ -2148,7 +2152,8 @@ def test_shared_generator_allows_machine_specific_differences(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Test that vars generation doesn't raise an error when two machines
+    """Test that vars generation doesn't raise an error when two machines.
+
     only differ in machine-specific fields like owner, group and mode.
     """
     flake = flake_with_sops

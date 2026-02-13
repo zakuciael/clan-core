@@ -9,6 +9,7 @@ log = logging.getLogger(__name__)
 
 class Flake(Protocol):
     """Protocol for a local flake, which has a path attribute.
+
     Pass clan_lib.flake.Flake or any other object that implements this protocol.
     """
 
@@ -20,6 +21,7 @@ class Flake(Protocol):
 
 def transform_url(template_type: str, identifier: str, flake: Flake) -> tuple[str, str]:
     """Transform a template flake ref by injecting the context (clan|machine|disko) into the url.
+
     We do this for shorthand notation of URLs.
     If the attribute selector path is explicitly selecting an attribute, we don't transform it.
 

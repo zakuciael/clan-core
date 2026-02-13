@@ -29,6 +29,7 @@ def realize_nix_path(clan_dir: Flake, nix_path: str) -> None:
 
 def copy_from_nixstore(src: Path, dest: Path) -> None:
     """Copy a directory from the nix store to a destination path.
+
     Uses `cp -r` to recursively copy the directory.
     Ensures the destination directory is writable by the user.
     """

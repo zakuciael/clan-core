@@ -298,7 +298,8 @@ class StoreBase(ABC):
         """
 
     def get_validation(self, generator: GeneratorId) -> str | None:
-        """Return the invalidation hash that indicates if a generator needs to be re-run
+        """Return the invalidation hash that indicates if a generator needs to be re-run.
+
         due to a change in its definition.
         """
         hash_file = self.directory(generator, ".validation-hash")
@@ -332,7 +333,8 @@ class StoreBase(ABC):
         return [hash_file]
 
     def hash_is_valid(self, generator: GeneratorId, target_hash: str | None) -> bool:
-        """Check if the invalidation hash is up to date
+        """Check if the invalidation hash is up to date.
+
         If the hash is not set in nix and hasn't been stored before, it is considered valid
             -> this provides backward and forward compatibility.
         """
