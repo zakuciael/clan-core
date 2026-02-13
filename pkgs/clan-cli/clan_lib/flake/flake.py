@@ -38,7 +38,7 @@ log = logging.getLogger(__name__)
 
 
 class FlakeDoesNotExistError(ClanError):
-    """Raised when a flake does not exist"""
+    """Raised when a flake does not exist."""
 
     def __init__(self, flake_identifier: str, description: str | None = None) -> None:
         msg = f"Flake '{flake_identifier}' does not exist or is not a valid flake."
@@ -46,7 +46,7 @@ class FlakeDoesNotExistError(ClanError):
 
 
 class FlakeInvalidError(ClanError):
-    """Raised when a flake is invalid"""
+    """Raised when a flake is invalid."""
 
     def __init__(self, flake_identifier: str, description: str | None = None) -> None:
         msg = f"Flake is invalid. Could not find a flake.nix file in '{flake_identifier}'."
@@ -122,7 +122,7 @@ class SetSelectorType(StrEnum):
 class SetSelector:
     """Represents a selector used in a set.
     type: SetSelectorType = SetSelectorType.STR
-    value: str = ""
+    value: str = "".
 
     a set looks like this:
     {key1,key2}
@@ -134,7 +134,7 @@ class SetSelector:
 
 class SelectorType(StrEnum):
     """enum for the type of a selector
-    this can be all, string, set or maybe
+    this can be all, string, set or maybe.
     """
 
     ALL = "all"
@@ -747,7 +747,7 @@ class FlakeCacheEntry:
 
 @dataclass
 class FlakeCache:
-    """an in-memory cache for flake outputs, uses a recursive FLakeCacheEntry structure"""
+    """an in-memory cache for flake outputs, uses a recursive FLakeCacheEntry structure."""
 
     def __init__(self) -> None:
         self.cache: FlakeCacheEntry = FlakeCacheEntry()
@@ -893,7 +893,7 @@ class Flake:
         return module.VarsStore(flake=self)
 
     def prefetch(self) -> None:
-        """Loads the flake into the store and populates self.store_path and self.hash such that the flake can evaluate locally and offline"""
+        """Loads the flake into the store and populates self.store_path and self.hash such that the flake can evaluate locally and offline."""
         if self.nix_options is None:
             self.nix_options = []
 
@@ -1184,7 +1184,7 @@ class Flake:
         self,
         opts: "ListOptions | None" = None,
     ) -> "dict[str, MachineResponse]":
-        """List machines of a clan"""
+        """List machines of a clan."""
         from clan_lib.machines.actions import list_machines  # noqa: PLC0415
 
         return list_machines(self, opts)

@@ -36,7 +36,7 @@ def test_get_clan_directories_invalid_flake() -> None:
 def test_get_clan_directories_with_direct_directory_config(
     clan_flake: Callable[..., Flake],
 ) -> None:
-    """Test get_clan_directories with clan.directory set directly in Nix configuration"""
+    """Test get_clan_directories with clan.directory set directly in Nix configuration."""
     flake = clan_flake(
         raw="""
 {

@@ -106,7 +106,7 @@ def is_type_in_union(union_type: type | UnionType, target_type: type) -> bool:
 
 def is_total(typed_dict_class: type) -> bool:
     """Check if a TypedDict has total=true
-    https://typing.readthedocs.io/en/latest/spec/typeddict.html#interaction-with-total-false
+    https://typing.readthedocs.io/en/latest/spec/typeddict.html#interaction-with-total-false.
     """
     return getattr(typed_dict_class, "__total__", True)  # Default to True if not set
 

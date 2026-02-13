@@ -367,7 +367,7 @@ def split_options_by_root(options: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "c": {
             "c": { Data }
         }
-    }
+    }.
     """
     res: dict[str, dict[str, Any]] = {}
     for key, value in options.items():

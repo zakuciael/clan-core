@@ -74,7 +74,7 @@ def list_machines(
     flake: Flake,
     opts: ListOptions | None = None,
 ) -> dict[str, MachineResponse]:
-    """List machines of a clan"""
+    """List machines of a clan."""
     inventory_store = InventoryStore(flake=flake)
     inventory = inventory_store.read()
 

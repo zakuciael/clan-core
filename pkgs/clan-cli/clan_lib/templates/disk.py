@@ -164,7 +164,7 @@ def set_machine_disk_schema(
     force: bool = False,
     check_hw: bool = True,
 ) -> None:
-    """Set the disk placeholders of the template"""
+    """Set the disk placeholders of the template."""
     # Ensure the machine exists
     machine.get_inv_machine()
 

@@ -67,12 +67,12 @@ def get_machine_pubkey(clan_dir: Path, name: str) -> str:
 
 
 def has_machine(clan_dir: Path, name: str) -> bool:
-    """Checks if a machine exists in the sops machines folder"""
+    """Checks if a machine exists in the sops machines folder."""
     return (sops_machines_folder(clan_dir) / name / "key.json").exists()
 
 
 def list_sops_machines(clan_dir: Path) -> list[str]:
-    """Lists all machines in the sops machines folder"""
+    """Lists all machines in the sops machines folder."""
     path = sops_machines_folder(clan_dir)
 
     def validate(name: str) -> bool:

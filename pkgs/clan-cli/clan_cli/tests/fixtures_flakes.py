@@ -39,7 +39,7 @@ def def_value() -> defaultdict:
 
 def nested_dict() -> defaultdict:
     """Creates a defaultdict that allows for arbitrary levels of nesting.
-    For example: d['a']['b']['c'] = value
+    For example: d['a']['b']['c'] = value.
     """
     return defaultdict(def_value)
 
@@ -318,7 +318,7 @@ def create_flake(
     inventory_expr: str = r"{}",
 ) -> Iterator[FlakeForTest]:
     """Creates a flake with the given name and machines.
-    The machine names map to the machines in ./test_machines
+    The machine names map to the machines in ./test_machines.
     """
     if machines is None:
         machines = []

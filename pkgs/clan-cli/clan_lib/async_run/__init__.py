@@ -267,7 +267,7 @@ class AsyncRuntime:
         return AsyncFutureRef(_tid=future._tid, _runtime=self, ref=ref)  # noqa: SLF001
 
     def join_all(self) -> None:
-        """Wait for all tasks to finish"""
+        """Wait for all tasks to finish."""
         with self.condition:
             while any(
                 not task.finished for task in self.tasks.values()
@@ -275,7 +275,7 @@ class AsyncRuntime:
                 self.condition.wait()  # Wait until a thread signals completion
 
     def check_all(self) -> None:
-        """Check if there where any errors"""
+        """Check if there where any errors."""
         err_count = 0
 
         for name, task in self.tasks.items():

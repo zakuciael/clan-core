@@ -35,7 +35,7 @@ class SudoAskpassProxy:
         self.thread: threading.Thread | None = None
 
     def handle_password_request(self, prompt: str) -> str:
-        """Get password from local user"""
+        """Get password from local user."""
         try:
             # Run the password prompt command
             password_command = [
@@ -71,7 +71,7 @@ class SudoAskpassProxy:
             raise ClanError(msg) from e
 
     def _process(self, ssh_process: subprocess.Popen) -> None:
-        """Execute the remote command with password proxying"""
+        """Execute the remote command with password proxying."""
         # Monitor SSH output for password requests
         if ssh_process.stdout is None:
             msg = "SSH process stdout is None"
@@ -134,7 +134,7 @@ class SudoAskpassProxy:
         return askpass_script
 
     def cleanup(self) -> None:
-        """Terminate SSH process if still running"""
+        """Terminate SSH process if still running."""
         if self.ssh_process:
             with terminate_process(self.ssh_process):
                 pass

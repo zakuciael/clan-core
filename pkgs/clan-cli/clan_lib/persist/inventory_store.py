@@ -24,7 +24,7 @@ from clan_lib.persist.write_rules import AttributeMap, compute_attribute_persist
 
 
 def unwrap_known_unknown(value: Any) -> Any:
-    """Helper utility to unwrap our custom deferred module. (uniqueDeferredSerializableModule)
+    """Helper utility to unwrap our custom deferred module. (uniqueDeferredSerializableModule).
 
     This works because we control ClanLib.type.uniqueDeferredSerializableModule
 
@@ -112,7 +112,7 @@ class InventoryStore:
         _allowed_path_transforms: list[str] | None = None,
         _keys: set[str] | None = None,
     ) -> None:
-        """InventoryStore constructor
+        """InventoryStore constructor.
 
         :param flake: The flake to use
         :param inventory_file_name: The name of the inventory file
@@ -171,7 +171,7 @@ class InventoryStore:
 
     def _get_persisted(self) -> InventoryInput:
         """Load the inventory FILE from the flake directory
-        If no file is found, returns an empty dictionary
+        If no file is found, returns an empty dictionary.
         """
         # TODO: make this configurable
         if not self.inventory_file.exists():
@@ -188,7 +188,7 @@ class InventoryStore:
         return inventory
 
     def _get_introspection(self) -> dict:
-        """Returns the current priority of the inventory values
+        """Returns the current priority of the inventory values.
 
         machines = {
             __prio = 100;
@@ -207,7 +207,7 @@ class InventoryStore:
         return self._flake.select("clanInternals.inventoryClass.introspection")
 
     def _get_persistence_info(self) -> PersistenceInfo:
-        """Get the paths of the writeable keys in the inventory
+        """Get the paths of the writeable keys in the inventory.
 
         Load the inventory and determine the writeable keys
         Performs 2 nix evaluations to get the current priority and the inventory
@@ -227,7 +227,7 @@ class InventoryStore:
         return PersistenceInfo(attribute_props, data_eval, data_disk)
 
     def get_attribute_props(self) -> Any:
-        """Get the writeability of the inventory
+        """Get the writeability of the inventory.
 
         :return: A dictionary with the writeability of all paths
         """
@@ -235,7 +235,7 @@ class InventoryStore:
         return persistence_info.attribute_props
 
     def read(self) -> InventorySnapshot:
-        """Accessor to the merged inventory
+        """Accessor to the merged inventory.
 
         Side Effects:
             Runs 'nix eval' through the '_flake' member of this class
@@ -243,7 +243,7 @@ class InventoryStore:
         return self._load_merged_inventory()
 
     def delete(self, delete_set: set[PathTuple], commit: bool = True) -> None:
-        """Delete keys from the inventory"""
+        """Delete keys from the inventory."""
         data_disk = dict(self._get_persisted())
 
         for delete_path in delete_set:
@@ -266,7 +266,7 @@ class InventoryStore:
         commit: bool = True,
     ) -> None:
         """Write the inventory to the flake directory
-        and commit it to git with the given message
+        and commit it to git with the given message.
         """
         persistence_info = self._get_persistence_info()
         patchset, delete_set = calc_patches(
@@ -304,7 +304,7 @@ class InventoryStore:
         content: Any,
         post_write: Callable[[], None] | None = None,
     ) -> None:
-        """Write the content to the inventory file and run post_write callback"""
+        """Write the content to the inventory file and run post_write callback."""
         with self.inventory_file.open("w") as f:
             json.dump(content, f, indent=2)
 

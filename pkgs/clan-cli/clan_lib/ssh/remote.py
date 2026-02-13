@@ -117,7 +117,7 @@ class Remote:
         opts: RunOpts | None = None,
         extra_env: dict[str, str] | None = None,
     ) -> CmdOut:
-        """Command to run locally for the host"""
+        """Command to run locally for the host."""
         if opts is None:
             opts = RunOpts()
         env = opts.env or os.environ.copy()
@@ -483,7 +483,7 @@ def _parse_ssh_uri(
     The address can be in the form of:
     - `ssh://[user@]hostname[:port]?option=value&option2=value2`
     - `[user@]hostname[:port]`
-    The specification can be found here: https://www.ietf.org/archive/id/draft-salowey-secsh-uri-00.html
+    The specification can be found here: https://www.ietf.org/archive/id/draft-salowey-secsh-uri-00.html.
     """
     address = address.removeprefix("ssh://")
 

@@ -216,7 +216,7 @@ def complete_secrets(
     parsed_args: argparse.Namespace,
     **_kwargs: Any,
 ) -> Iterable[str]:
-    """Provides completion functionality for clan secrets"""
+    """Provides completion functionality for clan secrets."""
     flake = (
         clan_dir_result
         if (clan_dir_result := clan_dir(getattr(parsed_args, "flake", None)))
@@ -234,7 +234,7 @@ def complete_users(
     parsed_args: argparse.Namespace,
     **_kwargs: Any,
 ) -> Iterable[str]:
-    """Provides completion functionality for clan users"""
+    """Provides completion functionality for clan users."""
     flake = (
         clan_dir_result
         if (clan_dir_result := clan_dir(getattr(parsed_args, "flake", None)))
@@ -252,7 +252,7 @@ def complete_groups(
     parsed_args: argparse.Namespace,
     **_kwargs: Any,
 ) -> Iterable[str]:
-    """Provides completion functionality for clan groups"""
+    """Provides completion functionality for clan groups."""
     flake = (
         clan_dir_result
         if (clan_dir_result := clan_dir(getattr(parsed_args, "flake", None)))
@@ -271,7 +271,7 @@ def complete_templates_disko(
     parsed_args: argparse.Namespace,
     **_kwargs: Any,
 ) -> Iterable[str]:
-    """Provides completion functionality for disko templates"""
+    """Provides completion functionality for disko templates."""
     flake = (
         clan_dir_result
         if (clan_dir_result := clan_dir(getattr(parsed_args, "flake", None)))
@@ -292,7 +292,7 @@ def complete_templates_clan(
     parsed_args: argparse.Namespace,
     **_kwargs: Any,
 ) -> Iterable[str]:
-    """Provides completion functionality for clan templates"""
+    """Provides completion functionality for clan templates."""
     flake = (
         clan_dir_result
         if (clan_dir_result := clan_dir(getattr(parsed_args, "flake", None)))
@@ -313,7 +313,7 @@ def complete_templates_machine(
     parsed_args: argparse.Namespace,
     **_kwargs: Any,
 ) -> Iterable[str]:
-    """Provides completion functionality for machine templates"""
+    """Provides completion functionality for machine templates."""
     flake = (
         clan_dir_result
         if (clan_dir_result := clan_dir(getattr(parsed_args, "flake", None)))
@@ -380,7 +380,7 @@ def complete_target_host(
     parsed_args: argparse.Namespace,
     **_kwargs: Any,
 ) -> Iterable[str]:
-    """Provides completion functionality for target_host for a specific machine"""
+    """Provides completion functionality for target_host for a specific machine."""
     target_hosts: list[str] = []
     machine: str = parsed_args.machine
 
@@ -421,7 +421,7 @@ def complete_tags(
     parsed_args: argparse.Namespace,
     **_kwargs: Any,
 ) -> Iterable[str]:
-    """Provides completion functionality for tags inside the inventory"""
+    """Provides completion functionality for tags inside the inventory."""
     tags: list[str] = []
     threads = []
 

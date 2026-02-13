@@ -84,7 +84,7 @@ class ModuleManifest:
 
 
 def parse_frontmatter(readme_content: str) -> tuple[dict[str, Any] | None, str]:
-    """Extracts TOML frontmatter from a string
+    """Extracts TOML frontmatter from a string.
 
     Raises:
     - ClanError: If the toml frontmatter is invalid
@@ -193,7 +193,7 @@ def find_instance_refs_for_module(
     module_ref: InstanceModuleOutput,
     core_input_name: str,
 ) -> list[str]:
-    """Find all usages of a given module by its module_ref
+    """Find all usages of a given module by its module_ref.
 
     If the module is native:
         module_ref.input := None
@@ -241,7 +241,7 @@ def get_service_readmes(
     service_names: list[ServiceName],
     flake: Flake,
 ) -> ServiceReadmeCollection:
-    """Get the README content for a service module"""
+    """Get the README content for a service module."""
     query_param = "modulesPerSource"
 
     if input_name is None:
@@ -265,7 +265,7 @@ def get_service_readmes(
 
 @API.register
 def list_service_modules(flake: Flake) -> ClanModules:
-    """Show information about a module"""
+    """Show information about a module."""
     # inputName.moduleName -> ModuleInfo
     modules: dict[str, dict[str, Any]] = flake.select(inventory_input_modules())
 
@@ -328,7 +328,7 @@ def resolve_service_module_ref(
     flake: Flake,
     module_ref: InstanceModuleOutput,
 ) -> Module:
-    """Checks if the module reference is valid
+    """Checks if the module reference is valid.
 
     :param module_ref: The module reference to check
     :raises ClanError: If the module_ref is invalid or missing required fields
@@ -373,7 +373,7 @@ def get_service_module_schema(
     flake: Flake,
     module_ref: InstanceModuleOutput,
 ) -> dict[str, Any]:
-    """Returns the schema for a service module
+    """Returns the schema for a service module.
 
     :param module_ref: The module reference to get the schema for
     :return: Dict of schemas for the service module roles
@@ -399,7 +399,7 @@ def create_service_instance(
     module_ref: InstanceModuleOutput,
     roles: InstanceRolesInput,
 ) -> None:
-    """Show information about a module"""
+    """Show information about a module."""
     input_name, module_name = module_ref.get("input"), module_ref["name"]
     module = resolve_service_module_ref(flake, module_ref)
 
@@ -475,7 +475,7 @@ class InventoryInstanceInfo:
 
 @API.register
 def list_service_instances(flake: Flake) -> dict[str, InventoryInstanceInfo]:
-    """Returns all currently present service instances including their full configuration"""
+    """Returns all currently present service instances including their full configuration."""
     inventory_store = InventoryStore(flake)
     inventory = inventory_store.read()
 
@@ -506,7 +506,7 @@ def delete_service_instance(
     flake: Flake,
     instance_ref: str,
 ) -> None:
-    """Deletes an instance
+    """Deletes an instance.
 
     :param instance_ref: The name of the instance to update
 
@@ -536,7 +536,7 @@ def delete_service_instance(
 def set_service_instance(
     flake: Flake, instance_ref: str, roles: InstanceRolesInput
 ) -> None:
-    """Update the roles of a service instance
+    """Update the roles of a service instance.
 
     :param instance_ref: The name of the instance to update
     :param roles: The roles to update

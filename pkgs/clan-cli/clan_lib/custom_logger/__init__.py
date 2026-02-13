@@ -22,7 +22,7 @@ def _get_filepath(record: logging.LogRecord) -> Path:
 
 
 class PrefixFormatter(logging.Formatter):
-    """print errors in red and warnings in yellow"""
+    """print errors in red and warnings in yellow."""
 
     def __init__(self, trace_prints: bool = False) -> None:
         super().__init__()

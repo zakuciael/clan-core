@@ -1,4 +1,4 @@
-"""Nix store setup utilities for VM tests"""
+"""Nix store setup utilities for VM tests."""
 
 import ctypes
 import os
@@ -68,7 +68,7 @@ def mount(
 def setup_nix_in_nix(
     closure_info: str | None,
 ) -> Path:
-    """Set up Nix store inside test environment
+    """Set up Nix store inside test environment.
 
     Args:
         closure_info: Path to closure info directory containing store-paths file,
@@ -162,7 +162,7 @@ def prepare_test_flake(
     clan_core_for_checks: str,
     closure_info: str,
 ) -> tuple[Path, Path]:
-    """Set up Nix store and copy test flake to temporary directory
+    """Set up Nix store and copy test flake to temporary directory.
 
     Args:
         temp_dir: Temporary directory

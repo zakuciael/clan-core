@@ -134,7 +134,7 @@ def to_mutable(output: InventoryOutput) -> InventoryInput: ...
 
 
 def to_mutable(output: object) -> object:
-    """Convert ReadOnly output to mutable input, creating a deep copy"""
+    """Convert ReadOnly output to mutable input, creating a deep copy."""
     return deepcopy(output)
 
 

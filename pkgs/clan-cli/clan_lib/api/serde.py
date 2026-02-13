@@ -172,7 +172,7 @@ def unwrap_none_type(type_hint: type | UnionType) -> type:
     """Takes a type union and returns the first non-None type.
     None | str
     =>
-    str
+    str.
     """
     if is_union_type(type_hint):
         # Return the first non-None type
@@ -185,7 +185,7 @@ def unwrap_union_type(type_hint: type | UnionType) -> list[type]:
     """Takes a type union and returns the first non-None type.
     None | str
     =>
-    str
+    str.
     """
     if is_union_type(type_hint):
         # Return the first non-None type

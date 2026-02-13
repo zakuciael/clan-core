@@ -18,7 +18,7 @@ if TYPE_CHECKING:
 @pytest.mark.with_core
 def test_create_simple(tmp_path: Path, offline_flake_hook: Any) -> None:
     """Template = 'default'
-    # All default params
+    # All default params.
     """
     dest = tmp_path / "test_clan"
 
@@ -74,7 +74,7 @@ def test_can_handle_path_without_slash(
 @pytest.mark.with_core
 def test_create_with_name(tmp_path: Path, offline_flake_hook: Any) -> None:
     """Template = 'default'
-    # All default params
+    # All default params.
     """
     dest = tmp_path / "test_clan"
 
@@ -196,7 +196,7 @@ def test_minimal_can_be_modified_by_api(
 def test_default_cant_be_modified_by_api(
     tmp_path: Path, offline_flake_hook: Any
 ) -> None:
-    """Test that the default template correctly detects that it can't be modified by the API"""
+    """Test that the default template correctly detects that it can't be modified by the API."""
     dest = tmp_path / "test_clan"
 
     opts = CreateOptions(
@@ -223,7 +223,7 @@ def test_default_cant_be_modified_by_api(
 @pytest.mark.with_core
 def test_create_invalid_name(tmp_path: Path, offline_flake_hook: Any) -> None:
     """Template = 'default'
-    # All default params
+    # All default params.
     """
     dest = tmp_path / "test_clan"
 

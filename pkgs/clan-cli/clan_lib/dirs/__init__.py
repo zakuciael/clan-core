@@ -45,7 +45,7 @@ def clan_key_safe(flake_url: str) -> str:
 
 
 def find_toplevel(top_level_files: list[str]) -> Path | None:
-    """Returns the path to the toplevel of the clan flake"""
+    """Returns the path to the toplevel of the clan flake."""
     for project_file in top_level_files:
         initial_path = Path.cwd()
         path = Path(initial_path)

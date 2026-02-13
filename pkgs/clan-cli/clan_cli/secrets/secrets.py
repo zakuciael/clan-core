@@ -409,7 +409,7 @@ def get_command(args: argparse.Namespace) -> None:
 
 
 def is_tty_interactive() -> bool:
-    """Returns true if the current process is interactive"""
+    """Returns true if the current process is interactive."""
     return sys.stdin.isatty() and sys.stdout.isatty()
 
 

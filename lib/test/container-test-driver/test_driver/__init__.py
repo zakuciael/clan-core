@@ -377,7 +377,7 @@ class Machine:
 
     def systemctl(self, q: str) -> subprocess.CompletedProcess:
         """Runs `systemctl` commands with optional support for
-        `systemctl --user`
+        `systemctl --user`.
 
         ```py
         # run `systemctl list-jobs --no-pager`
@@ -681,11 +681,11 @@ class Driver:
         return {**general_symbols, **machine_symbols}
 
     def test_script(self) -> None:
-        """Run the test script"""
+        """Run the test script."""
         exec(self.testscript, self.test_symbols(), None)  # noqa: S102
 
     def run_tests(self) -> None:
-        """Run the test script (for non-interactive test runs)"""
+        """Run the test script (for non-interactive test runs)."""
         self.test_script()
 
     def __enter__(self) -> Self:

@@ -91,7 +91,7 @@ def test_filter_machine_specific_attrs_no_machine_attrs() -> None:
 
 
 def test_generator_get_previous_value() -> None:
-    """Test that generator doesn't cache None"""
+    """Test that generator doesn't cache None."""
 
     # Should be enough to satisfy .exists calls
     class NeverStore:

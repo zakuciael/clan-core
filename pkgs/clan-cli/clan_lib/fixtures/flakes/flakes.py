@@ -99,7 +99,7 @@ def clan_flake(
 def patch_get_clan_details(
     monkeypatch: pytest.MonkeyPatch,
 ) -> Callable[[Flake], InventoryMetaOutput]:
-    """Patch clan_lib.clan.create.get_clan_details
+    """Patch clan_lib.clan.create.get_clan_details.
 
     This patching is required for create_clan, because after the flake has been
     create, it won't have a lock file, but get_clan_details needs to evaluate the

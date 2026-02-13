@@ -1,6 +1,6 @@
 # mypy: ignore-errors
 
-"""QEMU Monitor Protocol Python class"""
+"""QEMU Monitor Protocol Python class."""
 # Copyright (C) 2009, 2010 Red Hat Inc.
 #
 # Authors:
@@ -20,19 +20,19 @@ from clan_lib.errors import ClanError
 
 
 class QMPError(Exception):
-    """QMP base exception"""
+    """QMP base exception."""
 
 
 class QMPConnectError(QMPError):
-    """QMP connection exception"""
+    """QMP connection exception."""
 
 
 class QMPCapabilitiesError(QMPError):
-    """QMP negotiate capabilities exception"""
+    """QMP negotiate capabilities exception."""
 
 
 class QMPTimeoutError(QMPError):
-    """QMP timeout exception"""
+    """QMP timeout exception."""
 
 
 class QEMUMonitorProtocol:
@@ -222,7 +222,7 @@ class QEMUMonitorProtocol:
         return self.cmd_obj(qmp_cmd)
 
     def command(self, cmd: str, **kwds: Any) -> Any:
-        """Build and send a QMP command to the monitor, report errors if any"""
+        """Build and send a QMP command to the monitor, report errors if any."""
         ret = self.cmd(cmd, kwds)
         if "error" in ret:
             raise ClanError(ret["error"]["desc"])

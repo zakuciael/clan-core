@@ -9,7 +9,7 @@ from clan_lib.nix import (
 
 
 def realize_nix_path(clan_dir: Flake, nix_path: str) -> None:
-    """Downloads / realizes a nix path into the nix store"""
+    """Downloads / realizes a nix path into the nix store."""
     if Path(nix_path).exists():
         return
 

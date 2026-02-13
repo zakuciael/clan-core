@@ -1091,7 +1091,7 @@ def test_secrets_key_generate_gpg(
 def test_secrets_users_add_age_plugin_error(
     test_flake_with_core: FlakeForTest,
 ) -> None:
-    """Test that AGE-PLUGIN keys raise proper error message"""
+    """Test that AGE-PLUGIN keys raise proper error message."""
     with pytest.raises(ClanError) as exc_info:
         cli.run(
             [

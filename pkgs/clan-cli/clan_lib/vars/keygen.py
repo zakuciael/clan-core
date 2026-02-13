@@ -30,7 +30,7 @@ def create_secrets_user(
     user: str | None = None,
     force: bool = False,
 ) -> None:
-    """Initialize sops keys for vars"""
+    """Initialize sops keys for vars."""
     user = get_user_or_default(user)
     pub_keys = maybe_get_admin_public_keys()
     if not pub_keys:

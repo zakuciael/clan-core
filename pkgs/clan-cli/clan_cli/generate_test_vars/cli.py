@@ -37,7 +37,7 @@ sops_pub_key = "age1qm0p4vf9jvcnn43s6l4prk8zn6cx0ep9gzvevxecv729xz540v8qa742eg"
 
 
 def get_machine_names(repo_root: Path, check_attr: str, system: str) -> list[str]:
-    """Get the machine names from the test flake"""
+    """Get the machine names from the test flake."""
     nix_options = []
     if tmp_store := nix_test_store():
         nix_options += ["--store", str(tmp_store)]
@@ -56,7 +56,7 @@ def get_machine_names(repo_root: Path, check_attr: str, system: str) -> list[str
 class TestFlake(Flake):
     """Flake class which is able to deal with not having an actual flake.
     All nix build and eval calls will be forwarded to:
-      clan-core#checks.<system>.<test_name>
+      clan-core#checks.<system>.<test_name>.
     """
 
     def __init__(self, test_dir: Path, *args: Any, **kwargs: Any) -> None:
@@ -76,14 +76,14 @@ class TestFlake(Flake):
 
     # we don't want to evaluate all machines of the flake. Only the ones defined in the test
     def set_machine_names(self, machine_names: list[str]) -> None:
-        """Set the machine names for this flake instance to fake the machines defined by the test"""
+        """Set the machine names for this flake instance to fake the machines defined by the test."""
         self._machine_names = machine_names
 
     def list_machines(
         self,
         opts: "ListOptions | None" = None,  # noqa: ARG002
     ) -> "dict[str, MachineResponse]":
-        """List machines of a clan"""
+        """List machines of a clan."""
         from clan_lib.machines.actions import (  # noqa: PLC0415
             MachineResponse,
         )
@@ -97,7 +97,7 @@ class TestFlake(Flake):
 class TestMachine(Machine):
     """Machine class which is able to deal with not having an actual flake.
     All nix build and eval calls will be forwarded to:
-      clan-core#checks.<system>.<test_name>.nodes.<machine_name>.<attr>
+      clan-core#checks.<system>.<test_name>.nodes.<machine_name>.<attr>.
     """
 
     @override

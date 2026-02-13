@@ -5,7 +5,7 @@ PathTuple = tuple[str, ...]
 
 
 def list_difference(all_items: list, filter_items: list) -> list:
-    """Applies a filter to a list and returns the items in all_items that are not in filter_items
+    """Applies a filter to a list and returns the items in all_items that are not in filter_items.
 
     Example:
     all_items = [1, 2, 3, 4]

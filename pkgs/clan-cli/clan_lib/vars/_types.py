@@ -155,7 +155,7 @@ class StoreBase(ABC):
         value: bytes,
         machine: str,
     ) -> Path | None:
-        """Override this method to implement the actual creation of the file"""
+        """Override this method to implement the actual creation of the file."""
 
     @abstractmethod
     def exists(self, generator: GeneratorId, name: str) -> bool:
@@ -299,7 +299,7 @@ class StoreBase(ABC):
 
     def get_validation(self, generator: GeneratorId) -> str | None:
         """Return the invalidation hash that indicates if a generator needs to be re-run
-        due to a change in its definition
+        due to a change in its definition.
         """
         hash_file = self.directory(generator, ".validation-hash")
         if not hash_file.exists():
@@ -310,7 +310,7 @@ class StoreBase(ABC):
         self, generator: GeneratorId, hash_str: str | None
     ) -> list[Path]:
         # """Store the invalidation hash that indicates if a generator needs to be re-run"""
-        """Store the invalidation hash that indicates if a generator needs to be re-run
+        """Store the invalidation hash that indicates if a generator needs to be re-run.
 
         Args:
             generator (Generator): The generator for which to store the hash
@@ -334,7 +334,7 @@ class StoreBase(ABC):
     def hash_is_valid(self, generator: GeneratorId, target_hash: str | None) -> bool:
         """Check if the invalidation hash is up to date
         If the hash is not set in nix and hasn't been stored before, it is considered valid
-            -> this provides backward and forward compatibility
+            -> this provides backward and forward compatibility.
         """
         stored_hash = self.get_validation(generator)
         # if the hash is neither set in nix nor on disk, it is considered valid (provides backwards compat)

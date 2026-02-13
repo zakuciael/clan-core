@@ -133,7 +133,7 @@ class Machine:
         attr: str,
     ) -> Any:
         """Select a nix attribute of the machine
-        @attr: the attribute to get
+        @attr: the attribute to get.
         """
         system = current_system()
         prefix = get_machine_prefix()

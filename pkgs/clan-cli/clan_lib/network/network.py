@@ -205,7 +205,7 @@ class BestRemoteContext:
         """Establish the best remote connection for a machine following this priority:
         1. If machine has targetHost in inventory, return a direct connection
         2. Return the highest priority network where machine is reachable
-        3. If no network works, try to get targetHost from machine nixos config
+        3. If no network works, try to get targetHost from machine nixos config.
 
         Returns:
             Remote object for connecting to the machine

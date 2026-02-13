@@ -336,7 +336,7 @@ def test_delete_static_service_instance(
 @pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_inline_extra_modules(clan_flake: Callable[..., Flake]) -> None:
-    """ExtraModules are excluded from serialization to allow arbitrary inlining"""
+    """ExtraModules are excluded from serialization to allow arbitrary inlining."""
     # Data that can be mutated via API calls
     mutable_inventory_json: InventoryInput = {
         "meta": {"name": "testclan"},

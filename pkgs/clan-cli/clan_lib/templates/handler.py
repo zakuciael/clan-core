@@ -111,7 +111,7 @@ def clan_template(
     post_process: Callable[[Path], None] | None = None,
 ) -> Iterator[Path]:
     """Create a clan from a template.
-    This function will copy the template files to a new clan directory
+    This function will copy the template files to a new clan directory.
 
     :param flake: The flake to create the machine in.
     :param template_ident: The identifier of the template to use. Example ".#template_name"

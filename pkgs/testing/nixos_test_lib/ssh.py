@@ -1,4 +1,4 @@
-"""SSH and test setup utilities"""
+"""SSH and test setup utilities."""
 
 from pathlib import Path
 from typing import NamedTuple
@@ -16,7 +16,7 @@ def setup_ssh_connection(
     temp_dir: str,
     assets_ssh_privkey: str,
 ) -> SSHConnection:
-    """Set up SSH connection with port forwarding to test VM
+    """Set up SSH connection with port forwarding to test VM.
 
     Args:
         target: Test VM target

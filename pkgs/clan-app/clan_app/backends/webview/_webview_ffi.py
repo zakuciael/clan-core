@@ -16,7 +16,7 @@ def _encode_c_string(s: str) -> bytes:
 
 
 def _get_webview_version() -> str:
-    """Get webview version from environment variable or use default"""
+    """Get webview version from environment variable or use default."""
     return os.getenv("WEBVIEW_VERSION", "0.8.1")
 
 

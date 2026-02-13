@@ -50,7 +50,7 @@ def get_available_machines(flake: Flake) -> list[str]:
 
 def validate_machine_names(machine_names: list[str], flake: Flake) -> list[str]:
     """Returns a list of valid machine names
-    that are guaranteed to exist in the referenced clan
+    that are guaranteed to exist in the referenced clan.
     """
     if not machine_names:
         return []

@@ -93,7 +93,7 @@ class Category:
 
 
 def epilog_to_md(text: str) -> str:
-    """Convert the epilog to md"""
+    """Convert the epilog to md."""
     after_examples = False
     md = ""
     # md += text

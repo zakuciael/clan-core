@@ -29,7 +29,7 @@ def test_inventory_machine_detect_class(
     test_flake_with_core: FlakeForTest,
 ) -> None:
     """Testing different inventory deserializations
-    Inventory should always be deserializable to a dict
+    Inventory should always be deserializable to a dict.
     """
     machine_jon1 = Machine(
         name="jon",
