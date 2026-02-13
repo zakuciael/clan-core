@@ -1,6 +1,7 @@
 from typing import Any
 
 from clan_lib.vars._types import GeneratorId, Shared
+from clan_lib.vars.generator import Generator, Prompt
 from clan_lib.vars.prompt import PromptType
 
 from .generator import filter_machine_specific_attrs
@@ -87,9 +88,6 @@ def test_filter_machine_specific_attrs_no_machine_attrs() -> None:
     }
     result = filter_machine_specific_attrs(files)
     assert result == files
-
-
-from clan_lib.vars.generator import Generator, Prompt
 
 
 def test_generator_get_previous_value() -> None:
