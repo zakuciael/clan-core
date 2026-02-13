@@ -2288,18 +2288,28 @@
 <a href="#__codelineno-1-4" id="__codelineno-1-4" name="__codelineno-1-4"></a>        <span class="ss">sara-machine</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 <a href="#__codelineno-1-5" id="__codelineno-1-5" name="__codelineno-1-5"></a>    <span class="p">};</span>
 <a href="#__codelineno-1-6" id="__codelineno-1-6" name="__codelineno-1-6"></a>    inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="hll">        <span class="ss">admin</span> <span class="o">=</span> <span class="p">{</span>
-</span><a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="hll">            roles<span class="o">.</span>default<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
-</span><a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="hll">            roles<span class="o">.</span>default<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
-</span><a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="hll">                <span class="ss">allowedKeys</span> <span class="o">=</span> <span class="p">{</span>
-</span><a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="hll">                    <span class="s2">"root"</span> <span class="o">=</span> <span class="s2">"ssh-ed25519 AAAAC3N…"</span><span class="p">;</span>
-</span><a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="hll">                <span class="p">};</span>
-</span><a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="hll">            <span class="p">};</span>
-</span><a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="hll">        <span class="p">};</span>
-</span><a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a>    <span class="p">};</span>
-<a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="p">}</span>
-</code></pre></div>
-<p>The <code>admin</code> service will generate a <strong>root-password</strong> and <strong>add your SSH key</strong> that allows for convenient administration to all machines.</p>
+<a href="#__codelineno-1-7" id="__codelineno-1-7" name="__codelineno-1-7"></a><span class="hll">        <span class="ss">sshd</span> <span class="o">=</span> <span class="p">{</span>
+</span><a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="hll">            roles<span class="o">.</span>server<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
+</span><a href="#__codelineno-1-9" id="__codelineno-1-9" name="__codelineno-1-9"></a><span class="hll">            roles<span class="o">.</span>server<span class="o">.</span>settings<span class="o">.</span><span class="ss">authorizedKeys</span> <span class="o">=</span> <span class="p">{</span>
+</span><a href="#__codelineno-1-10" id="__codelineno-1-10" name="__codelineno-1-10"></a><span class="hll">                <span class="s2">"root"</span> <span class="o">=</span> <span class="s2">"ssh-ed25519 AAAAC3N…"</span><span class="p">;</span>
+</span><a href="#__codelineno-1-11" id="__codelineno-1-11" name="__codelineno-1-11"></a><span class="hll">            <span class="p">};</span>
+</span><a href="#__codelineno-1-12" id="__codelineno-1-12" name="__codelineno-1-12"></a><span class="hll">        <span class="p">};</span>
+</span><a href="#__codelineno-1-13" id="__codelineno-1-13" name="__codelineno-1-13"></a><span class="hll">
+</span><a href="#__codelineno-1-14" id="__codelineno-1-14" name="__codelineno-1-14"></a><span class="hll">        <span class="ss">user-root</span> <span class="o">=</span> <span class="p">{</span>
+</span><a href="#__codelineno-1-15" id="__codelineno-1-15" name="__codelineno-1-15"></a><span class="hll">            <span class="ss">module</span> <span class="o">=</span> <span class="p">{</span>
+</span><a href="#__codelineno-1-16" id="__codelineno-1-16" name="__codelineno-1-16"></a><span class="hll">                <span class="ss">name</span> <span class="o">=</span> <span class="s2">"users"</span><span class="p">;</span>
+</span><a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="hll">                <span class="ss">input</span> <span class="o">=</span> <span class="s2">"clan-core"</span><span class="p">;</span>
+</span><a href="#__codelineno-1-18" id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="hll">            <span class="p">};</span>
+</span><a href="#__codelineno-1-19" id="__codelineno-1-19" name="__codelineno-1-19"></a><span class="hll">            roles<span class="o">.</span>default<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
+</span><a href="#__codelineno-1-20" id="__codelineno-1-20" name="__codelineno-1-20"></a><span class="hll">            roles<span class="o">.</span>default<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
+</span><a href="#__codelineno-1-21" id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="hll">                <span class="ss">user</span> <span class="o">=</span> <span class="s2">"root"</span><span class="p">;</span>
+</span><a href="#__codelineno-1-22" id="__codelineno-1-22" name="__codelineno-1-22"></a><span class="hll">                <span class="ss">prompt</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
+</span><a href="#__codelineno-1-23" id="__codelineno-1-23" name="__codelineno-1-23"></a><span class="hll">            <span class="p">};</span>
+</span><a href="#__codelineno-1-24" id="__codelineno-1-24" name="__codelineno-1-24"></a><span class="hll">        <span class="p">};</span>
+</span><a href="#__codelineno-1-25" id="__codelineno-1-25" name="__codelineno-1-25"></a><span class="hll">    <span class="p">};</span>
+</span><a href="#__codelineno-1-26" id="__codelineno-1-26" name="__codelineno-1-26"></a><span class="hll"><span class="p">}</span>
+</span></code></pre></div>
+<p>The <code>sshd</code> service will <strong>add your SSH key</strong> for remote access to all machines. The <code>user-root</code> service will generate a <strong>root password</strong> for convenient administration.</p>
 <p>This method is equivalent to directly setting <code>authorizedKeys</code> like in <a href="../add-machines/#configuring-a-machine">configuring a machine</a></p>
 <h2 id="checkpoint">Checkpoint</h2>
 <div class="admonition warning">
