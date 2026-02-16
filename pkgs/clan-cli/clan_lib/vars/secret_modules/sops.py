@@ -326,20 +326,27 @@ class SecretStore(StoreBase):
         )
 
         keys = collect_keys_for_path(path)
-        default_groups = self.flake.select(
-            vars_sops_default_groups(current_system(), [machine])
-        )[machine]["sops"]["defaultGroups"]
-        for group in default_groups:
-            keys.update(
-                collect_keys_for_type(
-                    self.clan_dir / "sops" / "groups" / group / "machines",
+        default_groups = (
+            filter_errors(
+                self.flake.select(
+                    vars_sops_default_groups(current_system(), [machine])
                 ),
+                depth=0,
             )
-            keys.update(
-                collect_keys_for_type(
-                    self.clan_dir / "sops" / "groups" / group / "users",
-                ),
-            )
+            or {}
+        ).get(machine, [])
+        if isinstance(default_groups, list):
+            for group in default_groups:
+                keys.update(
+                    collect_keys_for_type(
+                        self.clan_dir / "sops" / "groups" / group / "machines",
+                    ),
+                )
+                keys.update(
+                    collect_keys_for_type(
+                        self.clan_dir / "sops" / "groups" / group / "users",
+                    ),
+                )
 
         return keys
 
@@ -403,9 +410,15 @@ class SecretStore(StoreBase):
 
                 age_plugins = load_age_plugins(self.flake)
 
-                default_groups = self.flake.select(
-                    vars_sops_default_groups(current_system(), [machine])
-                )[machine]["sops"]["defaultGroups"]
+                default_groups = (
+                    filter_errors(
+                        self.flake.select(
+                            vars_sops_default_groups(current_system(), [machine])
+                        ),
+                        depth=0,
+                    )
+                    or {}
+                ).get(machine, [])
                 for group in default_groups:
                     allow_member(
                         groups_folder(secret_path),

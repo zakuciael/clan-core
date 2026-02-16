@@ -86,11 +86,11 @@
     },
     "nix-select": {
       "locked": {
-        "lastModified": 1770419303,
-        "narHash": "sha256-JpUlz6AIj3iWOTC3nX4PpzaxrLNKTV0yXSUK325FIqY=",
-        "rev": "07a8afaa1a3f5bab8f8200ef8280411d1d56778a",
+        "lastModified": 1771258007,
+        "narHash": "sha256-p7F5aSlttQzZi9UFYfkieej7AJMyHYEydzW/ryxb34U=",
+        "rev": "05124995799ca78358f8b56fe25fe42858a16d3f",
         "type": "tarball",
-        "url": "https://git.clan.lol/api/v1/repos/clan/nix-select/archive/07a8afaa1a3f5bab8f8200ef8280411d1d56778a.tar.gz"
+        "url": "https://git.clan.lol/api/v1/repos/clan/nix-select/archive/05124995799ca78358f8b56fe25fe42858a16d3f.tar.gz"
       },
       "original": {
         "type": "tarball",
