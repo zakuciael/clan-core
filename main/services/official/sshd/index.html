@@ -2403,7 +2403,7 @@
 <h2 id="what-it-does">What it does</h2>
 <ul>
 <li>Generates and persists SSH host keys via <code>vars</code>.</li>
-<li>Optionally issues CA-signed host certificates for servers.</li>
+<li>Issues CA-signed host certificates for servers.</li>
 <li>Installs the <code>server</code> CA public key into <code>clients</code> <code>known_hosts</code> for TOFU-less verification.</li>
 </ul>
 <h2 id="when-to-use-it">When to use it</h2>
@@ -2425,18 +2425,20 @@ Useful if you never want to get a prompt about trusting the ssh fingerprint.
 <a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>      <span class="c1"># Servers present certificates for &lt;machine&gt;.example.com</span>
 <a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>      roles<span class="o">.</span>server<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 <a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>      roles<span class="o">.</span>server<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>        certificate<span class="o">.</span><span class="ss">searchDomains</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"example.com"</span> <span class="p">];</span>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>        <span class="c1"># Optional: also add RSA host keys</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>        <span class="c1"># hostKeys.rsa.enable = true;</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>      <span class="p">};</span>
-<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>      <span class="c1"># Clients trust the CA for *.example.com</span>
-<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>      roles<span class="o">.</span>client<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
-<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>      roles<span class="o">.</span>client<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>        certificate<span class="o">.</span><span class="ss">searchDomains</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"example.com"</span> <span class="p">];</span>
-<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>      <span class="p">};</span>
-<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>    <span class="p">};</span>
-<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>  <span class="p">};</span>
-<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="p">}</span>
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>        <span class="c1"># Optional: add additional search domains besides `meta.domain` from `clan.nix`</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>        certificate<span class="o">.</span><span class="ss">searchDomains</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"example.com"</span> <span class="p">];</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>        <span class="c1"># Optional: also add RSA host keys</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="c1"># hostKeys.rsa.enable = true;</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>      <span class="p">};</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>      <span class="c1"># Clients trust the CA for *.example.com</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>      roles<span class="o">.</span>client<span class="o">.</span>tags<span class="o">.</span><span class="ss">all</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>      roles<span class="o">.</span>client<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>        <span class="c1"># Optional: add additional search domains besides `meta.domain` from `clan.nix`</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>        certificate<span class="o">.</span><span class="ss">searchDomains</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"example.com"</span> <span class="p">];</span>
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>      <span class="p">};</span>
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a>    <span class="p">};</span>
+<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a>  <span class="p">};</span>
+<a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a><span class="p">}</span>
 </code></pre></div></p>
 <p>Basic: only add persistent host keys (ed25519), no certificates
 Useful if you want to get an ssh "trust this server" prompt once and then never again. 
@@ -2500,7 +2502,7 @@ Note: server and client searchDomains don't have to be identical; they only need
 </ul>
 <h2 id="options-for-the-client-role">Options for the <code>client</code> role</h2>
 <h4 id="certificatesearchdomains">certificate.searchDomains</h4>
-<p>List of domains to include in the certificate.
+<p>List of extra domains to include in the certificate in addition to the clan's internal domain configured via <code>meta.domain</code> in <code>clan.nix</code>.
 This option will prepend the machine name in front of each domain
 before adding it to the certificate.</p>
 <p><strong>Type</strong>: <code>list of string</code></p>
@@ -2531,9 +2533,9 @@ before adding it to the certificate.</p>
 </details>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/sshd/default.nix">clanServices/sshd/default.nix</a></p>
 <h4 id="certificatesearchdomains_1">certificate.searchDomains</h4>
-<p>List of domains to include in the certificate. This option will
-prepend the machine name in front of each domain before adding
-it to the certificate.</p>
+<p>List of extra domains to include in the certificate in addition to the clan's internal domain configured via <code>meta.domain</code> in <code>clan.nix</code>.
+This option will prepend the machine name in front of each domain
+before adding it to the certificate.</p>
 <p><strong>Type</strong>: <code>list of string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="p">[</span> <span class="p">]</span>
