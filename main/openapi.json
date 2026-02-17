@@ -4173,6 +4173,7 @@
                     }
                   },
                   "required": [
+                    "_final_script_source",
                     "_flake",
                     "_previous_values",
                     "_public_store",
