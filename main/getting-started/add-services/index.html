@@ -2254,21 +2254,10 @@
 </a>
 <h1>Add services</h1>
 <h2 id="summary">Summary</h2>
-<p>Give your Clan networking and <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> access so your devices can reach each other and you can administer them remotely.</p>
-<p>Both are configured as Clan services: self-contained units of configuration that you assign to machines via roles and tags.</p>
-<p>To learn more about services in general, visit <a href="../../guides/services/introduction-to-services/">Clan Services</a></p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-</div>
-<p>It is recommended to always add at least one networking service such as <code>zerotier</code> that can reach all your Clan machines from your Setup Device. We will do so in the following steps.</p>
+<p>Add networking and <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> access so devices can reach each other.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
-<li>
-<p>Estimated time: 15 minutes</p>
-</li>
-<li>
-<p>A Clan with at least one machine and at least one user prepared as described in the previous steps</p>
-</li>
+<li>A Clan with at least one machine and user</li>
 </ul>
 <h2 id="configure-a-zerotier-network">Configure a ZeroTier Network</h2>
 <p>Add the configuration for a ZeroTier Network to your clan.nix file as follows:</p>

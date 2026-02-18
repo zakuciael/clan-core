@@ -2317,36 +2317,13 @@
 <h1>Creating your first clan</h1>
 <h2 id="creating-your-first-clan">Creating your first Clan</h2>
 <h3 id="summary">Summary</h3>
-<p>Ready to manage your fleet of machines?</p>
-<p>In this guide, we will create a declarative infrastructure using <strong>Clan</strong>, <strong>git</strong>, and <strong><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> Flakes</strong>.</p>
-<p>At the end of this getting started guide, you will have a centrally managed fleet of Clan devices at your disposal.</p>
-<p>If you want to <a href="../../guides/migrations/convert-existing-NixOS-configuration/">migrate your existing systems</a> instead of following this guide for a completely fresh setup, please find the corresponding links in our Guides database instead. Note that you can also always migrate your existing systems into the new Clan after following this getting started guide, too.</p>
+<p>Create a declarative infrastructure using Clan, git, and <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr>.</p>
+<p>To <a href="../../guides/migrations/convert-existing-NixOS-configuration/">migrate existing systems</a> instead, see the Guides.</p>
 <h3 id="requirements">Requirements</h3>
 <ul>
 <li>
-<p><strong>Expected knowledge levels for this guide:</strong>
-    Linux 2/5 - <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> 0/5 - Computer Networks 1/5</p>
-</li>
-<li>
-<p><strong>Estimated time for this step:</strong> 20 minutes</p>
-</li>
-<li>
 <p><strong>One Setup Device</strong>: A Linux device from which the setup commands will be run.</p>
-<div class="admonition warning">
-<p class="admonition-title">Operating System Recommendations</p>
-<p>We are currently working on more refined operating system recommendations.</p>
-<ul>
-<li>
-<p>Minimum system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface</p>
-</li>
-<li>
-<p>We currently recommend <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> 25.11 for this guide, but other Linux systems are supported, too.</p>
-</li>
-<li>
-<p>Root user access will be required throughout the whole setup.</p>
-</li>
-</ul>
-</div>
+<p>Minimum system requirements: 2 CPUs, 4GB RAM, 30GB HDD, network interface. We recommend <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> 25.11, but other Linux systems work too. Root access required.</p>
 </li>
 <li>
 <p><strong><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr></strong>: The <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> package manager installed on your setup device.</p>

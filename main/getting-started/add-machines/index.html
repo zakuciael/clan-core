@@ -2298,17 +2298,13 @@
 </a>
 <h1>Add machines</h1>
 <h2 id="summary">Summary</h2>
-<p>Register at least one machine in your Clan so it can be rolled out to a target device in the next steps.</p>
-<p>The process is the same for all device types (cloud VMs, bare metal laptops, or anything else) and only branches into specific steps later.</p>
+<p>Register machines in your Clan so they can be deployed to target devices.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
-<li>Estimated time: 30min</li>
-<li>You have created a Clan during the previous step</li>
-<li>You are logged in as root on your setup device</li>
-<li>direnv is running in your Clan folder (see previous step for setup)</li>
+<li>A Clan created during the previous step</li>
+<li>direnv running in your Clan folder</li>
 </ul>
 <h2 id="creating-a-machine">Creating a Machine</h2>
-<p>Navigate to your Clan folder and run the following command to create a machine for our test user Jon:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>create<span class="w"> </span>jon-machine
 </code></pre></div>
 <p>A dedicated folder will be created at <code>machines/jon-machine</code>.

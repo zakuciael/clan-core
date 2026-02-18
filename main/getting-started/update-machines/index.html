@@ -2352,12 +2352,11 @@
 </a>
 <h1>Update machines</h1>
 <h2 id="summary">Summary</h2>
-<p>Push configuration changes to your deployed machines over <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> using <code>clan machines update</code>.</p>
-<p>This guide also covers setting a persistent <code>targetHost</code> in <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> and, optionally, defining a remote builder.</p>
+<p>Push configuration changes to deployed machines using <code>clan machines update</code>.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
-<li><strong>Expected time for this step</strong>: 15min</li>
-<li><strong>A Setup Device</strong>: Any device that is part of your Clan and that you have root access to, or the setup device you used during the previous steps.</li>
+<li>A device with root access via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr></li>
+<li>Machine was installed via <code>clan machines install</code></li>
 </ul>
 <h2 id="setting-targethost">Setting <code>targetHost</code></h2>
 <p>Set the machine’s <code>targetHost</code> to the reachable IP address of the new machine.
@@ -2373,8 +2372,7 @@ This eliminates the need to specify <code>--target-host</code> in CLI commands.<
 <a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>            deploy<span class="o">.</span><span class="ss">targetHost</span> <span class="o">=</span> <span class="s2">"root@192.168.XXX.XXX"</span><span class="p">;</span> <span class="c1"># (1)</span>
 <a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="hll">        <span class="p">};</span>
 </span><a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>    <span class="p">};</span>
-<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>
-<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="p">}</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a><span class="p">}</span>
 </code></pre></div>
 <p>The use of <code>root@</code> in the target address implies <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> access as the <code>root</code> user.
 Ensure that the root login is secured and only used when necessary.</p>

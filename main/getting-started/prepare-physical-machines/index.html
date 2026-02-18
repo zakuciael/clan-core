@@ -348,10 +348,10 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#checkpoint-1-boot-from-usb-stick-on-target-device">
+<a class="md-nav__link" href="#checkpoint-boot-from-usb-stick-on-target-device">
 <span class="md-ellipsis">
       
-        Checkpoint 1: Boot From USB Stick on Target Device
+        Checkpoint: Boot From USB Stick on Target Device
       
     </span>
 </a>
@@ -2274,10 +2274,10 @@
 </a>
 </li>
 <li class="md-nav__item">
-<a class="md-nav__link" href="#checkpoint-1-boot-from-usb-stick-on-target-device">
+<a class="md-nav__link" href="#checkpoint-boot-from-usb-stick-on-target-device">
 <span class="md-ellipsis">
       
-        Checkpoint 1: Boot From USB Stick on Target Device
+        Checkpoint: Boot From USB Stick on Target Device
       
     </span>
 </a>
@@ -2334,9 +2334,8 @@
 </a>
 <h1>Prepare physical machines</h1>
 <h2 id="summary">Summary</h2>
-<p>To install Clan on physical devices, you need to start our custom installer image from a boot device.
-The minimal system will then be reachable by your setup device and a deployment can be triggered remotely.</p>
-<p>If you only plan to use virtual machines, you can skip this step.</p>
+<p>You will create a bootable USB drive.</p>
+<p>If you want to use a VM download the iso from below and skip this step.</p>
 <details class="info">
 <summary>Why <abbr title="Tool for remote NixOS installation via SSH kexec-based deployment.">nixos-anywhere</abbr> Doesn't Work on Physical Hardware?</summary>
 <p><abbr title="Tool for remote NixOS installation via SSH kexec-based deployment.">nixos-anywhere</abbr> relies on <a href="https://wiki.archlinux.org/title/Kexec"><abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr></a> to replace the running kernel with our custom one. This method often has compatibility issues with real hardware, especially systems with dedicated graphics cards like laptops and servers, leading to crashes and black screens.</p>
@@ -2347,19 +2346,15 @@ The minimal system will then be reachable by your setup device and a deployment 
 </details>
 <h2 id="requirements">Requirements</h2>
 <ul>
-<li>Estimated time for this step: 20 minutes</li>
-<li>A USB drive with at least 1.5GB total space (!! all data will be lost !!)</li>
-<li>A Linux/<abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> device with internet access to create the boot stick. You can use your setup device or any other device for this step.</li>
-<li>
-<p>One or more physical target devices (!! all data will be lost !!)</p>
-<p>Minimum target
-system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface</p>
-</li>
+<li>A USB drive with at least 1.5GB total space (all data will be lost)</li>
+<li>A Linux/<abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> device with internet access. You can use your setup device or any other device for this step.</li>
+<li>One or more physical target devices (!! all data will be lost !!)</li>
 </ul>
+<p>Minimum target system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface</p>
 <h2 id="identify-the-usb-flash-drive">Identify the USB Flash Drive</h2>
 <ol>
 <li>
-<p>Insert your USB flash drive into the Linux computer you want to create the boot stick on.</p>
+<p>Insert your USB flash drive into the Linux computer.</p>
 </li>
 <li>
 <p>Identify your flash drive with <code>lsblk</code>:</p>
@@ -2475,7 +2470,7 @@ Replace <code>/dev/$DISK_DEVICE</code> with your external drive from above.</p>
 </div>
 </div>
 </input></input></div>
-<h2 id="checkpoint-1-boot-from-usb-stick-on-target-device">Checkpoint 1: Boot From USB Stick on Target Device</h2>
+<h2 id="checkpoint-boot-from-usb-stick-on-target-device">Checkpoint: Boot From USB Stick on Target Device</h2>
 <p>To see if your new Clan USB boot stick works, plug it into a target device and boot from the USB drive with <strong>secure boot turned off</strong>.</p>
 <p>For step by step instructions go to <a href="../../guides/secure-boot/">Disabling Secure Boot</a></p>
 <h2 id="optional-connect-to-wi-fi-manually">(Optional) Connect to Wi-Fi Manually</h2>
