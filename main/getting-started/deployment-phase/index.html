@@ -821,6 +821,18 @@
 </nav>
 </li>
 <li class="md-nav__item">
+<a class="md-nav__link" href="../../guides/users/custom/">
+<span class="md-ellipsis">
+    
+  
+    Users
+  
+
+    
+  </span>
+</a>
+</li>
+<li class="md-nav__item">
 <a class="md-nav__link" href="../../guides/nixpkgs-flake-input/">
 <span class="md-ellipsis">
     
@@ -869,8 +881,8 @@
 </a>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_2_10" type="checkbox"/>
-<label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_2_11" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -881,8 +893,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_2_10_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_2_10">
+<nav aria-expanded="false" aria-labelledby="__nav_2_11_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_11">
 <span class="md-nav__icon md-icon"></span>
             
   
@@ -919,8 +931,8 @@
 </nav>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_2_11" type="checkbox"/>
-<label class="md-nav__link" for="__nav_2_11" id="__nav_2_11_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_2_12" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_12" id="__nav_2_12_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -931,8 +943,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_2_11_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_2_11">
+<nav aria-expanded="false" aria-labelledby="__nav_2_12_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_12">
 <span class="md-nav__icon md-icon"></span>
             
   
@@ -1029,8 +1041,8 @@
 </a>
 </li>
 <li class="md-nav__item md-nav__item--nested">
-<input class="md-nav__toggle md-toggle" id="__nav_2_14" type="checkbox"/>
-<label class="md-nav__link" for="__nav_2_14" id="__nav_2_14_label" tabindex="0">
+<input class="md-nav__toggle md-toggle" id="__nav_2_15" type="checkbox"/>
+<label class="md-nav__link" for="__nav_2_15" id="__nav_2_15_label" tabindex="0">
 <span class="md-ellipsis">
     
   
@@ -1041,8 +1053,8 @@
   </span>
 <span class="md-nav__icon md-icon"></span>
 </label>
-<nav aria-expanded="false" aria-labelledby="__nav_2_14_label" class="md-nav" data-md-level="2">
-<label class="md-nav__title" for="__nav_2_14">
+<nav aria-expanded="false" aria-labelledby="__nav_2_15_label" class="md-nav" data-md-level="2">
+<label class="md-nav__title" for="__nav_2_15">
 <span class="md-nav__icon md-icon"></span>
             
   
@@ -2252,12 +2264,13 @@ Depending on your hardware configurations and network speed, this step may take 
 <p>You will be asked to set passwords for root and users. You can leave these fields empty, Clan will take care of it.</p>
 <p>After the installation completes, your device will reboot into the newly installed NixOS system and your users will be able to log in.</p>
 <h2 id="checkpoint">Checkpoint</h2>
-<div class="admonition warning">
-<p class="admonition-title">Under construction</p>
-<p>We are still working on the best way to confirm a successful deployment.
-For now, please see if the setup finished by logging in directly on the target device(s).
-It should ask for <code>$MACHINE_NAME login:</code> and accept an empty password for root (or, if you set a password manually during deployment, that).</p>
-</div>
+<p>To verify the deployment succeeded:</p>
+<ol>
+<li>The target machine should reboot automatically after installation</li>
+<li>You should see a login prompt displaying <code>$MACHINE_NAME login:</code></li>
+<li>Log in as <code>root</code> with the password you set during deployment (or empty if you skipped the prompt)</li>
+<li>Run <code>clan machines update $MACHINE_NAME</code> from your workstation — it should complete without errors</li>
+</ol>
 <h2 id="up-next">Up Next</h2>
 <p>In the next step, you will learn how to update your machines after the deployment.</p>
 </article>
