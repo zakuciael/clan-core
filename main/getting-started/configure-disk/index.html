@@ -2279,8 +2279,8 @@ You can also <a href="https://docs.clan.lol/guides/disko-templates/community/">c
 <p>Re-run the command with the correct disk:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>single-disk<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">"/dev/disk/by-id/nvme-WD_PC_SN740_SDDQNQD-512G-1201_232557804368"</span>
 </code></pre></div>
-<p>It should now be successful, in our example for jon-machine with an output like:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>Applied disk template 'single-disk' to machine 'jon-machine'
+<p>It should now be successful, in our example for server with an output like:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>Applied disk template 'single-disk' to machine 'server'
 </code></pre></div>
 <p>A <abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr>.nix file is created in <code>machines/$MACHINE_NAME</code> at this point.
 You can have a look and customize it if needed.</p>
