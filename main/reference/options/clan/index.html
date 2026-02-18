@@ -3009,7 +3009,7 @@
 <h1 id="clan-options">Clan Options</h1>
 <p>This provides an overview of the available options</p>
 <p>Those can be set via <a href="./"><code>clan-core.lib.clan</code></a> function,
-or via the <a href="./"><code>clan</code></a> attribute of flake-parts.</p>
+or via the <a href="./"><code>clan</code></a> attribute of <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts.</p>
 <h2 id="checks">checks</h2>
 <p><strong>Attribute: <code>checks</code></strong></p>
 <p>Assertions that must hold true when evaluating the clan.
@@ -3136,7 +3136,7 @@ for each machine of the clan using <code>&lt;hostname&gt;.&lt;meta.domain&gt;</c
 <h3 id="name">name</h3>
 <p><strong>Attribute: <code>meta.name</code></strong></p>
 <p>Name of the clan.</p>
-<p>Needs to be (globally) unique, as this determines the folder name where the flake gets downloaded to.</p>
+<p>Needs to be (globally) unique, as this determines the folder name where the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> gets downloaded to.</p>
 <p>Should only contain alphanumeric characters, <code>_</code> and <code>-</code>.</p>
 <p><strong>Type</strong>: <code>string matching the pattern [a-zA-Z0-9_-]*</code></p>
 <details class="example" open="open">
@@ -3171,7 +3171,7 @@ for each machine of the clan using <code>&lt;hostname&gt;.&lt;meta.domain&gt;</c
 <p>A function that maps from architecture to pkg. <code>( string -&gt; pkgs )</code></p>
 <p>Clan uses one global package set for all machines.
 Override this function to customize packages.</p>
-<p>When using flake-parts use 'perSystem.clan.pkgs' instead.</p>
+<p>When using <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts use 'perSystem.clan.pkgs' instead.</p>
 <p>If specified this nixpkgs will be only imported once for each system.
 This improves performance, but all <code>nixpkgs.*</code> options will be ignored.</p>
 <p>Returning <code>null</code> for a system will fallback to the default behavior of respecting the <code>nixpkgs.*</code> options.</p>
@@ -3201,14 +3201,14 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/top-level-interface.nix">modules/clan/top-level-interface.nix</a></p>
-<h3 id="age">age</h3>
+<h3 id="age"><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr></h3>
 <p><strong>Attribute: <code>secrets.age</code></strong></p>
 <h4 id="plugins">plugins</h4>
 <p><strong>Attribute: <code>secrets.age.plugins</code></strong></p>
-<p>A list of age plugins which must be available in the shell when encrypting and decrypting secrets.</p>
+<p>A list of <abbr title="File encryption format used by sops for encrypting secrets.">age</abbr> plugins which must be available in the shell when encrypting and decrypting secrets.</p>
 <p>Each entry can be either:
 - A package name from nixpkgs (e.g., <code>"age-plugin-yubikey"</code>)
-- A flake reference for packages not in nixpkgs (e.g., <code>"github:owner/repo#package"</code>)</p>
+- A <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> reference for packages not in nixpkgs (e.g., <code>"github:owner/repo#package"</code>)</p>
 <p><strong>Type</strong>: <code>list of string matching the pattern (age-plugin-.*|[^#]+#.+)</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="p">[</span> <span class="p">]</span>
@@ -3267,9 +3267,9 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>Holds the path to the clan template.</p>
 <p><strong>Type</strong>: <code>absolute path</code></p>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/templates.nix">modules/clan/templates.nix</a></p>
-<h3 id="disko">disko</h3>
+<h3 id="disko"><abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr></h3>
 <p><strong>Attribute: <code>templates.disko</code></strong></p>
-<p>Holds different disko templates.</p>
+<p>Holds different <abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr> templates.</p>
 <p><strong>Type</strong>: <code>attribute set of (submodule)</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-25-1" id="__codelineno-25-1" name="__codelineno-25-1"></a><span class="p">{</span> <span class="p">}</span>
@@ -3309,9 +3309,9 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p>Holds the path to the clan template.</p>
 <p><strong>Type</strong>: <code>absolute path</code></p>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/templates.nix">modules/clan/templates.nix</a></p>
-<h2 id="vars">vars</h2>
+<h2 id="vars"><abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr></h2>
 <p><strong>Attribute: <code>vars</code></strong></p>
-<p>Settings for all vars generators.</p>
+<p>Settings for all <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> generators.</p>
 <p><strong>Type</strong>: <code>submodule</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-29-1" id="__codelineno-29-1" name="__codelineno-29-1"></a><span class="p">{</span> <span class="p">}</span>
@@ -3324,7 +3324,7 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-30-1" id="__codelineno-30-1" name="__codelineno-30-1"></a><span class="p">{</span> <span class="p">}</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/default.nix">modules/clan/vars/default.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/default.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/default.nix</a></p>
 <h4 id="filemodule">fileModule</h4>
 <p><strong>Attribute: <code>vars.settings.fileModule</code></strong></p>
 <h5 id="exists">exists</h5>
@@ -3335,7 +3335,7 @@ This currently only works for non secret files.</p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-31-1" id="__codelineno-31-1" name="__codelineno-31-1"></a><span class="s2">"Throws error because the existence of a secret file cannot be determined"</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 <h5 id="flakepath">flakePath</h5>
 <p><strong>Attribute: <code>vars.settings.fileModule.flakePath</code></strong></p>
 <p>The path to the file containing the content of the generated value.
@@ -3344,15 +3344,15 @@ This will be set automatically</p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-32-1" id="__codelineno-32-1" name="__codelineno-32-1"></a><span class="no">null</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 <h5 id="generatorname">generatorName</h5>
 <p><strong>Attribute: <code>vars.settings.fileModule.generatorName</code></strong></p>
-<p>name of the generator</p>
+<p>name of the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr></p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-33-1" id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="s2">"Name of the generator that generates this file"</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 <h5 id="name_1">name</h5>
 <p><strong>Attribute: <code>vars.settings.fileModule.name</code></strong></p>
 <p><strong>Readonly</strong></p>
@@ -3361,7 +3361,7 @@ This will be set automatically</p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-34-1" id="__codelineno-34-1" name="__codelineno-34-1"></a><span class="s2">"Name of the file"</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 <h5 id="path_3">path</h5>
 <p><strong>Attribute: <code>vars.settings.fileModule.path</code></strong></p>
 <p>The path to the file containing the content of the generated value.
@@ -3375,7 +3375,7 @@ This will be set automatically</p>
 <a href="#__codelineno-35-5" id="__codelineno-35-5" name="__codelineno-35-5"></a><span class="s s-Multiline">  }</span>
 <a href="#__codelineno-35-6" id="__codelineno-35-6" name="__codelineno-35-6"></a><span class="s s-Multiline">''</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 <h5 id="secret">secret</h5>
 <p><strong>Attribute: <code>vars.settings.fileModule.secret</code></strong></p>
 <p>Whether the file should be treated as a secret.</p>
@@ -3383,7 +3383,7 @@ This will be set automatically</p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-36-1" id="__codelineno-36-1" name="__codelineno-36-1"></a><span class="no">true</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 <h5 id="value">value</h5>
 <p><strong>Attribute: <code>vars.settings.fileModule.value</code></strong></p>
 <p>The content of the generated value.
@@ -3392,25 +3392,25 @@ Only available if the file is not secret.</p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-37-1" id="__codelineno-37-1" name="__codelineno-37-1"></a><span class="s2">"Throws error because the value of a secret file is not accessible"</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 <h4 id="publicstore">publicStore</h4>
 <p><strong>Attribute: <code>vars.settings.publicStore</code></strong></p>
-<p>Method to store public vars.
-Currently only 'in_repo' is supported, which stores public vars in the clan repository.</p>
+<p>Method to store public <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>.
+Currently only 'in_repo' is supported, which stores public <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> in the clan repository.</p>
 <p><strong>Type</strong>: <code>value "in_repo" (singular enum)</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-38-1" id="__codelineno-38-1" name="__codelineno-38-1"></a><span class="s2">"in_repo"</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 <h4 id="secretstore">secretStore</h4>
 <p><strong>Attribute: <code>vars.settings.secretStore</code></strong></p>
-<p>method to store secret vars.
+<p>method to store secret <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>.
 custom can be used to define a custom secret var store.</p>
 <p><strong>Type</strong>: <code>one of "sops", "password-store", "vm", "fs", "custom"</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-39-1" id="__codelineno-39-1" name="__codelineno-39-1"></a><span class="s2">"sops"</span>
 </code></pre></div>
-<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/vars/settings-opts.nix</a></p>
+<p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/clan/vars/settings-opts.nix">modules/clan/<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>/settings-opts.nix</a></p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>

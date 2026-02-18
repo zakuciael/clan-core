@@ -2331,12 +2331,12 @@ A similar concept, <strong>multi-host modules</strong>, was introduced in the
 as a <em>server</em> on <em>backup-box</em>". <code>client</code> and <code>server</code> are roles defined by the
 <code>borgbackup</code> service.</p>
 <h2 id="module-source-specification">Module source specification</h2>
-<p>Each instance includes a reference to a <strong>module specification</strong> -- this is how
+<p>Each <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> includes a reference to a <strong>module specification</strong> -- this is how
 Clan knows which service module to use and where it came from.</p>
 <p>It is not required to specify the <code>module.input</code> parameter, in which case it
 defaults to the pre-provided services of clan-core. In a similar fashion, the
 <code>module.name</code> parameter can also be omitted, it will default to the name of the
-instance.</p>
+<abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>.</p>
 <p>Example of instantiating a <code>borgbackup</code> service using <code>clan-core</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>
@@ -2357,10 +2357,10 @@ instance.</p>
 <a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="module-settings">Module Settings</h2>
-<p>Each role might expose configurable options. See Clan's <a href="../../../services/definition/">clanServices
+<p>Each <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> might expose configurable options. See Clan's <a href="../../../services/definition/">clanServices
 reference</a> for all available options.</p>
-<p>Settings can be set in per-machine or per-role. The latter is applied to all
-machines that are assigned to that role.</p>
+<p>Settings can be set in per-machine or per-<abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>. The latter is applied to all
+machines that are assigned to that <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>    <span class="ss">borgbackup</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>        <span class="c1"># Settings for 'machine-a'</span>
@@ -2381,8 +2381,8 @@ machines that are assigned to that role.</p>
 <a href="#__codelineno-2-18" id="__codelineno-2-18" name="__codelineno-2-18"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="tags">Tags</h2>
-<p>Tags can be used to assign multiple machines to a role at once. It can be thought of as a grouping mechanism.</p>
-<p>For example, using the <code>all</code> tag for services that you want to be configured on all
+<p>Tags can be used to assign multiple machines to a <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> at once. It can be thought of as a grouping mechanism.</p>
+<p>For example, using the <code>all</code> <abbr title="Grouping mechanism to assign multiple machines to a role at once.">tag</abbr> for services that you want to be configured on all
 your machines is a common pattern.</p>
 <p>The following example could be used to backup all your machines to a common
 backup server</p>
@@ -2397,9 +2397,9 @@ backup server</p>
 <a href="#__codelineno-3-9" id="__codelineno-3-9" name="__codelineno-3-9"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="sharing-additional-nix-configuration">Sharing additional Nix configuration</h2>
-<p>Sometimes you need to add custom NixOS configuration alongside your Clan
-services. The <code>extraModules</code> option allows you to include additional NixOS
-configuration that is applied for every machine assigned to that role.</p>
+<p>Sometimes you need to add custom <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration alongside your Clan
+services. The <code>extraModules</code> option allows you to include additional <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>
+configuration that is applied for every machine assigned to that <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>.</p>
 <p>There are multiple valid syntaxes for specifying modules:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>    <span class="ss">borgbackup</span> <span class="o">=</span> <span class="p">{</span>
@@ -2427,12 +2427,12 @@ configuration that is applied for every machine assigned to that role.</p>
 <h2 id="defining-your-own-service">Defining Your Own Service</h2>
 <p>You can also author your own <code>clanService</code> modules.</p>
 <p>🔗 Learn how to write your own service: <a href="../community/">Authoring a service</a></p>
-<p>You might expose your service module from your flake — this makes it easy for other people to also use your module in their clan.</p>
+<p>You might expose your service module from your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> — this makes it easy for other people to also use your module in their clan.</p>
 <hr/>
 <h2 id="tips-for-working-with-clanservices">💡 Tips for Working with clanServices</h2>
 <ul>
-<li>You can add multiple inputs to your flake (<code>clan-core</code>, <code>your-org-modules</code>, etc.) to mix and match services.</li>
-<li>Each service instance is isolated by its key in <code>inventory.instances</code>, allowing to deploy multiple versions or roles of the same service type.</li>
+<li>You can add multiple inputs to your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> (<code>clan-core</code>, <code>your-org-modules</code>, etc.) to mix and match services.</li>
+<li>Each service <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> is isolated by its key in <code>inventory.instances</code>, allowing to deploy multiple versions or roles of the same service type.</li>
 <li>Roles can target different machines or be scoped dynamically.</li>
 </ul>
 <hr/>

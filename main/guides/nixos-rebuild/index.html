@@ -2356,7 +2356,7 @@ However, there are important considerations when using <code>nixos-rebuild</code
 <h3 id="important-considerations">Important Considerations</h3>
 <div class="admonition warning">
 <p class="admonition-title">Vars Must Be Uploaded First</p>
-<p>If your configuration uses Clan vars, failing to run <code>clan vars upload</code> before <code>nixos-rebuild</code> will result in missing secrets and potentially broken services.</p>
+<p>If your configuration uses Clan <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>, failing to run <code>clan vars upload</code> before <code>nixos-rebuild</code> will result in missing secrets and potentially broken services.</p>
 </div>
 <div class="admonition info">
 <p class="admonition-title">Build Host Configuration</p>
@@ -2367,7 +2367,7 @@ When using <code>nixos-rebuild</code> manually, you need to specify <code>--buil
 <p>Clan doesn't replace <code>nixos-rebuild</code> - it enhances it. When you run <code>clan machines update</code>, Clan:</p>
 <ol>
 <li>Generates and uploads secrets/variables (if any)</li>
-<li>Uploads the flake source to the target/build host (if needed)</li>
+<li>Uploads the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> source to the target/build host (if needed)</li>
 <li>Runs <code>nixos-rebuild switch</code> with the appropriate options</li>
 <li>Handles remote building and deployment automatically</li>
 </ol>
@@ -2375,22 +2375,22 @@ When using <code>nixos-rebuild</code> manually, you need to specify <code>--buil
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>nixos-rebuild<span class="w"> </span>switch<span class="w"> </span>--fast<span class="w"> </span>--build-host<span class="w"> </span>buildHost<span class="w"> </span>--flake<span class="w"> </span>/path/to/flake#machine-name
 </code></pre></div>
 <h3 id="when-you-need-clan-vars-upload">When You Need <code>clan vars upload</code></h3>
-<p>If your Clan configuration uses <strong>variables (vars)</strong> - generated secrets, keys, or configuration values - you <strong>must</strong> run <code>clan vars upload</code> before using <code>nixos-rebuild</code> directly.</p>
-<h4 id="systems-that-use-vars-include">Systems that use vars include:</h4>
+<p>If your Clan configuration uses <strong>variables (<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>)</strong> - generated secrets, keys, or configuration values - you <strong>must</strong> run <code>clan vars upload</code> before using <code>nixos-rebuild</code> directly.</p>
+<h4 id="systems-that-use-vars-include">Systems that use <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> include:</h4>
 <ul>
 <li>Any <code>clanModules</code> with generated secrets (zerotier, borgbackup, etc.)</li>
 <li>Custom generators that create passwords or keys</li>
 <li>Services that need shared configuration values</li>
 </ul>
-<h4 id="systems-that-dont-need-vars">Systems that don't need vars:</h4>
+<h4 id="systems-that-dont-need-vars">Systems that don't need <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>:</h4>
 <ul>
-<li>Basic NixOS configurations without clan-specific services</li>
+<li>Basic <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configurations without clan-specific services</li>
 <li>Static configurations with hardcoded values</li>
-<li>Systems using only traditional NixOS secrets management</li>
+<li>Systems using only traditional <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> secrets management</li>
 </ul>
 <h3 id="manual-nixos-rebuild-workflow">Manual nixos-rebuild Workflow</h3>
 <p>When you want to use <code>nixos-rebuild</code> directly:</p>
-<h4 id="step-1-upload-vars-if-needed">Step 1: Upload vars (if needed)</h4>
+<h4 id="step-1-upload-vars-if-needed">Step 1: Upload <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> (if needed)</h4>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1"># Upload secret vars to the target device</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>clan<span class="w"> </span>vars<span class="w"> </span>upload<span class="w"> </span>my-machine
 </code></pre></div>
@@ -2400,7 +2400,7 @@ When using <code>nixos-rebuild</code> manually, you need to specify <code>--buil
 <h3 id="related-documentation">Related Documentation</h3>
 <ul>
 <li><a href="../../getting-started/update-machines/">Update Your Machines</a> - Using Clan's update command</li>
-<li><a href="../vars/vars-overview/">Variables (Vars)</a> - Understanding the vars system</li>
+<li><a href="../vars/vars-overview/">Variables (Vars)</a> - Understanding the <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> system</li>
 </ul>
 </article>
 </div>

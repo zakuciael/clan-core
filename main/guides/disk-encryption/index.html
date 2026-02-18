@@ -2261,7 +2261,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1 id="disk-encryption">Disk Encryption</h1>
-<p>This guide walks you through setting up a ZFS system with native encryption and remote decryption via SSH. After completing this guide, your machine's root filesystem will be encrypted, and you will be able to unlock it remotely over the network during boot.</p>
+<p>This guide walks you through setting up a ZFS system with native encryption and remote decryption via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>. After completing this guide, your machine's root filesystem will be encrypted, and you will be able to unlock it remotely over the network during boot.</p>
 <div class="admonition info">
 <p class="admonition-title">Secure Boot</p>
 <p>This guide is compatible with systems that have <a href="../secure-boot/">secure boot disabled</a>. If you encounter boot issues, check if secure boot needs to be disabled in your UEFI settings.</p>
@@ -2569,7 +2569,7 @@ You can find out your disk ID by running:
 </div>
 </div>
 </input></input></div>
-<h2 id="initrd-ssh-configuration">Initrd SSH Configuration</h2>
+<h2 id="initrd-ssh-configuration">Initrd <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> Configuration</h2>
 <p>Next, copy the configuration below into <code>machines/&lt;mymachine&gt;/initrd.nix</code> and include it in your <code>configuration.nix</code>.
 Don't forget to <code>git add machines/&lt;mymachine&gt;/initrd.nix</code> so that Nix sees the file.</p>
 <div class="highlight"><span class="filename">initrd.nix</span><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span> config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
@@ -2617,20 +2617,20 @@ Don't forget to <code>git add machines/&lt;mymachine&gt;/initrd.nix</code> so th
 <a href="#__codelineno-3-43" id="__codelineno-3-43" name="__codelineno-3-43"></a><span class="p">}</span>
 </code></pre></div>
 <ol>
-<li>Replace <code>&lt;My_SSH_Public_Key&gt;</code> with your SSH public key.</li>
+<li>Replace <code>&lt;My_SSH_Public_Key&gt;</code> with your <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> public key.</li>
 <li>Replace with the network driver used by the target device. You can find the correct module by running <code>nix shell nixpkgs#pciutils -c lspci -k</code> on the target.</li>
-<li>Marks the generated secret as needed during the activation phase, so it will be available in the initrd.</li>
+<li>Marks the generated secret as needed during the activation phase, so it will be available in the <abbr title="Initial ramdisk loaded during boot before the main root filesystem.">initrd</abbr>.</li>
 </ol>
 <h2 id="installation">Installation</h2>
-<h3 id="copy-ssh-public-key">Copy SSH Public Key</h3>
-<p>Before starting the installation, ensure that your SSH public key is on the NixOS installer.</p>
-<p>Copy your public SSH key to the installer if you have not done so already:</p>
+<h3 id="copy-ssh-public-key">Copy <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> Public Key</h3>
+<p>Before starting the installation, ensure that your <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> public key is on the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> installer.</p>
+<p>Copy your public <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> key to the installer if you have not done so already:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>ssh-copy-id<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>-i<span class="w"> </span>~/.config/clan/nixos-anywhere/keys/id_ed25519
 </code></pre></div>
 <h3 id="prepare-disks-and-install">Prepare Disks and Install</h3>
 <ol>
 <li>
-<p>SSH into the installer:</p>
+<p><abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> into the installer:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>ssh<span class="w"> </span>root@nixos-installer.local
 </code></pre></div>
 </li>
@@ -2640,7 +2640,7 @@ Don't forget to <code>git add machines/&lt;mymachine&gt;/initrd.nix</code> so th
 </code></pre></div>
 </li>
 <li>
-<p>Run kexec and partition the disks:</p>
+<p>Run <abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr> and partition the disks:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>install<span class="w"> </span>&lt;mymachine&gt;<span class="w"> </span>--target-host<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>--phases<span class="w"> </span>kexec,disko
 </code></pre></div>
 </li>
@@ -2648,7 +2648,7 @@ Don't forget to <code>git add machines/&lt;mymachine&gt;/initrd.nix</code> so th
 <p>Check the logs for errors before proceeding.</p>
 </li>
 <li>
-<p>Install NixOS onto the partitioned disks:</p>
+<p>Install <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> onto the partitioned disks:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>install<span class="w"> </span>&lt;mymachine&gt;<span class="w"> </span>--target-host<span class="w"> </span>root@nixos-installer.local<span class="w"> </span>--phases<span class="w"> </span>install
 </code></pre></div>
 </li>
@@ -2657,7 +2657,7 @@ Don't forget to <code>git add machines/&lt;mymachine&gt;/initrd.nix</code> so th
 </li>
 </ol>
 <h2 id="remote-decryption">Remote Decryption</h2>
-<p>After rebooting, the machine will pause in the initrd and wait for the encryption key before continuing to boot. You can verify connectivity by SSHing into the initrd environment:</p>
+<p>After rebooting, the machine will pause in the <abbr title="Initial ramdisk loaded during boot before the main root filesystem.">initrd</abbr> and wait for the encryption key before continuing to boot. You can verify connectivity by SSHing into the <abbr title="Initial ramdisk loaded during boot before the main root filesystem.">initrd</abbr> environment:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>ssh<span class="w"> </span>root@&lt;your-machines-ip&gt;<span class="w"> </span>-p<span class="w"> </span><span class="m">7172</span>
 </code></pre></div>
 <p>To automate the decryption step, create the following script:</p>

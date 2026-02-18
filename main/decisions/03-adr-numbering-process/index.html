@@ -2283,28 +2283,28 @@
 <p>Proposed after some conversation between @lassulus, @Mic92, &amp; @lopter.</p>
 <h2 id="context">Context</h2>
 <p>It can be useful to refer to ADRs by their numbers, rather than their full title. To that end, short and sequential numbers are useful.</p>
-<p>The issue is that an ADR number is effectively assigned when the ADR is merged, before being merged its number is provisional. Because multiple ADRs can be written at the same time, you end-up with multiple provisional ADRs with the same number, for example this is the third ADR-3:</p>
+<p>The issue is that an <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> number is effectively assigned when the <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> is merged, before being merged its number is provisional. Because multiple ADRs can be written at the same time, you end-up with multiple provisional ADRs with the same number, for example this is the third <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr>-3:</p>
 <ol>
-<li>ADR-3-clan-compat: see <a href="https://git.clan.lol/clan/clan-core/pulls/3212/">#3212</a>;</li>
-<li>ADR-3-fetching-nix-from-python: see <a href="https://git.clan.lol/clan/clan-core/pulls/3452/">#3452</a>;</li>
-<li>ADR-3-numbering-process: this ADR.</li>
+<li><abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr>-3-clan-compat: see <a href="https://git.clan.lol/clan/clan-core/pulls/3212/">#3212</a>;</li>
+<li><abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr>-3-fetching-nix-from-python: see <a href="https://git.clan.lol/clan/clan-core/pulls/3452/">#3452</a>;</li>
+<li><abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr>-3-numbering-process: this <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr>.</li>
 </ol>
-<p>This situation makes it impossible to refer to an ADR by its number, and why I (@lopter) went with the arbitrary number 7 in <a href="https://git.clan.lol/clan/clan-core/pulls/3196/">#3196</a>.</p>
-<p>We could solve this problem by using the PR number as the ADR number (@lassulus). The issue is that PR numbers are getting big in clan-core which does not make them easy to remember, or use in conversation and code (@lopter).</p>
-<p>Another approach would be to move the ADRs in a different repository, this would reset the counter back to 1, and make it straightforward to keep ADR and PR numbers in sync (@lopter). The issue then is that ADR are not in context with their changes which makes them more difficult to review (@Mic92).</p>
+<p>This situation makes it impossible to refer to an <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> by its number, and why I (@lopter) went with the arbitrary number 7 in <a href="https://git.clan.lol/clan/clan-core/pulls/3196/">#3196</a>.</p>
+<p>We could solve this problem by using the PR number as the <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> number (@lassulus). The issue is that PR numbers are getting big in clan-core which does not make them easy to remember, or use in conversation and code (@lopter).</p>
+<p>Another approach would be to move the ADRs in a different repository, this would reset the counter back to 1, and make it straightforward to keep <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> and PR numbers in sync (@lopter). The issue then is that <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> are not in context with their changes which makes them more difficult to review (@Mic92).</p>
 <h2 id="decision">Decision</h2>
 <p>A third approach would be to:</p>
 <ol>
-<li>Commit ADRs before they are approved, so that the next ADR number gets assigned;</li>
-<li>Open a PR for the proposed ADR;</li>
-<li>Update the ADR file committed in step 1, so that its Markdown contents point to the PR that tracks it.</li>
+<li>Commit ADRs before they are approved, so that the next <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> number gets assigned;</li>
+<li>Open a PR for the proposed <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr>;</li>
+<li>Update the <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> file committed in step 1, so that its Markdown contents point to the PR that tracks it.</li>
 </ol>
 <h2 id="consequences">Consequences</h2>
-<h3 id="adr-have-unique-and-memorable-numbers-trough-their-entire-life-cycle">ADR have unique and memorable numbers trough their entire life cycle</h3>
+<h3 id="adr-have-unique-and-memorable-numbers-trough-their-entire-life-cycle"><abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> have unique and memorable numbers trough their entire life cycle</h3>
 <p>This makes it easier to refer to them in conversation or in code.</p>
-<h3 id="you-need-to-have-commit-access-to-get-an-adr-number-assigned">You need to have commit access to get an ADR number assigned</h3>
-<p>This makes it more difficult for someone external to the project to contribute an ADR.</p>
-<h3 id="creating-a-new-adr-requires-multiple-commits">Creating a new ADR requires multiple commits</h3>
+<h3 id="you-need-to-have-commit-access-to-get-an-adr-number-assigned">You need to have commit access to get an <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> number assigned</h3>
+<p>This makes it more difficult for someone external to the project to contribute an <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr>.</p>
+<h3 id="creating-a-new-adr-requires-multiple-commits">Creating a new <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> requires multiple commits</h3>
 <p>Maybe a script or CI flow could help with that if it becomes painful.</p>
 </article>
 </div>

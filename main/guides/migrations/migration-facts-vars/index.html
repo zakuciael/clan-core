@@ -2251,7 +2251,7 @@ to the <a href="../../vars/vars-overview/"><code>vars</code></a> backend.</p>
 <div class="admonition warning">
 <p class="admonition-title">Facts System Removed</p>
 <p>The <code>facts</code> system has been fully removed from clan-core. The automatic migration feature (<code>migrateFact</code>) is no longer available.
-This guide is kept for historical reference, but you must now manually migrate your secrets and values from the old facts storage to the new vars system.</p>
+This guide is kept for historical reference, but you must now manually migrate your secrets and values from the old facts storage to the new <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> system.</p>
 <p>To manually migrate:
 1. Locate your old facts in your facts storage backend (sops, password-store, or in-repo)
 2. Copy the values
@@ -2262,7 +2262,7 @@ Roll back to a clan-core version before December 2025 and use the automatic migr
 <h3 id="keep-existing-values-historical">Keep Existing Values (Historical)</h3>
 <p><strong>Note:</strong> This section describes the automatic migration feature that has been removed.</p>
 <p>In order to keep existing values and move them from <code>facts</code> to <code>vars</code>
-we used to be able to set the corresponding option in the vars module:</p>
+we used to be able to set the corresponding option in the <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> module:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="ss">migrateFact</span> <span class="o">=</span> <span class="s2">"fact-name"</span>
 </code></pre></div>
 <p>This would check on <code>vars</code> generation if there is an existing <code>fact</code> with the
@@ -2294,7 +2294,7 @@ A prompt is a request for user input. Let us look how user input used to be hand
 <a href="#__codelineno-3-5" id="__codelineno-3-5" name="__codelineno-3-5"></a>    <span class="p">};</span>
 <a href="#__codelineno-3-6" id="__codelineno-3-6" name="__codelineno-3-6"></a><span class="p">};</span>
 </code></pre></div>
-<p>This does not only simplify prompting, it also now allows us to define multiple prompts in one generator.
+<p>This does not only simplify prompting, it also now allows us to define multiple prompts in one <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr>.
 A more analogous way to the <code>fact</code> method is available, in case the module author needs more flexibility with the prompt input:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">forgejo-api</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>    files<span class="o">.</span><span class="ss">token</span> <span class="o">=</span> <span class="p">{};</span>
@@ -2303,7 +2303,7 @@ A more analogous way to the <code>fact</code> method is available, in case the m
 <a href="#__codelineno-4-5" id="__codelineno-4-5" name="__codelineno-4-5"></a><span class="p">};</span>
 </code></pre></div>
 <h3 id="migration-of-a-complete-module">Migration of a complete module</h3>
-<p>Let us look closer at how we would migrate an existing generator for syncthing.
+<p>Let us look closer at how we would migrate an existing <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> for syncthing.
 This is the <code>fact</code> module of syncthing:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>facts<span class="o">.</span>services<span class="o">.</span><span class="ss">syncthing</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>  secret<span class="o">.</span><span class="ss">key</span> <span class="o">=</span> <span class="p">{};</span>

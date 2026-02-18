@@ -2738,7 +2738,7 @@ This helps backtracking which module was included; And where an error came from 
 <h2 id="permachine">perMachine</h2>
 <p><strong>Attribute: <code>perMachine</code></strong></p>
 <p>Per-machine configuration of the service.</p>
-<p>This option is used to define machine-specific settings for the service <strong>once</strong>, if any service-instance is used.</p>
+<p>This option is used to define machine-specific settings for the service <strong>once</strong>, if any service-<abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> is used.</p>
 <p>Although the type is a <code>deferredModule</code>, it helps to think of it as a function.
 The 'function' takes the <code>machine-name</code> and some other 'arguments'</p>
 <p><em>Arguments</em>:</p>
@@ -2760,7 +2760,7 @@ The 'function' takes the <code>machine-name</code> and some other 'arguments'</p
 </ul>
 <p><em>Returns</em> an <code>attribute set</code> containing:</p>
 <ul>
-<li><code>nixosModule</code>: The NixOS module for the machine.</li>
+<li><code>nixosModule</code>: The <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> module for the machine.</li>
 </ul>
 <p><strong>Type</strong>: <code>module</code></p>
 <p><strong>Default</strong>:</p>
@@ -2817,7 +2817,7 @@ mapped to their machine name</p>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//lib/inventory/distributed-service/service-module.nix">lib/inventory/distributed-service/service-module.nix</a></p>
 <h3 id="nixosmodule">nixosModule</h3>
 <p><strong>Attribute: <code>perMachine.nixosModule</code></strong></p>
-<p>A single NixOS module for the machine.</p>
+<p>A single <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> module for the machine.</p>
 <p>This module is later imported to configure the machine with the config derived from service's settings.</p>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="c1">#              ↓ machine.roles ...</span>
@@ -2838,13 +2838,13 @@ mapped to their machine name</p>
 <h2 id="roles">roles</h2>
 <p><strong>Attribute: <code>roles</code></strong></p>
 <p>Roles of the service.</p>
-<p>A role is a specific behavior or configuration of the service.
+<p>A <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> is a specific behavior or configuration of the service.
 It defines how the service should behave in the context of the clan.</p>
 <p>The <code>&lt;roleName&gt;</code>s of the service are defined here. Later usage of the roles must match one of the <code>roleNames</code>.</p>
 <p>For example:</p>
 <ul>
-<li>'roles.client = ...' for a client role that connects to the service</li>
-<li>'roles.server = ...' for a server role that provides the service</li>
+<li>'roles.client = ...' for a client <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> that connects to the service</li>
+<li>'roles.server = ...' for a server <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> that provides the service</li>
 </ul>
 <p>Throws an error if empty, since this would mean that the service has no way of adding members.</p>
 <p><strong>Type</strong>: <code>attribute set of (submodule)</code></p>
@@ -2854,7 +2854,7 @@ It defines how the service should behave in the context of the clan.</p>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//lib/inventory/distributed-service/service-module.nix">lib/inventory/distributed-service/service-module.nix</a></p>
 <h3 id="description_1">description</h3>
 <p><strong>Attribute: <code>roles.&lt;roleName&gt;.description</code></strong></p>
-<p>A short description of the role '‹name›', explaining it's effect on the supplied machine.</p>
+<p>A short description of the <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> '‹name›', explaining it's effect on the supplied machine.</p>
 <p><strong>Type</strong>: <code>null or string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-19-1" id="__codelineno-19-1" name="__codelineno-19-1"></a><span class="no">null</span>
@@ -2867,8 +2867,8 @@ It defines how the service should behave in the context of the clan.</p>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//lib/inventory/distributed-service/service-module.nix">lib/inventory/distributed-service/service-module.nix</a></p>
 <h3 id="interface">interface</h3>
 <p><strong>Attribute: <code>roles.&lt;roleName&gt;.interface</code></strong></p>
-<p>Abstract interface of the role.</p>
-<p>This is an abstract module which should define 'options' for the role's settings.</p>
+<p>Abstract interface of the <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>.</p>
+<p>This is an abstract module which should define 'options' for the <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>'s settings.</p>
 <p>Example:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-21-1" id="__codelineno-21-1" name="__codelineno-21-1"></a><span class="p">{</span>
 <a href="#__codelineno-21-2" id="__codelineno-21-2" name="__codelineno-21-2"></a>  options<span class="o">.</span><span class="ss">timeout</span> <span class="o">=</span> mkOption <span class="p">{</span>
@@ -2880,9 +2880,9 @@ It defines how the service should behave in the context of the clan.</p>
 </code></pre></div>
 <p>Note:</p>
 <ul>
-<li><code>machine.config</code> is not available here, since the role definition is abstract.</li>
+<li><code>machine.config</code> is not available here, since the <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> definition is abstract.</li>
 <li><code>meta</code> is available as a module argument (e.g. for option defaults and examples).</li>
-<li><em>defaults</em> that depend on the <em>machine</em> or <em>instance</em> should be added to <em>settings</em> later in 'perInstance' or 'perMachine'</li>
+<li><em>defaults</em> that depend on the <em>machine</em> or <em><abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr></em> should be added to <em>settings</em> later in 'perInstance' or 'perMachine'</li>
 </ul>
 <p><strong>Type</strong>: <code>module</code></p>
 <p><strong>Default</strong>:</p>
@@ -2891,13 +2891,13 @@ It defines how the service should behave in the context of the clan.</p>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//lib/inventory/distributed-service/service-module.nix">lib/inventory/distributed-service/service-module.nix</a></p>
 <h3 id="perinstance">perInstance</h3>
 <p><strong>Attribute: <code>roles.&lt;roleName&gt;.perInstance</code></strong></p>
-<p>Per-instance configuration of the role.</p>
-<p>This option is used to define instance-specific behavior for the service-role. (Example below)</p>
+<p>Per-<abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> configuration of the <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>.</p>
+<p>This option is used to define <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>-specific behavior for the service-<abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>. (Example below)</p>
 <p>Although the type is a <code>deferredModule</code>, it helps to think of it as a function.
 The 'function' takes the <code>instance-name</code> and some other <code>arguments</code>.</p>
 <p><em>Arguments</em>:</p>
 <ul>
-<li><code>instanceName</code> (<code>string</code>): The name of the instance.</li>
+<li><code>instanceName</code> (<code>string</code>): The name of the <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>.</li>
 <li><code>machine</code>: Machine information, containing:
   <div class="highlight"><pre><span></span><code><a href="#__codelineno-23-1" id="__codelineno-23-1" name="__codelineno-23-1"></a>  <span class="p">{</span>
 <a href="#__codelineno-23-2" id="__codelineno-23-2" name="__codelineno-23-2"></a>    <span class="ss">name</span> <span class="o">=</span> <span class="s2">"machineName"</span><span class="p">;</span>
@@ -2905,7 +2905,7 @@ The 'function' takes the <code>instance-name</code> and some other <code>argumen
 <a href="#__codelineno-23-4" id="__codelineno-23-4" name="__codelineno-23-4"></a>  <span class="p">}</span>
 </code></pre></div></li>
 <li>
-<p><code>roles</code>: Attribute set of all roles of the instance, in the form:
+<p><code>roles</code>: Attribute set of all roles of the <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>, in the form:
   <div class="highlight"><pre><span></span><code><a href="#__codelineno-24-1" id="__codelineno-24-1" name="__codelineno-24-1"></a><span class="ss">roles</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-24-2" id="__codelineno-24-2" name="__codelineno-24-2"></a>  <span class="ss">client</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-24-3" id="__codelineno-24-3" name="__codelineno-24-3"></a>    <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
@@ -2945,7 +2945,7 @@ The 'function' takes the <code>instance-name</code> and some other <code>argumen
 </ul>
 <p><em>Returns</em> an <code>attribute set</code> containing:</p>
 <ul>
-<li><code>nixosModule</code>: The NixOS module for the instance.</li>
+<li><code>nixosModule</code>: The <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> module for the <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>.</li>
 </ul>
 <p><strong>Type</strong>: <code>module</code></p>
 <p><strong>Default</strong>:</p>
@@ -2985,7 +2985,7 @@ The 'function' takes the <code>instance-name</code> and some other <code>argumen
 <p>This feature is experimental and will change in the future.</p>
 </div>
 <p>export modules defined in 'perInstance'
-mapped to their instance name</p>
+mapped to their <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> name</p>
 <p>Example</p>
 <p>with instances:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-30-1" id="__codelineno-30-1" name="__codelineno-30-1"></a>instances<span class="o">.</span><span class="ss">A</span> <span class="o">=</span> <span class="p">{</span> <span class="o">...</span> <span class="p">};</span>

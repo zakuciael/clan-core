@@ -2369,34 +2369,34 @@
 <h1>25 11</h1>
 <h2 id="release-2511">Release 25.11</h2>
 <p>We are excited to announce the first stable release of Clan! <img alt="🎉" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f389.svg" title=":tada:"/></p>
-<p>Going forward, we will release branches of Clan based on each stable NixOS
+<p>Going forward, we will release branches of Clan based on each stable <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>
 release. The release branches will continue to receive backports for essential
 bug fixes and security updates, and great care will be taken to avoid
 introducing breaking changes.</p>
 <p>To access more recent changes in Clan or <code>nixpkgs</code>, the <code>unstable</code> branch will
 still be available.</p>
-<p>Since Clan is tightly coupled to NixOS, users are expected to use the
+<p>Since Clan is tightly coupled to <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>, users are expected to use the
 corresponding stable <code>nixpkgs</code> input branch. Breaking changes may only happen
 when updating to a newer stable release in the future and will be documented in
 the release notes, with a clear migration path.</p>
 <h3 id="highlights">Highlights</h3>
 <h4 id="vars">Vars</h4>
-<p>The <a href="../../reference/cli/vars/">vars system</a> is Clan's
+<p>The <a href="../../reference/cli/vars/"><abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> system</a> is Clan's
 declarative solution for managing generated files, secrets, and dynamic
-configuration in your NixOS deployments. It allows automatically generating and
+configuration in your <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> deployments. It allows automatically generating and
 securely storing secrets from within your Nix configuration and using them where
 needed.</p>
 <h4 id="inventory-and-clan-services">Inventory and Clan Services</h4>
 <p>The <a href="../../guides/inventory/inventory/">inventory</a> is an
 abstract service layer for configuring distributed services across machine
 boundaries. Among other things it allows using Clan Services. These expand the
-concept of NixOS modules over your whole infrastructure instead of acting on a
+concept of <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> modules over your whole infrastructure instead of acting on a
 single machine. They introduce the concept of <em>roles</em>, which can be assigned to
 machines, e.g. a backup Clan Service might have client and target roles.</p>
 <h4 id="cli">CLI</h4>
 <p>The <a href="../../reference/cli/">Clan CLI</a> provides a powerful tool to
 interact with your Clan. It allows deploying and updating one or more machines in
-parallel, managing secrets, installing to new machines, accessing them via SSH
+parallel, managing secrets, installing to new machines, accessing them via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>
 and much more. A full list of subcommands can be explored in <a href="../../reference/cli/">the
 docs</a> or using the provided
 auto-completions. Its API and Interfaces are committed and won't change without

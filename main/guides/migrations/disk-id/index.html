@@ -2207,8 +2207,8 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Disk id</h1>
-<h2 id="migrate-disko-config-from-clanmodulesdisk-id">Migrate disko config from <code>clanModules.disk-id</code></h2>
-<p>If you previously bootstrapped a machine's disk using <code>clanModules.disk-id</code>, you should now migrate to a standalone, self-contained disko configuration. This ensures long-term stability and avoids reliance on dynamic values from Clan.</p>
+<h2 id="migrate-disko-config-from-clanmodulesdisk-id">Migrate <abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr> config from <code>clanModules.disk-id</code></h2>
+<p>If you previously bootstrapped a machine's disk using <code>clanModules.disk-id</code>, you should now migrate to a standalone, self-contained <abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr> configuration. This ensures long-term stability and avoids reliance on dynamic values from Clan.</p>
 <p>If your <code>disko.nix</code> currently looks something like this:</p>
 <div class="highlight"><span class="filename">disko.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  lib<span class="p">,</span>
@@ -2254,7 +2254,7 @@ You should see output like:</p>
 </code></pre></div>
 <p>Copy this value — you'll need it in the next step.</p>
 <h3 id="step-2-replace-dynamic-configuration-with-static-values">✍️ Step 2: Replace Dynamic Configuration with Static Values</h3>
-<p>✅ Goal: Make your disko.nix file standalone.</p>
+<p>✅ Goal: Make your <abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr>.nix file standalone.</p>
 <p>We are going to make three changes:</p>
 <ul>
 <li>Remove <code>let in, imports, {lib,clan-core,config, ...}:</code> to isolate the file.</li>

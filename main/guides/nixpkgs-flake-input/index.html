@@ -2269,9 +2269,9 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Nixpkgs Flake Input</h1>
-<h2 id="how-should-i-choose-the-nixpkgs-input-for-my-flake-when-using-clan-core">How should I choose the <code>nixpkgs</code> input for my flake when using <code>clan-core</code>?</h2>
-<p><strong>Q</strong>: How should I choose the <code>nixpkgs</code> input for my flake when using <code>clan-core</code>?</p>
-<p><strong>A</strong>: Pin your flake to a recent <code>nixpkgs</code> version. Here are two common approaches, each with its trade-offs:</p>
+<h2 id="how-should-i-choose-the-nixpkgs-input-for-my-flake-when-using-clan-core">How should I choose the <code>nixpkgs</code> input for my <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> when using <code>clan-core</code>?</h2>
+<p><strong>Q</strong>: How should I choose the <code>nixpkgs</code> input for my <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> when using <code>clan-core</code>?</p>
+<p><strong>A</strong>: Pin your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> to a recent <code>nixpkgs</code> version. Here are two common approaches, each with its trade-offs:</p>
 <h3 id="option-1-follow-clan-core">Option 1: Follow <code>clan-core</code></h3>
 <ul>
 <li><strong>Pros</strong>:<ul>
@@ -2315,7 +2315,7 @@
 <a href="#__codelineno-1-8" id="__codelineno-1-8" name="__codelineno-1-8"></a><span class="p">};</span>
 </code></pre></div>
 <h3 id="recommended-avoid-duplicate-nixpkgs-entries">Recommended: Avoid Duplicate <code>nixpkgs</code> Entries</h3>
-<p>To prevent ambiguity or compatibility issues, check your <code>flake.lock</code> for duplicate <code>nixpkgs</code> entries. Duplicate entries indicate a missing <code>follows</code> directive in one of your flake inputs.</p>
+<p>To prevent ambiguity or compatibility issues, check your <code>flake.lock</code> for duplicate <code>nixpkgs</code> entries. Duplicate entries indicate a missing <code>follows</code> directive in one of your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> inputs.</p>
 <p>Example of duplicate entries in <code>flake.lock</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="nt">"nixpkgs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="w">  </span><span class="nt">"locked"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>

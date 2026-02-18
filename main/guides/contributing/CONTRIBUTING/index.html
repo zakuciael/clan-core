@@ -2368,13 +2368,13 @@
 <h3 id="related-projects">Related Projects</h3>
 <ul>
 <li><strong>Data Mesher</strong>: <a href="https://git.clan.lol/clan/data-mesher">data-mesher</a></li>
-<li><strong>NixOS Facter</strong>: <a href="https://github.com/nix-community/nixos-facter">nixos-facter</a></li>
-<li><strong>NixOS Anywhere</strong>: <a href="https://github.com/nix-community/nixos-anywhere">nixos-anywhere</a></li>
-<li><strong>Disko</strong>: <a href="https://github.com/nix-community/disko">disko</a></li>
+<li><strong><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> Facter</strong>: <a href="https://github.com/nix-community/nixos-facter">nixos-facter</a></li>
+<li><strong><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> Anywhere</strong>: <a href="https://github.com/nix-community/nixos-anywhere"><abbr title="Tool for remote NixOS installation via SSH kexec-based deployment.">nixos-anywhere</abbr></a></li>
+<li><strong>Disko</strong>: <a href="https://github.com/nix-community/disko"><abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr></a></li>
 </ul>
 <h4 id="override-related-projects-for-local-development">Override related projects for local development</h4>
 <p>If you have a bug fix or feature that involves a related project, clone the relevant repository and replace its invocation in your local setup.</p>
-<p>For instance, if you need to update <code>nixos-anywhere</code> in clan-cli, find its usage:</p>
+<p>For <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>, if you need to update <code>nixos-anywhere</code> in clan-cli, find its usage:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="n">run</span><span class="p">(</span>
 <a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a>    <span class="n">nix_shell</span><span class="p">(</span>
 <a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a>        <span class="p">[</span><span class="s2">"nixos-anywhere"</span><span class="p">],</span>
@@ -2397,7 +2397,7 @@ And thus can point to test already opened PRs for example.</p>
 <h3 id="standards">Standards</h3>
 <ul>
 <li>Every new module name should be in kebab-case.</li>
-<li>Every vars definition, where possible should be in kebab-case.</li>
+<li>Every <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> definition, where possible should be in kebab-case.</li>
 <li>Command line help descriptions should start capitalized and should not end in a period.</li>
 </ul>
 <h3 id="documentation-style-guidelines">Documentation Style Guidelines</h3>

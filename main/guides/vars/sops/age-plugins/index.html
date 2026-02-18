@@ -2232,27 +2232,27 @@
 <h3 id="supported-age-plugins">Supported Age Plugins</h3>
 <p>Below is a <a href="https://github.com/FiloSottile/awesome-age?tab=readme-ov-file#plugins">list of popular <code>age</code> plugins</a> you can use with Clan. (Last updated: <strong>September 12, 2025</strong>)</p>
 <ul>
-<li>⭐️ <a href="https://github.com/str4d/age-plugin-yubikey"><strong>age-plugin-yubikey</strong></a>: YubiKey (and other PIV tokens) plugin.</li>
-<li><a href="https://github.com/remko/age-plugin-se"><strong>age-plugin-se</strong></a>: Apple Secure Enclave plugin.</li>
-<li>🧪 <a href="https://github.com/Foxboron/age-plugin-tpm"><strong>age-plugin-tpm</strong></a>: TPM 2.0 plugin.</li>
-<li>🧪 <a href="https://github.com/quite/age-plugin-tkey"><strong>age-plugin-tkey</strong></a>: Tillitis TKey plugin.
-   <a href="https://github.com/romanz/trezor-agent/blob/master/doc/README-age.md"><strong>age-plugin-trezor</strong></a>: Hardware wallet plugin (TREZOR, Ledger, etc.).</li>
-<li>🧪 <a href="https://github.com/keisentraut/age-plugin-sntrup761x25519"><strong>age-plugin-sntrup761x25519</strong></a>: Post-quantum hybrid plugin (NTRU Prime + X25519).</li>
-<li>🧪 <a href="https://github.com/riastradh/age-plugin-fido"><strong>age-plugin-fido</strong></a>: Prototype symmetric encryption plugin for FIDO2 keys.</li>
-<li>🧪 <a href="https://github.com/olastor/age-plugin-fido2-hmac"><strong>age-plugin-fido2-hmac</strong></a>: FIDO2 plugin with PIN support.</li>
-<li>🧪 <a href="https://github.com/olastor/age-plugin-sss"><strong>age-plugin-sss</strong></a>: Shamir's Secret Sharing (SSS) plugin.</li>
-<li>🧪 <a href="https://github.com/cedws/amnesia/blob/master/README.md#age-plugin-experimental"><strong>age-plugin-amnesia</strong></a>: Adds Q&amp;A-based identity wrapping.</li>
+<li>⭐️ <a href="https://github.com/str4d/age-plugin-yubikey"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-yubikey</strong></a>: YubiKey (and other PIV tokens) plugin.</li>
+<li><a href="https://github.com/remko/age-plugin-se"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-se</strong></a>: Apple Secure Enclave plugin.</li>
+<li>🧪 <a href="https://github.com/Foxboron/age-plugin-tpm"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-tpm</strong></a>: TPM 2.0 plugin.</li>
+<li>🧪 <a href="https://github.com/quite/age-plugin-tkey"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-tkey</strong></a>: Tillitis TKey plugin.
+   <a href="https://github.com/romanz/trezor-agent/blob/master/doc/README-age.md"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-trezor</strong></a>: Hardware wallet plugin (TREZOR, Ledger, etc.).</li>
+<li>🧪 <a href="https://github.com/keisentraut/age-plugin-sntrup761x25519"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-sntrup761x25519</strong></a>: Post-quantum hybrid plugin (NTRU Prime + X25519).</li>
+<li>🧪 <a href="https://github.com/riastradh/age-plugin-fido"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-fido</strong></a>: Prototype symmetric encryption plugin for FIDO2 keys.</li>
+<li>🧪 <a href="https://github.com/olastor/age-plugin-fido2-hmac"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-fido2-hmac</strong></a>: FIDO2 plugin with PIN support.</li>
+<li>🧪 <a href="https://github.com/olastor/age-plugin-sss"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-sss</strong></a>: Shamir's Secret Sharing (SSS) plugin.</li>
+<li>🧪 <a href="https://github.com/cedws/amnesia/blob/master/README.md#age-plugin-experimental"><strong><abbr title="File encryption format used by sops for encrypting secrets.">age</abbr>-plugin-amnesia</strong></a>: Adds Q&amp;A-based identity wrapping.</li>
 </ul>
 <blockquote>
 <p><strong>Note:</strong> Plugins marked with 🧪 are experimental. Plugins marked with ⭐️ are official.</p>
 </blockquote>
 <hr/>
 <h3 id="using-plugin-generated-keys">Using Plugin-Generated Keys</h3>
-<p>If you want to use <code>fido2 tokens</code> to encrypt your secret instead of the normal age secret key then you need to prefix your age secret key with the corresponding plugin name. In our case we want to use the <code>age-plugin-fido2-hmac</code> plugin so we replace <code>AGE-SECRET-KEY</code> with <code>AGE-PLUGIN-FIDO2-HMAC</code>.</p>
+<p>If you want to use <code>fido2 tokens</code> to encrypt your secret instead of the normal <abbr title="File encryption format used by sops for encrypting secrets.">age</abbr> secret key then you need to prefix your <abbr title="File encryption format used by sops for encrypting secrets.">age</abbr> secret key with the corresponding plugin name. In our case we want to use the <code>age-plugin-fido2-hmac</code> plugin so we replace <code>AGE-SECRET-KEY</code> with <code>AGE-PLUGIN-FIDO2-HMAC</code>.</p>
 <details class="tip">
 <summary>Tip</summary>
 <ul>
-<li>On Linux the age secret key is located at <code>~/.config/sops/age/keys.txt</code></li>
+<li>On Linux the <abbr title="File encryption format used by sops for encrypting secrets.">age</abbr> secret key is located at <code>~/.config/sops/age/keys.txt</code></li>
 <li>On macOS it is located at <code>/Users/admin/Library/Application Support/sops/age/keys.txt</code></li>
 </ul>
 </details>
@@ -2269,7 +2269,7 @@
 <p>Each plugin entry can be either:</p>
 <ul>
 <li>A package name from nixpkgs (e.g., <code>"age-plugin-yubikey"</code>)</li>
-<li>A flake reference for plugins not in nixpkgs (e.g., <code>"github:owner/repo#package"</code>)</li>
+<li>A <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> reference for plugins not in nixpkgs (e.g., <code>"github:owner/repo#package"</code>)</li>
 </ul>
 <p>Here's an example:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>

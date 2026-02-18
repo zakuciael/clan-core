@@ -2804,7 +2804,7 @@
 </a>
 <h1 id="inventory-submodule">Inventory Submodule</h1>
 <p>This provides an overview of the available options of the <code>inventory</code> model.</p>
-<p>It can be set via the <code>inventory</code> attribute of the <a href="./"><code>clan</code></a> function, or via the <a href="./"><code>clan.inventory</code></a> attribute of flake-parts.</p>
+<p>It can be set via the <code>inventory</code> attribute of the <a href="./"><code>clan</code></a> function, or via the <a href="./"><code>clan.inventory</code></a> attribute of <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts.</p>
 <h2 id="instances">instances</h2>
 <p><strong>Attribute: <code>inventory.instances</code></strong></p>
 <p>Multi host service module instances</p>
@@ -2832,7 +2832,7 @@
 <h4 id="name">name</h4>
 <p><strong>Attribute: <code>inventory.instances.&lt;name&gt;.module.name</code></strong></p>
 <p>Attribute of the clan service module imported from the chosen input.</p>
-<p>Defaults to the name of the instance.</p>
+<p>Defaults to the name of the <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>.</p>
 <p><strong>Type</strong>: <code>string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="s2">"&lt;Name of the Instance&gt;"</span>
@@ -2851,7 +2851,7 @@
 <p>List of additionally imported <code>.nix</code> expressions.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p><strong>The import only happens if the machine is part of the service or role.</strong></p>
+<p><strong>The import only happens if the machine is part of the service or <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>.</strong></p>
 </div>
 <p>Other types are passed through to the nixos configuration.</p>
 <details class="example" open="open">
@@ -2917,17 +2917,17 @@
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/inventoryClass/inventory.nix">modules/inventoryClass/inventory.nix</a></p>
 <h3 id="deploy">deploy</h3>
 <p><strong>Attribute: <code>inventory.machines.&lt;name&gt;.deploy</code></strong></p>
-<h4 id="buildhost">buildHost</h4>
+<h4 id="buildhost"><abbr title="Machine that performs Nix evaluation and builds for deployment.">buildHost</abbr></h4>
 <p><strong>Attribute: <code>inventory.machines.&lt;name&gt;.deploy.buildHost</code></strong></p>
-<p>SSH address of the host to build the machine on</p>
+<p><abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> address of the host to build the machine on</p>
 <p><strong>Type</strong>: <code>null or string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a><span class="no">null</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//modules/inventoryClass/inventory.nix">modules/inventoryClass/inventory.nix</a></p>
-<h4 id="targethost">targetHost</h4>
+<h4 id="targethost"><abbr title="Machine where the configuration is deployed and activated.">targetHost</abbr></h4>
 <p><strong>Attribute: <code>inventory.machines.&lt;name&gt;.deploy.targetHost</code></strong></p>
-<p>SSH address of the host to deploy the machine to</p>
+<p><abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> address of the host to deploy the machine to</p>
 <p><strong>Type</strong>: <code>null or string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a><span class="no">null</span>
@@ -3049,7 +3049,7 @@ for each machine of the clan using <code>&lt;hostname&gt;.&lt;meta.domain&gt;</c
 <h3 id="name_2">name</h3>
 <p><strong>Attribute: <code>inventory.meta.name</code></strong></p>
 <p>Name of the clan.</p>
-<p>Needs to be (globally) unique, as this determines the folder name where the flake gets downloaded to.</p>
+<p>Needs to be (globally) unique, as this determines the folder name where the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> gets downloaded to.</p>
 <p>Should only contain alphanumeric characters, <code>_</code> and <code>-</code>.</p>
 <p><strong>Type</strong>: <code>string matching the pattern [a-zA-Z0-9_-]*</code></p>
 <details class="example" open="open">
@@ -3118,7 +3118,7 @@ for each machine of the clan using <code>&lt;hostname&gt;.&lt;meta.domain&gt;</c
 <a href="#__codelineno-32-2" id="__codelineno-32-2" name="__codelineno-32-2"></a>  <span class="ss">foo</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"machineA"</span> <span class="s2">"machineB"</span> <span class="p">];</span>
 <a href="#__codelineno-32-3" id="__codelineno-32-3" name="__codelineno-32-3"></a><span class="p">};</span>
 </code></pre></div>
-<p>The tag <code>foo</code> will always be added to <code>machineA</code> and <code>machineB</code>.</p>
+<p>The <abbr title="Grouping mechanism to assign multiple machines to a role at once.">tag</abbr> <code>foo</code> will always be added to <code>machineA</code> and <code>machineB</code>.</p>
 </details>
 <h4 id="dynamic-tags">Dynamic Tags</h4>
 <p>It is possible to compute tags based on the machines properties or based on other tags.</p>
@@ -3129,8 +3129,8 @@ for each machine of the clan using <code>&lt;hostname&gt;.&lt;meta.domain&gt;</c
 </div>
 <details class="example" open="open">
 <summary>Dynamic Tag Example</summary>
-<p>allButFoo is a computed tag. It will be added to all machines except 'foo'</p>
-<p><code>all</code> is a predefined tag. See the docs of <a href="#all"><code>tags.all</code></a>.</p>
+<p>allButFoo is a computed <abbr title="Grouping mechanism to assign multiple machines to a role at once.">tag</abbr>. It will be added to all machines except 'foo'</p>
+<p><code>all</code> is a predefined <abbr title="Grouping mechanism to assign multiple machines to a role at once.">tag</abbr>. See the docs of <a href="#all"><code>tags.all</code></a>.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-33-1" id="__codelineno-33-1" name="__codelineno-33-1"></a><span class="c1">#  inventory.tags ↓       ↓ inventory.machines</span>
 <a href="#__codelineno-33-2" id="__codelineno-33-2" name="__codelineno-33-2"></a>inventory<span class="o">.</span><span class="ss">tags</span> <span class="o">=</span> <span class="p">{</span>config<span class="p">,</span> machines<span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
 <a href="#__codelineno-33-3" id="__codelineno-33-3" name="__codelineno-33-3"></a>  <span class="c1">#                                                        ↓↓↓ The "all" tag</span>

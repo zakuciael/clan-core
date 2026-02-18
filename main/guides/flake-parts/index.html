@@ -2199,7 +2199,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Flake-parts</h1>
-<p>Set up Clan inside a <a href="https://flake.parts/">flake-parts</a> project so you can use Clan options alongside flake-parts modules.</p>
+<p>Set up Clan inside a <a href="https://flake.parts/"><abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts</a> project so you can use Clan options alongside <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts modules.</p>
 <h2 id="step-1-update-your-flake-inputs">Step 1: Update Your Flake Inputs</h2>
 <p>Add <code>flake-parts</code> as a dependency in your <code>flake.nix</code> file alongside existing dependencies like <code>clan-core</code> and <code>nixpkgs</code>. Here's an example:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># flake.nix</span>
@@ -2217,8 +2217,8 @@
 <a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>  <span class="p">};</span>
 <a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="p">};</span>
 </code></pre></div>
-<h2 id="step-2-import-the-clan-flake-parts-module">Step 2: Import the Clan flake-parts Module</h2>
-<p>Next, import the Clan flake-parts module to make the <a href="../../reference/options/clan/">Clan options</a> available within <code>mkFlake</code>:</p>
+<h2 id="step-2-import-the-clan-flake-parts-module">Step 2: Import the Clan <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts Module</h2>
+<p>Next, import the Clan <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts module to make the <a href="../../reference/options/clan/">Clan options</a> available within <code>mkFlake</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">{</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>  <span class="ss">outputs</span> <span class="o">=</span>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>    inputs<span class="p">@{</span> flake-parts<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>

@@ -2271,10 +2271,10 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Minimal Example</h1>
-<p>Declare a vars generator, generate a hashed root password, deploy it to a machine, and then share and rotate that password across multiple machines.</p>
+<p>Declare a <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr>, generate a hashed root password, deploy it to a machine, and then share and rotate that password across multiple machines.</p>
 <p>This guide covers the full <code>clan vars</code> workflow:</p>
 <ol>
-<li>Declare a <code>generator</code> in the machine's NixOS configuration.</li>
+<li>Declare a <code>generator</code> in the machine's <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration.</li>
 <li>Inspect the status of variables using the Clan CLI.</li>
 <li>Generate variables interactively.</li>
 <li>Observe the changes made to your repository.</li>
@@ -2282,14 +2282,14 @@
 <li>Share the root password between multiple machines.</li>
 <li>Change the root password when needed.</li>
 </ol>
-<p>For a detailed API reference, see the <a href="../../../reference/clan.core/vars/">vars module documentation</a>.</p>
-<h2 id="declare-the-generator">Declare the generator</h2>
+<p>For a detailed API reference, see the <a href="../../../reference/clan.core/vars/"><abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> module documentation</a>.</p>
+<h2 id="declare-the-generator">Declare the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr></h2>
 <p>In this example, a <code>vars</code> <code>generator</code> is used to:</p>
 <ul>
 <li>prompt the user for the password</li>
 <li>run the required <code>mkpasswd</code> command to generate the hash</li>
 <li>store the hash in a file</li>
-<li>expose the file path to the NixOS configuration</li>
+<li>expose the file path to the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration</li>
 </ul>
 <p>Create a new Nix file <code>root-password.nix</code> with the following content and import it into your <code>configuration.nix</code>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
@@ -2324,10 +2324,10 @@
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>$ clan vars list my_machine
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>root-password/password-hash: &lt;not set&gt;
 </code></pre></div></p>
-<p>...indicating that the value <code>password-hash</code> for the generator <code>root-password</code> is not set yet.</p>
+<p>...indicating that the value <code>password-hash</code> for the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> <code>root-password</code> is not set yet.</p>
 <h2 id="generate-the-values">Generate the values</h2>
-<p>This step is not strictly necessary, as deploying the machine via <code>clan machines update</code> would trigger the generator as well.</p>
-<p>To run the generator, execute <code>clan vars generate</code> for your machine
+<p>This step is not strictly necessary, as deploying the machine via <code>clan machines update</code> would trigger the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> as well.</p>
+<p>To run the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr>, execute <code>clan vars generate</code> for your machine
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>$ clan vars generate my_machine
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>Enter the value for root-password/password-input (hidden):
 </code></pre></div></p>
@@ -2352,7 +2352,7 @@
 </code></pre></div>
 <h2 id="share-root-password-between-machines">Share root password between machines</h2>
 <p>If we just imported the <code>root-password.nix</code> from above into more machines, Clan would ask for a new password for each additional machine.</p>
-<p>If the root password instead should only be entered once and shared across all machines, the generator defined above needs to be declared as <code>shared</code>, by adding <code>share = true</code> to it:
+<p>If the root password instead should only be entered once and shared across all machines, the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> defined above needs to be declared as <code>shared</code>, by adding <code>share = true</code> to it:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
 <a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>  clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">root-password</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a>    <span class="ss">share</span> <span class="o">=</span> <span class="no">true</span><span class="p">;</span>
@@ -2360,11 +2360,11 @@
 <a href="#__codelineno-6-5" id="__codelineno-6-5" name="__codelineno-6-5"></a>  <span class="p">}</span>
 <a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="p">}</span>
 </code></pre></div></p>
-<p>Importing that shared generator into each machine, will ensure that the password is only asked once the first machine gets updated and then re-used for all subsequent machines.</p>
+<p>Importing that shared <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> into each machine, will ensure that the password is only asked once the first machine gets updated and then re-used for all subsequent machines.</p>
 <h2 id="change-the-root-password">Change the root password</h2>
 <p>Changing the password can be done via this command.
 Replace <code>my-machine</code> with your machine.
-If the password is shared, just pick any machine that has the generator declared.</p>
+If the password is shared, just pick any machine that has the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> declared.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>$ clan vars generate my-machine --generator root-password --regenerate
 <a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a>...
 <a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a>Enter the value for root-password/password-input (hidden):

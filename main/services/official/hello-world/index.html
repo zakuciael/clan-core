@@ -2347,20 +2347,20 @@
 <ul>
 <li>How to define a basic Clan-compatible service.</li>
 <li>How to structure your service for discovery and configuration.</li>
-<li>How Clan services interact with NixOS.</li>
+<li>How Clan services interact with <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>.</li>
 </ul>
 <h2 id="testing">Testing</h2>
 <p>This service demonstrates two levels of testing to ensure quality and stability across releases:</p>
 <ol>
 <li><strong>Unit &amp; Integration Testing</strong> — via <a href="https://github.com/nix-community/nix-unit"><code>nix-unit</code></a></li>
-<li><strong>End-to-End Testing</strong> — via <strong>NixOS VM tests</strong>, which we extended to support <strong>container virtualization</strong> for better performance.</li>
+<li><strong>End-to-End Testing</strong> — via <strong><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM tests</strong>, which we extended to support <strong>container virtualization</strong> for better performance.</li>
 </ol>
 <p>We highly advocate following the <a href="https://martinfowler.com/articles/practical-test-pyramid.html">Practical Testing Pyramid</a>:</p>
 <ul>
 <li>Write <strong>unit tests</strong> for core logic and invariants.</li>
-<li>Add <strong>one or two end-to-end (E2E)</strong> tests to confirm your service starts and behaves correctly in a real NixOS environment.</li>
+<li>Add <strong>one or two end-to-end (E2E)</strong> tests to confirm your service starts and behaves correctly in a real <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> environment.</li>
 </ul>
-<p>NixOS is <strong>untyped</strong> and frequently changes; tests are the safest way to ensure long-term stability of services.</p>
+<p><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> is <strong>untyped</strong> and frequently changes; tests are the safest way to ensure long-term stability of services.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>               / \
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>              /   \
 <a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>             / E2E \
@@ -2376,8 +2376,8 @@
 <p>We highly advocate the usage of</p>
 <p><a href="https://github.com/nix-community/nix-unit">nix-unit</a></p>
 <p>Example in: tests/eval-tests.nix</p>
-<p>If you use flake-parts you can use the <a href="https://flake.parts/options/nix-unit.html">native integration</a></p>
-<p>If nix-unit succeeds, your NixOS evaluation should be mostly correct.</p>
+<p>If you use <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts you can use the <a href="https://flake.parts/options/nix-unit.html">native integration</a></p>
+<p>If nix-unit succeeds, your <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> evaluation should be mostly correct.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <ul>
@@ -2385,10 +2385,10 @@
 <li>Think about some important edge-cases your system should handle.</li>
 </ul>
 </div>
-<h3 id="nixos-vm-container-test">NixOS VM / Container Test</h3>
+<h3 id="nixos-vm-container-test"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM / Container Test</h3>
 <div class="admonition warning">
 <p class="admonition-title">Early Vars &amp; clanTest</p>
-<p>The testing system around vars is experimental</p>
+<p>The testing system around <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> is experimental</p>
 <p><code>clanTest</code> is still experimental and enables container virtualization by default.
 This is still early and might have some limitations.</p>
 </div>
@@ -2416,7 +2416,7 @@ This is still early and might have some limitations.</p>
 <li>evening</li>
 <li>morning</li>
 </ul>
-<h2 id="options-for-the-evening-role">Options for the <code>evening</code> role</h2>
+<h2 id="options-for-the-evening-role">Options for the <code>evening</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="greeting">greeting</h4>
 <p>The greeting to use</p>
 <p><strong>Type</strong>: <code>string</code></p>
@@ -2424,7 +2424,7 @@ This is still early and might have some limitations.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="s2">"Good evening"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/hello-world/default.nix">clanServices/hello-world/default.nix</a></p>
-<h2 id="options-for-the-morning-role">Options for the <code>morning</code> role</h2>
+<h2 id="options-for-the-morning-role">Options for the <code>morning</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="greeting_1">greeting</h4>
 <p>The greeting to use</p>
 <p><strong>Type</strong>: <code>string</code></p>

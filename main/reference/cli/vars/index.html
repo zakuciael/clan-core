@@ -2307,7 +2307,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1 id="vars">Vars</h1>
-<p>Manage vars</p>
+<p>Manage <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr></p>
 <p>Usage: <code>clan vars</code></p>
 <div class="admonition info">
 <p class="admonition-title">Commands</p>
@@ -2324,12 +2324,12 @@
 </div>
 <p>This subcommand provides an interface to <code>vars</code> of clan machines.
 Vars are variables that a service can generate.
-There are public and secret vars.
-Public vars can be referenced by other machines directly.
-Public vars can include: ip addresses, public keys.
-Secret vars can include: passwords, private keys.</p>
-<p>A service is an included clan-module that implements vars generation functionality.
-For example the zerotier module will generate private and public vars.
+There are public and secret <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>.
+Public <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> can be referenced by other machines directly.
+Public <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> can include: ip addresses, public keys.
+Secret <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> can include: passwords, private keys.</p>
+<p>A service is an included clan-module that implements <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> generation functionality.
+For example the zerotier module will generate private and public <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>.
 In this case the public var will be the resulting zerotier-ip of the machine.
 The secret var will be the zerotier-identity-secret, which is used by zerotier
 to prove the machine has control of the zerotier-ip.</p>
@@ -2354,10 +2354,10 @@ of the vars for a machine in place.
 <details class="info">
 <summary>Options</summary>
 <ul>
-<li><strong>--generator, -g</strong>: the generator to check</li>
+<li><strong>--<abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr>, -g</strong>: the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> to check</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="vars-fix">Vars fix</h2>
@@ -2365,16 +2365,16 @@ of the vars for a machine in place.
 <div class="admonition info">
 <p class="admonition-title">Positional arguments</p>
 <ol>
-<li><strong>machine</strong>: The machine to fix vars for</li>
+<li><strong>machine</strong>: The machine to fix <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> for</li>
 </ol>
 </div>
 <details class="info">
 <summary>Options</summary>
 <ul>
-<li><strong>--generator, -g</strong>: the generator to check</li>
+<li><strong>--<abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr>, -g</strong>: the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> to check</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="vars-generate">Vars generate</h2>
@@ -2382,19 +2382,19 @@ of the vars for a machine in place.
 <div class="admonition info">
 <p class="admonition-title">Positional arguments</p>
 <ol>
-<li><strong>machines</strong>: machine to generate vars for. if empty, generate vars for all machines</li>
+<li><strong>machines</strong>: machine to generate <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> for. if empty, generate <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> for all machines</li>
 </ol>
 </div>
 <details class="info">
 <summary>Options</summary>
 <ul>
-<li><strong>--generator, -g</strong>: execute only the specified generator. If unset, execute all generators</li>
-<li><strong>--regenerate, --no-regenerate, -r</strong>: whether to regenerate vars for the specified machine</li>
-<li><strong>--no-sandbox</strong>: disable sandboxing when executing the generator. WARNING: potentially executing untrusted code from external clan modules</li>
+<li><strong>--<abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr>, -g</strong>: execute only the specified <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr>. If unset, execute all generators</li>
+<li><strong>--regenerate, --no-regenerate, -r</strong>: whether to regenerate <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> for the specified machine</li>
+<li><strong>--no-sandbox</strong>: disable sandboxing when executing the <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr>. WARNING: potentially executing untrusted code from external clan modules</li>
 <li><strong>--fake-prompts</strong>: automatically fill prompt responses for testing (unsafe)</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="vars-get">Vars get</h2>
@@ -2402,7 +2402,7 @@ of the vars for a machine in place.
 <div class="admonition info">
 <p class="admonition-title">Positional arguments</p>
 <ol>
-<li><strong>machine</strong>: The machine to print vars for</li>
+<li><strong>machine</strong>: The machine to print <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> for</li>
 <li><strong>var_id</strong>: The var id to get the value for. Example: ssh-keys/pubkey</li>
 </ol>
 </div>
@@ -2411,7 +2411,7 @@ of the vars for a machine in place.
 <ul>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="vars-keygen">Vars keygen</h2>
@@ -2424,7 +2424,7 @@ of the vars for a machine in place.
 <li><strong>--no-interactive</strong>: Run in non-interactive mode, using keys from the machine if available</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="vars-list">Vars list</h2>
@@ -2432,7 +2432,7 @@ of the vars for a machine in place.
 <div class="admonition info">
 <p class="admonition-title">Positional arguments</p>
 <ol>
-<li><strong>machine</strong>: The machine to print vars for</li>
+<li><strong>machine</strong>: The machine to print <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> for</li>
 </ol>
 </div>
 <details class="info">
@@ -2440,7 +2440,7 @@ of the vars for a machine in place.
 <ul>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="vars-set">Vars set</h2>
@@ -2457,7 +2457,7 @@ of the vars for a machine in place.
 <ul>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="vars-upload">Vars upload</h2>
@@ -2474,7 +2474,7 @@ of the vars for a machine in place.
 <li><strong>--directory</strong>: If provided, secrets will be copied into this directory instead of the remote server</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 </article>

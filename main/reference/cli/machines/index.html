@@ -2390,11 +2390,11 @@
 <li><strong><a href="#machines-delete">delete</a></strong>: </li>
 <li><strong><a href="#machines-generations">generations</a></strong>: list generations of machines </li>
 <li>
-<p><strong><a href="#machines-init-hardware-config">init-hardware-config</a></strong>: This command will use kexec to boot the target into a minimal NixOS environment to gather the hardware information.If you want to manually ssh into the target after this command use <code>ssh root@&lt;ip&gt; -i ~/.config/clan/nixos-anywhere/keys/id_ed25519</code></p>
-<p>The target must be a Linux based system reachable via SSH. </p>
+<p><strong><a href="#machines-init-hardware-config">init-hardware-config</a></strong>: This command will use <abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr> to boot the target into a minimal <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> environment to gather the hardware information.If you want to manually ssh into the target after this command use <code>ssh root@&lt;ip&gt; -i ~/.config/clan/nixos-anywhere/keys/id_ed25519</code></p>
+<p>The target must be a Linux based system reachable via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>. </p>
 </li>
 <li>
-<p><strong><a href="#machines-install">install</a></strong>: Install a configured machine over the network.The target must be a Linux based system reachable via SSH.
+<p><strong><a href="#machines-install">install</a></strong>: Install a configured machine over the network.The target must be a Linux based system reachable via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>.
     Installing a machine means overwriting the target's disk. </p>
 </li>
 <li><strong><a href="#machines-list">list</a></strong>: </li>
@@ -2402,7 +2402,7 @@
 <li><strong><a href="#machines-u">u</a></strong>: </li>
 <li><strong><a href="#machines-update">update</a></strong>: </li>
 <li><strong><a href="#machines-update-hardware-config">update-hardware-config</a></strong>: Generates hardware specifics for a machine.Such as the host platform, available kernel modules, etc.
-    The target must be a Linux based system reachable via SSH. </li>
+    The target must be a Linux based system reachable via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>. </li>
 </ul>
 </div>
 <p>This subcommand provides an interface to machines managed by Clan.</p>
@@ -2434,7 +2434,7 @@
 <li><strong>--no-link</strong>: Do not create result symlinks.</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-build">Machines build</h2>
@@ -2454,7 +2454,7 @@
 <li><strong>--no-link</strong>: Do not create result symlinks.</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-create">Machines create</h2>
@@ -2470,11 +2470,11 @@
 <ul>
 <li><strong>--tags</strong>: Tags to associate with the machine. Can be used to assign multiple machines to services.</li>
 <li><strong>--target-host</strong>: Address of the machine to install and update, in the format of user@host:1234</li>
-<li><strong>-t, --template</strong>: (Default: <code>new-machine</code>) Reference to the template to use for the machine. default="new-machine". In the format '<flake_ref>#template_name' Where <flake_ref> is a flake reference (e.g. github:org/repo) or a local path (e.g. '.' ).
+<li><strong>-t, --template</strong>: (Default: <code>new-machine</code>) Reference to the template to use for the machine. default="new-machine". In the format '<flake_ref>#template_name' Where <flake_ref> is a <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> reference (e.g. github:org/repo) or a local path (e.g. '.' ).
             Omitting '<flake_ref>#' will use the builtin templates (e.g. just 'new-machine' from clan-core ).</flake_ref></flake_ref></flake_ref></li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-delete">Machines delete</h2>
@@ -2490,7 +2490,7 @@
 <ul>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-generations">Machines generations</h2>
@@ -2511,13 +2511,13 @@
 <li><strong>--skip-outdated-check</strong>: Skip checking if the current generation is outdated (faster).</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-init-hardware-config">Machines init-hardware-config</h2>
-<p>This command will use kexec to boot the target into a minimal NixOS environment to gather the hardware information.
+<p>This command will use <abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr> to boot the target into a minimal <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> environment to gather the hardware information.
 If you want to manually ssh into the target after this command use <code>ssh root@&lt;ip&gt; -i ~/.config/clan/nixos-anywhere/keys/id_ed25519</code></p>
-<p>The target must be a Linux based system reachable via SSH.</p>
+<p>The target must be a Linux based system reachable via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>.</p>
 <p>Usage: <code>clan machines init-hardware-config</code></p>
 <div class="admonition info">
 <p class="admonition-title">Positional arguments</p>
@@ -2533,16 +2533,16 @@ If you want to manually ssh into the target after this command use <code>ssh roo
 <li><strong>--host-key-check</strong>: (Default: <code>ask</code>) Host key (.ssh/known_hosts) check mode.</li>
 <li><strong>--password</strong>: Pre-provided password the cli will prompt otherwise if needed.</li>
 <li><strong>--backend</strong>: (Default: <code>nixos-facter</code>) The type of hardware report to generate.</li>
-<li><strong>-i</strong>: specify which SSH private key file to use</li>
-<li><strong>--kexec</strong>: use another kexec tarball to bootstrap NixOS</li>
+<li><strong>-i</strong>: specify which <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> private key file to use</li>
+<li><strong>--<abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr></strong>: use another <abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr> tarball to bootstrap <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr></li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-install">Machines install</h2>
 <p>Install a configured machine over the network.
-The target must be a Linux based system reachable via SSH.
+The target must be a Linux based system reachable via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>.
 Installing a machine means overwriting the target's disk.</p>
 <p>Usage: <code>clan machines install</code></p>
 <div class="admonition info">
@@ -2554,22 +2554,22 @@ Installing a machine means overwriting the target's disk.</p>
 <details class="info">
 <summary>Options</summary>
 <ul>
-<li><strong>--kexec</strong>: use another kexec tarball to bootstrap NixOS</li>
+<li><strong>--<abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr></strong>: use another <abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr> tarball to bootstrap <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr></li>
 <li><strong>--no-reboot</strong>: do not reboot after installation (deprecated)</li>
 <li><strong>--host-key-check</strong>: (Default: <code>ask</code>) Host key (.ssh/known_hosts) check mode.</li>
-<li><strong>--build-on</strong>: where to build the NixOS configuration</li>
+<li><strong>--build-on</strong>: where to build the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration</li>
 <li><strong>--yes</strong>: do not ask for confirmation</li>
 <li><strong>--update-hardware-config</strong>: (Default: <code>none</code>) Update the hardware configuration (auto-prompted if missing in interactive mode)</li>
 <li><strong>--no-persist-state</strong>: Disable persisting the result of the installation after it is done</li>
-<li><strong>--phases</strong>: comma separated list of phases to run. Default is: kexec,disko,install,reboot</li>
+<li><strong>--phases</strong>: comma separated list of phases to run. Default is: <abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr>,<abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr>,install,reboot</li>
 <li><strong>-j, --json</strong>: specify the json file for ssh data (generated by starting the clan installer)</li>
 <li><strong>--target-host</strong>: ssh address to install to in the form of user@host:2222</li>
 <li><strong>--password</strong>: specify the password for the ssh connection (generated by starting the clan installer)</li>
-<li><strong>-i</strong>: specify which SSH private key file to use</li>
+<li><strong>-i</strong>: specify which <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> private key file to use</li>
 <li><strong>-P, --png</strong>: specify the json file for ssh data as the qrcode image (generated by starting the clan installer)</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-list">Machines list</h2>
@@ -2580,7 +2580,7 @@ Installing a machine means overwriting the target's disk.</p>
 <li><strong>--tags</strong>: Tags that machines should be queried for. Multiple tags will intersect.</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-morph">Machines morph</h2>
@@ -2598,7 +2598,7 @@ Installing a machine means overwriting the target's disk.</p>
 <li><strong>--i-will-be-fired-for-using-this</strong>: (Default: <code>True</code>) Don't use unless you know what you are doing!</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-u">Machines u</h2>
@@ -2617,11 +2617,11 @@ Installing a machine means overwriting the target's disk.</p>
 <li><strong>--target-host</strong>: Address of the machine to update, in the format of user@host:1234.</li>
 <li><strong>--build-host</strong>: The machine on which to build the machine configuration.
     Pass 'localhost' to build on the local machine, or an ssh address like user@host:1234</li>
-<li><strong>--upload-inputs</strong>: Upload all flake inputs from the local machine instead of the build host/target host.
+<li><strong>--upload-inputs</strong>: Upload all <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> inputs from the local machine instead of the build host/target host.
     This is useful if downloading the inputs requires authentication which is only available to the local machine</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-update">Machines update</h2>
@@ -2640,17 +2640,17 @@ Installing a machine means overwriting the target's disk.</p>
 <li><strong>--target-host</strong>: Address of the machine to update, in the format of user@host:1234.</li>
 <li><strong>--build-host</strong>: The machine on which to build the machine configuration.
     Pass 'localhost' to build on the local machine, or an ssh address like user@host:1234</li>
-<li><strong>--upload-inputs</strong>: Upload all flake inputs from the local machine instead of the build host/target host.
+<li><strong>--upload-inputs</strong>: Upload all <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> inputs from the local machine instead of the build host/target host.
     This is useful if downloading the inputs requires authentication which is only available to the local machine</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 <h2 id="machines-update-hardware-config">Machines update-hardware-config</h2>
 <p>Generates hardware specifics for a machine.
 Such as the host platform, available kernel modules, etc.
-The target must be a Linux based system reachable via SSH.</p>
+The target must be a Linux based system reachable via <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>.</p>
 <p>Usage: <code>clan machines update-hardware-config</code></p>
 <div class="admonition info">
 <p class="admonition-title">Positional arguments</p>
@@ -2666,10 +2666,10 @@ The target must be a Linux based system reachable via SSH.</p>
 <li><strong>--host-key-check</strong>: (Default: <code>ask</code>) Host key (.ssh/known_hosts) check mode.</li>
 <li><strong>--password</strong>: Pre-provided password the cli will prompt otherwise if needed.</li>
 <li><strong>--backend</strong>: (Default: <code>nixos-facter</code>) The type of hardware report to generate.</li>
-<li><strong>-i</strong>: specify which SSH private key file to use</li>
+<li><strong>-i</strong>: specify which <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> private key file to use</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 </article>

@@ -2151,7 +2151,7 @@
 <h2 id="network-architecture">Network Architecture</h2>
 <h3 id="ipv6-address-allocation">IPv6 Address Allocation</h3>
 <ul>
-<li>Base network: <code>/40</code> ULA prefix (deterministically generated from instance name)</li>
+<li>Base network: <code>/40</code> ULA prefix (deterministically generated from <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> name)</li>
 <li>Controllers: Each gets a <code>/56</code> subnet from the base <code>/40</code></li>
 <li>Peers: Each gets a unique 64-bit host suffix that is used in ALL controller subnets</li>
 </ul>
@@ -2252,7 +2252,7 @@
 <h3 id="advanced-options">Advanced Options</h3>
 <h3 id="automatic-hostname-resolution">Automatic Hostname Resolution</h3>
 <p>The WireGuard service automatically adds entries to <code>/etc/hosts</code> for all machines in the network. Each machine is accessible via its hostname in the format <code>&lt;machine-name&gt;.&lt;instance-name&gt;</code>.</p>
-<p>For example, with an instance named <code>vpn</code>:
+<p>For example, with an <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> named <code>vpn</code>:
 - <code>server1.vpn</code> - resolves to server1's IPv6 address
 - <code>laptop1.vpn</code> - resolves to laptop1's IPv6 address</p>
 <p>This allows machines to communicate using hostnames instead of IPv6 addresses:</p>
@@ -2276,7 +2276,7 @@
 <p>If you see this error in your logs:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>wireguard: Could not bring up interface, ignoring: Address already in use
 </code></pre></div></p>
-<p>This means the configured port (default: 51820) is already in use by another service or WireGuard instance. Solutions:</p>
+<p>This means the configured port (default: 51820) is already in use by another service or WireGuard <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>. Solutions:</p>
 <ol>
 <li>
 <p><strong>Check for conflicting WireGuard instances:</strong>
@@ -2300,7 +2300,7 @@
 </li>
 </ol>
 <h3 id="key-management">Key Management</h3>
-<p>Keys are automatically generated and stored in the Clan vars system. To regenerate keys:</p>
+<p>Keys are automatically generated and stored in the Clan <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> system. To regenerate keys:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="c1"># Regenerate keys for a specific machine and instance</span>
 <a href="#__codelineno-9-2" id="__codelineno-9-2" name="__codelineno-9-2"></a>clan<span class="w"> </span>vars<span class="w"> </span>generate<span class="w"> </span>--service<span class="w"> </span>wireguard-keys-&lt;instance-name&gt;<span class="w"> </span>--regenerate<span class="w"> </span>--machine<span class="w"> </span>&lt;machine-name&gt;
 <a href="#__codelineno-9-3" id="__codelineno-9-3" name="__codelineno-9-3"></a>
@@ -2311,7 +2311,7 @@
 <ul>
 <li>All traffic is encrypted using WireGuard's modern cryptography</li>
 <li>Private keys never leave the machines they're generated on</li>
-<li>Public keys are distributed through the Clan vars system</li>
+<li>Public keys are distributed through the Clan <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> system</li>
 <li>Controllers must have publicly accessible endpoints</li>
 <li>Firewall rules are automatically configured for the WireGuard ports</li>
 </ul>
@@ -2322,10 +2322,10 @@
 <li>controller</li>
 <li>peer</li>
 </ul>
-<h2 id="options-for-the-controller-role">Options for the <code>controller</code> role</h2>
+<h2 id="options-for-the-controller-role">Options for the <code>controller</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="domain">domain</h4>
 <p>Domain suffix to use for hostnames in /etc/hosts.
-Defaults to the instance name.</p>
+Defaults to the <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> name.</p>
 <p><strong>Type</strong>: <code>null or string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>instanceName
@@ -2352,7 +2352,7 @@ Defaults to the instance name.</p>
 </code></pre></div>
 </details>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/wireguard/default.nix">clanServices/wireguard/default.nix</a></p>
-<h2 id="options-for-the-peer-role">Options for the <code>peer</code> role</h2>
+<h2 id="options-for-the-peer-role">Options for the <code>peer</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="controller">controller</h4>
 <p>Machinename of the controller to attach to</p>
 <p><strong>Type</strong>: <code>string</code></p>
@@ -2364,7 +2364,7 @@ Defaults to the instance name.</p>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/wireguard/default.nix">clanServices/wireguard/default.nix</a></p>
 <h4 id="domain_1">domain</h4>
 <p>Domain suffix to use for hostnames in /etc/hosts.
-Defaults to the instance name.</p>
+Defaults to the <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> name.</p>
 <p><strong>Type</strong>: <code>null or string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a>instanceName

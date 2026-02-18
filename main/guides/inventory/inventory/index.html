@@ -2281,7 +2281,7 @@
 <h1>Introduction to Inventory</h1>
 <p>The <code>Inventory</code> lets you configure distributed services (backups, networking, peer-to-peer apps, etc.) across multiple machines from a single place.</p>
 <h2 id="concept">Concept</h2>
-<p>Unlike per-machine NixOS configuration, the inventory defines services at a higher level. Clan automatically derives the modules and settings to enable on each machine based on its <code>role</code>, so you only describe the service once.</p>
+<p>Unlike per-machine <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration, the inventory defines services at a higher level. Clan automatically derives the modules and settings to enable on each machine based on its <code>role</code>, so you only describe the service once.</p>
 <p>The following tutorial walks through setting up a Backup service where the terms <code>Service</code> and <code>Role</code> will become more clear.</p>
 <div class="admonition example">
 <p class="admonition-title">Experimental status</p>
@@ -2300,14 +2300,14 @@ We are actively soliciting feedback from users.</p>
 <p>A service can be added to one or multiple machines via <code>Roles</code>. Clan's <code>Role</code> interface provide sane defaults for a module this allows the module author to reduce the configuration overhead to a minimum.</p>
 <p>Each service can still be customized and configured according to the modules options.</p>
 <ul>
-<li>Per role configuration via <code>inventory.instances.&lt;instanceName&gt;.roles.&lt;roleName&gt;.settings</code></li>
+<li>Per <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> configuration via <code>inventory.instances.&lt;instanceName&gt;.roles.&lt;roleName&gt;.settings</code></li>
 <li>Per machine configuration via <code>inventory.instances.&lt;instanceName&gt;.roles.&lt;roleName&gt;.machines.&lt;machineName&gt;.settings</code></li>
 </ul>
 <h3 id="setting-up-the-backup-service">Setting up the Backup Service</h3>
 <div class="admonition example">
 <p class="admonition-title">Borgbackup Example</p>
 <p>To configure a service it needs to be added to the machine.
-It is required to assign the service (<code>borgbackup</code>) an arbitrary instance name. (<code>instance_1</code>)</p>
+It is required to assign the service (<code>borgbackup</code>) an arbitrary <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> name. (<code>instance_1</code>)</p>
 <p>See also: <a href="#multiple-service-instances">Multiple Service Instances</a></p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>    inventory<span class="o">.</span>instances<span class="o">.</span><span class="ss">instance_1</span> <span class="o">=</span> <span class="p">{</span>
@@ -2356,11 +2356,11 @@ It is required to assign the service (<code>borgbackup</code>) an arbitrary inst
 <div class="admonition danger">
 <p class="admonition-title">Important</p>
 <p>Not all modules implement support for multiple instances yet.
-Multiple instance usage could create complexity, refer to each modules documentation, for intended usage.</p>
+Multiple <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> usage could create complexity, refer to each modules documentation, for intended usage.</p>
 </div>
 <div class="admonition example">
 <p class="admonition-title">Example</p>
-<p>In this example <code>backup_server</code> has role <code>client</code> and <code>server</code> in different instances.</p>
+<p>In this example <code>backup_server</code> has <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> <code>client</code> and <code>server</code> in different instances.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>    <span class="ss">inventory</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>        <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>

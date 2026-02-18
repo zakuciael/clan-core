@@ -2338,8 +2338,8 @@
 The minimal system will then be reachable by your setup device and a deployment can be triggered remotely.</p>
 <p>If you only plan to use virtual machines, you can skip this step.</p>
 <details class="info">
-<summary>Why nixos-anywhere Doesn't Work on Physical Hardware?</summary>
-<p>nixos-anywhere relies on <a href="https://wiki.archlinux.org/title/Kexec">kexec</a> to replace the running kernel with our custom one. This method often has compatibility issues with real hardware, especially systems with dedicated graphics cards like laptops and servers, leading to crashes and black screens.</p>
+<summary>Why <abbr title="Tool for remote NixOS installation via SSH kexec-based deployment.">nixos-anywhere</abbr> Doesn't Work on Physical Hardware?</summary>
+<p><abbr title="Tool for remote NixOS installation via SSH kexec-based deployment.">nixos-anywhere</abbr> relies on <a href="https://wiki.archlinux.org/title/Kexec"><abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr></a> to replace the running kernel with our custom one. This method often has compatibility issues with real hardware, especially systems with dedicated graphics cards like laptops and servers, leading to crashes and black screens.</p>
 </details>
 <details class="info">
 <summary>Reasons for a Custom Install Image</summary>
@@ -2349,7 +2349,7 @@ The minimal system will then be reachable by your setup device and a deployment 
 <ul>
 <li>Estimated time for this step: 20 minutes</li>
 <li>A USB drive with at least 1.5GB total space (!! all data will be lost !!)</li>
-<li>A Linux/NixOS device with internet access to create the boot stick. You can use your setup device or any other device for this step.</li>
+<li>A Linux/<abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> device with internet access to create the boot stick. You can use your setup device or any other device for this step.</li>
 <li>
 <p>One or more physical target devices (!! all data will be lost !!)</p>
 <p>Minimum target
@@ -2402,7 +2402,7 @@ system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface</p>
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Replace <code>$HOME/.ssh/id_ed25519.pub</code> with a path to your SSH public key.
+<p>Replace <code>$HOME/.ssh/id_ed25519.pub</code> with a path to your <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> public key.
 Replace <code>/dev/$DISK_DEVICE</code> with the drive path you want to flash</p>
 </div>
 <div class="admonition danger">
@@ -2411,7 +2411,7 @@ Replace <code>/dev/$DISK_DEVICE</code> with the drive path you want to flash</p>
 </div>
 <ul>
 <li>
-<p><strong>SSH-Pubkey Option</strong></p>
+<p><strong><abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>-Pubkey Option</strong></p>
 <p>To add an ssh public key into the installer image append the option:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>--ssh-pubkey<span class="w"> </span><span class="nv">$PUBKEY_PATH</span>
 </code></pre></div>
@@ -2456,13 +2456,13 @@ If Multicast-DNS (Avahi) is enabled on your own device, you can also access the 
 <p>The <code>dd</code> utility will erase the disk. Make sure to specify the correct device (<code>of=...</code>)</p>
 <p>For example if the USB device is <code>sdb</code> use <code>of=/dev/sdb</code> (on macOS it will look more like /dev/disk1)</p>
 </div>
-<p>On Linux, you can use the <code>lsblk</code> utility to identify the correct disko</p>
+<p>On Linux, you can use the <code>lsblk</code> utility to identify the correct <abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr></p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>lsblk<span class="w"> </span>--output<span class="w"> </span>NAME,ID-LINK,FSTYPE,SIZE,MOUNTPOINT
 </code></pre></div>
 <p>On macOS use <code>diskutil</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>diskutil<span class="w"> </span>list
 </code></pre></div>
-<p>Use the <code>dd</code> utility to write the NixOS installer image to your USB drive.
+<p>Use the <code>dd</code> utility to write the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> installer image to your USB drive.
 Replace <code>/dev/$DISK_DEVICE</code> with your external drive from above.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>sudo dd bs=4M conv=fsync status=progress if=./nixos-installer-x86_64-linux.iso of=/dev/$DISK_DEVICE
 </code></pre></div>
@@ -2512,7 +2512,7 @@ Replace <code>/dev/$DISK_DEVICE</code> with your external drive from above.</p>
 <p>Press <span class="keys"><kbd class="key-control">Ctrl</kbd><span>+</span><kbd class="key-d">D</kbd></span> <strong>again</strong> to update the displayed QR code and connection information.</p>
 </div>
 <h3 id="image-installer">Image Installer</h3>
-<p>The installer will randomly generate a password and local addresses on boot, then run a SSH server with these preconfigured.
+<p>The installer will randomly generate a password and local addresses on boot, then run a <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> server with these preconfigured.
 The installer shows its deployment relevant information in two formats, a text form, as well as a QR code.
 This is an example of the booted installer.
 <div class="annotate no-copy nohighlight highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>┌─────────────────────────────────────────────────────────────────────────────────────┐
@@ -2564,7 +2564,7 @@ This is an example of the booted installer.
 </div>
 <p>There are two ways to deploy your machine:</p>
 <h3 id="generating-a-hardware-report">Generating a Hardware Report</h3>
-<p>The following command will generate a hardware report with <a href="https://github.com/nix-community/nixos-facter">nixos-facter</a> and writes it back into your machine folder. This command will use <a href="https://wiki.archlinux.org/title/Kexec">kexec</a> to boot the target into a minimal NixOS environment to gather the hardware information.</p>
+<p>The following command will generate a hardware report with <a href="https://github.com/nix-community/nixos-facter">nixos-facter</a> and writes it back into your machine folder. This command will use <a href="https://wiki.archlinux.org/title/Kexec"><abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr></a> to boot the target into a minimal <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> environment to gather the hardware information.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Password</label><label for="__tabbed_2_2">QR Code</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">

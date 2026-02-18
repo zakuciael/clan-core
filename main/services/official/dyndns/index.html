@@ -2195,7 +2195,7 @@ Registrar-specific or very new keys can be passed through an open attribute set 
 <a href="#__codelineno-2-25" id="__codelineno-2-25" name="__codelineno-2-25"></a><span class="p">};</span>
 </code></pre></div>
 <ol>
-<li><code>secret_field_name</code> tells the <em>vars-generator</em> to store the entered secret under the specified JSON field name in the configuration.</li>
+<li><code>secret_field_name</code> tells the <em><abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>-<abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr></em> to store the entered secret under the specified JSON field name in the configuration.</li>
 <li>ddns-updater allows multiple hosts by separating them with a comma.</li>
 <li>The <code>api_key</code> above is <em>public</em>; the corresponding <strong>private key</strong> is retrieved through <code>secret_field_name</code>.</li>
 </ol>
@@ -2205,7 +2205,7 @@ Registrar-specific or very new keys can be passed through an open attribute set 
 <ul>
 <li>default</li>
 </ul>
-<h2 id="options-for-the-default-role">Options for the <code>default</code> role</h2>
+<h2 id="options-for-the-default-role">Options for the <code>default</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="period">period</h4>
 <p>Domain update period in minutes</p>
 <p><strong>Type</strong>: <code>signed integer</code></p>

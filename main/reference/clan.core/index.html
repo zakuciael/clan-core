@@ -2184,7 +2184,7 @@
 <p><code>clan.core</code> is always present in a clan machine</p>
 <ul>
 <li>It is a module of class <strong><code>nixos</code></strong></li>
-<li>Provides a set of common options for every machine (in addition to the NixOS options)</li>
+<li>Provides a set of common options for every machine (in addition to the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> options)</li>
 </ul>
 <p>Your can customize your machines behavior with the configuration <a href="#module-options">options</a> provided below.</p>
 <div class="admonition info">
@@ -2197,14 +2197,14 @@
 <li><a href="settings/">settings</a></li>
 <li><a href="sops/">sops</a></li>
 <li><a href="state/">state</a></li>
-<li><a href="vars/">vars</a></li>
+<li><a href="vars/"><abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr></a></li>
 </ul>
 </div>
 <h3 id="module-options">Module Options</h3>
 <p>The following options are available for this module.</p>
 <h2 id="enablerecommendeddefaults">enableRecommendedDefaults</h2>
 <p><strong>Attribute: <code>clan.core.enableRecommendedDefaults</code></strong></p>
-<p>Whether to enable recommended default settings for NixOS by Clan.</p>
+<p>Whether to enable recommended default settings for <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> by Clan.</p>
 <p>These settings are entirely optional and are not necessary for using Clan.</p>
 <p>This enables the new systemd in stage-1, disables some options that increase the closure size
 and adds some extra packages for debugging like <code>tcpdump</code> and <code>dnsutils</code>.</p>

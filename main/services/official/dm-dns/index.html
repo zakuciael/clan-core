@@ -2299,7 +2299,7 @@ have your internal services be secured with SSL.</p>
 </ul>
 <h2 id="signing-and-pushing-zone-files">Signing and Pushing Zone Files</h2>
 <p>The service generates a signing key pair (<code>dm-dns-signing-key</code>) and a zone file
-(<code>dm-dns</code>) via clan vars generators. To distribute the zone file via
+(<code>dm-dns</code>) via clan <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> generators. To distribute the zone file via
 data-mesher, you need a script that signs and pushes the zone file using the
 private signing key.</p>
 <p>Since the method for accessing the private signing key depends on your secrets
@@ -2337,8 +2337,8 @@ show ...</code> call with the appropriate command for your secrets backend.</p>
 <li>default</li>
 <li>push</li>
 </ul>
-<h2 id="the-default-role-has-no-configuration">The <code>default</code> role has no configuration</h2>
-<h2 id="the-push-role-has-no-configuration">The <code>push</code> role has no configuration</h2>
+<h2 id="the-default-role-has-no-configuration">The <code>default</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> has no configuration</h2>
+<h2 id="the-push-role-has-no-configuration">The <code>push</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> has no configuration</h2>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>

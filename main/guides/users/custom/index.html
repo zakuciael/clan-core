@@ -2227,7 +2227,7 @@
 <h1>Users</h1>
 <h2 id="custom-user-management">Custom User Management</h2>
 <p>The <a href="../../../services/official/users/">users service</a> handles most cases. This guide covers alternative approaches for when you need more control.</p>
-<h3 id="manual-nixos-users">Manual NixOS Users</h3>
+<h3 id="manual-nixos-users">Manual <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> Users</h3>
 <p>Define users directly in your machine configuration when you need full control over user settings or want to avoid the users service abstraction.</p>
 <div class="highlight"><span class="filename">machines/jon/default.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span> config<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="p">{</span>
@@ -2243,8 +2243,8 @@
 <p>This approach works well when:</p>
 <ul>
 <li>You have machine-specific user configurations</li>
-<li>You want to use NixOS user options directly</li>
-<li>You're migrating from an existing NixOS setup</li>
+<li>You want to use <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> user options directly</li>
+<li>You're migrating from an existing <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> setup</li>
 </ul>
 <h3 id="shared-user-modules">Shared User Modules</h3>
 <p>If the same user needs access to multiple machines, define them in a shared module:</p>
@@ -2274,7 +2274,7 @@
 </code></pre></div>
 <h3 id="integrating-home-manager">Integrating home-manager</h3>
 <p><a href="https://github.com/nix-community/home-manager">home-manager</a> manages user-specific dotfiles and packages. You can integrate it with Clan's users service via <code>extraModules</code>.</p>
-<p>First, add home-manager to your flake inputs:</p>
+<p>First, add home-manager to your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> inputs:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="p">{</span>
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>  <span class="ss">inputs</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>    <span class="c1"># ... existing inputs</span>
@@ -2315,7 +2315,7 @@
 <a href="#__codelineno-6-15" id="__codelineno-6-15" name="__codelineno-6-15"></a>  <span class="p">};</span>
 <a href="#__codelineno-6-16" id="__codelineno-6-16" name="__codelineno-6-16"></a><span class="p">}</span>
 </code></pre></div>
-<p>The <code>extraModules</code> option accepts paths to NixOS modules. These modules are added to every machine that has this user.</p>
+<p>The <code>extraModules</code> option accepts paths to <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> modules. These modules are added to every machine that has this user.</p>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>

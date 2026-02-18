@@ -2298,7 +2298,7 @@
 </a>
 <h1>Advanced Examples</h1>
 <h2 id="advanced-vars-examples">Advanced Vars Examples</h2>
-<p>This guide demonstrates complex, real-world patterns for the vars system. </p>
+<p>This guide demonstrates complex, real-world patterns for the <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> system. </p>
 <h3 id="certificate-authority-with-intermediate-certificates">Certificate Authority with Intermediate Certificates</h3>
 <p>This example shows how to create a complete certificate authority with root and intermediate certificates using dependencies.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
@@ -2403,8 +2403,8 @@
 <a href="#__codelineno-1-35" id="__codelineno-1-35" name="__codelineno-1-35"></a>  <span class="p">};</span>
 <a href="#__codelineno-1-36" id="__codelineno-1-36" name="__codelineno-1-36"></a><span class="p">}</span>
 </code></pre></div>
-<h3 id="ssh-host-keys-with-certificates">SSH Host Keys with Certificates</h3>
-<p>Generate SSH host keys and sign them with a CA:</p>
+<h3 id="ssh-host-keys-with-certificates"><abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> Host Keys with Certificates</h3>
+<p>Generate <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> host keys and sign them with a CA:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  <span class="c1"># SSH Certificate Authority (shared)</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>  clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">ssh-ca</span> <span class="o">=</span> <span class="p">{</span>
@@ -2560,8 +2560,8 @@
 <li><strong>Share generators</strong> when the same secret is needed across machines</li>
 <li><strong>Set appropriate permissions</strong> for service-specific secrets</li>
 <li><strong>Use prompts</strong> for user-specific values that shouldn't be generated</li>
-<li><strong>Combine secret and non-secret files</strong> in the same generator when they're related</li>
-<li><strong>Use conditional generation</strong> with <code>lib.mkIf</code> for role-specific secrets</li>
+<li><strong>Combine secret and non-secret files</strong> in the same <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> when they're related</li>
+<li><strong>Use conditional generation</strong> with <code>lib.mkIf</code> for <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>-specific secrets</li>
 </ol>
 </article>
 </div>

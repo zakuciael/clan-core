@@ -2282,19 +2282,19 @@
 <h2 id="status">Status</h2>
 <p>accepted</p>
 <h2 id="context">Context</h2>
-<p>In our clan-cli we need to get a lot of values from nix into the python runtime. This is used to determine the hostname, the target ips address, scripts to generate vars, file locations and many more.</p>
+<p>In our clan-cli we need to get a lot of values from nix into the python runtime. This is used to determine the hostname, the target ips address, scripts to generate <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>, file locations and many more.</p>
 <p>Currently we use two different accessing methods:</p>
 <h3 id="method-1-deploymentjson">Method 1: deployment.json</h3>
 <p>A JSON file that serializes some predefined values into a JSON file as build-time artifact.</p>
 <p>Downsides:</p>
 <ul>
-<li>no access to flake level values</li>
+<li>no access to <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> level values</li>
 <li>all or nothing:</li>
 <li>values are either cached via deployment.json or not. So we can only put cheap values into there,</li>
 <li>in the past var generation script were added here, which added a huge build time overhead for every time we wanted to do any action</li>
 <li>duplicated nix code</li>
-<li>values need duplicated nix code, once to define them at the correct place in the module system (clan.core.vars.generators) and code to accumulate them again for the deployment.json (system.clan.deployment.data)</li>
-<li>This duality adds unnecessary dependencies to the NixOS module system.</li>
+<li>values need duplicated nix code, once to define them at the correct place in the module system (clan.core.<abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>.generators) and code to accumulate them again for the deployment.json (system.clan.deployment.data)</li>
+<li>This duality adds unnecessary dependencies to the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> module system.</li>
 </ul>
 <p>Benefits:</p>
 <ul>
@@ -2306,7 +2306,7 @@
 <p>Downsides:</p>
 <ul>
 <li>Access is not cached: Static overhead (see below: \~1.5s) is present every time, if we invoke <code>nix commands</code></li>
-<li>The static overhead depends obviously which value we need to retrieve, since the <code>evalModules</code> overhead depends, whether we evaluate some attribute inside a machine or a flake attribute</li>
+<li>The static overhead depends obviously which value we need to retrieve, since the <code>evalModules</code> overhead depends, whether we evaluate some attribute inside a machine or a <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> attribute</li>
 <li>Accessing more and more attributes with this method increases the static overhead, which leads to a linear decrease in performance.</li>
 <li>Boilerplate for interacting with the CLI and Error handling code is repeated every time.</li>
 </ul>
@@ -2315,7 +2315,7 @@
 <li>Simple and native interaction with the <code>nix commands</code>is rather intuitive</li>
 <li>Custom error handling for each attribute is easy</li>
 </ul>
-<p>This system could be enhanced with custom nix expressions, which could be used in places where we don't want to put values into deployment.json or want to fetch flake level values. This also has some downsides:</p>
+<p>This system could be enhanced with custom nix expressions, which could be used in places where we don't want to put values into deployment.json or want to fetch <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> level values. This also has some downsides:</p>
 <ul>
 <li>technical debt</li>
 <li>we have to maintain custom nix expressions inside python code, embedding code is error prone and the language linters won't help you here, so errors are common and harder to debug.</li>
@@ -2334,7 +2334,7 @@
 * we can use precaching at different endpoints to eliminate most of multiple nix evaluations (except in cases where we have to break the cache or we don't know if we need the value in the value later and getting it is expensive).</p>
 <h2 id="decision">Decision</h2>
 <p>Use Method 3 (nix select) for extracting values out of nix.</p>
-<p>This adds the Flake class in flake.py with a select method, which takes a selector string and returns a python dict.</p>
+<p>This adds the Flake class in <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>.py with a select method, which takes a selector string and returns a python dict.</p>
 <p>Example:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">clan_lib.flake</span><span class="w"> </span><span class="kn">import</span> <span class="n">Flake</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="n">flake</span> <span class="o">=</span> <span class="n">Flake</span><span class="p">(</span><span class="s2">"github:lassulus/superconfig"</span><span class="p">)</span>

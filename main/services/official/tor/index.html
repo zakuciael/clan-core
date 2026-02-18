@@ -2259,7 +2259,7 @@
 <hr/>
 <p>This module is part of Clan's <a href="https://docs.clan.lol/guides/networking/networking/">networking interface</a>.</p>
 <p>Clan's networking module automatically manages connections across available network transports and falls back intelligently. When you run <code>clan ssh</code> or <code>clan machines update</code>, Clan attempts each configured network in priority order until a connection succeeds.</p>
-<p>The example below configures all your NixOS machines to be reachable over the Tor network. By default, the <code>tor</code> module has the lowest priority among networks, as it's the slowest.</p>
+<p>The example below configures all your <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> machines to be reachable over the Tor network. By default, the <code>tor</code> module has the lowest priority among networks, as it's the slowest.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>  inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>        <span class="c1"># Fallback: Secure connections via Tor</span>
 <a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>        <span class="ss">tor</span> <span class="o">=</span> <span class="p">{</span>
@@ -2274,12 +2274,12 @@
 <li>client</li>
 <li>server</li>
 </ul>
-<h2 id="the-client-role-has-no-configuration">The <code>client</code> role has no configuration</h2>
-<h2 id="options-for-the-server-role">Options for the <code>server</code> role</h2>
+<h2 id="the-client-role-has-no-configuration">The <code>client</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> has no configuration</h2>
+<h2 id="options-for-the-server-role">Options for the <code>server</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="portmapping">portMapping</h4>
 <p>List of port mappings for the Tor onion service.
 Each mapping defines which ports are exposed through Tor and where they should forward to.
-Default exposes SSH (port 22) for remote access.</p>
+Default exposes <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> (port 22) for remote access.</p>
 <p><strong>Type</strong>: <code>list of raw value</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="p">[</span>
@@ -2296,7 +2296,7 @@ Default exposes SSH (port 22) for remote access.</p>
 <p>Whether to keep the onion service hostname secret.</p>
 <p>When enabled (default), the hostname is stored securely as a
 secret var and not exposed in your configuration.</p>
-<p>If you expose SSH, it is recommended to keep this set to true in
+<p>If you expose <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr>, it is recommended to keep this set to true in
 public configurations as anyone with knowledge of the hostname
 could try brut-forcing attacks against it.</p>
 <p><strong>Type</strong>: <code>boolean</code></p>

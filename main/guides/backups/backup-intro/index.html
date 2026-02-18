@@ -2297,7 +2297,7 @@
 <h1>Introduction to Backups</h1>
 <p>Set up automated, encrypted backups for your Clan machines so you can restore files and databases when needed. Clan uses <a href="https://www.borgbackup.org/">BorgBackup</a> under the hood for secure, deduplicated backups.</p>
 <h2 id="basic-file-and-directory-backups">Basic File and Directory Backups</h2>
-<p>At its simplest, a state defines which folders to back up. This configuration goes in your machine's NixOS configuration.</p>
+<p>At its simplest, a state defines which folders to back up. This configuration goes in your machine's <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration.</p>
 <h3 id="example-backing-up-application-data">Example: Backing Up Application Data</h3>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  clan<span class="o">.</span>core<span class="o">.</span>state<span class="o">.</span><span class="ss">nextcloud</span> <span class="o">=</span> <span class="p">{</span>

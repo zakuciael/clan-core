@@ -2582,7 +2582,7 @@
 </a>
 <h1>Troubleshooting</h1>
 <h2 id="troubleshooting-vars">Troubleshooting Vars</h2>
-<p>Quick reference for diagnosing and fixing vars issues.</p>
+<p>Quick reference for diagnosing and fixing <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> issues.</p>
 <h3 id="common-issues">Common Issues</h3>
 <h4 id="generator-script-fails">Generator Script Fails</h4>
 <p><strong>Symptom</strong>: Error during <code>clan vars generate</code> or deployment</p>
@@ -2684,7 +2684,7 @@
 <a href="#__codelineno-6-6" id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="p">};</span>
 </code></pre></div></p>
 <h4 id="vars-not-regenerating">Vars Not Regenerating</h4>
-<p><strong>Symptom</strong>: Changes to generator script don't trigger regeneration</p>
+<p><strong>Symptom</strong>: Changes to <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> script don't trigger regeneration</p>
 <p><strong>Solution</strong>: Use <code>--regenerate</code> flag
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>generate<span class="w"> </span>my-machine<span class="w"> </span>--generator<span class="w"> </span>my-generator<span class="w"> </span>--regenerate
 </code></pre></div></p>
@@ -2704,14 +2704,14 @@
 </code></pre></div></p>
 <h3 id="debugging-techniques">Debugging Techniques</h3>
 <h4 id="1-check-generator-status">1. Check Generator Status</h4>
-<p>See what vars are set:
+<p>See what <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> are set:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>list<span class="w"> </span>my-machine
 </code></pre></div></p>
 <h4 id="2-inspect-generated-files">2. Inspect Generated Files</h4>
-<p>For shared vars:
+<p>For shared <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>vars/shared/my-generator/
 </code></pre></div></p>
-<p>For per-machine vars:
+<p>For per-machine <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-11-1" id="__codelineno-11-1" name="__codelineno-11-1"></a>ls<span class="w"> </span>-la<span class="w"> </span>vars/per-machine/my-machine/my-generator/
 </code></pre></div></p>
 <h4 id="3-test-generators-locally">3. Test Generators Locally</h4>
@@ -2743,7 +2743,7 @@
 </code></pre></div></p>
 <h3 id="recovery-procedures">Recovery Procedures</h3>
 <h4 id="regenerate-all-vars">Regenerate All Vars</h4>
-<p>If vars are corrupted or need refresh:
+<p>If <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> are corrupted or need refresh:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="c1"># Regenerate all for a machine</span>
 <a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a>clan<span class="w"> </span>vars<span class="w"> </span>generate<span class="w"> </span>my-machine<span class="w"> </span>--regenerate
 <a href="#__codelineno-16-3" id="__codelineno-16-3" name="__codelineno-16-3"></a>
@@ -2766,17 +2766,17 @@
 <h3 id="storage-backend-issues">Storage Backend Issues</h3>
 <h4 id="sops-decryption-fails">SOPS Decryption Fails</h4>
 <p><strong>Symptom</strong>: "Failed to decrypt" or permission errors</p>
-<p><strong>Solution</strong>: Ensure your user/machine has the correct age keys configured. Clan manages encryption keys automatically based on the configured users and machines in your flake.</p>
+<p><strong>Solution</strong>: Ensure your user/machine has the correct <abbr title="File encryption format used by sops for encrypting secrets.">age</abbr> keys configured. Clan manages encryption keys automatically based on the configured users and machines in your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>.</p>
 <p>Check that:</p>
 <ol>
 <li>
-<p>Your machine is properly configured in the flake</p>
+<p>Your machine is properly configured in the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></p>
 </li>
 <li>
 <p>Your user has access to the machine's secrets</p>
 </li>
 <li>
-<p>The age key is available in the expected location</p>
+<p>The <abbr title="File encryption format used by sops for encrypting secrets.">age</abbr> key is available in the expected location</p>
 </li>
 </ol>
 <h4 id="password-store-issues">Password Store Issues</h4>
@@ -2794,7 +2794,7 @@
 <p>Provide:</p>
 <ul>
 <li>
-<p>The generator configuration</p>
+<p>The <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> configuration</p>
 </li>
 <li>
 <p>The exact error message</p>

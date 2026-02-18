@@ -2422,11 +2422,11 @@
 <li><code>clanModule</code> - defined by module authors</li>
 <li><code>inventory</code> - defined by users</li>
 </ul>
-<p>The <code>clanModule</code> is currently a plain NixOS module. It is conditionally imported into each machine depending on the <code>service</code> and <code>role</code>.</p>
+<p>The <code>clanModule</code> is currently a plain <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> module. It is conditionally imported into each machine depending on the <code>service</code> and <code>role</code>.</p>
 <p>A <code>role</code> is a function of a machine within a service. For example in the <code>backup</code> service there are <code>client</code> and <code>server</code> roles.</p>
 <p>The <code>inventory</code> contains the settings for the user/consumer of the module. It describes what <code>services</code> run on each machine and with which <code>roles</code>.</p>
 <p>Additionally, any <code>service</code> can be instantiated multiple times.</p>
-<p>This ADR proposes that we change how to write a <code>clanModule</code>. The <code>inventory</code> should get a new attribute called <code>instances</code> that allow for configuration of these modules.</p>
+<p>This <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> proposes that we change how to write a <code>clanModule</code>. The <code>inventory</code> should get a new attribute called <code>instances</code> that allow for configuration of these modules.</p>
 <h3 id="status-quo">Status Quo</h3>
 <p>In this example the user configures 2 instances of the <code>networking</code> service:</p>
 <p>The <em>user</em> defines</p>
@@ -2461,7 +2461,7 @@
 <h3 id="problems">Problems</h3>
 <p>Problems with the current way of writing clanModules:</p>
 <ol>
-<li>No way to retrieve the config of a single service instance, together with its name.</li>
+<li>No way to retrieve the config of a single service <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>, together with its name.</li>
 <li>Directly exporting a single, anonymous nixosModule without any intermediary attribute layers doesn't leave room for exporting other inventory resources such as potentially <code>vars</code> or <code>homeManagerConfig</code>.</li>
 <li>
 <p>Can't access multiple config instances individually.
@@ -2481,30 +2481,30 @@
 <a href="#__codelineno-2-13" id="__codelineno-2-13" name="__codelineno-2-13"></a>  <span class="p">};</span>
 <a href="#__codelineno-2-14" id="__codelineno-2-14" name="__codelineno-2-14"></a><span class="p">};</span>
 </code></pre></div>
-   This doesn't work because all instance configs are applied to the same namespace. So this results in a conflict currently.
-   Resolving this problem means that new inventory modules cannot be plain NixOS modules anymore. If they are configured via <code>instances</code> / <code>instanceConfig</code> they cannot be configured without using the inventory. (There might be ways to inject instanceConfig but that requires knowledge of inventory internals)</p>
+   This doesn't work because all <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> configs are applied to the same namespace. So this results in a conflict currently.
+   Resolving this problem means that new inventory modules cannot be plain <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> modules anymore. If they are configured via <code>instances</code> / <code>instanceConfig</code> they cannot be configured without using the inventory. (There might be ways to inject instanceConfig but that requires knowledge of inventory internals)</p>
 </li>
 <li>
-<p>Writing modules for multiple instances is cumbersome. Currently the clanModule author has to write one or multiple <code>fold</code> operations for potentially every NixOS option to define how multiple service instances merge into every single one option. The new idea behind this adr is to pull the common fold function into the outer context provide it as a common helper. (See the example below. <code>perInstance</code> analog to the well known <code>perSystem</code> of flake-parts)</p>
+<p>Writing modules for multiple instances is cumbersome. Currently the clanModule author has to write one or multiple <code>fold</code> operations for potentially every <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> option to define how multiple service instances merge into every single one option. The new idea behind this adr is to pull the common fold function into the outer context provide it as a common helper. (See the example below. <code>perInstance</code> analog to the well known <code>perSystem</code> of <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts)</p>
 </li>
 <li>
-<p>Each role has a different interface. We need to render that interface into JSON Schema which includes creating an unnecessary test machine currently. Defining the interface at a higher level (outside of any machine context) allows faster evaluation and an isolation by design from any machine.
+<p>Each <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> has a different interface. We need to render that interface into JSON Schema which includes creating an unnecessary test machine currently. Defining the interface at a higher level (outside of any machine context) allows faster evaluation and an isolation by design from any machine.
 This allows rendering the UI (options tree) of a service by just knowing the service and the corresponding roles without creating a dummy machine.</p>
 </li>
 <li>
 <p>The interface of defining config is wrong. It is possible to define config that applies to multiple machine at once. It is possible to define config that applies to
-a machine as a hole. But this is wrong behavior because the options exist at the role level. So config must also always exist at the role level.
+a machine as a hole. But this is wrong behavior because the options exist at the <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> level. So config must also always exist at the <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> level.
 Currently we merge options and config together but that may produce conflicts. Those module system conflicts are very hard to foresee since they depend on what roles exist at runtime.</p>
 </li>
 </ol>
 <h2 id="proposed-change">Proposed Change</h2>
 <p>We will create a new module class which is defined by <code>_class = "clan.service"</code> (<a href="https://nixos.org/manual/nixpkgs/stable/#module-system-lib-evalModules-param-class">documented here</a>).</p>
-<p>Existing Clan modules will still work by continuing to be plain NixOS modules. All new modules can set <code>_class = "clan.service";</code> to use the proposed features.</p>
+<p>Existing Clan modules will still work by continuing to be plain <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> modules. All new modules can set <code>_class = "clan.service";</code> to use the proposed features.</p>
 <p>In short the change introduces a new module class that makes the currently necessary folding of <code>clan.service</code>s <code>instances</code> and <code>roles</code> a common operation. The module author can define the inner function of the fold operations which is called a <code>clan.service</code> module.</p>
 <p>There are the following attributes of such a module:</p>
 <h3 id="rolesrolenameinterface"><code>roles.&lt;roleName&gt;.interface</code></h3>
-<p>Each role can have a different interface for how to be configured.
-I.e.: A <code>client</code> role might have different options than a <code>server</code> role.</p>
+<p>Each <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> can have a different interface for how to be configured.
+I.e.: A <code>client</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> might have different options than a <code>server</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>.</p>
 <p>This attribute should be used to define <code>options</code>. (Not <code>config</code> !)</p>
 <p>The end-user defines the corresponding <code>config</code>.</p>
 <p>This submodule will be evaluated for each <code>instance role</code> combination and passed as argument into <code>perInstance</code>.</p>
@@ -2512,14 +2512,14 @@ I.e.: A <code>client</code> role might have different options than a <code>serve
 <h3 id="result-attributes"><strong>Result attributes</strong></h3>
 <p>Some common result attributes are produced by modules of this proposal, those will be referenced later in this document but are commonly defined as:</p>
 <ul>
-<li><code>nixosModule</code> A single NixOS module. (<code>{config, ...}:{ environment.systemPackages = []; }</code>)</li>
-<li><code>services.&lt;serviceName&gt;</code> An attribute set of <code>_class = clan.service</code>. Which contain the same thing as this whole ADR proposes.</li>
+<li><code>nixosModule</code> A single <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> module. (<code>{config, ...}:{ environment.systemPackages = []; }</code>)</li>
+<li><code>services.&lt;serviceName&gt;</code> An attribute set of <code>_class = clan.service</code>. Which contain the same thing as this whole <abbr title="Architecture Decision Record; documents a major design decision for the project.">ADR</abbr> proposes.</li>
 <li><code>vars</code> To be defined. Reserved for now.</li>
 </ul>
 <h3 id="rolesrolenameperinstance"><code>roles.&lt;roleName&gt;.perInstance</code></h3>
 <p>This acts like a function that maps over all <code>service instances</code> of a given <code>role</code>.
 It produces the previously defined <strong>result attributes</strong>.</p>
-<p>I.e. This allows to produce multiple <code>nixosModules</code> one for every instance of the service.
+<p>I.e. This allows to produce multiple <code>nixosModules</code> one for every <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> of the service.
 Hence making multiple <code>service instances</code> convenient by leveraging the module-system merge behavior.</p>
 <h3 id="permachine"><code>perMachine</code></h3>
 <p>This acts like a function that maps over all <code>machines</code> of a given <code>service</code>.
@@ -2529,7 +2529,7 @@ Making it easy to set nixos-options only once if they have a one-to-one relation
 <p>Note: <code>lib.mkIf</code> can be used on i.e. <code>roleName</code> to make the scope more specific.</p>
 <h3 id="servicesservicename"><code>services.&lt;serviceName&gt;</code></h3>
 <p>This allows to define nested services.
-i.e the <em>service</em> <code>backup</code> might define a nested <em>service</em> <code>ssh</code> which sets up an SSH connection.</p>
+i.e the <em>service</em> <code>backup</code> might define a nested <em>service</em> <code>ssh</code> which sets up an <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> connection.</p>
 <p>This can be defined in <code>perMachine</code> and <code>perInstance</code></p>
 <ul>
 <li>For Every <code>instance</code> a given <code>service</code> may add multiple nested <code>services</code>.</li>
@@ -2599,7 +2599,7 @@ This allows to better separate the new and the old way of writing and configurin
 <p>The following thoughts went into this:</p>
 <ul>
 <li>Getting rid of <code>&lt;serviceName&gt;</code>: Using only the attribute name (plain string) is not sufficient for defining the source of the service module. Encoding meta information into it would also require some extensible format specification and parser.</li>
-<li>removing instanceConfig and machineConfig: There is no such config. Service configuration must always be role specific, because the options are defined on the role.</li>
+<li>removing instanceConfig and machineConfig: There is no such config. Service configuration must always be <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> specific, because the options are defined on the <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>.</li>
 <li>renaming <code>config</code> to <code>settings</code> or similar. Since <code>config</code> is a module system internal name.</li>
 <li>Tags and machines should be an attribute set to allow setting <code>settings</code> on that level instead.</li>
 </ul>
@@ -2908,7 +2908,7 @@ This allows to better separate the new and the old way of writing and configurin
 </code></pre></div>
 <h2 id="prior-art">Prior-art</h2>
 <ul>
-<li>https://github.com/NixOS/nixops</li>
+<li>https://github.com/<abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>/nixops</li>
 <li>https://github.com/infinisil/nixus</li>
 </ul>
 </article>

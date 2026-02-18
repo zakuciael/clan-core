@@ -2378,7 +2378,7 @@
 <a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="s s-Multiline">    ''</span><span class="p">;</span>
 <a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="p">}</span>
 </code></pre></div>
-<h2 id="debugging-nixos-anywhere">Debugging nixos-anywhere</h2>
+<h2 id="debugging-nixos-anywhere">Debugging <abbr title="Tool for remote NixOS installation via SSH kexec-based deployment.">nixos-anywhere</abbr></h2>
 <p>If you encounter a bug in a complex shell script such as <code>nixos-anywhere</code>, start by replacing the <code>nixos-anywhere</code> command with a local checkout of the project, look in the <a href="../CONTRIBUTING/">contribution</a> section for an example.</p>
 <h2 id="the-debug-flag">The Debug Flag</h2>
 <p>You can enhance your debugging process with the <code>--debug</code> flag in the <code>clan</code> command. When you add this flag to any command, it displays all subprocess commands initiated by <code>clan</code> in a readable format, along with the source code position that triggered them. This feature makes it easier to understand and trace what's happening under the hood.</p>
@@ -2418,8 +2418,8 @@
 <h3 id="additional-debug-logging">Additional Debug Logging</h3>
 <p>You can enable more detailed logging for specific components by setting these environment variables:</p>
 <ul>
-<li><code>CLAN_DEBUG_NIX_SELECTORS=1</code> — verbose logs for flake.select operations</li>
-<li><code>CLAN_DEBUG_NIX_PREFETCH=1</code> — verbose logs for flake.prefetch operations</li>
+<li><code>CLAN_DEBUG_NIX_SELECTORS=1</code> — verbose logs for <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>.select operations</li>
+<li><code>CLAN_DEBUG_NIX_PREFETCH=1</code> — verbose logs for <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>.prefetch operations</li>
 <li><code>CLAN_DEBUG_COMMANDS=1</code> — print the diffed environment of executed commands</li>
 </ul>
 <p>Example:

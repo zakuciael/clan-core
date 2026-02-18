@@ -2372,7 +2372,7 @@
 <h3 id="option-1-automatic-networking-with-fallback-recommended">Option 1: Automatic Networking with Fallback (Recommended)</h3>
 <p>Clan's networking module automatically manages connections through various network technologies with intelligent fallback. When you run <code>clan ssh</code> or <code>clan machines update</code>, Clan tries each configured network by priority until one succeeds.</p>
 <h4 id="basic-setup-with-internet-service">Basic Setup with Internet Service</h4>
-<p>For machines with public IPs or DNS names, use the <code>internet</code> service to configure direct SSH while keeping fallback options:</p>
+<p>For machines with public IPs or DNS names, use the <code>internet</code> service to configure direct <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> while keeping fallback options:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="k">let</span>
@@ -2448,13 +2448,13 @@
 <a href="#__codelineno-2-7" id="__codelineno-2-7" name="__codelineno-2-7"></a><span class="c1"># Show complete network topology</span>
 <a href="#__codelineno-2-8" id="__codelineno-2-8" name="__codelineno-2-8"></a>clan<span class="w"> </span>network<span class="w"> </span>overview
 </code></pre></div>
-<h3 id="option-2-manual-targethost-bypasses-fallback">Option 2: Manual targetHost (Bypasses Fallback!)</h3>
+<h3 id="option-2-manual-targethost-bypasses-fallback">Option 2: Manual <abbr title="Machine where the configuration is deployed and activated.">targetHost</abbr> (Bypasses Fallback!)</h3>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Setting <code>targetHost</code> directly <strong>disables all automatic networking and fallback</strong>. Only use this if you need complete control and don't want Clan's intelligent connection management.</p>
 </div>
 <h4 id="using-inventory-for-static-addresses">Using Inventory (For Static Addresses)</h4>
-<p>Use inventory-level <code>targetHost</code> when the address is <strong>static</strong> and doesn't depend on NixOS configuration:</p>
+<p>Use inventory-level <code>targetHost</code> when the address is <strong>static</strong> and doesn't depend on <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>    <span class="k">let</span>
@@ -2475,8 +2475,8 @@
 - Static IP addresses: <code>"root@192.168.XXX.XXX"</code>
 - DNS names: <code>"user@server.example.com"</code>
 - Any address that doesn't change based on machine configuration</p>
-<h4 id="using-nixos-configuration-for-dynamic-addresses">Using NixOS Configuration (For Dynamic Addresses)</h4>
-<p>Use machine-level <code>targetHost</code> when you need to <strong>interpolate values from the NixOS configuration</strong>:</p>
+<h4 id="using-nixos-configuration-for-dynamic-addresses">Using <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> Configuration (For Dynamic Addresses)</h4>
+<p>Use machine-level <code>targetHost</code> when you need to <strong>interpolate values from the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration</strong>:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="p">{</span>
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>    <span class="k">let</span>
@@ -2493,14 +2493,14 @@
 <a href="#__codelineno-4-14" id="__codelineno-4-14" name="__codelineno-4-14"></a>    <span class="p">};</span>
 <a href="#__codelineno-4-15" id="__codelineno-4-15" name="__codelineno-4-15"></a><span class="p">}</span>
 </code></pre></div>
-<p><strong>When to use machine-level (NixOS config):</strong>
+<p><strong>When to use machine-level (<abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> config):</strong>
 - Using hostName from config: <code>"root@${config.networking.hostName}.local"</code>
 - Building from multiple config values: <code>"${config.users.users.deploy.name}@${config.networking.hostName}"</code>
-- Any address that depends on evaluated NixOS configuration</p>
+- Any address that depends on evaluated <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration</p>
 <div class="admonition info">
 <p class="admonition-title">Key Difference</p>
 <p><strong>Inventory-level</strong> (<code>deploy.targetHost</code>) is evaluated immediately and works with static strings.
-<strong>Machine-level</strong> (<code>clan.core.networking.targetHost</code>) is evaluated after NixOS configuration and can access <code>config.*</code> values.</p>
+<strong>Machine-level</strong> (<code>clan.core.networking.targetHost</code>) is evaluated after <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration and can access <code>config.*</code> values.</p>
 </div>
 <h3 id="quick-decision-guide">Quick Decision Guide</h3>
 <table>
@@ -2529,12 +2529,12 @@
 </tr>
 <tr>
 <td>Testing/debugging</td>
-<td>Manual targetHost</td>
+<td>Manual <abbr title="Machine where the configuration is deployed and activated.">targetHost</abbr></td>
 <td>Full control, no magic</td>
 </tr>
 <tr>
 <td>Single static machine</td>
-<td>Manual targetHost</td>
+<td>Manual <abbr title="Machine where the configuration is deployed and activated.">targetHost</abbr></td>
 <td>Simple, no overhead</td>
 </tr>
 </tbody>

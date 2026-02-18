@@ -2217,13 +2217,13 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1 id="pki">pki</h1>
-<p><em>PKI certificate infrastructure for clan endpoints</em></p>
+<p><em><abbr title="Public Key Infrastructure; system for managing cryptographic keys and certificates.">PKI</abbr> certificate infrastructure for clan endpoints</em></p>
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
 <div style="background-color: #77DD77; color: white; padding: 10px; border-radius: 20px; text-align: center;">
         Network
     </div>
 </div>
-<p>Lightweight PKI (Public Key Infrastructure) for clan networks using plain
+<p>Lightweight <abbr title="Public Key Infrastructure; system for managing cryptographic keys and certificates.">PKI</abbr> (Public Key Infrastructure) for clan networks using plain
 OpenSSL. Unlike the <code>certificates</code> service which runs step-ca as a daemon, this
 service is purely static - it only uses generators to create certificates with
 no running services.</p>
@@ -2251,9 +2251,9 @@ get TLS certificates generated and configured for Caddy or nginx.</p>
 exports from other services on the same machine and generates a TLS certificate
 for each internal host (i.e. hosts ending in <code>.${domain}</code>).</p>
 <ul>
-<li>A <strong>clan-wide Root CA</strong> is created as a shared generator (<code>deploy = false</code>,
+<li>A <strong>clan-wide Root CA</strong> is created as a shared <abbr title="Declaration defining how to create vars, including prompts, scripts, dependencies, and output files.">generator</abbr> (<code>deploy = false</code>,
   the private key never leaves the operator machine).</li>
-<li>Each machine with the <code>default</code> role gets <strong>endpoint certificates</strong> for every
+<li>Each machine with the <code>default</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> gets <strong>endpoint certificates</strong> for every
   internal service it hosts, signed directly by the Root CA.</li>
 <li>All machines <strong>trust the Root CA</strong>, so any endpoint certificate is
   automatically verified through the chain of trust.</li>
@@ -2264,7 +2264,7 @@ for each internal host (i.e. hosts ending in <code>.${domain}</code>).</p>
 <ul>
 <li>default</li>
 </ul>
-<h2 id="the-default-role-has-no-configuration">The <code>default</code> role has no configuration</h2>
+<h2 id="the-default-role-has-no-configuration">The <code>default</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> has no configuration</h2>
 </article>
 </div>
 <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>

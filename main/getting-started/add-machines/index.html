@@ -2339,7 +2339,7 @@ This example demonstrates a setup with two machines and a few extra settings:</p
 <a href="#__codelineno-1-21" id="__codelineno-1-21" name="__codelineno-1-21"></a><span class="p">}</span>
 </code></pre></div>
 inventory.machines: Tags can be used to automatically assign services to a machine later on (don't worry, we don't need to set this now). Additional machines - like sara-machine in this example - will all be listed here if created via <code>clan machines create $MACHINE_NAME</code></p>
-<p>machines: It is advised to add the <em>SSH key</em> of your setup device's root user here - That will ensure you can always login to your new machine via <code>ssh root@ip</code> from your setup device in case something goes wrong.</p>
+<p>machines: It is advised to add the <em><abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> key</em> of your setup device's root user here - That will ensure you can always login to your new machine via <code>ssh root@ip</code> from your setup device in case something goes wrong.</p>
 <div class="admonition developer">
 <p class="admonition-title">Developer Note</p>
 <p>The option: <code>inventory.machines.$MACHINE_NAME</code> is used to define metadata about the machine.</p>

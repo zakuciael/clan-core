@@ -2227,7 +2227,7 @@
 <h1>Introduction to Templates</h1>
 <h2 id="how-templates-work">How Templates work</h2>
 <p>Clan offers the ability to use templates for creating different resources.
-It comes with some <code>&lt;builtin&gt;</code> templates and discovers all exposed templates from its flake's <code>inputs</code></p>
+It comes with some <code>&lt;builtin&gt;</code> templates and discovers all exposed templates from its <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>'s <code>inputs</code></p>
 <p>For example, one can list all current templates like this:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>$ clan templates list
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>Available 'clan' templates
@@ -2262,14 +2262,14 @@ It comes with some <code>&lt;builtin&gt;</code> templates and discovers all expo
 <p>For example:</p>
 <p><code>clan init --template=flake-parts</code></p>
 <p>would use the native <code>&lt;builtin&gt;.flake-parts</code> template</p>
-<h3 id="selectors-follow-nix-flake-referenceattribute-syntax">Selectors follow nix flake <code>reference#attribute</code> syntax</h3>
+<h3 id="selectors-follow-nix-flake-referenceattribute-syntax">Selectors follow nix <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> <code>reference#attribute</code> syntax</h3>
 <p>Selectors follow a very similar pattern as Nix's native attribute selection behavior.</p>
-<p>Just like <code>nix build .</code> would build <code>packages.x86-linux.default</code> of the flake in <code>./.</code></p>
+<p>Just like <code>nix build .</code> would build <code>packages.x86-linux.default</code> of the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> in <code>./.</code></p>
 <p><code>clan init --template=.</code> would create a Clan from your <strong>local</strong> <code>default</code> Clan template (<code>templates.clan.default</code>).</p>
 <p>In fact this command would be equivalent, just make it more explicit</p>
 <p><code>clan init --template=.#clan.templates.clan.default</code> (explicit path)</p>
 <h3 id="remote-templates">Remote templates</h3>
-<p>Just like with Nix you could specify a remote URL or path to the flake containing the template</p>
+<p>Just like with Nix you could specify a remote URL or path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> containing the template</p>
 <p><code>clan init --template=github:owner/repo#foo</code></p>
 <div class="admonition note">
 <p class="admonition-title">Implementation Note</p>

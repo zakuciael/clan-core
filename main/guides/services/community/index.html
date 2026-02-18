@@ -2375,7 +2375,7 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <h4 id="a-minimal-module">A Minimal module</h4>
 <p>First of all we need to register our module into the <code>clan.modules</code> attribute. Make sure to choose a unique name so the module doesn't have a name collision with any of the core modules.</p>
 <p>While not required, we recommend to prefix your module attribute name.</p>
-<p>If you export the module from your flake, other people will be able to import it and use it within their clan.</p>
+<p>If you export the module from your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>, other people will be able to import it and use it within their clan.</p>
 <p>i.e. <code>@hsjobeki/customNetworking</code></p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="ss">outputs</span> <span class="o">=</span> inputs<span class="p">:</span> inputs<span class="o">.</span>flake-parts<span class="o">.</span>lib<span class="o">.</span>mkFlake <span class="p">{</span> <span class="k">inherit</span> inputs<span class="p">;</span> <span class="p">}</span> <span class="p">({</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>    <span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span> inputs<span class="o">.</span>clan-core<span class="o">.</span>flakeModules<span class="o">.</span>default <span class="p">];</span>
@@ -2486,14 +2486,14 @@ We discussed the initial architecture in <a href="../../../decisions/01-Clan-Mod
 <a href="#__codelineno-3-64" id="__codelineno-3-64" name="__codelineno-3-64"></a>    <span class="p">};</span>
 <a href="#__codelineno-3-65" id="__codelineno-3-65" name="__codelineno-3-65"></a><span class="p">}</span>
 </code></pre></div>
-<h3 id="using-values-from-a-nixos-machine-inside-the-module">Using values from a NixOS machine inside the module</h3>
+<h3 id="using-values-from-a-nixos-machine-inside-the-module">Using values from a <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> machine inside the module</h3>
 <div class="admonition example">
 <p class="admonition-title">Experimental Status</p>
 <p>This feature is experimental and should be used with care.</p>
 </div>
 <p>Sometimes a settings value depends on something within a machines <code>config</code>.</p>
 <p>Since the <code>interface</code> is defined completely machine-agnostic, this means values from a machine cannot be set in the traditional way.</p>
-<p>The following example shows how to create a local instance of machine specific settings.</p>
+<p>The following example shows how to create a local <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> of machine specific settings.</p>
 <div class="highlight"><span class="filename">someservice.nix</span><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="p">{</span>
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>    <span class="c1"># Maps over all instances and produces one result per instance.</span>
 <a href="#__codelineno-4-3" id="__codelineno-4-3" name="__codelineno-4-3"></a>    <span class="ss">perInstance</span> <span class="o">=</span> <span class="p">{</span> instanceName<span class="p">,</span> extendSettings<span class="p">,</span> machine<span class="p">,</span> roles<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span> <span class="p">{</span>

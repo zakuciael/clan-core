@@ -2498,7 +2498,7 @@
 <a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>  <span class="p">};</span>
 <a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a><span class="p">};</span>
 </code></pre></div>
-<p>The input should be named according to your flake input. Jon is configured as a
+<p>The input should be named according to your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> input. Jon is configured as a
 client machine with a destination pointing to a Hetzner Storage Box.</p>
 <h2 id="overview">Overview</h2>
 <p>This guide explains how to set up and manage
@@ -2525,7 +2525,7 @@ machines. They can be dedicated backup servers within your Clan network.</p>
 Destinations can be:</p>
 <ul>
 <li><strong>Local</strong>: Local disk storage</li>
-<li><strong>Server</strong>: Your own borgbackup server (using the <code>server</code> role)</li>
+<li><strong>Server</strong>: Your own borgbackup server (using the <code>server</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>)</li>
 <li><strong>Third-party services</strong>: Such as Hetzner's Storage Box</li>
 </ul>
 <p>For a more comprehensive guide on backups look into the guide section.</p>
@@ -2536,7 +2536,7 @@ Destinations can be:</p>
 <li>client</li>
 <li>server</li>
 </ul>
-<h2 id="options-for-the-client-role">Options for the <code>client</code> role</h2>
+<h2 id="options-for-the-client-role">Options for the <code>client</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="destinations">destinations</h4>
 <p>external destinations where the machine should be backuped to</p>
 <p><strong>Type</strong>: <code>attribute set of (submodule)</code></p>
@@ -2583,7 +2583,7 @@ Use * as a wildcard.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="s2">"*-*-* 01:00:00"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/borgbackup/default.nix">clanServices/borgbackup/default.nix</a></p>
-<h2 id="options-for-the-server-role">Options for the <code>server</code> role</h2>
+<h2 id="options-for-the-server-role">Options for the <code>server</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="address">address</h4>
 <p>Address to use when connecting to this machine, if <code>null</code>, use
 the machines name.</p>

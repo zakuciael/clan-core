@@ -2181,7 +2181,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1 id="flakes">Flakes</h1>
-<p>Create a clan flake inside the current directory</p>
+<p>Create a clan <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> inside the current directory</p>
 <p>Usage: <code>clan flakes</code></p>
 <div class="admonition info">
 <p class="admonition-title">Commands</p>
@@ -2206,14 +2206,14 @@
 <details class="info">
 <summary>Options</summary>
 <ul>
-<li><strong>--template</strong>: (Default: <code>default</code>) Reference to the template to use for the clan. default="default". In the format '<flake_ref>#template_name' Where <flake_ref> is a flake reference (e.g. github:org/repo) or a local path (e.g. '.' ).
+<li><strong>--template</strong>: (Default: <code>default</code>) Reference to the template to use for the clan. default="default". In the format '<flake_ref>#template_name' Where <flake_ref> is a <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> reference (e.g. github:org/repo) or a local path (e.g. '.' ).
             Omitting '<flake_ref>#' will use the builtin templates (e.g. just 'default' from clan-core ).</flake_ref></flake_ref></flake_ref></li>
 <li><strong>--no-git</strong>: Do not setup git</li>
-<li><strong>--no-update</strong>: Do not update the clan flake</li>
+<li><strong>--no-update</strong>: Do not update the clan <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></li>
 <li><strong>--user</strong>: The user to generate the keys for. Default: logged-in OS username (e.g. from $LOGNAME or system)</li>
 <li><strong>--debug</strong>: Enable debug logging</li>
 <li><strong>--option</strong>: <code>&lt;('name', 'value')&gt;</code> Nix option to set</li>
-<li><strong>--flake</strong>: <code>&lt;PATH&gt;</code> path to the flake where the clan resides in, can be a remote flake or local, can be set through the [CLAN_DIR] environment variable</li>
+<li><strong>--<abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr></strong>: <code>&lt;PATH&gt;</code> path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> where the clan resides in, can be a remote <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> or local, can be set through the [CLAN_DIR] environment variable</li>
 </ul>
 </details>
 </article>

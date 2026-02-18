@@ -2960,31 +2960,31 @@
 <p>This document covers different methods of automated testing, including creating, running and debugging such tests.</p>
 <p>In order to test the behavior of Clan, different testing frameworks are used depending on the concern:</p>
 <ul>
-<li>NixOS VM tests: for high level integration</li>
-<li>NixOS container tests: for high level integration</li>
+<li><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM tests: for high level integration</li>
+<li><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> container tests: for high level integration</li>
 <li>Python tests via pytest: for unit tests and integration tests</li>
 <li>Nix eval tests: for Nix functions, libraries, modules, etc.</li>
 </ul>
-<h3 id="nixos-vm-tests">NixOS VM Tests</h3>
-<p>The <a href="https://nixos.org/manual/nixos/stable/index.html#sec-nixos-tests">NixOS VM Testing Framework</a> is used to create high level integration tests, by running one or more VMs generated from a specified config. Commands can be executed on the booted machine(s) to verify a deployment of a service works as expected. All machines within a test are connected by a virtual network. Internet access is not available.</p>
+<h3 id="nixos-vm-tests"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM Tests</h3>
+<p>The <a href="https://nixos.org/manual/nixos/stable/index.html#sec-nixos-tests"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM Testing Framework</a> is used to create high level integration tests, by running one or more VMs generated from a specified config. Commands can be executed on the booted machine(s) to verify a deployment of a service works as expected. All machines within a test are connected by a virtual network. Internet access is not available.</p>
 <h4 id="when-to-use-vm-tests">When to use VM tests</h4>
 <ul>
 <li>testing that a service defined through a Clan module works as expected after deployment</li>
 <li>testing Clan CLI subcommands which require accessing a remote machine</li>
 </ul>
 <h4 id="when-not-to-use-vm-tests">When not to use VM tests</h4>
-<p>NixOS VM Tests are slow and expensive. They should only be used for testing high level integration of components.
+<p><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM Tests are slow and expensive. They should only be used for testing high level integration of components.
 VM tests should be avoided wherever it is possible to implement a cheaper unit test instead.</p>
 <ul>
 <li>testing detailed behavior of a certain Clan CLI command -&gt; use unit testing via pytest instead</li>
 <li>regression testing -&gt; add a unit test</li>
 </ul>
 <h4 id="finding-examples-for-vm-tests">Finding examples for VM tests</h4>
-<p>Existing NixOS VM tests in clan-core can be found by using ripgrep:
+<p>Existing <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM tests in clan-core can be found by using ripgrep:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>rg self.clanLib.test.baseTest
 </code></pre></div></p>
 <h4 id="locating-definitions-of-failing-vm-tests">Locating definitions of failing VM tests</h4>
-<p>All NixOS VM tests in Clan are exported as individual flake outputs under <code>checks.x86_64-linux.{test-attr-name}</code>.
+<p>All <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM tests in Clan are exported as individual <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> outputs under <code>checks.x86_64-linux.{test-attr-name}</code>.
 If a test fails in CI:</p>
 <ul>
 <li>look for the job name of the test near the top if the CI Job page, like, for example <code>gitea:clan/clan-core#checks.x86_64-linux.borgbackup/1242</code></li>
@@ -2999,28 +2999,28 @@ If a test fails in CI:</p>
 </code></pre></div>
 <p>-&gt; the location of that test is <code>/checks/flake-module.nix</code> line <code>41</code>.</p>
 <h4 id="adding-vm-tests">Adding vm tests</h4>
-<p>Create a NixOS test module under <code>/checks/{name}/default.nix</code> and import it in <code>/checks/flake-module.nix</code>.</p>
+<p>Create a <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> test module under <code>/checks/{name}/default.nix</code> and import it in <code>/checks/flake-module.nix</code>.</p>
 <h4 id="running-vm-tests">Running VM tests</h4>
 <p><div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>nix build .#checks.x86_64-linux.{test-attr-name}
 </code></pre></div>
 (replace <code>{test-attr-name}</code> with the name of the test)</p>
-<h4 id="testing-services-with-vars">Testing services with vars</h4>
-<p>Services that define their own vars (using <code>clan.core.vars.generators</code>) require generating test vars before running the tests.</p>
+<h4 id="testing-services-with-vars">Testing services with <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr></h4>
+<p>Services that define their own <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> (using <code>clan.core.vars.generators</code>) require generating test <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> before running the tests.</p>
 <h5 id="understanding-the-clandirectory-setting">Understanding the <code>clan.directory</code> setting</h5>
-<p>The <code>clan.directory</code> option is critical for vars generation and loading in tests. This setting determines:</p>
+<p>The <code>clan.directory</code> option is critical for <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> generation and loading in tests. This setting determines:</p>
 <ol>
-<li><strong>Where vars are generated</strong>: When you run <code>update-vars</code>, it creates <code>vars/</code> and <code>sops/</code> directories inside the path specified by <code>clan.directory</code></li>
-<li><strong>Where vars are loaded from</strong>: During test execution, machines look for their vars and secrets relative to <code>clan.directory</code></li>
+<li><strong>Where <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> are generated</strong>: When you run <code>update-vars</code>, it creates <code>vars/</code> and <code>sops/</code> directories inside the path specified by <code>clan.directory</code></li>
+<li><strong>Where <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> are loaded from</strong>: During test execution, machines look for their <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> and secrets relative to <code>clan.directory</code></li>
 </ol>
-<h5 id="generating-test-vars">Generating test vars</h5>
-<p>For services that define vars, you must first run:</p>
+<h5 id="generating-test-vars">Generating test <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr></h5>
+<p>For services that define <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>, you must first run:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>nix run .#checks.x86_64-linux.{test-attr-name}.update-vars
 </code></pre></div>
 <p>This generates the necessary var files in the directory specified by <code>clan.directory</code>. After running this command, you can run the test normally:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>nix run .#checks.x86_64-linux.{test-attr-name}
 </code></pre></div>
 <h5 id="example-service-dummy-test">Example: service-dummy-test</h5>
-<p>The <code>service-dummy-test</code> is a good example of a test that uses vars. To run it:</p>
+<p>The <code>service-dummy-test</code> is a good example of a test that uses <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>. To run it:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a># First, generate the test vars
 <a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>nix run .#checks.x86_64-linux.service-dummy-test.update-vars
 <a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a>
@@ -3030,17 +3030,17 @@ If a test fails in CI:</p>
 <h5 id="common-issues">Common issues</h5>
 <p>If <code>update-vars</code> fails, you may need to ensure that:</p>
 <ul>
-<li><strong><code>clan.directory</code> is set correctly</strong>: It should point to the directory where you want vars to be generated (typically <code>clan.directory = ./.;</code> in your test definition)</li>
+<li><strong><code>clan.directory</code> is set correctly</strong>: It should point to the directory where you want <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> to be generated (typically <code>clan.directory = ./.;</code> in your test definition)</li>
 <li><strong>Your test defines machines</strong>: Machines must be defined in <code>clan.inventory.machines</code> or through the inventory system</li>
-<li><strong>Machine definitions are complete</strong>: Each machine should have the necessary service configuration that defines the vars generators</li>
+<li><strong>Machine definitions are complete</strong>: Each machine should have the necessary service configuration that defines the <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> generators</li>
 </ul>
-<p><strong>If vars are not found during test execution:</strong></p>
+<p><strong>If <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> are not found during test execution:</strong></p>
 <ul>
 <li>Verify that <code>clan.directory</code> points to the same location where you ran <code>update-vars</code></li>
 <li>Check that the <code>vars/</code> and <code>sops/</code> directories exist in that location</li>
 <li>Ensure the generated files match the machines and generators defined in your test</li>
 </ul>
-<p>You can reference <code>/checks/service-dummy-test/</code> to see a complete working example of a test with vars, including the correct directory structure.</p>
+<p>You can reference <code>/checks/service-dummy-test/</code> to see a complete working example of a test with <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>, including the correct directory structure.</p>
 <h4 id="debugging-vm-tests">Debugging VM tests</h4>
 <p>The following techniques can be used to debug a VM test:</p>
 <h5 id="print-statements">Print Statements</h5>
@@ -3057,10 +3057,10 @@ If a test fails in CI:</p>
 <h5 id="breakpoints">Breakpoints</h5>
 <p>To get an interactive shell at a specific line in the VM test script, add a <code>breakpoint()</code> call before the line to debug, then run the test outside of the sandbox via:
 <code>nix run .#checks.x86_64-linux.{test-attr-name}.driver</code></p>
-<h3 id="nixos-container-tests">NixOS Container Tests</h3>
-<p>Those are very similar to NixOS VM tests, as in they run virtualized NixOS machines, but instead of using VMs, they use containers which are much cheaper to launch.
+<h3 id="nixos-container-tests"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> Container Tests</h3>
+<p>Those are very similar to <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM tests, as in they run virtualized <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> machines, but instead of using VMs, they use containers which are much cheaper to launch.
 As of now the container test driver is a downstream development in clan-core.
-Basically everything stated under the NixOS VM tests sections applies here, except some limitations.</p>
+Basically everything stated under the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM tests sections applies here, except some limitations.</p>
 <h4 id="using-container-tests-vs-vm-tests">Using Container Tests vs VM Tests</h4>
 <p>Container tests are <strong>enabled by default</strong> for all tests using the Clan testing framework.
 They offer significant performance advantages over VM tests:</p>
@@ -3088,7 +3088,7 @@ They offer significant performance advantages over VM tests:</p>
 This feature allows Nix to allocate a range of UIDs for containers to use, enabling <code>systemd-nspawn</code> containers to run properly inside the Nix build sandbox.</p>
 <p><strong>Configuration:</strong></p>
 <p>The <code>uid-range</code> feature requires the <code>auto-allocate-uids</code> setting to be enabled in your Nix configuration.</p>
-<p>To verify or enable it, add to your <code>/etc/nix/nix.conf</code> or NixOS configuration:</p>
+<p>To verify or enable it, add to your <code>/etc/nix/nix.conf</code> or <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>settings<span class="o">.</span><span class="ss">experimental-features</span> <span class="o">=</span> <span class="p">[</span>
 <a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>    <span class="s2">"auto-allocate-uids"</span>
 <a href="#__codelineno-8-3" id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="p">];</span>
@@ -3106,8 +3106,8 @@ This feature allows Nix to allocate a range of UIDs for containers to use, enabl
 <li>Cannot run in interactive mode, however while the container test runs, it logs a nsenter command that can be used to log into each of the containers.</li>
 <li>Early implementation and limited by features.</li>
 </ul>
-<h4 id="where-to-find-examples-for-nixos-container-tests">Where to find examples for NixOS container tests</h4>
-<p>Existing NixOS container tests in clan-core can be found by using <code>ripgrep</code>:</p>
+<h4 id="where-to-find-examples-for-nixos-container-tests">Where to find examples for <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> container tests</h4>
+<p>Existing <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> container tests in clan-core can be found by using <code>ripgrep</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a>rg self.clanLib.test.containerTest
 </code></pre></div>
 <h3 id="python-tests-via-pytest">Python tests via pytest</h3>
@@ -3116,12 +3116,12 @@ This feature allows Nix to allocate a range of UIDs for containers to use, enabl
 <h4 id="when-to-use-python-tests">When to use python tests</h4>
 <ul>
 <li>writing unit tests for python functions and modules, or bugfixes of such</li>
-<li>all integrations tests that do not require building or running a NixOS machine</li>
+<li>all integrations tests that do not require building or running a <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> machine</li>
 <li>impure integrations tests that require internet access (very rare, try to avoid)</li>
 </ul>
 <h4 id="when-not-to-use-python-tests">When not to use python tests</h4>
 <ul>
-<li>integrations tests that require building or running a NixOS machine (use NixOS VM or container tests instead)</li>
+<li>integrations tests that require building or running a <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> machine (use <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM or container tests instead)</li>
 <li>testing behavior of a nix function or library (use nix eval tests instead)</li>
 </ul>
 <h4 id="finding-examples-of-python-tests">Finding examples of python tests</h4>
@@ -3166,13 +3166,13 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 <ul>
 <li>Nix functions</li>
 <li>Nix libraries</li>
-<li>modules for the NixOS module system</li>
+<li>modules for the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> module system</li>
 </ul>
 <p>When not to use</p>
 <ul>
 <li>tests that require building Nix derivations (except some very cheap ones)</li>
 <li>tests that require running programs written in other languages</li>
-<li>tests that require building or running NixOS machines</li>
+<li>tests that require building or running <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> machines</li>
 </ul>
 <h4 id="finding-examples-of-nix-eval-tests">Finding examples of nix eval tests</h4>
 <p>Existing nix eval tests can be found via this <code>ripgrep</code> command:</p>
@@ -3196,7 +3196,7 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 <a href="#__codelineno-15-14" id="__codelineno-15-14" name="__codelineno-15-14"></a>    &gt; 😢 6/7 successful
 <a href="#__codelineno-15-15" id="__codelineno-15-15" name="__codelineno-15-15"></a>    &gt; error: Tests failed
 </code></pre></div>
-<p>To locate the definition, find the flake attribute name of the failing test near the top of the CI Job page, like for example <code>gitea:clan/clan-core#checks.x86_64-linux.eval-lib-values/1242</code>.</p>
+<p>To locate the definition, find the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> attribute name of the failing test near the top of the CI Job page, like for example <code>gitea:clan/clan-core#checks.x86_64-linux.eval-lib-values/1242</code>.</p>
 <p>In this case <code>eval-lib-values</code> is the attribute we are looking for.</p>
 <p>Find the attribute via ripgrep:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a>$ rg "eval-lib-values ="
@@ -3214,7 +3214,7 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 </ul>
 <p>For example, see <code>/lib/values/{test.nix,flake-module.nix}</code>.</p>
 <h4 id="running-nix-eval-tests">Running nix eval tests</h4>
-<p>Since all nix eval tests are exposed via the flake outputs, they can be ran via <code>nix build</code>:</p>
+<p>Since all nix eval tests are exposed via the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> outputs, they can be ran via <code>nix build</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-17-1" id="__codelineno-17-1" name="__codelineno-17-1"></a>nix build .#checks.x86_64-linux.{test-attr-name}
 </code></pre></div>
 <p>For quicker iteration times, instead of <code>nix build</code> use the <code>nix-unit</code> command available in the dev environment.

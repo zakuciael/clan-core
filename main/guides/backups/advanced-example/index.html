@@ -2275,7 +2275,7 @@
 <h3 id="step-1-create-a-hetzner-storage-box">Step 1: Create a Hetzner Storage Box</h3>
 <p>Begin by <a href="https://docs.hetzner.com/storage/storage-box/getting-started/creating-a-storage-box">creating a Hetzner Storage Box account</a>.</p>
 <h3 id="step-2-create-a-sub-account">Step 2: Create a Sub-Account</h3>
-<p>Set up a sub-account for your <code>jon</code> machine. Save the SSH password for this account in your password manager for future reference.</p>
+<p>Set up a sub-account for your <code>jon</code> machine. Save the <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> password for this account in your password manager for future reference.</p>
 <h3 id="step-3-configure-borgbackup-in-clannix">Step 3: Configure BorgBackup in <code>clan.nix</code></h3>
 <p>Add the BorgBackup service to your <code>clan.nix</code> configuration. In this example, the <code>jon</code> machine will back up to <code>user-sub1@user-sub1.your-storagebox.de</code> in the <code>borgbackup</code> folder:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
@@ -2293,12 +2293,12 @@
 <a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>  <span class="p">};</span>
 <a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a><span class="p">};</span>
 </code></pre></div>
-<h3 id="step-4-generate-ssh-keys">Step 4: Generate SSH Keys</h3>
-<p>Run the following command to generate the SSH private keys:</p>
+<h3 id="step-4-generate-ssh-keys">Step 4: Generate <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> Keys</h3>
+<p>Run the following command to generate the <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> private keys:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>generate
 </code></pre></div>
 <h3 id="step-5-add-the-public-key-to-the-sub-account">Step 5: Add the Public Key to the Sub-Account</h3>
-<p>Add the generated SSH public key to the <code>user-sub1</code> account by running:</p>
+<p>Add the generated <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> public key to the <code>user-sub1</code> account by running:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>get<span class="w"> </span>jon<span class="w"> </span>borgbackup/borgbackup.ssh.pub<span class="w"> </span><span class="p">|</span><span class="w"> </span>ssh<span class="w"> </span>-p23<span class="w"> </span>user-sub1@user-sub1.your-storagebox.de<span class="w"> </span>install-ssh-key
 </code></pre></div>
 <h3 id="step-6-deploy-the-configuration">Step 6: Deploy the Configuration</h3>

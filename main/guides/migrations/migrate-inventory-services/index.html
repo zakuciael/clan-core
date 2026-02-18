@@ -2577,7 +2577,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <tr>
 <td>Custom Settings</td>
 <td>Loosely structured</td>
-<td>Strongly typed per-role</td>
+<td>Strongly typed per-<abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></td>
 </tr>
 <tr>
 <td>Migration Status</td>
@@ -2718,10 +2718,10 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <p>to:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span> <span class="o">...</span> <span class="p">};</span>
 </code></pre></div>
-<p>Each nested service-instance-pair becomes a flat key, like <code>borgbackup.simple → borgbackup-simple</code>.</p>
+<p>Each nested service-<abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>-pair becomes a flat key, like <code>borgbackup.simple → borgbackup-simple</code>.</p>
 <hr/>
 <h4 id="add-modulename-and-moduleinput">Add <code>module.name</code> and <code>module.input</code></h4>
-<p>Each instance must declare the module name and flake input it comes from:</p>
+<p>Each <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> must declare the module name and <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> input it comes from:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="ss">module</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>  <span class="ss">name</span> <span class="o">=</span> <span class="s2">"borgbackup"</span><span class="p">;</span>
 <a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a>  <span class="ss">input</span> <span class="o">=</span> <span class="s2">"clan-core"</span><span class="p">;</span>  <span class="c1"># The name of your flake input</span>
@@ -2732,11 +2732,11 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 </code></pre></div>
 <p>Then refer to it as <code>input = "clan-core"</code>.</p>
 <hr/>
-<h4 id="move-role-and-machine-config-under-roles">Move role and machine config under <code>roles</code></h4>
+<h4 id="move-role-and-machine-config-under-roles">Move <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> and machine config under <code>roles</code></h4>
 <p>In the new system:</p>
 <ul>
 <li>Use <code>roles.&lt;role&gt;.machines.&lt;hostname&gt;.settings</code> for machine-specific config.</li>
-<li>Use <code>roles.&lt;role&gt;.settings</code> for role-wide config.</li>
+<li>Use <code>roles.&lt;role&gt;.settings</code> for <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>-wide config.</li>
 <li>Remove: <code>.config</code> as a top-level attribute is removed.</li>
 </ul>
 <p>Example:</p>
@@ -2755,7 +2755,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-9-7" id="__codelineno-9-7" name="__codelineno-9-7"></a>roles<span class="o">.</span>server<span class="o">.</span>machines<span class="o">.</span><span class="ss">blob64</span> <span class="o">=</span> <span class="p">{</span> <span class="p">};</span>
 </code></pre></div>
 <h4 id="handling-multiple-machinestags">Handling Multiple Machines/Tags</h4>
-<p>When you need to assign multiple machines or tags to a role:</p>
+<p>When you need to assign multiple machines or tags to a <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-10-1" id="__codelineno-10-1" name="__codelineno-10-1"></a><span class="c1"># ❌ Old format</span>
 <a href="#__codelineno-10-2" id="__codelineno-10-2" name="__codelineno-10-2"></a>roles<span class="o">.</span>moon<span class="o">.</span><span class="ss">machines</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"eva"</span> <span class="s2">"eve"</span> <span class="p">];</span>
 <a href="#__codelineno-10-3" id="__codelineno-10-3" name="__codelineno-10-3"></a>
@@ -2983,7 +2983,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <ul>
 <li>Old <code>clanModules</code> (<code>class = "nixos"</code>) are deprecated and will be removed in the near future.</li>
 <li><code>inventory.services</code> is no longer recommended; use <code>inventory.instances</code> instead.</li>
-<li>Module authors should begin exporting service modules under the <code>clan.modules</code> attribute of their flake.</li>
+<li>Module authors should begin exporting service modules under the <code>clan.modules</code> attribute of their <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>.</li>
 </ul>
 </div>
 <h3 id="troubleshooting-common-migration-errors">Troubleshooting Common Migration Errors</h3>
@@ -2998,7 +2998,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 </code></pre></div>
 <p><strong>Solution</strong>: Ensure the <code>module</code> attribute has exactly two fields: <code>name</code> and <code>input</code>.</p>
 <h4 id="error-attribute-pkgs-missing">Error: "attribute 'pkgs' missing"</h4>
-<p>This suggests the instance configuration is trying to use imports incorrectly:</p>
+<p>This suggests the <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> configuration is trying to use imports incorrectly:</p>
 <div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>error: attribute 'pkgs' missing
 </code></pre></div>
 <p><strong>Solution</strong>: Use the <code>module = { name = "..."; input = "..."; }</code> format instead of <code>imports</code>.</p>
@@ -3013,7 +3013,7 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <p><strong>Old format (string paths relative to Clan root):</strong>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>roles<span class="o">.</span>client<span class="o">.</span><span class="ss">extraModules</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"nixosModules/borgbackup.nix"</span> <span class="p">];</span>
 </code></pre></div></p>
-<p><strong>New format (NixOS modules):</strong>
+<p><strong>New format (<abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> modules):</strong>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-15-1" id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="c1"># Direct module reference</span>
 <a href="#__codelineno-15-2" id="__codelineno-15-2" name="__codelineno-15-2"></a>roles<span class="o">.</span>client<span class="o">.</span><span class="ss">extraModules</span> <span class="o">=</span> <span class="p">[</span> <span class="l">../nixosModules/borgbackup.nix</span> <span class="p">];</span>
 <a href="#__codelineno-15-3" id="__codelineno-15-3" name="__codelineno-15-3"></a>
@@ -3027,9 +3027,9 @@ If you are a <strong>module author</strong> and need to migrate your modules ple
 <a href="#__codelineno-15-11" id="__codelineno-15-11" name="__codelineno-15-11"></a>  <span class="p">}</span>
 <a href="#__codelineno-15-12" id="__codelineno-15-12" name="__codelineno-15-12"></a><span class="p">];</span>
 </code></pre></div></p>
-<p>The <code>extraModules</code> now expects actual <strong>NixOS modules</strong> rather than string paths. This provides better type checking and more flexibility in how modules are specified.</p>
+<p>The <code>extraModules</code> now expects actual <strong><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> modules</strong> rather than string paths. This provides better type checking and more flexibility in how modules are specified.</p>
 <p><strong>Alternative: Using @clan/importer</strong></p>
-<p>For scenarios where you need to import modules with specific tag-based targeting, you can also use the dedicated <code>@clan/importer</code> service:</p>
+<p>For scenarios where you need to import modules with specific <abbr title="Grouping mechanism to assign multiple machines to a role at once.">tag</abbr>-based targeting, you can also use the dedicated <code>@clan/importer</code> service:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-16-1" id="__codelineno-16-1" name="__codelineno-16-1"></a><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-16-2" id="__codelineno-16-2" name="__codelineno-16-2"></a>  <span class="ss">my-importer</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-16-3" id="__codelineno-16-3" name="__codelineno-16-3"></a>    module<span class="o">.</span><span class="ss">name</span> <span class="o">=</span> <span class="s2">"@clan/importer"</span><span class="p">;</span>

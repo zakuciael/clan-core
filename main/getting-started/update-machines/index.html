@@ -2352,7 +2352,7 @@
 </a>
 <h1>Update machines</h1>
 <h2 id="summary">Summary</h2>
-<p>Push configuration changes to your deployed machines over SSH using <code>clan machines update</code>.</p>
+<p>Push configuration changes to your deployed machines over <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> using <code>clan machines update</code>.</p>
 <p>This guide also covers setting a persistent <code>targetHost</code> in Nix and, optionally, defining a remote builder.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
@@ -2376,7 +2376,7 @@ This eliminates the need to specify <code>--target-host</code> in CLI commands.<
 <a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>
 <a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a><span class="p">}</span>
 </code></pre></div>
-<p>The use of <code>root@</code> in the target address implies SSH access as the <code>root</code> user.
+<p>The use of <code>root@</code> in the target address implies <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> access as the <code>root</code> user.
 Ensure that the root login is secured and only used when necessary.</p>
 <h2 id="multiple-target-hosts">Multiple Target Hosts</h2>
 <p>You can now experiment with a new interface that allows you to define multiple <code>targetHost</code> addresses for different VPNs. Learn more and try it out in our <a href="../../guides/networking/networking/">networking guide</a>.</p>
@@ -2391,7 +2391,7 @@ Ensure that the root login is secured and only used when necessary.</p>
 <h2 id="advanced-usage">Advanced Usage</h2>
 <p>The following options are only needed for special cases, such as limited resources, mixed environments, or private flakes.</p>
 <h3 id="setting-buildhost">Setting <code>buildHost</code></h3>
-<p>If the machine does not have enough resources to run the NixOS <strong>evaluation</strong> or <strong>build</strong> itself,
+<p>If the machine does not have enough resources to run the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> <strong>evaluation</strong> or <strong>build</strong> itself,
 it is also possible to specify a <code>buildHost</code> instead.
 During an update, Clan will ssh into the <code>buildHost</code> and run <code>nixos-rebuild</code> from there.</p>
 <div class="admonition note">
@@ -2434,8 +2434,8 @@ one can set the <code>clan.core.deployment.requireExplicitUpdate</code> option t
 </code></pre></div>
 <p>This is useful for machines that are not always online or are not part of the regular update cycle.</p>
 <h3 id="uploading-flake-inputs">Uploading Flake Inputs</h3>
-<p>When updating remote machines, flake inputs are usually fetched by the build host.
-However, if flake inputs require authentication (e.g., private repositories),</p>
+<p>When updating remote machines, <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> inputs are usually fetched by the build host.
+However, if <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> inputs require authentication (e.g., private repositories),</p>
 <p>Use the <code>--upload-inputs</code> flag to upload all inputs from your local device:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>update<span class="w"> </span>jon<span class="w"> </span>--upload-inputs
 </code></pre></div>

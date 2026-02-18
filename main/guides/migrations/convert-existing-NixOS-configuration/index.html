@@ -2271,12 +2271,12 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1>Convert existing NixOS configurations</h1>
-<p>Convert your existing NixOS flake into a Clan, keeping your current hosts and configuration while gaining access to Clan's services, inventory, and CLI.</p>
+<p>Convert your existing <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> into a Clan, keeping your current hosts and configuration while gaining access to Clan's services, inventory, and CLI.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Migrating instead of starting new can be trickier and might lead to bugs or
 unexpected issues. We recommend reading the <a href="../../../getting-started/creating-your-first-clan/">Getting Started</a> guide first.</p>
-<p>Once you have a working setup and understand the concepts transferring your NixOS configurations over is easy.</p>
+<p>Once you have a working setup and understand the concepts transferring your <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configurations over is easy.</p>
 </div>
 <h2 id="back-up-your-existing-configuration">Back up your existing configuration</h2>
 <p>Before you start, it is strongly recommended to back up your existing
@@ -2284,10 +2284,10 @@ configuration in any form you see fit. If you use version control to manage
 your configuration changes, it is also a good idea to follow the migration
 guide in a separate branch until everything works as expected.</p>
 <h2 id="starting-point">Starting Point</h2>
-<p>We assume you are already using NixOS flakes to manage your configuration. If
-not, migrate to a flake-based setup following the official <a href="https://nix.dev/manual/nix/2.25/command-ref/new-cli/nix3-flake.html">NixOS
+<p>We assume you are already using <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> flakes to manage your configuration. If
+not, migrate to a <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-based setup following the official <a href="https://nix.dev/manual/nix/2.25/command-ref/new-cli/nix3-flake.html"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>
 documentation</a>.
-The snippet below shows a common Nix flake. For this example we will assume you
+The snippet below shows a common Nix <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>. For this example we will assume you
 have have two hosts: <strong>berlin</strong> and <strong>cologne</strong>.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos/nixpkgs/nixos-unstable"</span><span class="p">;</span>
@@ -2310,7 +2310,7 @@ have have two hosts: <strong>berlin</strong> and <strong>cologne</strong>.</p>
 <a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="1-add-clan-core-to-inputs">1. Add <code>clan-core</code> to <code>inputs</code></h2>
-<p>Add <code>clan-core</code> to your flake as input.</p>
+<p>Add <code>clan-core</code> to your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> as input.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>inputs<span class="o">.</span><span class="ss">clan-core</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a>  <span class="ss">url</span> <span class="o">=</span> <span class="s2">"https://git.clan.lol/clan/clan-core/archive/main.tar.gz"</span><span class="p">;</span>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>  <span class="c1"># Don't do this if your machines are on nixpkgs stable.</span>
@@ -2323,12 +2323,12 @@ output parameters.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="gd">-  outputs = { self, nixpkgs, ... }:</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="gi">+  outputs = { self, nixpkgs, clan-core }:</span>
 </code></pre></div>
-<p>The existing <code>nixosConfigurations</code> output of your flake will be created by
+<p>The existing <code>nixosConfigurations</code> output of your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> will be created by
 clan. In addition, a new <code>clanInternals</code> output will be added. Since both of
 these are provided by the output of <code>clan-core.lib.clan</code>, a common syntax is to use a
-<code>let...in</code> statement to create your Clan and access it's parameters in the flake
+<code>let...in</code> statement to create your Clan and access it's parameters in the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>
 outputs.</p>
-<p>For the provide flake example, your flake should now look like this:</p>
+<p>For the provide <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> example, your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> should now look like this:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">{</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>  inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos/nixpkgs/nixos-unstable"</span><span class="p">;</span>
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>
@@ -2379,16 +2379,16 @@ changed. You should also see the new <code>clan</code> output.</p>
 verify everything still works.</p>
 <h2 id="3-add-clan-cli-to-your-devshells">3. Add <code>clan-cli</code> to your <code>devShells</code></h2>
 <p>At this point Clan is set up, but you can't use the CLI yet. To do so, it is
-recommended to expose it via a <code>devShell</code> in your flake. It is also possible to
+recommended to expose it via a <code>devShell</code> in your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>. It is also possible to
 install it any other way you would install a package in Nix, but using a
 developtment shell ensures the CLI's version will always be in sync with your
 configuration.</p>
-<p>A minimal example is provided below, add it to your flake outputs.</p>
+<p>A minimal example is provided below, add it to your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> outputs.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a>devShells<span class="o">.</span><span class="s2">"x86_64-linux"</span><span class="o">.</span><span class="ss">default</span> <span class="o">=</span> nixpkgs<span class="o">.</span>legacyPackages<span class="o">.</span><span class="s2">"x86_64-linux"</span><span class="o">.</span>mkShell <span class="p">{</span>
 <a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>  <span class="ss">packages</span> <span class="o">=</span> <span class="p">[</span> clan-core<span class="o">.</span>packages<span class="o">.</span><span class="s2">"x86_64-linux"</span><span class="o">.</span>clan-cli <span class="p">];</span>
 <a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="p">}</span>
 </code></pre></div>
-<p>To use the CLI, execute <code>nix develop</code> in the directory of your flake. The
+<p>To use the CLI, execute <code>nix develop</code> in the directory of your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>. The
 resulting shell, provides you with the <code>clan</code> CLI tool. Since you will be using
 it every time you interact with Clan, it is recommended to set up
 <a href="https://direnv.net/">direnv</a>.</p>

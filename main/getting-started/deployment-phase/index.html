@@ -2253,16 +2253,16 @@
 <p>Make sure your physical targets are booted from the stick as described</p>
 </li>
 <li>
-<p>Make sure your virtual targets are in the kexec state as described</p>
+<p>Make sure your virtual targets are in the <abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr> state as described</p>
 </li>
 </ul>
 <h2 id="deploying-your-machines">Deploying Your Machines</h2>
-<p>Careful - This command is destructive! It will format your target device's disk and install NixOS on it!</p>
+<p>Careful - This command is destructive! It will format your target device's disk and install <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> on it!</p>
 <p><div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>install<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--target-host<span class="w"> </span>root@<span class="nv">$TARGET_IP</span>
 </code></pre></div>
 Depending on your hardware configurations and network speed, this step may take a few minutes per machine.</p>
 <p>You will be asked to set passwords for root and users. You can leave these fields empty, Clan will take care of it.</p>
-<p>After the installation completes, your device will reboot into the newly installed NixOS system and your users will be able to log in.</p>
+<p>After the installation completes, your device will reboot into the newly installed <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> system and your users will be able to log in.</p>
 <h2 id="checkpoint">Checkpoint</h2>
 <p>To verify the deployment succeeded:</p>
 <ol>

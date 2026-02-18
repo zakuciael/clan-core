@@ -2325,7 +2325,7 @@
 <ul>
 <li>
 <p><strong>Expected knowledge levels for this guide:</strong>
-    Linux 2/5 - NixOS 0/5 - Computer Networks 1/5</p>
+    Linux 2/5 - <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> 0/5 - Computer Networks 1/5</p>
 </li>
 <li>
 <p><strong>Estimated time for this step:</strong> 20 minutes</p>
@@ -2340,7 +2340,7 @@
 <p>Minimum system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface</p>
 </li>
 <li>
-<p>We currently recommend NixOS 25.11 for this guide, but other Linux systems are supported, too.</p>
+<p>We currently recommend <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> 25.11 for this guide, but other Linux systems are supported, too.</p>
 </li>
 <li>
 <p>Root user access will be required throughout the whole setup.</p>
@@ -2365,7 +2365,7 @@
 </code></pre></div></p>
 </li>
 </ol>
-<p><strong>On NixOS:</strong></p>
+<p><strong>On <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>:</strong></p>
 <p>Nix is already installed.
 You only need to enable flakes for your user via <code>nano /etc/nixos/configuration.nix</code>:</p>
 <p><div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>
@@ -2379,7 +2379,7 @@ Then, run <code>nixos-rebuild switch</code> to apply the changes.</p>
 <p><strong><a href="https://direnv.net/">direnv</a></strong>: Many commands in this guide will require direnv to be installed on your setup device.</p>
 <details class="info">
 <summary><strong>How to install direnv</strong></summary>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">NixOS (recommended)</label><label for="__tabbed_1_2">Other Linux</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> (recommended)</label><label for="__tabbed_1_2">Other Linux</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
 <ol>
@@ -2436,11 +2436,11 @@ or for zsh:
 </details>
 </li>
 <li>
-<p><strong>Target Device(s)</strong>: Any number of physical and / or virtual Linux or macOS devices with SSH root access to. The minimum hardware requirements are equal to the setup device specs above.</p>
-<p>If your setup device is running on NixOS, it can also be included in the Clan we are going to build, but we will not address this option in this guide.</p>
+<p><strong>Target Device(s)</strong>: Any number of physical and / or virtual Linux or macOS devices with <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> root access to. The minimum hardware requirements are equal to the setup device specs above.</p>
+<p>If your setup device is running on <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>, it can also be included in the Clan we are going to build, but we will not address this option in this guide.</p>
 </li>
 <li>
-<p><strong>SSH Keys On Setup Device</strong>: If not already done, generate a key pair for your root user on the setup device.</p>
+<p><strong><abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> Keys On Setup Device</strong>: If not already done, generate a key pair for your root user on the setup device.</p>
 <details class="info">
 <summary><strong>Find or generate your keys</strong></summary>
 <ol>
@@ -2471,7 +2471,7 @@ or for zsh:
 </code></pre></div>
 </li>
 <li>
-<p>Create a new Clan flake:</p>
+<p>Create a new Clan <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>:</p>
 <p><strong>Note:</strong> This creates a new directory in your current location. Depending on your connection speed, this step may take a few minutes.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-14-1" id="__codelineno-14-1" name="__codelineno-14-1"></a>nix run "https://git.clan.lol/clan/clan-core/archive/main.tar.gz#clan-cli" --refresh -- init
 </code></pre></div>

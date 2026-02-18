@@ -2341,7 +2341,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1 id="users">users</h1>
-<p>*An instance of this module will create a user account on the added machines,
+<p>*An <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr> of this module will create a user account on the added machines,
 along with a generated password that is constant across machines and user settings.
 *</p>
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
@@ -2394,8 +2394,8 @@ along with a generated password that is constant across machines and user settin
 </code></pre></div>
 <h2 id="migration-from-root-password-module">Migration from <code>root-password</code> module</h2>
 <p>The deprecated <code>clan.root-password</code> module has been replaced by the <code>users</code> module. Here's how to migrate:</p>
-<h3 id="1-update-your-flake-configuration">1. Update your flake configuration</h3>
-<p>Replace the <code>root-password</code> module import with a <code>users</code> service instance:</p>
+<h3 id="1-update-your-flake-configuration">1. Update your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> configuration</h3>
+<p>Replace the <code>root-password</code> module import with a <code>users</code> service <abbr title="A specific instantiation of a service in the inventory with assigned roles and machines.">instance</abbr>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a><span class="c1"># OLD - Remove this from your nixosModules:</span>
 <a href="#__codelineno-1-2" id="__codelineno-1-2" name="__codelineno-1-2"></a><span class="ss">imports</span> <span class="o">=</span> <span class="p">[</span>
 <a href="#__codelineno-1-3" id="__codelineno-1-3" name="__codelineno-1-3"></a>  self<span class="o">.</span>inputs<span class="o">.</span>clan-core<span class="o">.</span>clanModules<span class="o">.</span>root-password
@@ -2415,8 +2415,8 @@ along with a generated password that is constant across machines and user settin
 <a href="#__codelineno-1-17" id="__codelineno-1-17" name="__codelineno-1-17"></a>  <span class="p">};</span>
 <a href="#__codelineno-1-18" id="__codelineno-1-18" name="__codelineno-1-18"></a><span class="p">};</span>
 </code></pre></div>
-<h3 id="2-migrate-vars">2. Migrate vars</h3>
-<p>The vars structure has changed from <code>root-password</code> to <code>user-password-root</code>:</p>
+<h3 id="2-migrate-vars">2. Migrate <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr></h3>
+<p>The <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr> structure has changed from <code>root-password</code> to <code>user-password-root</code>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="c1"># For each machine, rename the vars directories:</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a><span class="nb">cd</span><span class="w"> </span>vars/per-machine/&lt;machine-name&gt;/
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>mv<span class="w"> </span>root-password<span class="w"> </span>user-password-root
@@ -2429,7 +2429,7 @@ along with a generated password that is constant across machines and user settin
 <ul>
 <li>default</li>
 </ul>
-<h2 id="options-for-the-default-role">Options for the <code>default</code> role</h2>
+<h2 id="options-for-the-default-role">Options for the <code>default</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="groups">groups</h4>
 <p>Additional groups the user should be added to.
 You can add any group that exists on your system.

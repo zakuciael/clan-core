@@ -2241,7 +2241,7 @@
 <ul>
 <li><strong>Setup Device</strong>: The same setup device you were using during the previous steps.</li>
 <li>
-<p><strong>Target Device(s)</strong>: Any number of virtual Linux or macOS devices with SSH root access to.</p>
+<p><strong>Target Device(s)</strong>: Any number of virtual Linux or macOS devices with <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> root access to.</p>
 <div class="admonition warning">
 <p class="admonition-title">Operating System Recommendations</p>
 <p>We are currently working on more refined operating system recommendations.</p>
@@ -2250,7 +2250,7 @@
 <p>Minimum system requirements: 2 CPUs, 4GB RAM, 30gb HDD space, network interface</p>
 </li>
 <li>
-<p>We currently recommend NixOS 25.11 for this guide, but other Linux systems are supported, too.</p>
+<p>We currently recommend <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> 25.11 for this guide, but other Linux systems are supported, too.</p>
 </li>
 <li>
 <p>Root user access will be required throughout the whole setup.</p>
@@ -2262,28 +2262,28 @@
 <p><strong>Machine configuration</strong>: In the previous steps, we defined a Clan, at least one user (e.g. jon) and at least one machine (e.g. jon-machine). These are the minimum requirements for the following VM preparations.</p>
 </li>
 <li>
-<p><strong>Network Root Access</strong>: Target and setup device need to be able to reach each other, root access is required on both, and SSH access needs to be available on the targets (configured already if you followed all optional steps up to this point).</p>
+<p><strong>Network Root Access</strong>: Target and setup device need to be able to reach each other, root access is required on both, and <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> access needs to be available on the targets (configured already if you followed all optional steps up to this point).</p>
 </li>
 <li>
-<p><strong>kexec</strong>: Clan supports any cloud device if it supports <code>kexec</code>.</p>
+<p><strong><abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr></strong>: Clan supports any cloud device if it supports <code>kexec</code>.</p>
 </li>
 </ul>
 <details class="tip">
-<summary>NixOS can cause strange issues when booting in certain cloud environments.</summary>
+<summary><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> can cause strange issues when booting in certain cloud environments.</summary>
 <p>If on Linode: Make sure that the system uses "Direct Disk boot kernel" (found in the configuration panel)</p>
 </details>
 <h2 id="generating-hardware-reports">Generating Hardware Reports</h2>
 <p>A hardware report needs to be created on each target device before the actual deployment.</p>
 <p>The following command will generate the hardware report with <a href="https://github.com/nix-community/nixos-facter">nixos-facter</a> and write it back into the respective machine folder on your setup device. </p>
-<p>The command will use <a href="https://wiki.archlinux.org/title/Kexec">kexec</a> to boot the target into a minimal NixOS environment to gather the hardware information.</p>
+<p>The command will use <a href="https://wiki.archlinux.org/title/Kexec"><abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr></a> to boot the target into a minimal <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> environment to gather the hardware information.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>init-hardware-config<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span><span class="se">\</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="w">  </span>--target-host<span class="w"> </span>myuser@<span class="nv">$TARGET_IP</span>
 </code></pre></div>
 <p>This command may take a while. You will be prompted to enter the target device's root password during the process.</p>
-<p>Do <em>not</em> reboot your target device at this point! The system needs to stay in this kexec state for the remote deployment process.</p>
+<p>Do <em>not</em> reboot your target device at this point! The system needs to stay in this <abbr title="Technique to boot a new kernel without full reboot; used for remote installation.">kexec</abbr> state for the remote deployment process.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>After running the above command, be aware that the SSH login user changes from <code>myuser</code> to <code>root</code>. For subsequent SSH connections to the target device, use <code>root</code> as the login user. This change occurs because the system switches to the NixOS kernel using <code>kexec</code>.</p>
+<p>After running the above command, be aware that the <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> login user changes from <code>myuser</code> to <code>root</code>. For subsequent <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> connections to the target device, use <code>root</code> as the login user. This change occurs because the system switches to the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> kernel using <code>kexec</code>.</p>
 </div>
 <h2 id="checkpoint-confirming-the-hardware-reports">Checkpoint: Confirming the Hardware Reports</h2>
 <p>For each machine, check if the hardware report was saved under <code>machines/$MACHINE_NAME/facter.json</code> on your setup device.</p>
