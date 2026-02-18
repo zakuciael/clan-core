@@ -10,6 +10,17 @@ from clan_lib.nix import nix_shell
 log = logging.getLogger(__name__)
 
 
+def _resolve_git_dir(flake_dir: Path) -> Path:
+    dotgit = flake_dir / ".git"
+    if dotgit.is_file():
+        actual_git_dir = dotgit.read_text().strip()
+        if not actual_git_dir.startswith("gitdir: "):
+            msg = f"Invalid .git file: {actual_git_dir}"
+            raise ClanError(msg)
+        return flake_dir / actual_git_dir[len("gitdir: ") :]
+    return dotgit
+
+
 def commit_file(
     file_path: Path,
     flake_dir: Path,
@@ -25,32 +36,64 @@ def commit_file(
     commit_files([file_path], flake_dir, commit_message)
 
 
+def _validate_file_paths(file_paths: list[Path], flake_dir: Path) -> None:
+    for file_path in file_paths:
+        if not Path(file_path).resolve().is_relative_to(flake_dir.resolve()):
+            msg = f"File {file_path} is not in the git repository {flake_dir}"
+            raise ClanError(msg)
+
+
+def _track_files_in_git(flake_dir: Path, file_paths: list[Path]) -> None:
+    """Track files in the git index without staging content or committing.
+
+    Uses git add --intent-to-add so that files are visible to git ls-files
+    (and therefore to Nix) without staging their content.
+    """
+    real_git_dir = _resolve_git_dir(flake_dir)
+    with locked_open(real_git_dir / "clan.lock", "w+"):
+        existing = [p for p in file_paths if p.exists()]
+        if not existing:
+            return
+        cmd = nix_shell(
+            ["git"],
+            ["git", "-C", str(flake_dir), "add", "--intent-to-add", "--"]
+            + [str(p) for p in existing],
+        )
+        run(
+            cmd,
+            RunOpts(
+                log=Log.BOTH,
+                error_msg="Failed to track files in git index",
+            ),
+        )
+        for file_path in existing:
+            relative_path = file_path.relative_to(flake_dir)
+            log.debug(f"Tracking {relative_path} in git index")
+
+
 # generic vcs agnostic commit function
 def commit_files(
     file_paths: list[Path],
     flake_dir: Path,
     commit_message: str | None = None,
 ) -> None:
-    if os.environ.get("CLAN_NO_COMMIT", None):
-        return
     if not file_paths:
         return
-    # check that the file is in the git repository
-    for file_path in file_paths:
-        if not Path(file_path).resolve().is_relative_to(flake_dir.resolve()):
-            msg = f"File {file_path} is not in the git repository {flake_dir}"
-            raise ClanError(msg)
+    _validate_file_paths(file_paths, flake_dir)
+    if not (flake_dir / ".git").exists():
+        return
+
+    if os.environ.get("CLAN_NO_COMMIT", None):
+        _track_files_in_git(flake_dir, file_paths)
+        return
+
     # generate commit message if not provided
     if commit_message is None:
         commit_message = ""
         for file_path in file_paths:
             # ensure that mentioned file path is relative to repo
             commit_message += f"Add {file_path.relative_to(flake_dir)}"
-    # check if the repo is a git repo and commit
-    if (flake_dir / ".git").exists():
-        _commit_file_to_git(flake_dir, file_paths, commit_message)
-    else:
-        return
+    _commit_file_to_git(flake_dir, file_paths, commit_message)
 
 
 def _commit_file_to_git(
@@ -65,15 +108,7 @@ def _commit_file_to_git(
     :param commit_message: The commit message.
     :raises ClanError: If the file is not in the git repository.
     """
-    dotgit = flake_dir / ".git"
-    real_git_dir = flake_dir / ".git"
-    # resolve worktree
-    if dotgit.is_file():
-        actual_git_dir = dotgit.read_text().strip()
-        if not actual_git_dir.startswith("gitdir: "):
-            msg = f"Invalid .git file: {actual_git_dir}"
-            raise ClanError(msg)
-        real_git_dir = flake_dir / actual_git_dir[len("gitdir: ") :]
+    real_git_dir = _resolve_git_dir(flake_dir)
 
     with locked_open(real_git_dir / "clan.lock", "w+"):
         for file_path in file_paths:
@@ -81,7 +116,6 @@ def _commit_file_to_git(
                 ["git"],
                 ["git", "-C", str(flake_dir), "add", "--", str(file_path)],
             )
-            # add the file to the git index
 
             run(
                 cmd,
