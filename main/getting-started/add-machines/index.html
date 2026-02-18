@@ -2361,7 +2361,7 @@ inventory.machines: Tags can be used to automatically assign services to a machi
 <summary>If you need to delete a machine...</summary>
 ...you can remove the entries both from your flake.nix and from the machines directory. For example, to remove laptop, use:
 
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>git<span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>./machines/laptop
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan<span class="w"> </span>machines<span class="w"> </span>delete<span class="w"> </span>latop
 </code></pre></div>
 
 Make sure to also remove or update any references to that machine in your Nix files and inventory.json
