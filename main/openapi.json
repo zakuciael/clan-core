@@ -4007,6 +4007,18 @@
                                 "machine"
                               ],
                               "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "exports_key": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": [
+                                "exports_key"
+                              ],
+                              "additionalProperties": false
                             }
                           ]
                         }
@@ -4154,6 +4166,18 @@
                                 },
                                 "required": [
                                   "machine"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "exports_key": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "exports_key"
                                 ],
                                 "additionalProperties": false
                               }
