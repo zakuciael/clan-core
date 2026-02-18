@@ -2353,7 +2353,7 @@
 <h1>Update machines</h1>
 <h2 id="summary">Summary</h2>
 <p>Push configuration changes to your deployed machines over <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> using <code>clan machines update</code>.</p>
-<p>This guide also covers setting a persistent <code>targetHost</code> in Nix and, optionally, defining a remote builder.</p>
+<p>This guide also covers setting a persistent <code>targetHost</code> in <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> and, optionally, defining a remote builder.</p>
 <h2 id="requirements">Requirements</h2>
 <ul>
 <li><strong>Expected time for this step</strong>: 15min</li>
@@ -2396,7 +2396,7 @@ it is also possible to specify a <code>buildHost</code> instead.
 During an update, Clan will ssh into the <code>buildHost</code> and run <code>nixos-rebuild</code> from there.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>The <code>buildHost</code> option should be set directly within your machine’s Nix configuration, <strong>not</strong> under <code>inventory.machines</code>.</p>
+<p>The <code>buildHost</code> option should be set directly within your machine’s <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> configuration, <strong>not</strong> under <code>inventory.machines</code>.</p>
 </div>
 <div class="no-copy highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan <span class="p">{</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>    <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>

@@ -2291,7 +2291,7 @@
 <li>store the hash in a file</li>
 <li>expose the file path to the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration</li>
 </ul>
-<p>Create a new Nix file <code>root-password.nix</code> with the following content and import it into your <code>configuration.nix</code>
+<p>Create a new <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> file <code>root-password.nix</code> with the following content and import it into your <code>configuration.nix</code>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>config<span class="p">,</span> pkgs<span class="p">,</span> <span class="o">...</span><span class="p">}:</span> <span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>
 <a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>  clan<span class="o">.</span>core<span class="o">.</span>vars<span class="o">.</span>generators<span class="o">.</span><span class="ss">root-password</span> <span class="o">=</span> <span class="p">{</span>

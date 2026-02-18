@@ -2963,7 +2963,7 @@
 <li><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM tests: for high level integration</li>
 <li><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> container tests: for high level integration</li>
 <li>Python tests via pytest: for unit tests and integration tests</li>
-<li>Nix eval tests: for Nix functions, libraries, modules, etc.</li>
+<li><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> eval tests: for <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> functions, libraries, modules, etc.</li>
 </ul>
 <h3 id="nixos-vm-tests"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM Tests</h3>
 <p>The <a href="https://nixos.org/manual/nixos/stable/index.html#sec-nixos-tests"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> VM Testing Framework</a> is used to create high level integration tests, by running one or more VMs generated from a specified config. Commands can be executed on the booted machine(s) to verify a deployment of a service works as expected. All machines within a test are connected by a virtual network. Internet access is not available.</p>
@@ -3047,7 +3047,7 @@ If a test fails in CI:</p>
 <p>Locate the definition (see above) and add print statements, like, for example <code>print(client.succeed("systemctl --failed"))</code>, then re-run the test via <code>nix build</code> (see above)</p>
 <h5 id="interactive-shell">Interactive Shell</h5>
 <ul>
-<li>Execute the vm test outside the Nix sandbox via the following command:
+<li>Execute the vm test outside the <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> sandbox via the following command:
 <code>nix run .#checks.x86_64-linux.{test-attr-name}.driver -- --interactive</code></li>
 <li>Then run the commands in the machines manually, like for example:
   <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a>  <span class="n">start_all</span><span class="p">()</span>
@@ -3084,10 +3084,10 @@ They offer significant performance advantages over VM tests:</p>
 <li>When you need full system isolation</li>
 </ul>
 <h4 id="system-requirements-for-container-tests">System Requirements for Container Tests</h4>
-<p>Container tests require the <strong><code>uid-range</code></strong> system feature** in the Nix sandbox.
-This feature allows Nix to allocate a range of UIDs for containers to use, enabling <code>systemd-nspawn</code> containers to run properly inside the Nix build sandbox.</p>
+<p>Container tests require the <strong><code>uid-range</code></strong> system feature** in the <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> sandbox.
+This feature allows <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> to allocate a range of UIDs for containers to use, enabling <code>systemd-nspawn</code> containers to run properly inside the <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> build sandbox.</p>
 <p><strong>Configuration:</strong></p>
-<p>The <code>uid-range</code> feature requires the <code>auto-allocate-uids</code> setting to be enabled in your Nix configuration.</p>
+<p>The <code>uid-range</code> feature requires the <code>auto-allocate-uids</code> setting to be enabled in your <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> configuration.</p>
 <p>To verify or enable it, add to your <code>/etc/nix/nix.conf</code> or <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a>settings<span class="o">.</span><span class="ss">experimental-features</span> <span class="o">=</span> <span class="p">[</span>
 <a href="#__codelineno-8-2" id="__codelineno-8-2" name="__codelineno-8-2"></a>    <span class="s2">"auto-allocate-uids"</span>
@@ -3145,7 +3145,7 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-12-1" id="__codelineno-12-1" name="__codelineno-12-1"></a>nix build .#checks.x86_64-linux.clan-pytest-{with,without}-core
 </code></pre></div>
 <h5 id="running-a-specific-python-test">Running a specific python test</h5>
-<p>To run a specific python test outside the Nix sandbox</p>
+<p>To run a specific python test outside the <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> sandbox</p>
 <ol>
 <li>Enter the development environment of the python package, by either:</li>
 <li>Having direnv enabled and entering the directory of the package (eg. <code>/pkgs/clan-cli</code>)</li>
@@ -3160,17 +3160,17 @@ All filenames must be prefixed with <code>test_</code> and test functions prefix
 <p>Execute the test using the flags <code>-sn0</code> in order to get an interactive shell at the breakpoint:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-13-1" id="__codelineno-13-1" name="__codelineno-13-1"></a>pytest ./path/to/test_file.py:test_function_name -sn0
 </code></pre></div>
-<h3 id="nix-eval-tests">Nix Eval Tests</h3>
+<h3 id="nix-eval-tests"><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> Eval Tests</h3>
 <h4 id="when-to-use-nix-eval-tests">When to use nix eval tests</h4>
-<p>Nix eval tests are good for testing any Nix logic, including</p>
+<p><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> eval tests are good for testing any <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> logic, including</p>
 <ul>
-<li>Nix functions</li>
-<li>Nix libraries</li>
+<li><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> functions</li>
+<li><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> libraries</li>
 <li>modules for the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> module system</li>
 </ul>
 <p>When not to use</p>
 <ul>
-<li>tests that require building Nix derivations (except some very cheap ones)</li>
+<li>tests that require building <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> derivations (except some very cheap ones)</li>
 <li>tests that require running programs written in other languages</li>
 <li>tests that require building or running <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> machines</li>
 </ul>
@@ -3225,7 +3225,7 @@ Example:</p>
 <p>Follow the instructions above to find the definition of the test, then use one of the following techniques:</p>
 <h5 id="print-debugging">Print debugging</h5>
 <p>Add <code>lib.trace</code> or <code>lib.traceVal</code> statements in order to print some variables during evaluation</p>
-<h5 id="nix-repl">Nix repl</h5>
+<h5 id="nix-repl"><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> repl</h5>
 <p>Use <code>nix repl</code> to evaluate and inspect the test.</p>
 <p>Each test consists of an <code>expr</code> (expression) and an <code>expected</code> field. <code>nix-unit</code> simply checks if <code>expr == expected</code> and prints the diff if that's not the case.</p>
 <p><code>nix repl</code> can be used to inspect an <code>expr</code> manually, or any other variables that you choose to expose.</p>

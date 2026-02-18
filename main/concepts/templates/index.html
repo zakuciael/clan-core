@@ -2263,17 +2263,17 @@ It comes with some <code>&lt;builtin&gt;</code> templates and discovers all expo
 <p><code>clan init --template=flake-parts</code></p>
 <p>would use the native <code>&lt;builtin&gt;.flake-parts</code> template</p>
 <h3 id="selectors-follow-nix-flake-referenceattribute-syntax">Selectors follow nix <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> <code>reference#attribute</code> syntax</h3>
-<p>Selectors follow a very similar pattern as Nix's native attribute selection behavior.</p>
+<p>Selectors follow a very similar pattern as <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr>'s native attribute selection behavior.</p>
 <p>Just like <code>nix build .</code> would build <code>packages.x86-linux.default</code> of the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> in <code>./.</code></p>
 <p><code>clan init --template=.</code> would create a Clan from your <strong>local</strong> <code>default</code> Clan template (<code>templates.clan.default</code>).</p>
 <p>In fact this command would be equivalent, just make it more explicit</p>
 <p><code>clan init --template=.#clan.templates.clan.default</code> (explicit path)</p>
 <h3 id="remote-templates">Remote templates</h3>
-<p>Just like with Nix you could specify a remote URL or path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> containing the template</p>
+<p>Just like with <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> you could specify a remote URL or path to the <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> containing the template</p>
 <p><code>clan init --template=github:owner/repo#foo</code></p>
 <div class="admonition note">
 <p class="admonition-title">Implementation Note</p>
-<p>Not all features of Nix's attribute selection are currently matched.
+<p>Not all features of <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr>'s attribute selection are currently matched.
 There are minor differences in case of unexpected behavior please create an <a href="https://git.clan.lol/clan/clan-core/issues/new">issue</a></p>
 </div>
 </article>

@@ -2318,7 +2318,7 @@
 <h2 id="creating-your-first-clan">Creating your first Clan</h2>
 <h3 id="summary">Summary</h3>
 <p>Ready to manage your fleet of machines?</p>
-<p>In this guide, we will create a declarative infrastructure using <strong>Clan</strong>, <strong>git</strong>, and <strong>Nix Flakes</strong>.</p>
+<p>In this guide, we will create a declarative infrastructure using <strong>Clan</strong>, <strong>git</strong>, and <strong><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> Flakes</strong>.</p>
 <p>At the end of this getting started guide, you will have a centrally managed fleet of Clan devices at your disposal.</p>
 <p>If you want to <a href="../../guides/migrations/convert-existing-NixOS-configuration/">migrate your existing systems</a> instead of following this guide for a completely fresh setup, please find the corresponding links in our Guides database instead. Note that you can also always migrate your existing systems into the new Clan after following this getting started guide, too.</p>
 <h3 id="requirements">Requirements</h3>
@@ -2349,9 +2349,9 @@
 </div>
 </li>
 <li>
-<p><strong>Nix</strong>: The Nix package manager installed on your setup device.</p>
+<p><strong><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr></strong>: The <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> package manager installed on your setup device.</p>
 <details class="info">
-<summary><strong>How to install Nix</strong></summary>
+<summary><strong>How to install <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr></strong></summary>
 <p><strong>On Linux (or macOS):</strong></p>
 <ol>
 <li>
@@ -2366,7 +2366,7 @@
 </li>
 </ol>
 <p><strong>On <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>:</strong></p>
-<p>Nix is already installed.
+<p><abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> is already installed.
 You only need to enable flakes for your user via <code>nano /etc/nixos/configuration.nix</code>:</p>
 <p><div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">{</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  nix<span class="o">.</span>settings<span class="o">.</span><span class="ss">experimental-features</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">"nix-command"</span> <span class="s2">"flakes"</span> <span class="p">];</span>

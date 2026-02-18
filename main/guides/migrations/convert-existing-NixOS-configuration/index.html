@@ -2287,7 +2287,7 @@ guide in a separate branch until everything works as expected.</p>
 <p>We assume you are already using <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> flakes to manage your configuration. If
 not, migrate to a <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-based setup following the official <a href="https://nix.dev/manual/nix/2.25/command-ref/new-cli/nix3-flake.html"><abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr>
 documentation</a>.
-The snippet below shows a common Nix <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>. For this example we will assume you
+The snippet below shows a common <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>. For this example we will assume you
 have have two hosts: <strong>berlin</strong> and <strong>cologne</strong>.</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  inputs<span class="o">.</span>nixpkgs<span class="o">.</span><span class="ss">url</span> <span class="o">=</span> <span class="s2">"github:nixos/nixpkgs/nixos-unstable"</span><span class="p">;</span>
@@ -2364,7 +2364,7 @@ outputs.</p>
 <a href="#__codelineno-3-33" id="__codelineno-3-33" name="__codelineno-3-33"></a><span class="p">}</span>
 </code></pre></div>
 <p>✅ Et voilà! Your existing hosts are now part of a clan.</p>
-<p>Existing Nix tooling
+<p>Existing <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> tooling
 should still work as normal. To check that you didn't make any errors, run <code>nix
 flake show</code> and verify both hosts are still recognized as if nothing had
 changed. You should also see the new <code>clan</code> output.</p>
@@ -2380,7 +2380,7 @@ verify everything still works.</p>
 <h2 id="3-add-clan-cli-to-your-devshells">3. Add <code>clan-cli</code> to your <code>devShells</code></h2>
 <p>At this point Clan is set up, but you can't use the CLI yet. To do so, it is
 recommended to expose it via a <code>devShell</code> in your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>. It is also possible to
-install it any other way you would install a package in Nix, but using a
+install it any other way you would install a package in <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr>, but using a
 developtment shell ensures the CLI's version will always be in sync with your
 configuration.</p>
 <p>A minimal example is provided below, add it to your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> outputs.</p>

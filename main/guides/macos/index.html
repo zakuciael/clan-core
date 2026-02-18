@@ -2338,14 +2338,14 @@
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>  nixpkgs<span class="o">.</span><span class="ss">hostPlatform</span> <span class="o">=</span> <span class="s2">"aarch64-darwin"</span><span class="p">;</span> <span class="c1"># Use "x86_64-darwin" for Intel-based Macs</span>
 <a href="#__codelineno-2-4" id="__codelineno-2-4" name="__codelineno-2-4"></a><span class="p">}</span>
 </code></pre></div>
-<p>After creating the file, run <code>git add</code> to ensure Nix recognizes it.</p>
+<p>After creating the file, run <code>git add</code> to ensure <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> recognizes it.</p>
 <h3 id="generate-vars-if-needed">Generate Vars (If Needed)</h3>
 <p>If your machine uses <abbr title="System for declaratively generating and deploying secrets, credentials, and dynamic configuration files.">vars</abbr>, generate them with:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan<span class="w"> </span>vars<span class="w"> </span>generate<span class="w"> </span>yourmachine
 </code></pre></div>
 <p>Replace <code>yourmachine</code> with your chosen machine name.</p>
-<h3 id="install-nix">Install Nix</h3>
-<p>Install Nix on your macOS device using one of the methods described in the <a href="https://github.com/nix-darwin/nix-darwin?tab=readme-ov-file#prerequisites">nix-darwin prerequisites</a>.</p>
+<h3 id="install-nix">Install <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr></h3>
+<p>Install <abbr title="Purely functional package manager providing reproducible, declarative builds.">Nix</abbr> on your macOS device using one of the methods described in the <a href="https://github.com/nix-darwin/nix-darwin?tab=readme-ov-file#prerequisites">nix-darwin prerequisites</a>.</p>
 <h3 id="install-nix-darwin">Install nix-darwin</h3>
 <p>Upload your Clan <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> to the macOS device. Then, from within your <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> directory, run:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>sudo<span class="w"> </span>nix<span class="w"> </span>run<span class="w"> </span>nix-darwin/master#darwin-rebuild<span class="w"> </span>--<span class="w"> </span>switch<span class="w"> </span>--flake<span class="w"> </span>.#yourmachine
