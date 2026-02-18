@@ -2364,7 +2364,7 @@
 <p>To streamline your development process, I suggest not installing <code>clan-cli</code>. Instead, clone the <code>clan-core</code> repository and add <code>clan-core/pkgs/clan-cli/bin</code> to your PATH to use the checked-out version directly.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>After cloning, navigate to <code>clan-core/pkgs/clan-cli</code> and execute <code>direnv allow</code> to activate the devshell. This will set up a symlink to nixpkgs at a specific location; without it, <code>clan-cli</code> won't function correctly.</p>
+<p>After cloning, navigate to <code>clan-core/pkgs/clan-cli</code> and execute <code>direnv allow</code> to activate the devshell. This will set up a symlink to <abbr title="Official Nix package collection providing packages and NixOS modules.">nixpkgs</abbr> at a specific location; without it, <code>clan-cli</code> won't function correctly.</p>
 </div>
 <p>With this setup, you can easily use <a href="https://docs.python.org/3/library/pdb.html">breakpoint()</a> to inspect the application's internal state as needed.</p>
 <p>This approach is feasible because <code>clan-cli</code> only requires a Python interpreter and has no other dependencies.</p>

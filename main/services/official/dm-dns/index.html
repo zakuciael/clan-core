@@ -2253,7 +2253,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1 id="dm-dns">dm-dns</h1>
-<p><em>Distributed DNS zone propagation for clan networks</em></p>
+<p><em>Distributed <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> zone propagation for clan networks</em></p>
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
 <div style="background-color: #77DD77; color: white; padding: 10px; border-radius: 20px; text-align: center;">
         Network
@@ -2264,7 +2264,7 @@
 <p>This service is experimental and will change in the future.</p>
 </div>
 <hr/>
-<p>This service provides distributed DNS zone propagation for clan networks. It
+<p>This service provides distributed <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> zone propagation for clan networks. It
 collects <code>endpoints</code> exports from all services, generates CNAME zone entries,
 and distributes them via data-mesher. Each machine runs unbound to resolve
 clan-internal hostnames.</p>
@@ -2276,7 +2276,7 @@ service</a>, to
 have your internal services be secured with SSL.</p>
 <p>This service requires the following dependencies to work:
 - <a href="https://docs.clan.lol/main/services/official/data-mesher"><strong>data-mesher</strong></a>: Must be configured and running on all machines
-- <strong>endpoints exports</strong>: Other services must export <a href="https://docs.clan.lol/reference/options/clan_service/#exports"><code>endpoints.hosts</code></a> for DNS
+- <strong>endpoints exports</strong>: Other services must export <a href="https://docs.clan.lol/reference/options/clan_service/#exports"><code>endpoints.hosts</code></a> for <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr>
   entries to be generated</p>
 <h2 id="usage">Usage</h2>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a>inventory<span class="o">.</span><span class="ss">instances</span> <span class="o">=</span> <span class="p">{</span>

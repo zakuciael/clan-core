@@ -2804,7 +2804,7 @@
 </a>
 <h1 id="inventory-submodule">Inventory Submodule</h1>
 <p>This provides an overview of the available options of the <code>inventory</code> model.</p>
-<p>It can be set via the <code>inventory</code> attribute of the <a href="./"><code>clan</code></a> function, or via the <a href="./"><code>clan.inventory</code></a> attribute of <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts.</p>
+<p>It can be set via the <code>inventory</code> attribute of the <a href="./"><code>clan</code></a> function, or via the <a href="./"><code>clan.inventory</code></a> attribute of <abbr title="Framework for modular Nix flake organization using the module system.">flake-parts</abbr>.</p>
 <h2 id="instances">instances</h2>
 <p><strong>Attribute: <code>inventory.instances</code></strong></p>
 <p>Multi host service module instances</p>
@@ -3017,14 +3017,14 @@ for each machine of the clan using <code>&lt;hostname&gt;.&lt;meta.domain&gt;</c
 <p>This can either be:</p>
 <ul>
 <li>
-<p>A top level domain (TLD). Set this to a valid, but not already
-  existing TLD if you're using a mesh network between your machines.
+<p>A top level domain (<abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr>). Set this to a valid, but not already
+  existing <abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr> if you're using a mesh network between your machines.
   This will route requests between your machines over the mesh network.</p>
 </li>
 <li>
 <p>A regular domain. Set this to a valid domain you own if you want
   to route requests between your machines over the public internet.
-  You will have to manually setup your public DNS of that domain to
+  You will have to manually setup your public <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> of that domain to
   route <code>&lt;hostname&gt;.&lt;meta.domain&gt;</code> to each of your machines.</p>
 </li>
 </ul>

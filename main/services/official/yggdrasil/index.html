@@ -2385,7 +2385,7 @@
 structured routing protocols commonly used today on the internet. Inside your
 Clan, it will allow you to reach all of your machines.</p>
 <p>If you have other services in your inventory which export peers (e.g. the
-<code>internet</code> or the VPN services) as <a href="https://docs.clan.lol/reference/options/clan_service/#exports">service
+<code>internet</code> or the <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr> services) as <a href="https://docs.clan.lol/reference/options/clan_service/#exports">service
 exports</a>, they
 will be added as yggdrasil peers automatically. This allows using the stable
 yggdrasil IPv6 address to refer to other hosts and letting yggdrasil decide on
@@ -2488,9 +2488,9 @@ interface only accepts traffic from Clan member IPs.</p>
 <p>By default, multicast peer discovery is enabled on all network interfaces,
 allowing automatic discovery of local peers. Since Yggdrasil provides end-to-end
 encryption, this is safe even on untrusted networks.</p>
-<p>If you want to restrict multicast to specific interfaces (e.g., only VPN
+<p>If you want to restrict multicast to specific interfaces (e.g., only <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr>
 interfaces), you can configure <code>settings.multicastInterfaces</code> with a list of
-interface patterns. For example, to only announce on VPN interfaces:</p>
+interface patterns. For example, to only announce on <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr> interfaces:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>settings<span class="o">.</span><span class="ss">multicastInterfaces</span> <span class="o">=</span> <span class="p">[</span>
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>  <span class="p">{</span>
 <a href="#__codelineno-2-3" id="__codelineno-2-3" name="__codelineno-2-3"></a>    <span class="ss">Regex</span> <span class="o">=</span> <span class="s2">"(wg|zt|tailscale|mycelium|tinc|tun|tap).*"</span><span class="p">;</span>
@@ -2510,7 +2510,7 @@ interface patterns. For example, to only announce on VPN interfaces:</p>
 <h2 id="options-for-the-default-role">Options for the <code>default</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
 <h4 id="extrapeers">extraPeers</h4>
 <p>Additional static peers to configure for this host. If you use a
-VPN clan service, it will automatically be added as peers to other hosts.
+<abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr> clan service, it will automatically be added as peers to other hosts.
 Local peers are also auto-discovered and don't need to be added.</p>
 <p><strong>Type</strong>: <code>list of string</code></p>
 <p><strong>Default</strong>:</p>

@@ -2372,7 +2372,7 @@
 <h3 id="option-1-automatic-networking-with-fallback-recommended">Option 1: Automatic Networking with Fallback (Recommended)</h3>
 <p>Clan's networking module automatically manages connections through various network technologies with intelligent fallback. When you run <code>clan ssh</code> or <code>clan machines update</code>, Clan tries each configured network by priority until one succeeds.</p>
 <h4 id="basic-setup-with-internet-service">Basic Setup with Internet Service</h4>
-<p>For machines with public IPs or DNS names, use the <code>internet</code> service to configure direct <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> while keeping fallback options:</p>
+<p>For machines with public IPs or <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> names, use the <code>internet</code> service to configure direct <abbr title="Secure Shell; cryptographic protocol for remote access.">SSH</abbr> while keeping fallback options:</p>
 <div class="highlight"><span class="filename">flake.nix</span><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  <span class="ss">outputs</span> <span class="o">=</span> <span class="p">{</span> self<span class="p">,</span> clan-core<span class="p">,</span> <span class="o">...</span> <span class="p">}:</span>
 <a href="#__codelineno-0-3" id="__codelineno-0-3" name="__codelineno-0-3"></a>    <span class="k">let</span>
@@ -2434,7 +2434,7 @@
 <h4 id="how-it-works">How It Works</h4>
 <p>Clan automatically tries networks in order of priority:
 1. Direct internet connections (if configured)
-2. VPN networks (ZeroTier, Tailscale, etc.)
+2. <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr> networks (ZeroTier, Tailscale, etc.)
 3. Tor hidden services
 4. Any other configured networks</p>
 <p>If one network fails, Clan automatically tries the next.</p>
@@ -2473,7 +2473,7 @@
 </code></pre></div>
 <p><strong>When to use inventory-level:</strong>
 - Static IP addresses: <code>"root@192.168.XXX.XXX"</code>
-- DNS names: <code>"user@server.example.com"</code>
+- <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> names: <code>"user@server.example.com"</code>
 - Any address that doesn't change based on machine configuration</p>
 <h4 id="using-nixos-configuration-for-dynamic-addresses">Using <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> Configuration (For Dynamic Addresses)</h4>
 <p>Use machine-level <code>targetHost</code> when you need to <strong>interpolate values from the <abbr title="Linux distribution built on the Nix package manager using a declarative configuration model.">NixOS</abbr> configuration</strong>:</p>

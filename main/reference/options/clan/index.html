@@ -3009,7 +3009,7 @@
 <h1 id="clan-options">Clan Options</h1>
 <p>This provides an overview of the available options</p>
 <p>Those can be set via <a href="./"><code>clan-core.lib.clan</code></a> function,
-or via the <a href="./"><code>clan</code></a> attribute of <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts.</p>
+or via the <a href="./"><code>clan</code></a> attribute of <abbr title="Framework for modular Nix flake organization using the module system.">flake-parts</abbr>.</p>
 <h2 id="checks">checks</h2>
 <p><strong>Attribute: <code>checks</code></strong></p>
 <p>Assertions that must hold true when evaluating the clan.
@@ -3104,14 +3104,14 @@ for each machine of the clan using <code>&lt;hostname&gt;.&lt;meta.domain&gt;</c
 <p>This can either be:</p>
 <ul>
 <li>
-<p>A top level domain (TLD). Set this to a valid, but not already
-  existing TLD if you're using a mesh network between your machines.
+<p>A top level domain (<abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr>). Set this to a valid, but not already
+  existing <abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr> if you're using a mesh network between your machines.
   This will route requests between your machines over the mesh network.</p>
 </li>
 <li>
 <p>A regular domain. Set this to a valid domain you own if you want
   to route requests between your machines over the public internet.
-  You will have to manually setup your public DNS of that domain to
+  You will have to manually setup your public <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> of that domain to
   route <code>&lt;hostname&gt;.&lt;meta.domain&gt;</code> to each of your machines.</p>
 </li>
 </ul>
@@ -3171,8 +3171,8 @@ for each machine of the clan using <code>&lt;hostname&gt;.&lt;meta.domain&gt;</c
 <p>A function that maps from architecture to pkg. <code>( string -&gt; pkgs )</code></p>
 <p>Clan uses one global package set for all machines.
 Override this function to customize packages.</p>
-<p>When using <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr>-parts use 'perSystem.clan.pkgs' instead.</p>
-<p>If specified this nixpkgs will be only imported once for each system.
+<p>When using <abbr title="Framework for modular Nix flake organization using the module system.">flake-parts</abbr> use 'perSystem.clan.pkgs' instead.</p>
+<p>If specified this <abbr title="Official Nix package collection providing packages and NixOS modules.">nixpkgs</abbr> will be only imported once for each system.
 This improves performance, but all <code>nixpkgs.*</code> options will be ignored.</p>
 <p>Returning <code>null</code> for a system will fallback to the default behavior of respecting the <code>nixpkgs.*</code> options.</p>
 <p><strong>Type</strong>: <code>function that evaluates to a(n) (null or (attribute set))</code></p>
@@ -3207,8 +3207,8 @@ This improves performance, but all <code>nixpkgs.*</code> options will be ignore
 <p><strong>Attribute: <code>secrets.age.plugins</code></strong></p>
 <p>A list of <abbr title="File encryption format used by sops for encrypting secrets.">age</abbr> plugins which must be available in the shell when encrypting and decrypting secrets.</p>
 <p>Each entry can be either:
-- A package name from nixpkgs (e.g., <code>"age-plugin-yubikey"</code>)
-- A <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> reference for packages not in nixpkgs (e.g., <code>"github:owner/repo#package"</code>)</p>
+- A package name from <abbr title="Official Nix package collection providing packages and NixOS modules.">nixpkgs</abbr> (e.g., <code>"age-plugin-yubikey"</code>)
+- A <abbr title="Nix packaging standard providing reproducible builds with locked dependencies.">flake</abbr> reference for packages not in <abbr title="Official Nix package collection providing packages and NixOS modules.">nixpkgs</abbr> (e.g., <code>"github:owner/repo#package"</code>)</p>
 <p><strong>Type</strong>: <code>list of string matching the pattern (age-plugin-.*|[^#]+#.+)</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-18-1" id="__codelineno-18-1" name="__codelineno-18-1"></a><span class="p">[</span> <span class="p">]</span>

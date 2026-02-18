@@ -2385,7 +2385,7 @@
 <svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
 </a>
 <h1 id="zerotier">zerotier</h1>
-<p><em>ZeroTier Mesh VPN Service for secure P2P networking between machines</em></p>
+<p><em>ZeroTier Mesh <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr> Service for secure P2P networking between machines</em></p>
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;">
 <div style="background-color: #B19CD9; color: white; padding: 10px; border-radius: 20px; text-align: center;">
         Utility
@@ -2408,27 +2408,27 @@ All machines will be peers and connected to the zerotier network.
 Jon is the controller machine, which will will accept other machines into the network.
 Sara is a moon and sets the <code>stableEndpoint</code> setting with a publicly reachable IP, the moon is optional.</p>
 <h2 id="overview">Overview</h2>
-<p>This guide explains how to set up and manage a <a href="https://zerotier.com">ZeroTier VPN</a> for a clan network. Each VPN requires a single controller and can support multiple peers and optional moons for better connectivity.</p>
+<p>This guide explains how to set up and manage a <a href="https://zerotier.com">ZeroTier <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr></a> for a clan network. Each <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr> requires a single controller and can support multiple peers and optional moons for better connectivity.</p>
 <h2 id="roles">Roles</h2>
 <h3 id="1-controller">1. Controller</h3>
 <p>The <a href="https://docs.zerotier.com/controller/">Controller</a> manages network membership and is responsible for admitting new peers.
 When a new node is added to the Clan, the controller must be updated to ensure it has the latest member list.</p>
 <ul>
 <li><strong>Key Points:</strong></li>
-<li>Must be online to admit new machines to the VPN.</li>
+<li>Must be online to admit new machines to the <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr>.</li>
 <li>Existing nodes can continue to communicate even when the controller is offline.</li>
 </ul>
 <h3 id="2-moons">2. Moons</h3>
 <p><a href="https://docs.zerotier.com/roots">Moons</a> act as relay nodes,
 providing direct connectivity to peers via their public IP addresses.
-They enable devices that are not publicly reachable to join the VPN by routing through these nodes.</p>
+They enable devices that are not publicly reachable to join the <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr> by routing through these nodes.</p>
 <ul>
 <li><strong>Configuration Notes:</strong></li>
 <li>Each moon must define its public IP address.</li>
 <li>Ensures connectivity for devices behind NAT or restrictive firewalls.</li>
 </ul>
 <h3 id="3-peers">3. Peers</h3>
-<p>Peers are standard nodes in the VPN.
+<p>Peers are standard nodes in the <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr>.
 They connect to other peers, moons, and the controller as needed.</p>
 <ul>
 <li><strong>Purpose:</strong></li>

@@ -2353,20 +2353,20 @@
 <h2 id="overview">Overview</h2>
 <p>By combining the <code>coredns</code> and <code>certificates</code> Clan services, you can:</p>
 <ul>
-<li>Create a custom TLD for your Clan (e.g. <code>.c</code>)</li>
+<li>Create a custom <abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr> for your Clan (e.g. <code>.c</code>)</li>
 <li>Host internal web services accessible via HTTPS (e.g. <code>https://api.c</code>, <code>https://dashboard.c</code>)</li>
 <li>Automatically provision and trust SSL certificates across all Clan machines</li>
 <li>Keep internal services secure and isolated from the public internet</li>
 </ul>
 <p>The setup uses two Clan services working together:</p>
 <ul>
-<li><strong>coredns service</strong>: Provides DNS resolution for your custom TLD within the Clan</li>
-<li><strong>certificates service</strong>: Creates a certificate authority (CA) and issues SSL certificates for your TLD</li>
+<li><strong>coredns service</strong>: Provides <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> resolution for your custom <abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr> within the Clan</li>
+<li><strong>certificates service</strong>: Creates a certificate authority (CA) and issues SSL certificates for your <abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr></li>
 </ul>
-<h3 id="dns-resolution-flow">DNS Resolution Flow</h3>
+<h3 id="dns-resolution-flow"><abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> Resolution Flow</h3>
 <ol>
 <li>A Clan machine tries to access <code>https://service.c</code></li>
-<li>The machine queries its local DNS resolver (unbound)</li>
+<li>The machine queries its local <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> resolver (unbound)</li>
 <li>For <code>.c</code> domains, the query is forwarded to your Clan's CoreDNS server. All
    other domains will be resolved as usual.</li>
 <li>CoreDNS returns the IP address of the machine hosting the service</li>
@@ -2374,13 +2374,13 @@
 <li>The SSL certificate is trusted because all machines trust your Clan's CA</li>
 </ol>
 <h2 id="step-by-step-setup">Step-by-Step Setup</h2>
-<p>The following setup assumes you have a VPN (e.g. ZeroTier) already running. The
+<p>The following setup assumes you have a <abbr title="Virtual Private Network; encrypted tunnel for secure communication between machines.">VPN</abbr> (e.g. ZeroTier) already running. The
 IPs configured in the options below will probably the ZeroTier IPs of the
 respective machines.</p>
 <h3 id="configure-the-coredns-service">Configure the CoreDNS Service</h3>
 <p>The CoreDNS service has two roles:
-- <code>server</code>: Runs the DNS server for your custom TLD
-- <code>default</code>: Makes machines use the DNS server for TLD resolution and allows exposing services</p>
+- <code>server</code>: Runs the <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> server for your custom <abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr>
+- <code>default</code>: Makes machines use the <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> server for <abbr title="Top-Level Domain; the last segment of a domain name (e.g., .com, .lol).">TLD</abbr> resolution and allows exposing services</p>
 <p>Add this to your inventory:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-0-1" id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="ss">inventory</span> <span class="o">=</span> <span class="p">{</span>
 <a href="#__codelineno-0-2" id="__codelineno-0-2" name="__codelineno-0-2"></a>  <span class="ss">machines</span> <span class="o">=</span> <span class="p">{</span>
@@ -2481,30 +2481,30 @@ respective machines.</p>
 <a href="#__codelineno-2-44" id="__codelineno-2-44" name="__codelineno-2-44"></a><span class="p">};</span>
 </code></pre></div>
 <h2 id="testing-your-configuration">Testing Your Configuration</h2>
-<p>DNS resolution can be tested with:</p>
+<p><abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> resolution can be tested with:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="c1"># On any clan machine, test DNS resolution</span>
 <a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>nslookup<span class="w"> </span>ca.c
 <a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>nslookup<span class="w"> </span>blub.c
 </code></pre></div>
 <p>You should also now be able to visit <code>https://ca.c</code> to access the certificate authority or visit <code>https://blub.c</code> to access your web service.</p>
 <h2 id="troubleshooting">Troubleshooting</h2>
-<h3 id="dns-resolution-issues">DNS Resolution Issues</h3>
+<h3 id="dns-resolution-issues"><abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> Resolution Issues</h3>
 <ol>
 <li>
-<p><strong>Check if DNS server is running</strong>:
+<p><strong>Check if <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> server is running</strong>:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a><span class="c1"># On the DNS server machine</span>
 <a href="#__codelineno-4-2" id="__codelineno-4-2" name="__codelineno-4-2"></a>systemctl<span class="w"> </span>status<span class="w"> </span>coredns
 </code></pre></div></p>
 </li>
 <li>
-<p><strong>Verify DNS configuration</strong>:
+<p><strong>Verify <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> configuration</strong>:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-5-1" id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="c1"># Check if the right nameservers are configured</span>
 <a href="#__codelineno-5-2" id="__codelineno-5-2" name="__codelineno-5-2"></a>cat<span class="w"> </span>/etc/resolv.conf
 <a href="#__codelineno-5-3" id="__codelineno-5-3" name="__codelineno-5-3"></a>systemctl<span class="w"> </span>status<span class="w"> </span>systemd-resolved
 </code></pre></div></p>
 </li>
 <li>
-<p><strong>Test DNS directly</strong>:
+<p><strong>Test <abbr title="Domain Name System; translates domain names to IP addresses.">DNS</abbr> directly</strong>:
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="c1"># Query the DNS server directly</span>
 <a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>dig<span class="w"> </span>@192.168.XXX.XXX<span class="w"> </span>ca.c
 </code></pre></div></p>
