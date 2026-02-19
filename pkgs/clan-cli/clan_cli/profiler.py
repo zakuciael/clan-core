@@ -99,10 +99,7 @@ PROFS = ProfilerStore()
 
 
 def profile(func: Callable) -> Callable:
-    """A decorator that profiles the decorated function, printing out the profiling.
-
-    results with paths trimmed to three directories deep.
-    """
+    """Profile the decorated function and print results with paths trimmed to three directories deep."""
 
     def wrapper(*args: Any, **kwargs: Any) -> Any:
         profiler = PROFS[func]

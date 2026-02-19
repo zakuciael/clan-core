@@ -18,10 +18,7 @@ from clan_lib.persist.inventory_store import InventoryStore
 
 
 def test_machines_metavar_completeness() -> None:
-    """Test that the metavar in machines CLI includes all registered subcommands.
-
-    except those explicitly ignored.
-    """
+    """Test that the metavar in machines CLI includes all registered subcommands except those explicitly ignored."""
     ignored_subcommands = ["morph", "b", "u"]
 
     parser = argparse.ArgumentParser()

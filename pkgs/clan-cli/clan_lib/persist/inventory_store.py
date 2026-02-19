@@ -268,10 +268,7 @@ class InventoryStore:
         message: str,
         commit: bool = True,
     ) -> None:
-        """Write the inventory to the flake directory.
-
-        and commit it to git with the given message.
-        """
+        """Write the inventory to the flake directory and commit it to git with the given message."""
         persistence_info = self._get_persistence_info()
         patchset, delete_set = calc_patches(
             dict(persistence_info.data_disk),

@@ -121,13 +121,12 @@ class SetSelectorType(StrEnum):
 
 @dataclass
 class SetSelector:
-    """Represents a selector used in a set.
+    """Represents a selector used in a set like ``{key1,key2}``.
 
-    type: SetSelectorType = SetSelectorType.STR
-    value: str = "".
+    Attributes:
+        type: SetSelectorType = SetSelectorType.STR
+        value: str = ""
 
-    a set looks like this:
-    {key1,key2}
     """
 
     type: SetSelectorType = SetSelectorType.STR
@@ -135,10 +134,7 @@ class SetSelector:
 
 
 class SelectorType(StrEnum):
-    """enum for the type of a selector.
-
-    this can be all, string, set or maybe.
-    """
+    """Enum for the type of a selector (all, string, set or maybe)."""
 
     ALL = "all"
     STR = "str"
@@ -148,14 +144,14 @@ class SelectorType(StrEnum):
 
 @dataclass
 class Selector:
-    """A class to represent a selector, which selects nix elements one level down.
+    """Represent a selector that selects nix elements one level down.
 
-    consists of a SelectorType and a value.
+    Consists of a SelectorType and a value:
 
-    if the type is all, no value is needed, since it selects all elements.
-    if the type is str, the value is a string, which is the key in a dict.
-    if the type is maybe the value is a string, which is the key in a dict.
-    if the type is set, the value is a list of SetSelector objects.
+    - all: no value needed, selects all elements.
+    - str: value is a string key in a dict.
+    - maybe: value is a string key in a dict (optional).
+    - set: value is a list of SetSelector objects.
     """
 
     type: SelectorType = SelectorType.STR
@@ -237,12 +233,12 @@ def selectors_as_json(selectors: list[Selector]) -> str:
 
 
 def parse_selector(selector: str) -> list[Selector]:
-    """Takes a string and returns a list of selectors.
+    """Parse a string into a list of selectors.
 
-    a selector can be:
+    A selector can be:
     - a string, which is a key in a dict
     - an integer, which is an index in a list
-    - a set of strings or integers, which are keys in a dict or indices in a list.
+    - a set of strings or integers, which are keys in a dict or indices in a list
     - the string "*", which selects all elements in a list or dict
     """
     stack: list[str] = []
@@ -379,13 +375,13 @@ def parse_selector(selector: str) -> list[Selector]:
 
 @dataclass
 class FlakeCacheEntry:
-    """a recursive structure to store the cache.
+    """Recursive cache structure mapping selectors to nested FlakeCacheEntry objects.
 
-    consists of a dict with the keys being the selectors and the values being FlakeCacheEntry objects.
+    Attributes:
+        is_list: Whether the value is a list.
+        exists: Whether the value exists (can be False if selected via maybe).
+        fetched_all: Whether all keys on the current level have been fetched.
 
-    is_list is used to check if the value is a list.
-    exists is used to check if the value exists, which can be false if it was selected via maybe.
-    fetched_all is used to check if we have all keys on the current level.
     """
 
     value: str | float | dict[str, Any] | None = field(default_factory=dict)
@@ -787,9 +783,9 @@ class FlakeCache:
 
 @dataclass
 class Flake:
-    """Represents a flake, and is used to interact with it.
+    """Represent a flake and provide an interface to interact with it.
 
-    values can be accessed using the select method, which will fetch the value from the cache if it is present.
+    Values can be accessed using the select method, which fetches from cache if present.
     """
 
     identifier: str

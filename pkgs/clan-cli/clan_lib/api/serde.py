@@ -169,11 +169,9 @@ def is_type_in_union(union_type: type | UnionType, target_type: type) -> bool:
 
 
 def unwrap_none_type(type_hint: type | UnionType) -> type:
-    """Takes a type union and returns the first non-None type.
+    """Take a type union and return the first non-None type.
 
-    None | str
-    =>
-    str.
+    Example: ``None | str`` => ``str``
     """
     if is_union_type(type_hint):
         # Return the first non-None type
@@ -183,11 +181,9 @@ def unwrap_none_type(type_hint: type | UnionType) -> type:
 
 
 def unwrap_union_type(type_hint: type | UnionType) -> list[type]:
-    """Takes a type union and returns the first non-None type.
+    """Take a type union and return the non-None types as a list.
 
-    None | str
-    =>
-    str.
+    Example: ``None | str`` => ``[str]``
     """
     if is_union_type(type_hint):
         # Return the first non-None type

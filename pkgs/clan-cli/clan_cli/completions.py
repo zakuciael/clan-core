@@ -502,10 +502,7 @@ def add_dynamic_completer(
     action: argparse.Action,
     completer: Callable[..., Iterable[str]],
 ) -> None:
-    """Add a completion function to an argparse action, this will only be added,.
-
-    if the argcomplete module is loaded.
-    """
+    """Add a completion function to an argparse action if argcomplete is loaded."""
     if argcomplete:
         # mypy doesn't check this correctly, so we ignore it
         action.completer = completer  # type: ignore[attr-defined]

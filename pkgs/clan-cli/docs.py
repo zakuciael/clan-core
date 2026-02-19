@@ -231,9 +231,10 @@ def get_subcommands(
 
 
 def collect_commands() -> list[Category]:
-    """Returns a sorted list of all available commands.
+    """Return a sorted list of all available commands.
 
-    i.e.
+    For example::
+
         a...
         backups
         backups create
@@ -296,10 +297,7 @@ def collect_commands() -> list[Category]:
 
 
 def build_command_reference() -> None:
-    """Function that will build the reference.
-
-    and write it to the out path.
-    """
+    """Build the command reference and write it to the output path."""
     cmds = collect_commands()
 
     folder = Path("out")

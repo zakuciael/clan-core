@@ -113,9 +113,7 @@ def list_system_storage_devices() -> Blockdevices:
 
 @API.register
 def get_clan_directory_relative(flake: Flake) -> str:
-    """Get the clan directory path relative to the flake root.
-
-    from the clan.directory configuration setting.
+    """Get the clan directory path relative to the flake root from the clan.directory configuration setting.
 
     Args:
         flake: The clan flake to get the relative directory from

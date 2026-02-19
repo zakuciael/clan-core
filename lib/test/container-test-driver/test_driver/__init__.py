@@ -178,10 +178,7 @@ def pythonize_name(name: str) -> str:
 
 
 def retry(fn: Callable, timeout: int = 900) -> None:
-    """Call the given function repeatedly, with 1 second intervals,.
-
-    until it returns True or a timeout is reached.
-    """
+    """Call the given function repeatedly, with 1 second intervals, until it returns True or a timeout is reached."""
     for _ in range(timeout):
         if fn(False):
             return
@@ -377,9 +374,7 @@ class Machine:
         return self.logger.nested(msg, my_attrs)
 
     def systemctl(self, q: str) -> subprocess.CompletedProcess:
-        """Runs `systemctl` commands with optional support for.
-
-        `systemctl --user`.
+        """Run `systemctl` commands with optional support for `systemctl --user`.
 
         ```py
         # run `systemctl list-jobs --no-pager`

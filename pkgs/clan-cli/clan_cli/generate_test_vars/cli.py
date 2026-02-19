@@ -57,7 +57,7 @@ class TestFlake(Flake):
     """Flake class which is able to deal with not having an actual flake.
 
     All nix build and eval calls will be forwarded to:
-      clan-core#checks.<system>.<test_name>.
+      clan-core#checks.<system>.<test_name>
     """
 
     def __init__(self, test_dir: Path, *args: Any, **kwargs: Any) -> None:
@@ -99,7 +99,7 @@ class TestMachine(Machine):
     """Machine class which is able to deal with not having an actual flake.
 
     All nix build and eval calls will be forwarded to:
-      clan-core#checks.<system>.<test_name>.nodes.<machine_name>.<attr>.
+      clan-core#checks.<system>.<test_name>.nodes.<machine_name>.<attr>
     """
 
     @override

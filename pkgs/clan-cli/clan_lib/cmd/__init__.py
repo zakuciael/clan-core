@@ -240,10 +240,7 @@ def terminate_process(process: subprocess.Popen) -> Iterator[None]:
 
 
 class TimeTable:
-    """Stores the time taken by each command.
-
-    and prints it at the end of the program if env CLAN_CLI_PERF=1 is set.
-    """
+    """Store command timing and print results at exit if CLAN_CLI_PERF=1 is set."""
 
     def __init__(self) -> None:
         self.table: dict[str, float] = {}

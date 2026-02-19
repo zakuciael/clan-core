@@ -17,10 +17,7 @@ def pause_automounting(
     machine: Machine,
     request_graphical: bool = False,
 ) -> Generator[None]:
-    """Pause automounting on the device for the duration of this context.
-
-    manager.
-    """
+    """Pause automounting on the device for the duration of this context manager."""
     if shutil.which("udevadm") is None:
         msg = "udev is required to disable automounting"
         log.warning(msg)

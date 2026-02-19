@@ -1260,10 +1260,7 @@ def test_shared_vars_regeneration(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Ensure that is a shared generator gets generated on one machine, dependents of that.
-
-    shared generator on other machines get re-generated as well.
-    """
+    """Ensure dependents of a shared generator on other machines get re-generated when the shared generator runs."""
     flake = flake_with_sops
 
     machine1_config = flake.machines["machine1"] = create_test_machine_config()
@@ -1336,9 +1333,7 @@ def test_multi_machine_shared_vars(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Ensure that shared vars are regenerated only when they should, and also can be.
-
-    accessed by all machines that should have access.
+    """Ensure shared vars are regenerated only when needed and accessible by all relevant machines.
 
     Specifically:
         - make sure shared wars are not regenerated when a second machines is added
@@ -1728,10 +1723,7 @@ def test_share_mode_switch_regenerates_secret(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Test that switching a generator from share=false to share=true.
-
-    causes the secret to be regenerated with a new value.
-    """
+    """Test that switching a generator from share=false to share=true causes secret regeneration."""
     flake = flake_with_sops
 
     config = flake.machines["my_machine"] = create_test_machine_config()
@@ -2110,10 +2102,7 @@ def test_shared_generator_conflicting_definition_raises_error(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Test that vars generation raises an error when two machines have different.
-
-    definitions for the same shared generator.
-    """
+    """Test that vars generation raises an error when two machines define the same shared generator differently."""
     flake = flake_with_sops
 
     # Create machine1 with a shared generator
@@ -2152,10 +2141,7 @@ def test_shared_generator_allows_machine_specific_differences(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
 ) -> None:
-    """Test that vars generation doesn't raise an error when two machines.
-
-    only differ in machine-specific fields like owner, group and mode.
-    """
+    """Test that vars generation allows two machines to differ only in machine-specific fields like owner, group and mode."""
     flake = flake_with_sops
 
     machine1_config = flake.machines["machine1"] = create_test_machine_config()

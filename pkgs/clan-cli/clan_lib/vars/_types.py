@@ -298,10 +298,7 @@ class StoreBase(ABC):
         """
 
     def get_validation(self, generator: GeneratorId) -> str | None:
-        """Return the invalidation hash that indicates if a generator needs to be re-run.
-
-        due to a change in its definition.
-        """
+        """Return the invalidation hash indicating if a generator needs to be re-run due to definition changes."""
         hash_file = self.directory(generator, ".validation-hash")
         if not hash_file.exists():
             return None
