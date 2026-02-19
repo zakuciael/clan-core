@@ -53,7 +53,7 @@ exclude_docs: |
 
 nav:
   - Getting Started:
-      - index.md
+      - Overview: index.md
       - getting-started/creating-your-first-clan.md
       - getting-started/add-machines.md
       - getting-started/add-users.md
