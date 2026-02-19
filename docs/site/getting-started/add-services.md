@@ -69,7 +69,7 @@ Adding SSH keys is one of the most recommended services:
 
 The `sshd` service will **add your SSH key** for remote access to all machines. The `user-root` service will generate a **root password** for convenient administration.
 
-This method is equivalent to directly setting `authorizedKeys` like in [configuring a machine](../getting-started/add-machines.md#configuring-a-machine)
+This method is equivalent to directly setting `authorizedKeys` like in [add-machines](../getting-started/add-machines.md)
 
 ## Checkpoint
 
