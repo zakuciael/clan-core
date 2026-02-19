@@ -4142,9 +4142,9 @@
                         "additionalProperties": false
                       }
                     },
-                    "dependencies": {
-                      "type": "array",
-                      "items": {
+                    "dependency_map": {
+                      "type": "object",
+                      "additionalProperties": {
                         "type": "object",
                         "properties": {
                           "name": {
@@ -4202,7 +4202,7 @@
                     "_previous_values",
                     "_public_store",
                     "_secret_store",
-                    "dependencies",
+                    "dependency_map",
                     "files",
                     "key",
                     "prompts",
