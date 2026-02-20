@@ -34,7 +34,7 @@ from clan_lib.vars.generate import (
 )
 from clan_lib.vars.generator import (
     Generator,
-    dependencies_as_dir,
+    realize_dir2,
 )
 from clan_lib.vars.list import stringify_all_vars
 from clan_lib.vars.set import set_var
@@ -72,7 +72,7 @@ def test_dependencies_as_files(temp_dir: Path) -> None:
             "var_2b": b"var_2b",
         },
     }
-    dependencies_as_dir(decrypted_dependencies, temp_dir)
+    realize_dir2(decrypted_dependencies, temp_dir)
     assert temp_dir.is_dir()
     assert (temp_dir / "gen_1" / "var_1a").read_bytes() == b"var_1a"
     assert (temp_dir / "gen_1" / "var_1b").read_bytes() == b"var_1b"
