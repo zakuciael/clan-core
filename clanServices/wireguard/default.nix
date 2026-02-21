@@ -56,6 +56,8 @@
 
 {
   clanLib,
+  config,
+  lib,
   ...
 }:
 let
@@ -161,6 +163,20 @@ in
     "Network"
   ];
   manifest.readme = builtins.readFile ./README.md;
+  manifest.exports.out = [
+    "networking"
+    "peer"
+  ];
+
+  exports = lib.mapAttrs' (instanceName: _: {
+    name = clanLib.buildScopeKey {
+      inherit instanceName;
+      serviceName = config.manifest.name;
+    };
+    value = {
+      networking.priority = 1000;
+    };
+  }) config.instances;
 
   # Peer options and configuration
   roles.peer = {
@@ -185,28 +201,24 @@ in
         settings,
         roles,
         machine,
-        # mkExports,
+        mkExports,
         ...
       }:
       {
-
-        # TODO: add exports to wireguard peers.
-        # We currently only export the ip for controllers, as wireguard peer
-        # have multiple IPs, one per controller and exports only allow
-        # exporting one currently?
-
-        # exports = mkExports {
-        #   peer.host.plain =
-        #     (clanLib.getPublicValue {
-        #       flake = config.clan.core.settings.directory;
-        #       machine = machine.name;
-        #       generator = "wireguard-network-${instanceName}";
-        #       file = "prefix";
-        #     })
-        #     + "::1";
-        # };
-
-        # Set default domain to instanceName
+        # Export the peer's hostname for SSH connectivity
+        # Uses the same domain as /etc/hosts so SSH resolves via hosts
+        # and certificate verification matches the hostname principal
+        exports = mkExports {
+          peer.hosts = [
+            {
+              plain =
+                let
+                  domain = if settings.domain == null then instanceName else settings.domain;
+                in
+                "${machine.name}.${domain}";
+            }
+          ];
+        };
 
         # Peers connect to all controllers
         nixosModule =
@@ -407,9 +419,25 @@ in
         instanceName,
         roles,
         machine,
+        mkExports,
         ...
       }:
       {
+        # Export the controller's hostname for SSH connectivity
+        # Uses the same domain as /etc/hosts so SSH resolves via hosts
+        # and certificate verification matches the hostname principal
+        exports = mkExports {
+          peer.hosts = [
+            {
+              plain =
+                let
+                  domain = if settings.domain == null then instanceName else settings.domain;
+                in
+                "${machine.name}.${domain}";
+            }
+          ];
+        };
+
         # Controllers connect to all peers and other controllers
         nixosModule =
           {

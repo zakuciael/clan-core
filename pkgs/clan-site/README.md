@@ -10,10 +10,12 @@ To start the dev server
 clan-site
 ```
 
+This is same as running `clan-site dev`.
+
 Add `-b` to open the site in a new browser tab
 
 ```sh
-clan-site -b
+clan-site dev -b
 ```
 
 ## Building
@@ -24,8 +26,22 @@ To create a production version of the site:
 clan-site build
 ```
 
-Add `-b` to preview the build result in a new browser tab
+Add `-s` to preview the build result
+
+```sh
+clan-site build -s
+```
+
+Similarly, passing `-b` (which assumes `-s`) opens the build result in a new browser tab.
 
 ```sh
 clan-site build -b
+```
+
+## Lint
+
+Clan Site uses a quite strict coding standard. To lint the code base, run
+
+```sh
+clan-site lint
 ```

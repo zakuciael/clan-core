@@ -1,5 +1,6 @@
 import shutil
 import tempfile
+from collections.abc import Sequence
 from pathlib import Path
 
 from clan_lib.flake import Flake
@@ -27,7 +28,6 @@ class SecretStore(StoreBase):
         generator: GeneratorStore,
         var: Var,
         value: bytes,
-        machine: str,  # noqa: ARG002
     ) -> Path | None:
         secret_file = self.dir / generator.name / var.name
         secret_file.parent.mkdir(parents=True, exist_ok=True)
@@ -41,18 +41,23 @@ class SecretStore(StoreBase):
         self,
         generator: GeneratorId,
         name: str,
-        cache: dict[Path, bytes] | None = None,
     ) -> bytes:
         secret_file = self.dir / generator.name / name
-        if cache is not None and secret_file in cache:
-            return cache[secret_file]
+        if self._secret_cache is not None and secret_file in self._secret_cache:
+            return self._secret_cache[secret_file]
         value = secret_file.read_bytes()
-        if cache is not None:
-            cache[secret_file] = value
+        if self._secret_cache is not None:
+            self._secret_cache[secret_file] = value
         return value
 
-    def populate_dir(self, machine: str, output_dir: Path, phases: list[str]) -> None:
-        del machine, phases  # Unused but kept for API compatibility
+    def populate_dir(
+        self,
+        generators: Sequence[GeneratorStore],
+        machine: str,
+        output_dir: Path,
+        phases: list[str],
+    ) -> None:
+        del generators, machine, phases  # Unused but kept for API compatibility
         if output_dir.exists():
             shutil.rmtree(output_dir)
         shutil.copytree(self.dir, output_dir)
@@ -75,6 +80,12 @@ class SecretStore(StoreBase):
         msg = "FS backend does not support remote installation"
         raise NotImplementedError(msg)
 
-    def upload(self, machine: str, host: Host, phases: list[str]) -> None:
+    def upload(
+        self,
+        generators: Sequence[GeneratorStore],
+        machine: str,
+        host: Host,
+        phases: list[str],
+    ) -> None:
         msg = "Cannot upload secrets with FS backend"
         raise NotImplementedError(msg)

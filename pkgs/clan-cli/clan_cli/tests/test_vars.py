@@ -3,7 +3,6 @@ import importlib
 import json
 import logging
 import os
-import re
 import shutil
 import subprocess
 import sys
@@ -172,14 +171,17 @@ def test_generate_public_and_secret_vars(
     commit_message = run(
         ["git", "log", "-6", "--pretty=%B"],
     ).stdout.strip()
+    # Example git log:
+    # Update vars via generator dependent_generator (machine: my_machine)
+    # Update vars via generator my_generator (machine: my_machine)
+    # Add machine my_machine to secrets
+    # Update secret my_machine-age.key
+    # Update vars via generator my_shared_generator (shared)
+    # Update by flake generator
     assert (
-        "Update vars via generator my_generator for machine my_machine"
-        in commit_message
+        "Update vars via generator my_generator (machine: my_machine)" in commit_message
     )
-    assert (
-        "Update vars via generator my_shared_generator for machine my_machine"
-        in commit_message
-    )
+    assert "Update vars via generator my_shared_generator (shared)" in commit_message
     public_value = get_machine_var(machine, "my_generator/my_value").printable_value
     assert public_value.startswith("public")
     shared_value = get_machine_var(
@@ -193,19 +195,16 @@ def test_generate_public_and_secret_vars(
         key=GeneratorId(
             name="my_generator", placement=PerMachine(machine="my_machine")
         ),
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     shared_generator = Generator(
         key=GeneratorId(name="my_shared_generator", placement=Shared()),
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     dependent_generator = Generator(
         key=GeneratorId(
             name="dependent_generator", placement=PerMachine(machine="my_machine")
         ),
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     in_repo_store = in_repo.VarsStore(flake=flake_obj)
@@ -373,14 +372,12 @@ def test_generate_secret_var_sops_with_default_group(
         key=GeneratorId(
             name="first_generator", placement=PerMachine(machine="my_machine")
         ),
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     second_generator = Generator(
         key=GeneratorId(
             name="second_generator", placement=PerMachine(machine="my_machine")
         ),
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     in_repo_store = in_repo.VarsStore(flake=flake_obj)
@@ -411,14 +408,12 @@ def test_generate_secret_var_sops_with_default_group(
         key=GeneratorId(
             name="first_generator", placement=PerMachine(machine="my_machine")
         ),
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     second_generator_with_share = Generator(
         key=GeneratorId(
             name="second_generator", placement=PerMachine(machine="my_machine")
         ),
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     assert sops_store.user_has_access(
@@ -517,24 +512,10 @@ def test_generate_shared_secret_sops(
     cli.run(["vars", "generate", "--flake", str(flake.path), "machine1"])
 
     # Check that the commit message includes the secret path when adding machine to secret
-    commit_message = run(
-        ["git", "log", "HEAD~3", "-1", "--pretty=%B"],
+    commit_messages = run(
+        ["git", "log", "-10", "--pretty=%B"],
     ).stdout.strip()
-    assert (
-        "Update vars via generator my_shared_generator for machine machine1"
-        in commit_message
-    )
-    commit_message = run(
-        ["git", "log", "-1", "--pretty=%B"],
-    ).stdout.strip()
-    # search for this pattern via regex: "Add machine2 to secret .*/my_shared_generator/my_shared_secret"
-
-    pattern = re.compile(
-        r"Add machine2 to secret .*/my_shared_generator/my_shared_secret",
-    )
-    assert pattern.search(commit_message), (
-        "Commit message should indicate that machine2 was added to the shared secret"
-    )
+    assert "Update vars via generator my_shared_generator (shared)" in commit_messages
 
     m1_sops_store = sops.SecretStore(machine1.flake)
     m2_sops_store = sops.SecretStore(machine2.flake)
@@ -637,25 +618,21 @@ def test_generate_secret_var_password_store(
     my_generator = Generator(
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     my_generator_shared = Generator(
         key=GeneratorId(name="my_generator", placement=Shared()),
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     my_shared_generator = Generator(
         key=GeneratorId(name="my_shared_generator", placement=Shared()),
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     my_shared_generator_not_shared = Generator(
         key=GeneratorId(name="my_shared_generator", placement=PerMachine("my_machine")),
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     assert store.exists(my_generator.key, "my_secret")
@@ -666,7 +643,6 @@ def test_generate_secret_var_password_store(
     generator = Generator(
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     assert store.get(generator.key, "my_secret").decode() == "hello\n"
@@ -676,7 +652,6 @@ def test_generate_secret_var_password_store(
     my_generator = Generator(
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     var_name = "my_secret"
@@ -688,7 +663,6 @@ def test_generate_secret_var_password_store(
     my_generator2 = Generator(
         key=GeneratorId(name="my_generator2", placement=PerMachine("my_machine")),
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     var_name = "my_secret2"
@@ -699,7 +673,6 @@ def test_generate_secret_var_password_store(
     my_shared_generator = Generator(
         key=GeneratorId(name="my_shared_generator", placement=Shared()),
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
     )
     var_name = "my_shared_secret"
@@ -748,12 +721,10 @@ def test_generate_secret_for_multiple_machines(
 
     # Create generators for each machine
     gen1 = Generator(
-        machines=["machine1"],
         _flake=flake_obj,
         key=GeneratorId(name="my_generator", placement=PerMachine("machine1")),
     )
     gen2 = Generator(
-        machines=["machine2"],
         _flake=flake_obj,
         key=GeneratorId(name="my_generator", placement=PerMachine("machine2")),
     )
@@ -838,13 +809,11 @@ def test_prompt(
     # Set up objects for testing the results
     flake_obj = Flake(str(flake.path))
     my_generator = Generator(
-        machines=["my_machine"],
         _flake=flake_obj,
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
     )
     my_generator_with_details = Generator(
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
     )
@@ -965,7 +934,6 @@ def test_prompt_prefill_on_regeneration(
     in_repo_store = in_repo.VarsStore(flake=flake_obj)
     sops_store = sops.SecretStore(flake=flake_obj)
     generator = Generator(
-        machines=["my_machine"],
         _flake=flake_obj,
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
     )
@@ -1177,6 +1145,74 @@ def test_non_existing_dependency_raises_error(
 
 @pytest.mark.broken_on_darwin
 @pytest.mark.with_core
+def test_generator_script_missing_output_file(
+    monkeypatch: pytest.MonkeyPatch,
+    flake_with_sops: ClanFlake,
+) -> None:
+    """Ensure a clear error when a generator script doesn't produce a declared output file."""
+    flake = flake_with_sops
+
+    config = flake.machines["my_machine"] = create_test_machine_config()
+    my_generator = config["clan"]["core"]["vars"]["generators"]["my_generator"]
+    my_generator["files"]["expected_file"]["secret"] = False
+    # Script writes to wrong filename
+    my_generator["script"] = 'echo "hello" > "$out"/wrong_file'
+    flake.refresh()
+    monkeypatch.chdir(flake.path)
+    with pytest.raises(
+        ClanError,
+        match="did not generate a file for 'expected_file'",
+    ):
+        cli.run(["vars", "generate", "--flake", str(flake.path), "my_machine"])
+
+
+@pytest.mark.broken_on_darwin
+@pytest.mark.with_core
+def test_generator_script_fails_with_nonzero_exit(
+    monkeypatch: pytest.MonkeyPatch,
+    flake_with_sops: ClanFlake,
+) -> None:
+    """Ensure a clear error when a generator script exits with a non-zero status."""
+    flake = flake_with_sops
+
+    config = flake.machines["my_machine"] = create_test_machine_config()
+    my_generator = config["clan"]["core"]["vars"]["generators"]["my_generator"]
+    my_generator["files"]["my_value"]["secret"] = False
+    my_generator["script"] = 'echo "failing" >&2; exit 1'
+    flake.refresh()
+    monkeypatch.chdir(flake.path)
+    with pytest.raises(ClanError):
+        cli.run(["vars", "generate", "--flake", str(flake.path), "my_machine"])
+
+
+@pytest.mark.broken_on_darwin
+@pytest.mark.with_core
+def test_circular_dependency_raises_error(
+    monkeypatch: pytest.MonkeyPatch,
+    flake_with_sops: ClanFlake,
+) -> None:
+    """Ensure that circular dependencies between generators are caught."""
+    flake = flake_with_sops
+
+    config = flake.machines["my_machine"] = create_test_machine_config()
+    gen_a = config["clan"]["core"]["vars"]["generators"]["gen_a"]
+    gen_a["files"]["value_a"]["secret"] = False
+    gen_a["script"] = 'echo "a" > "$out"/value_a'
+    gen_a["dependencies"] = ["gen_b"]
+
+    gen_b = config["clan"]["core"]["vars"]["generators"]["gen_b"]
+    gen_b["files"]["value_b"]["secret"] = False
+    gen_b["script"] = 'echo "b" > "$out"/value_b'
+    gen_b["dependencies"] = ["gen_a"]
+
+    flake.refresh()
+    monkeypatch.chdir(flake.path)
+    with pytest.raises(Exception, match="cycle"):
+        cli.run(["vars", "generate", "--flake", str(flake.path), "my_machine"])
+
+
+@pytest.mark.broken_on_darwin
+@pytest.mark.with_core
 def test_shared_vars_must_never_depend_on_machine_specific_vars(
     monkeypatch: pytest.MonkeyPatch,
     flake_with_sops: ClanFlake,
@@ -1245,12 +1281,10 @@ def test_shared_vars_regeneration(
     in_repo_store_2 = in_repo.VarsStore(machine2.flake)
     # Create generators with machine context for testing
     child_gen_m1 = Generator(
-        machines=["machine1"],
         _flake=machine1.flake,
         key=GeneratorId(name="child_generator", placement=PerMachine("machine1")),
     )
     child_gen_m2 = Generator(
-        machines=["machine2"],
         _flake=machine2.flake,
         key=GeneratorId(name="child_generator", placement=PerMachine("machine2")),
     )
@@ -1320,12 +1354,10 @@ def test_multi_machine_shared_vars(
     in_repo_store_2 = in_repo.VarsStore(machine2.flake)
     # Create generators with machine context for testing
     generator_m1 = Generator(
-        machines=["machine1"],
         _flake=machine1.flake,
         key=GeneratorId(name="shared_generator", placement=Shared()),
     )
     generator_m2 = Generator(
-        machines=["machine2"],
         _flake=machine2.flake,
         key=GeneratorId(name="shared_generator", placement=Shared()),
     )
@@ -1359,6 +1391,77 @@ def test_multi_machine_shared_vars(
 
 @pytest.mark.broken_on_darwin
 @pytest.mark.with_core
+def test_add_machine_to_existing_shared_secret(
+    monkeypatch: pytest.MonkeyPatch,
+    flake_with_sops: ClanFlake,
+) -> None:
+    """Test that a machine added after initial generation gets access without regeneration.
+
+    This tests the scenario where:
+    1. Machine1 is configured and generates a shared secret
+    2. Machine2 is added to the config AFTER the secret exists (with the shared generator)
+    3. Machine2 should get access without the secret being regenerated
+    4. Machine3 is added WITHOUT the shared generator and should NOT have access
+    """
+    flake = flake_with_sops
+
+    # Step 1: Configure only machine1 with a shared generator
+    machine1_config = flake.machines["machine1"] = create_test_machine_config()
+    shared_generator = machine1_config["clan"]["core"]["vars"]["generators"][
+        "shared_generator"
+    ]
+    shared_generator["share"] = True
+    shared_generator["files"]["my_secret"]["secret"] = True
+    shared_generator["script"] = 'echo "$RANDOM" > "$out"/my_secret'
+    flake.refresh()
+    monkeypatch.chdir(flake.path)
+
+    # Step 2: Generate for machine1 - creates the shared secret
+    cli.run(["vars", "generate", "--flake", str(flake.path), "machine1"])
+
+    # Read the secret value for machine1
+    machine1 = Machine(name="machine1", flake=Flake(str(flake.path)))
+    sops_store = sops.SecretStore(machine1.flake)
+    generator_key = GeneratorId(name="shared_generator", placement=Shared())
+    original_secret = sops_store.get(generator_key, "my_secret")
+
+    # Verify machine1 has access
+    assert sops_store.machine_has_access(generator_key, "my_secret", "machine1")
+
+    # Step 3: Add machine2 to config AFTER the secret exists
+    machine2_config = flake.machines["machine2"] = create_test_machine_config()
+    machine2_config["clan"]["core"]["vars"]["generators"]["shared_generator"] = (
+        shared_generator.copy()
+    )
+    flake.refresh()
+
+    # Step 4: Generate for machine2 - should add machine2 via add_secret
+    cli.run(["vars", "generate", "--flake", str(flake.path), "machine2"])
+
+    # Verify the secret was NOT regenerated (same value)
+    new_secret = sops_store.get(generator_key, "my_secret")
+    assert new_secret == original_secret, "Shared secret should not be regenerated"
+
+    # Verify both machines now have access
+    assert sops_store.machine_has_access(generator_key, "my_secret", "machine1")
+    assert sops_store.machine_has_access(generator_key, "my_secret", "machine2")
+
+    # Step 5: Add machine3 WITHOUT the shared generator - should NOT get access
+    flake.machines["machine3"] = create_test_machine_config()
+    # Note: machine3 does NOT have shared_generator configured
+    flake.refresh()
+
+    cli.run(["vars", "generate", "--flake", str(flake.path), "machine3"])
+
+    # Verify machine3 does NOT have access (it doesn't use the shared generator)
+    assert not sops_store.machine_has_access(generator_key, "my_secret", "machine3")
+    # Verify the secret was NOT regenerated (same value)
+    new_secret = sops_store.get(generator_key, "my_secret")
+    assert new_secret == original_secret, "Shared secret should not be regenerated"
+
+
+@pytest.mark.broken_on_darwin
+@pytest.mark.with_core
 def test_api_set_prompts(
     monkeypatch: pytest.MonkeyPatch,
     flake: ClanFlake,
@@ -1384,7 +1487,6 @@ def test_api_set_prompts(
     machine = Machine(name="my_machine", flake=Flake(str(flake.path)))
     store = in_repo.VarsStore(machine.flake)
     my_generator = Generator(
-        machines=["my_machine"],
         _flake=machine.flake,
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
     )
@@ -1585,7 +1687,7 @@ def test_fails_when_files_are_left_from_other_backend(
     for generator in ["my_secret_generator", "my_value_generator"]:
         run_generators(
             machines=[Machine(name="my_machine", flake=Flake(str(flake.path)))],
-            generators=generator,
+            generators=[generator],
         )
     # Will raise. It was secret before, but now it's not.
     my_secret_generator["files"]["my_secret"]["secret"] = (
@@ -1601,12 +1703,12 @@ def test_fails_when_files_are_left_from_other_backend(
             with pytest.raises(ClanError):
                 run_generators(
                     machines=[Machine(name="my_machine", flake=Flake(str(flake.path)))],
-                    generators=generator,
+                    generators=[generator],
                 )
         else:
             run_generators(
                 machines=[Machine(name="my_machine", flake=Flake(str(flake.path)))],
-                generators=generator,
+                generators=[generator],
             )
 
 
@@ -1711,7 +1813,6 @@ def test_share_mode_switch_regenerates_secret(
     sops_store = sops.SecretStore(flake=flake_obj)
 
     generator_not_shared = Generator(
-        machines=["my_machine"],
         _flake=flake_obj,
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
     )
@@ -1732,7 +1833,6 @@ def test_share_mode_switch_regenerates_secret(
 
     # Read the new values with shared generator
     generator_shared = Generator(
-        machines=["my_machine"],
         _flake=flake_obj,
         key=GeneratorId(name="my_generator", placement=Shared()),
     )
@@ -1869,7 +1969,6 @@ def test_generate_secret_var_password_store_minimal_select_calls(
     store.init_pass_command(machine="my_machine")
     generator = Generator(
         files=[],
-        machines=["my_machine"],
         _flake=flake_obj,
         key=GeneratorId(name="my_generator", placement=PerMachine("my_machine")),
     )
@@ -1952,12 +2051,10 @@ def test_generate_secret_var_sops_minimal_select_calls(
 
     for machine_name in ["machine1", "machine2"]:
         gen1 = Generator(
-            machines=[machine_name],
             _flake=flake_obj,
             key=GeneratorId(name="gen1", placement=PerMachine(machine_name)),
         )
         gen2 = Generator(
-            machines=[machine_name],
             _flake=flake_obj,
             key=GeneratorId(name="gen2", placement=PerMachine(machine_name)),
         )

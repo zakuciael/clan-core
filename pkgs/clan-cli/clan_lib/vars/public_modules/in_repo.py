@@ -1,5 +1,5 @@
 import shutil
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from pathlib import Path
 
 from clan_lib.errors import ClanError
@@ -27,7 +27,6 @@ class VarsStore(StoreBase):
         generator: GeneratorStore,
         var: Var,
         value: bytes,
-        machine: str,  # noqa: ARG002
     ) -> Path | None:
         if not self.flake.is_local:
             msg = f"Storing var '{var.id}' in a flake is only supported for local flakes: {self.flake}"
@@ -50,7 +49,6 @@ class VarsStore(StoreBase):
         self,
         generator: GeneratorId,
         name: str,
-        cache: dict[Path, bytes] | None = None,  # noqa: ARG002
     ) -> bytes:
         return (self.directory(generator, name) / "value").read_bytes()
 
@@ -75,7 +73,13 @@ class VarsStore(StoreBase):
         shutil.rmtree(store_folder)
         return [store_folder]
 
-    def populate_dir(self, machine: str, output_dir: Path, phases: list[str]) -> None:
+    def populate_dir(
+        self,
+        generators: Sequence[GeneratorStore],
+        machine: str,
+        output_dir: Path,
+        phases: list[str],
+    ) -> None:
         msg = "populate_dir is not implemented for public vars stores"
         raise NotImplementedError(msg)
 
@@ -84,6 +88,12 @@ class VarsStore(StoreBase):
         msg = "Public var stores do not have upload directories"
         raise NotImplementedError(msg)
 
-    def upload(self, machine: str, host: Host, phases: list[str]) -> None:
+    def upload(
+        self,
+        generators: Sequence[GeneratorStore],
+        machine: str,
+        host: Host,
+        phases: list[str],
+    ) -> None:
         msg = "upload is not implemented for public vars stores"
         raise NotImplementedError(msg)

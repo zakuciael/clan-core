@@ -1,6 +1,6 @@
 import logging
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import time
@@ -36,6 +36,7 @@ from clan_lib.persist.inventory_store import InventoryStore
 from clan_lib.persist.path_utils import set_value_by_path
 from clan_lib.ssh.remote import Remote
 from clan_lib.vars.generate import run_generators
+from clan_lib.vars.generator import get_machine_generators
 
 log = logging.getLogger(__name__)
 
@@ -43,7 +44,7 @@ log = logging.getLogger(__name__)
 BuildOn = Literal["auto", "local", "remote"]
 
 
-class Step(str, Enum):
+class Step(StrEnum):
     GENERATORS = "generators"
     UPLOAD_SECRETS = "upload-secrets"
     NIXOS_ANYWHERE = "nixos-anywhere"
@@ -133,8 +134,10 @@ def run_machine_install(opts: InstallOptions, target_host: Remote) -> None:
         upload_dir = activation_secrets / secrets_target_dir.lstrip("/")
 
         upload_dir.mkdir(parents=True)
+        generators = get_machine_generators([machine.name], machine.flake)
         # /tmp-234/activation_secrets/var/lib/sops-nix/{activation,key.txt}
         machine.secret_vars_store.populate_dir(
+            generators,
             machine.name,
             upload_dir,
             phases=["activation", "users", "services"],
@@ -144,6 +147,7 @@ def run_machine_install(opts: InstallOptions, target_host: Remote) -> None:
         partitioning_secrets = base_directory / "partitioning_secrets"
         partitioning_secrets.mkdir(parents=True)
         machine.secret_vars_store.populate_dir(
+            generators,
             machine.name,
             partitioning_secrets,
             phases=["partitioning"],

@@ -1,8 +1,6 @@
 <script lang="ts">
-  /* eslint-disable svelte/no-unused-class-name */
   import { on } from "svelte/events";
   import { onMount } from "svelte";
-  import { resolve } from "$app/paths";
   import "@clan/vite-plugin-markdown/main.css";
 
   const { data } = $props();
@@ -149,71 +147,9 @@
   // }
 </script>
 
-<div>
-  <!-- <div class="toc">
-    <h2 bind:this={tocEl} class="toc-title">
-      <button
-        class="toc-label"
-        onclick={() => {
-          tocOpen = !tocOpen;
-        }}
-        type="button"
-      >
-        <span>
-          {currentTocContent}
-        </span>
-        <svg
-          fill="none"
-          height="24"
-          stroke="currentColor"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          stroke-width="2"
-          viewBox="0 0 24 24"
-          width="18"
-          xmlns="http://www.w3.org/2000/svg"
-          ><polyline points="9 18 15 12 9 6" /></svg
-        >
-      </button>
-    </h2>
-    {#if tocOpen && headings[0]}
-      {@const [heading] = headings}
-      <ul class="toc-menu">
-        <li>
-          <a href={`#${heading.id}`} onclick={scrollToTop}>{heading.content}</a>
-        </li>
-        {@render tocLinks(heading.children)}
-      </ul>
-    {/if}
-  </div> -->
-  <div class="content">
-    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-    {@html article.content}
-  </div>
-  <footer>
-    {#if article.previous}
-      <a class="pointer previous" href={resolve(article.previous.path)}>
-        <div class="pointer-arrow">&lt;</div>
-        <div>
-          <div class="pointer-label">Previous</div>
-          <div class="pointer-title">{article.previous.label}</div>
-        </div>
-      </a>
-    {:else}
-      <div class="pointer previous"></div>
-    {/if}
-    {#if article.next}
-      <a class="pointer next" href={resolve(article.next.path)}>
-        <div>
-          <div class="pointer-label">Next</div>
-          <div class="pointer-title">{article.next.label}</div>
-        </div>
-        <div class="pointer-arrow">&gt;</div>
-      </a>
-    {:else}
-      <div class="pointer previous"></div>
-    {/if}
-  </footer>
+<div class="container">
+  <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+  {@html article.content}
 </div>
 
 <!-- {#snippet tocLinks(headings: Heading[])}
@@ -241,12 +177,12 @@
 <style>
   .toc {
     position: sticky;
-    top: 0;
+    inset-block-start: 0;
     z-index: 1;
 
     h2 {
-      margin: 0;
       padding: 15px 20px;
+      margin: 0;
       background: #e5e5e5;
       font-weight: normal;
       font-size: 16px;
@@ -255,9 +191,9 @@
 
   button {
     padding: 0;
-    border: 0;
-    background: transparent;
     color: inherit;
+    background: transparent;
+    border: 0;
     font: inherit;
   }
 
@@ -274,11 +210,10 @@
 
   .toc-menu {
     position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    margin: 0;
+    inset-inline: 0;
+    inset-block-start: 100%;
     padding: 15px 20px;
+    margin: 0;
     background: #fff;
     box-shadow: 0 3px 5px #00000020;
     list-style: none;
@@ -293,93 +228,32 @@
     }
   }
 
-  .content {
-    padding: 0 15px;
-
+  .container {
     :global {
-      & :is(h1, h2, h3, h4, h5, h6) {
-        display: flex;
-        align-items: center;
-        margin-left: -24px;
-
-        &.is-scrolled-past {
-          opacity: 0;
-        }
-
-        &.is-ghost {
-          position: fixed;
-          left: 0;
-          z-index: 1;
-          margin: 0;
-
-          > span {
-            transform-origin: left top;
-          }
-        }
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        position: relative;
 
         a {
-          text-decoration: none;
-        }
-
-        .icon {
+          position: absolute;
+          inset-inline-end: 100%;
+          inset-block: 0;
           display: flex;
           align-items: center;
-        }
-
-        .icon::before {
-          content: "🔗";
+          padding-inline-end: 5px;
           font-size: 14px;
+          text-decoration: none;
           visibility: hidden;
         }
 
-        &:hover {
-          .icon::before {
-            visibility: visible;
-          }
-
-          &.is-ghost {
-            .icon::before {
-              visibility: hidden;
-            }
-          }
+        &:hover a {
+          visibility: visible;
         }
       }
     }
-  }
-
-  footer {
-    display: flex;
-    gap: 15px;
-    justify-content: space-between;
-    margin: 20px 15px;
-  }
-
-  .pointer {
-    display: flex;
-    flex: 1;
-    gap: 10px;
-    align-items: center;
-    padding: 20px;
-    border-radius: 8px;
-    color: inherit;
-    box-shadow: 0 2px 5px #00000030;
-    text-decoration: none;
-  }
-
-  .pointer:empty {
-    box-shadow: none;
-  }
-
-  .pointer.next {
-    justify-content: end;
-    text-align: right;
-  }
-
-  .pointer-title {
-    font-size: 26px;
-  }
-
-  .pointer-label {
-    font-size: 16px;
   }
 </style>

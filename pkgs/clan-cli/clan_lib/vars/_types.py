@@ -17,6 +17,25 @@ log = logging.getLogger(__name__)
 
 
 @dataclass(frozen=True)
+class PerExport:
+    """Output for flake-level generators, scoped by export key.
+
+    Returns a path fragment: `per-export/{exports_key}`
+    """
+
+    exports_key: str
+
+    def rel_prefix(self) -> Path:
+        return Path("per-export") / self.exports_key
+
+    def sortable_key(self) -> str:
+        return self.exports_key
+
+    def __str__(self) -> str:
+        return f"export: {self.exports_key}"
+
+
+@dataclass(frozen=True)
 class Shared:
     """Output shared across all machines.
 
@@ -53,7 +72,7 @@ class PerMachine:
 
 
 # determines where a generator's output lives on disk.
-Placement = Shared | PerMachine
+Placement = Shared | PerMachine | PerExport
 
 
 @dataclass(frozen=True)
@@ -100,9 +119,11 @@ def string_repr(value: bytes) -> str:
 class GeneratorStore(Protocol):
     """Protocol defining the generator interface that stores need."""
 
-    machines: list[str]
     files: list["Var"]
     validation_hash: str | None
+
+    @property
+    def machines(self) -> list[str]: ...
 
     @property
     def share(self) -> bool: ...
@@ -124,9 +145,12 @@ class GeneratorUpdate:
 
 
 class StoreBase(ABC):
+    _secret_cache: dict[Path, bytes] | None
+
     def __init__(self, flake: Flake) -> None:
         self.flake = flake
         self.clan_dir = get_clan_dir(flake)
+        self._secret_cache = None
 
     @property
     @abstractmethod
@@ -139,7 +163,6 @@ class StoreBase(ABC):
         self,
         generator: GeneratorId,
         name: str,
-        cache: dict[Path, bytes] | None = None,
     ) -> bytes:
         pass
 
@@ -149,7 +172,6 @@ class StoreBase(ABC):
         generator: "GeneratorStore",
         var: "Var",
         value: bytes,
-        machine: str,
     ) -> Path | None:
         """Override this method to implement the actual creation of the file"""
 
@@ -165,7 +187,7 @@ class StoreBase(ABC):
     def health_check(
         self,
         machine: str,
-        generators: Sequence["GeneratorStore"] | None = None,
+        generators: Sequence["GeneratorStore"],
         file_name: str | None = None,
     ) -> str | None:
         """Check the health of the store for the given machine and generators.
@@ -175,7 +197,7 @@ class StoreBase(ABC):
 
         Args:
             machine: The name of the machine to check
-            generators: List of generators to check. If None, checks all generators for the machine
+            generators: List of generators to check.
             file_name: Optional specific file to check. If provided, only checks that file
 
         Returns:
@@ -188,7 +210,7 @@ class StoreBase(ABC):
     def fix(
         self,
         machine: str,
-        generators: Sequence["GeneratorStore"] | None = None,
+        generators: Sequence["GeneratorStore"],
         file_name: str | None = None,
     ) -> None:
         """Fix any issues with the store for the given machine and generators.
@@ -198,7 +220,7 @@ class StoreBase(ABC):
 
         Args:
             machine: The name of the machine to fix vars for
-            generators: List of generators to fix. If None, fixes all generators for the machine
+            generators: List of generators to fix.
             file_name: Optional specific file to fix. If provided, only fixes that file
 
         Returns:
@@ -225,7 +247,6 @@ class StoreBase(ABC):
         generator: "GeneratorStore",
         var: "Var",
         value: bytes,
-        machine: str,
         is_migration: bool = False,
         log_info: Callable | None = None,
     ) -> list[Path]:
@@ -234,11 +255,24 @@ class StoreBase(ABC):
         if log_info is None:
             log_info = log.info
 
-        # if generator was switched from shared to per-machine or vice versa,
-        # remove the old var first
-        prev_generator = generator.with_toggled_share(machine)
-        if self.exists(prev_generator.key, var.name):
-            changed_files += self.delete(prev_generator.key, var.name)
+        # Migration: if generator was switched from shared to per-machine or vice versa,
+        # remove the old var first. Only applies to Shared <-> PerMachine transitions.
+        placement = generator.key.placement
+        match placement:
+            case PerMachine(machine=machine):
+                # Check if there's an old shared var to delete
+                prev_generator = generator.with_toggled_share(machine)
+                if self.exists(prev_generator.key, var.name):
+                    changed_files += self.delete(prev_generator.key, var.name)
+            case Shared():
+                # Check if there are old per-machine vars to delete
+                for machine in generator.machines:
+                    prev_generator = generator.with_toggled_share(machine)
+                    if self.exists(prev_generator.key, var.name):
+                        changed_files += self.delete(prev_generator.key, var.name)
+            case PerExport(_):
+                # No migration needed for PerExport
+                pass
 
         if self.exists(generator.key, var.name):
             if self.is_secret_store:
@@ -250,7 +284,7 @@ class StoreBase(ABC):
         else:
             old_val = None
             old_val_str = "<not set>"
-        new_file = self._set(generator, var, value, machine)
+        new_file = self._set(generator, var, value)
         action_str = "Migrated" if is_migration else "Updated"
 
         machines_str = f" for machines: {', '.join(generator.machines)}"
@@ -339,7 +373,13 @@ class StoreBase(ABC):
         return stored_hash == target_hash
 
     @abstractmethod
-    def populate_dir(self, machine: str, output_dir: Path, phases: list[str]) -> None:
+    def populate_dir(
+        self,
+        generators: Sequence["GeneratorStore"],
+        machine: str,
+        output_dir: Path,
+        phases: list[str],
+    ) -> None:
         """Populate a local tmp_directory with the secrets for the given machine."""
 
     @abstractmethod
@@ -353,5 +393,11 @@ class StoreBase(ABC):
         """
 
     @abstractmethod
-    def upload(self, machine: str, host: Host, phases: list[str]) -> None:
+    def upload(
+        self,
+        generators: Sequence["GeneratorStore"],
+        machine: str,
+        host: Host,
+        phases: list[str],
+    ) -> None:
         """Upload the secrets for the given machine to the target host."""

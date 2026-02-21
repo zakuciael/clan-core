@@ -4,7 +4,7 @@ import logging
 import os
 import pprint
 import sys
-from collections.abc import Iterable
+from collections.abc import Iterable, Sequence
 from contextlib import ExitStack
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -29,7 +29,7 @@ from clan_lib.nix_selectors import (
     vars_sops_default_groups,
     vars_sops_secret_upload_dir,
 )
-from clan_lib.term_log import log_machine
+from clan_lib.term_log import log_prefixed
 
 from .prompt import Prompt, ask
 from .var import Var
@@ -41,9 +41,29 @@ if TYPE_CHECKING:
 
 from clan_lib.machines.machines import Machine
 
-from ._types import GeneratorId, PerMachine, Placement, Shared
+from ._types import GeneratorId, PerExport, PerMachine, Placement, Shared
 
 log = logging.getLogger(__name__)
+
+
+@dataclass(frozen=True)
+class MachineFinalScript:
+    """Resolve finalScript via a machine's NixOS config."""
+
+    machine_name: str
+
+    def select(self, flake: "Flake", generator_name: str) -> str:
+        system = current_system()
+        return flake.select(
+            generator_final_script(system, self.machine_name, generator_name)
+        )
+
+    def precache_selector(self, generator_name: str) -> str:
+        system = current_system()
+        return generator_final_script(system, self.machine_name, generator_name)
+
+
+FinalScriptSource = MachineFinalScript
 
 
 def pretty_diff_objects(
@@ -124,7 +144,7 @@ def validate_dependencies(
     machine_name: str,
     dependencies: list[str],
     generators_data: dict[str, dict],
-) -> list[GeneratorId]:
+) -> None:
     """Validate and build dependency keys for a generator.
 
     Args:
@@ -140,18 +160,10 @@ def validate_dependencies(
         ClanError: If a dependency does not exist
 
     """
-    deps_list = []
     for dep in dependencies:
         if dep not in generators_data:
             msg = f"Generator '{generator_name}' on machine '{machine_name}' depends on generator '{dep}', but '{dep}' does not exist. Please check your configuration."
             raise ClanError(msg)
-        placement: Placement = (
-            Shared()
-            if generators_data[dep]["share"]
-            else PerMachine(machine=machine_name)
-        )
-        deps_list.append(GeneratorId(name=dep, placement=placement))
-    return deps_list
 
 
 def find_generator_differences(
@@ -204,14 +216,12 @@ def find_generator_differences(
 def get_machine_generators(
     machine_names: Iterable[str],
     flake: "Flake",
-    secret_cache: dict[Path, bytes] | None = None,
 ) -> list["Generator"]:
     """Get all generators for a machine from the flake.
 
     Args:
         machine_names: The names of the machines.
         flake: The flake to get the generators from.
-        secret_cache: Optional cache for decrypted secrets to avoid repeated decryption.
 
     Returns:
         list[Generator]: A list of (unsorted) generators for the machine.
@@ -284,6 +294,7 @@ def get_machine_generators(
                 var = Var(
                     id=f"{gen_name}/{file_name}",
                     name=file_name,
+                    machines=[machine_name],
                     secret=file_data["secret"],
                     deploy=file_data["deploy"],
                     owner=file_data["owner"],
@@ -306,23 +317,33 @@ def get_machine_generators(
                 Shared() if share else PerMachine(machine=machine_name)
             )
 
+            validate_dependencies(
+                gen_name,
+                machine_name,
+                gen_data["dependencies"],
+                generators_data,
+            )
+            dependency_map: dict[str, GeneratorId] = {
+                dep: GeneratorId(
+                    name=dep,
+                    placement=(
+                        Shared()
+                        if generators_data[dep]["share"]
+                        else PerMachine(machine=machine_name)
+                    ),
+                )
+                for dep in gen_data["dependencies"]
+            }
             generator = Generator(
                 key=GeneratorId(name=gen_name, placement=placement),
                 files=files,
-                dependencies=validate_dependencies(
-                    gen_name,
-                    machine_name,
-                    gen_data["dependencies"],
-                    generators_data,
-                ),
+                dependency_map=dependency_map,
                 validation_hash=gen_data.get("validationHash"),
                 prompts=prompts,
-                # shared generators can have multiple machines, machine-specific have one
-                machines=[machine_name],
+                _final_script_source=MachineFinalScript(machine_name=machine_name),
                 _flake=flake,
                 _public_store=pub_store,
                 _secret_store=sec_store,
-                _secret_cache=secret_cache if secret_cache is not None else {},
             )
 
             # link generator to its files
@@ -335,8 +356,10 @@ def get_machine_generators(
                     (g for g in generators if g.name == gen_name and g.share), None
                 )
                 if existing:
-                    # Just append the machine to the existing generator
-                    existing.machines.append(machine_name)
+                    # Append the machine to each var of the existing generator
+                    for var in existing.files:
+                        if machine_name not in var.machines:
+                            var.machines.append(machine_name)
                 else:
                     # Add the new shared generator
                     generators.append(generator)
@@ -352,23 +375,33 @@ class Generator:
     key: GeneratorId
     files: list[Var] = field(default_factory=list)
     prompts: list[Prompt] = field(default_factory=list)
-    dependencies: list[GeneratorId] = field(default_factory=list)
+    dependency_map: dict[str, GeneratorId] = field(default_factory=dict)
+    """Mapping of input names to their GeneratorId
+    For example:
+
+    { "dep1": GeneratorId(foo, Machine(jon)) }
+
+    will make the script input available
+
+    $in/dep1
+
+    Note: This field will also be used to determine execution order
+    """
 
     validation_hash: str | None = None
 
-    machines: list[str] = field(default_factory=list)
-    """
-    List of fixed length 1 for machine-specific generators, or
-    multiple machines for shared generators.
-    """
+    _final_script_source: FinalScriptSource | None = None
     _flake: "Flake | None" = None
     _public_store: "StoreBase | None" = None
     _secret_store: "StoreBase | None" = None
 
-    _secret_cache: dict[Path, bytes] = field(default_factory=dict, repr=False)
     _previous_values: dict[str, str | None] = field(
         default_factory=dict, repr=False, compare=False
     )
+
+    @property
+    def dependencies(self) -> list[GeneratorId]:
+        return list(self.dependency_map.values())
 
     @property
     def share(self) -> bool:
@@ -377,6 +410,18 @@ class Generator:
     @property
     def name(self) -> str:
         return self.key.name
+
+    @property
+    def machines(self) -> list[str]:
+        """Union of all machines across all vars, preserving insertion order."""
+        seen: set[str] = set()
+        result: list[str] = []
+        for var in self.files:
+            for m in var.machines:
+                if m not in seen:
+                    seen.add(m)
+                    result.append(m)
+        return result
 
     def __hash__(self) -> int:
         return hash(self.key)
@@ -422,9 +467,7 @@ class Generator:
         if self._public_store.exists(self.key, prompt.name):
             result = self._public_store.get(self.key, prompt.name).decode()
         elif self._secret_store.exists(self.key, prompt.name):
-            result = self._secret_store.get(
-                self.key, prompt.name, cache=self._secret_cache
-            ).decode()
+            result = self._secret_store.get(self.key, prompt.name).decode()
 
         if result is not None:
             # Cache the result. Don't cache "None"
@@ -432,15 +475,15 @@ class Generator:
 
         return result
 
-    def final_script(self, machine_name: str) -> Path:
+    def final_script(self) -> Path:
         if self._flake is None:
             msg = "Flake cannot be None"
             raise ClanError(msg)
+        if self._final_script_source is None:
+            msg = "FinalScriptSource must be set to resolve final script"
+            raise ClanError(msg)
 
-        system = current_system()
-        output = Path(
-            self._flake.select(generator_final_script(system, machine_name, self.name))
-        )
+        output = Path(self._final_script_source.select(self._flake, self.name))
         if tmp_store := nix_test_store():
             output = tmp_store.joinpath(*output.parts[1:])
         return output
@@ -449,26 +492,25 @@ class Generator:
         return self.validation_hash
 
     def with_toggled_share(self, machine: str) -> "Generator":
-        new_machines: list[str]
         if self.share:
             new_key = GeneratorId(name=self.name, placement=PerMachine(machine=machine))
-            new_machines = [machine]
+            new_files = [dataclasses.replace(v, machines=[machine]) for v in self.files]
         else:
             new_key = GeneratorId(name=self.name, placement=Shared())
-            new_machines = []
-        return dataclasses.replace(self, key=new_key, machines=new_machines)
+            new_files = [dataclasses.replace(v, machines=[]) for v in self.files]
+        return dataclasses.replace(self, key=new_key, files=new_files)
 
     def decrypt_dependencies(
-        self,
-        machine_name: str,
+        self, generators: Sequence["Generator"]
     ) -> dict[str, dict[str, bytes]]:
         """Decrypt and retrieve all dependency values for this generator.
 
         Args:
-            machine_name: The machine name used to look up generators.
+            generators: The generators to decrypt
 
         Returns:
-            Dictionary mapping generator names to their variable values
+            Dictionary mapping generator names to their decrypted Vars
+            in the form { GENERATOR.name: { VAR.name: bytes } }
 
         """
         if (
@@ -479,7 +521,6 @@ class Generator:
             msg = "Flake and stores must be set to decrypt dependencies"
             raise ClanError(msg)
 
-        generators = get_machine_generators([machine_name], self._flake)
         result: dict[str, dict[str, bytes]] = {}
 
         for dep_key in set(self.dependencies):
@@ -490,7 +531,7 @@ class Generator:
                 None,
             )
             if dep_generator is None:
-                msg = f"Generator {dep_key.name} not found in machine {machine_name}"
+                msg = f"Generator {dep_key.name} not found. - {dep_key}"
                 raise ClanError(msg)
 
             # Check that shared generators don't depend on machine-specific generators
@@ -533,14 +574,12 @@ class Generator:
 
     def execute(
         self,
-        machine_name: str,
         prompt_values: dict[str, str] | None = None,
         no_sandbox: bool = False,
     ) -> None:
         """Execute this generator to produce its output files.
 
         Args:
-            machine_name: The machine name for nix evaluation and store operations.
             prompt_values: Optional dictionary of prompt values. If not provided, prompts will be asked interactively.
             no_sandbox: Whether to disable sandboxing when executing the generator
 
@@ -557,7 +596,15 @@ class Generator:
             prompt_values = self.ask_prompts()
 
         # build temporary file tree of dependencies
-        decrypted_dependencies = self.decrypt_dependencies(machine_name)
+        decrypted_dependencies = {}
+        match self.key.placement:
+            case PerMachine(_) | Shared():
+                decrypted_dependencies = self.decrypt_dependencies(
+                    get_machine_generators(self.machines, self._flake)
+                )
+            case PerExport(_):
+                # For PerExport generators without machines, skip dependency decryption for now
+                pass
 
         def get_prompt_value(prompt_name: str) -> str:
             try:
@@ -590,9 +637,10 @@ class Generator:
                     value = get_prompt_value(prompt.name)
                     prompt_file.write_text(value)
 
-            final_script = self.final_script(machine_name)
+            final_script = self.final_script()
 
-            if sys.platform == "linux" and bwrap.bubblewrap_works():
+            use_sandbox = not no_sandbox
+            if sys.platform == "linux" and bwrap.bubblewrap_works() and use_sandbox:
                 from clan_lib.sandbox_exec import bubblewrap_cmd  # noqa: PLC0415
 
                 cmd = bubblewrap_cmd(str(final_script), tmpdir)
@@ -602,7 +650,7 @@ class Generator:
                 cmd = stack.enter_context(sandbox_exec_cmd(str(final_script), tmpdir))
             else:
                 # For non-sandboxed execution
-                if not no_sandbox:
+                if use_sandbox:
                     msg = (
                         f"Cannot safely execute generator {self.name}: Sandboxing is not available on this system\n"
                         f"Re-run 'vars generate' with '--no-sandbox' to disable sandboxing"
@@ -632,9 +680,8 @@ class Generator:
                         self,
                         file,
                         secret_file.read_bytes(),
-                        machine_name,
-                        log_info=lambda msg: log_machine(
-                            msg, machine_name=machine_name
+                        log_info=lambda msg: log_prefixed(
+                            msg, prefix=self.key.placement
                         ),
                     )
                     secret_changed = True
@@ -643,9 +690,8 @@ class Generator:
                         self,
                         file,
                         secret_file.read_bytes(),
-                        machine_name,
-                        log_info=lambda msg: log_machine(
-                            msg, machine_name=machine_name
+                        log_info=lambda msg: log_prefixed(
+                            msg, prefix=self.key.placement
                         ),
                     )
                     public_changed = True
@@ -664,5 +710,5 @@ class Generator:
         commit_files(
             files_to_commit,
             self._flake.path,
-            f"Update vars via generator {self.name} for machine {machine_name}",
+            f"Update vars via generator {self.key}",
         )

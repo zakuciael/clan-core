@@ -1,7 +1,7 @@
 .md-admonition {
-  margin: 1rem 0;
   padding: 1rem;
-  border-left: 4px solid;
+  margin: 1rem 0;
+  border-inline-start: 4px solid;
 
   .md-admonition-title {
     display: flex;
@@ -17,14 +17,14 @@
     flex-shrink: 0;
     justify-content: center;
     align-items: center;
-    width: 1.25rem;
-    height: 1.25rem;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
 
     &::before {
       content: "";
       display: block;
-      width: 1rem;
-      height: 1rem;
+      inline-size: 1rem;
+      block-size: 1rem;
       background-color: currentcolor;
     }
   }
@@ -32,8 +32,8 @@
 
 /* TODO: Adjust styling */
 .md-admonition.is-note {
-  border-left-color: #3b82f6;
   background-color: #eff6ff;
+  border-inline-start-color: #3b82f6;
 
   .md-admonition-title {
     color: #1e40af;
@@ -46,8 +46,8 @@
 }
 
 .md-admonition.is-important {
-  border-left-color: #facc15;
   background-color: #fffbeb;
+  border-inline-start-color: #facc15;
 
   .md-admonition-title {
     color: #b45309;
@@ -60,8 +60,8 @@
 }
 
 .md-admonition.is-danger {
-  border-left-color: #ef4444;
   background-color: #fef2f2;
+  border-inline-start-color: #ef4444;
 
   .md-admonition-title {
     color: #b91c1c;
@@ -74,8 +74,8 @@
 }
 
 .md-admonition.is-tip {
-  border-left-color: #10b981;
   background-color: #ecfdf5;
+  border-inline-start-color: #10b981;
 
   .md-admonition-title {
     color: #065f46;

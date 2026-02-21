@@ -8,7 +8,6 @@ from clan_lib.errors import ClanError
 from clan_lib.machines.machines import Machine
 from clan_lib.nix import current_system
 from clan_lib.nix_selectors import (
-    generator_final_script,
     secrets_age_plugins,
     vars_sops_default_groups,
 )
@@ -121,14 +120,14 @@ def get_generators_precache_selectors(machine_names: list[str]) -> list[str]:
 def get_generators(
     machines: list[Machine],
     full_closure: bool,
-    generator_name: str | None = None,
+    generator_names: list[str] | None = None,
 ) -> list[Generator]:
     """Get generators for a machine, with optional closure computation.
 
     Args:
         machines: The machines to get generators for.
         full_closure: If True, include all dependency generators. If False, only include missing ones.
-        generator_name: Name of a specific generator to get, or None for all generators.
+        generator_names: Names of specific generators to get, or None for all generators.
 
     Returns:
         List of generators based on the specified selection and closure mode.
@@ -145,39 +144,46 @@ def get_generators(
     # Cache decrypted secrets to avoid repeated decryption for shared generators
     secret_cache: dict[Path, bytes] = {}
 
-    all_generators_list = get_machine_generators(
+    all_generators = get_machine_generators(
         all_machines,
         flake,
-        secret_cache=secret_cache,
     )
-    requested_generators_list = get_machine_generators(
+    machines_generators = get_machine_generators(
         requested_machines,
         flake,
-        secret_cache=secret_cache,
     )
 
-    all_generators = {generator.key: generator for generator in all_generators_list}
+    # Inject shared secret cache into all secret stores
+    for gen in all_generators + machines_generators:
+        if gen._secret_store is not None:  # noqa: SLF001
+            gen._secret_store._secret_cache = secret_cache  # noqa: SLF001
+
     requested_generators = {
-        generator.key: generator for generator in requested_generators_list
+        generator.key: generator for generator in machines_generators
     }
 
     # Select root generators
     roots: list[GeneratorId]
-    if generator_name is None:
+    if not generator_names:
         roots = list(requested_generators.keys())
     else:
-        roots = [key for key in requested_generators if key.name == generator_name]
+        name_set = set(generator_names)
+        roots = [key for key in requested_generators if key.name in name_set]
 
-        # Abort if the generator is not found
-        if not roots:
-            msg = f"Generator '{generator_name}' not found in machines {requested_machines}"
+        # Abort if any generator is not found
+        found_names = {key.name for key in roots}
+        missing = name_set - found_names
+        if missing:
+            msg = f"Generator(s) {', '.join(sorted(missing))!r} not found in machines {requested_machines}"
             raise ClanError(msg)
 
     # Compute closure based on mode
     closure_func = (
         graph.requested_closure if full_closure else graph.all_missing_closure
     )
-    return closure_func(roots, all_generators)
+    return closure_func(
+        roots, {generator.key: generator for generator in all_generators}
+    )
 
 
 def _ensure_healthy(
@@ -253,7 +259,7 @@ def _default_prompt_func(auto_accept_prompts: bool) -> PromptFunc:
 @API.register
 def run_generators(
     machines: list[Machine],
-    generators: str | list[str] | None = None,
+    generators: list[str] | None = None,
     full_closure: bool = False,
     prompt_values: dict[str, dict[str, str]] | PromptFunc | None = None,
     no_sandbox: bool = False,
@@ -265,12 +271,8 @@ def run_generators(
         machines: The machines to run generators for.
         generators: Can be:
             - None: Run all generators (with closure based on full_closure parameter)
-            - str: Single generator name to run (with closure based on full_closure parameter)
-            - list[str]: Specific generator names to run exactly as provided.
-                Dependency generators are not added automatically in this case.
-                The caller must ensure that all dependencies are included.
+            - list[str]: Specific generator names to run (with closure based on full_closure parameter).
         full_closure: Whether to include all dependencies (True) or only missing ones (False).
-            Only used when generators is None or a string.
         prompt_values: A dictionary mapping generator names to their prompt values,
             or a function that returns prompt values for a generator.
             If None, uses the default prompt function.
@@ -288,18 +290,12 @@ def run_generators(
         msg = "At least one machine must be provided"
         raise ClanError(msg)
     all_generators = get_generators(machines, full_closure=True)
-    if isinstance(generators, list):
-        # List of generator names - use them exactly as provided
-        if len(generators) == 0:
-            return
-        generators_to_run = [g for g in all_generators if g.key.name in generators]
-    else:
-        # None or single string - use get_generators with closure parameter
-        generators_to_run = get_generators(
-            machines,
-            full_closure=full_closure,
-            generator_name=generators,
-        )
+
+    generators_to_run = get_generators(
+        machines,
+        full_closure=full_closure if not generators else True,
+        generator_names=generators,
+    )
 
     # Handle prompt values - can be None, callable, or dict
     # TODO: make this more lazy and ask for every generator on execution
@@ -324,11 +320,10 @@ def run_generators(
     # preheat the select cache, to reduce repeated calls during execution
     selectors = [secrets_age_plugins()]
     for generator in generators_to_run:
-        selectors.append(
-            generator_final_script(
-                current_system(), generator.machines[0], generator.name
+        if generator._final_script_source is not None:  # noqa: SLF001
+            selectors.append(
+                generator._final_script_source.precache_selector(generator.name)  # noqa: SLF001
             )
-        )
         selectors.append(
             vars_sops_default_groups(current_system(), [generator.machines[0]])
         )
@@ -337,30 +332,39 @@ def run_generators(
     # execute generators
     for generator in generators_to_run:
         if not generator.machines:
-            continue
+            msg = "This should never happen"
+            raise ClanError(msg)
+
         generator.execute(
-            machine_name=generator.machines[0],
             prompt_values=prompt_values.get(generator.name, {}),
             no_sandbox=no_sandbox,
         )
 
-    # ensure all selected machines have access to all selected shared generators
-    for generator in all_generators:
-        if generator.share:
-            for file in generator.files:
-                if not file.secret or not file.exists or not file.deploy:
+    # Re-encrypt workaround
+    # For shared generators:
+    # When a machine is added afterwards,
+    # When the generators are already generated from a previous run.
+    # We need to make sure, the newly added machine gets access to the shared secret
+    for generator in [g for g in all_generators if g.share]:
+        for file in generator.files:
+            # Skip files that are either:
+            # - Not encrypted
+            # - Don't exist yet
+            # - Wont get deployed
+            if not file.secret or not file.exists or not file.deploy:
+                continue
+
+            for machine in [
+                Machine(name=machine_name, flake=flake)
+                for machine_name in generator.machines
+            ]:
+                # Workaround because of a poorly designed Store interface
+                # Recipients should always have access
+                # TODO: Introduce recipient interface into the StoreBase
+                if not isinstance(machine.secret_vars_store, sops.SecretStore):
                     continue
-                for machine in [
-                    Machine(name=machine_name, flake=flake)
-                    for machine_name in generator.machines
-                ]:
-                    # Workaround because of a poorly designed Store interface
-                    # Recipients should always have access
-                    # TODO: Introduce recipient interface into the StoreBase
-                    if not isinstance(machine.secret_vars_store, sops.SecretStore):
-                        continue
-                    machine.secret_vars_store.ensure_machine_has_access(
-                        generator,
-                        file.name,
-                        machine.name,
-                    )
+                machine.secret_vars_store.ensure_machine_has_access(
+                    generator,
+                    file.name,
+                    machine.name,
+                )

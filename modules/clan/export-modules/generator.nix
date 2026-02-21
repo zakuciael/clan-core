@@ -56,6 +56,7 @@ in
         This is usually inherited from the nixos pkgs set.
       '';
       internal = true;
+      visible = false;
     };
     settings = mkOption {
       type = raw;
@@ -64,6 +65,14 @@ in
         This is usually inherited from the settings of the current context (machine).
       '';
       internal = true;
+      visible = false;
+      # Docs generation needs a file module
+      # Since we don't know what the user configured, we cannot display sub-options
+      # -> render an empty module
+      # See vars.settings for available module choices and sub-options of each module
+      default = {
+        fileModule = { };
+      };
     };
 
     name = mkOption {
@@ -76,18 +85,8 @@ in
       default = config._module.args.name;
       defaultText = "Name of the generator";
     };
-    dependencies = mkOption {
-      description = ''
-        A list of other generators that this generator depends on.
-        The output values of these generators will be available to the generator script as files.
+    # Machine injects the dependency option
 
-        For example:
-
-        **A file `file1` of a generator named `dep1` will be available via `$in/dep1/file1`**
-      '';
-      type = lib.types.listOf lib.types.str;
-      default = [ ];
-    };
     validation = mkOption {
       description = ''
         A set of values that invalidate the generated values.
@@ -349,24 +348,30 @@ in
 
         ${optionalString (pkgs.stdenv.hostPlatform.isLinux) ''
           # prepare sandbox user on platforms where this is supported
-          mkdir -p /etc
 
-          cat > /etc/group <<EOF
+          # If /etc does not exist, create minimal /etc
+          # This is needed for sandboxed/non-sandboxed execution to work correctly
+          # In case of 'non-sandboxed' execution, /etc exists already, so we don't need to do this
+          if [[ ! -d /etc ]]; then
+            mkdir -p /etc
+
+            cat > /etc/group <<EOF
           root:x:0:
           nixbld:!:$(id -g):
           nogroup:x:65534:
           EOF
 
-          cat > /etc/passwd <<EOF
+            cat > /etc/passwd <<EOF
           root:x:0:0:Nix build user:/build:/noshell
           nixbld:x:$(id -u):$(id -g):Nix build user:/build:/noshell
           nobody:x:65534:65534:Nobody:/:/noshell
           EOF
 
-          cat > /etc/hosts <<EOF
+            cat > /etc/hosts <<EOF
           127.0.0.1 localhost
           ::1 localhost
           EOF
+          fi
         ''}
         ${promptsToFilesScript filePromptNames}
         ${config.script}

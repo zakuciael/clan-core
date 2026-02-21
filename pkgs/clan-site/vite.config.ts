@@ -1,15 +1,34 @@
+import cssnano from "cssnano";
 import { defineConfig } from "vite";
 import markdown from "@clan/vite-plugin-markdown";
 import pagefind from "@clan/vite-plugin-pagefind";
+import postcssGlobalData from "@csstools/postcss-global-data";
+import postcssPresetEnv from "postcss-preset-env";
 import siteConfig from "./clan-site.config.ts";
 import { sveltekit } from "@sveltejs/kit/vite";
 import svg from "@poppanator/sveltekit-svg";
 import valuePlugin from "vite-plugin-value";
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   server: {
     fs: {
       allow: ["./packages"],
+    },
+  },
+  css: {
+    postcss: {
+      plugins: [
+        // This is needed to resolve things like custom media
+        // https://github.com/csstools/postcss-plugins/tree/main/plugins/postcss-global-data#postcss-global-data-
+        postcssGlobalData({
+          files: [
+            "./src/css/custom-media.css",
+            "./src/css/custom-properties.css",
+          ],
+        }),
+        postcssPresetEnv(),
+        ...(mode === "development" ? [] : [cssnano({ preset: "default" })]),
+      ],
     },
   },
   plugins: [
@@ -41,4 +60,4 @@ export default defineConfig({
       base: siteConfig.docsBase,
     }),
   ],
-});
+}));
