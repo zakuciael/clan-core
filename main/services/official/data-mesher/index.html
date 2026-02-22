@@ -1882,10 +1882,10 @@
 <nav aria-label="Options for the default role" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#extrabootstrapnodes">
+<a class="md-nav__link" href="#extrabootstrappeers">
 <span class="md-ellipsis">
       
-        extraBootstrapNodes
+        extraBootstrapPeers
       
     </span>
 </a>
@@ -2365,10 +2365,10 @@
 <nav aria-label="Options for the default role" class="md-nav">
 <ul class="md-nav__list">
 <li class="md-nav__item">
-<a class="md-nav__link" href="#extrabootstrapnodes">
+<a class="md-nav__link" href="#extrabootstrappeers">
 <span class="md-ellipsis">
       
-        extraBootstrapNodes
+        extraBootstrapPeers
       
     </span>
 </a>
@@ -2472,30 +2472,26 @@ across a cluster of nodes.</p>
 <a href="#__codelineno-0-4" id="__codelineno-0-4" name="__codelineno-0-4"></a>      <span class="ss">name</span> <span class="o">=</span> <span class="s2">"data-mesher"</span><span class="p">;</span>
 <a href="#__codelineno-0-5" id="__codelineno-0-5" name="__codelineno-0-5"></a>      <span class="ss">input</span> <span class="o">=</span> <span class="s2">"clan-core"</span><span class="p">;</span>
 <a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>    <span class="p">};</span>   
-<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>    roles<span class="o">.</span>default<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>      <span class="ss">interfaces</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"eth1"</span><span class="p">];</span>
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>      <span class="ss">bootstrapNodes</span> <span class="o">=</span> <span class="p">[</span>
-<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>        <span class="s2">"192.168.1.1:7946"</span>
-<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="s2">"192.168.1.2:7946"</span>
-<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>      <span class="p">];</span>      
-<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>      <span class="ss">files</span> <span class="o">=</span> <span class="p">{</span>
-<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>        <span class="s2">"config:app"</span> <span class="o">=</span> <span class="p">[</span>
-<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>          <span class="s2">"azwT+VhTxA+BF73Hwq0uqdXHG8XvHU2BknoVXgmEjww="</span>
-<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>        <span class="p">];</span>
-<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>        <span class="s2">"shared:data"</span> <span class="o">=</span> <span class="p">[</span>
-<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>          <span class="s2">"azwT+VhTxA+BF73Hwq0uqdXHG8XvHU2BknoVXgmEjww="</span>
-<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a>          <span class="s2">"Mdtz9s2DEyEk0DL8ZzW7WqwAehoQ97PFHVbJJdskkGo="</span>
-<a href="#__codelineno-0-20" id="__codelineno-0-20" name="__codelineno-0-20"></a>        <span class="p">];</span>
-<a href="#__codelineno-0-21" id="__codelineno-0-21" name="__codelineno-0-21"></a>      <span class="p">};</span>
-<a href="#__codelineno-0-22" id="__codelineno-0-22" name="__codelineno-0-22"></a>    <span class="p">};</span>
-<a href="#__codelineno-0-23" id="__codelineno-0-23" name="__codelineno-0-23"></a>  <span class="p">};</span>
-<a href="#__codelineno-0-24" id="__codelineno-0-24" name="__codelineno-0-24"></a><span class="p">}</span>
+<a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>    roles<span class="o">.</span>default<span class="o">.</span><span class="ss">settings</span> <span class="o">=</span> <span class="p">{</span>                  
+<a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>      <span class="ss">files</span> <span class="o">=</span> <span class="p">{</span>
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a>        <span class="s2">"config_app"</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>          <span class="s2">"azwT+VhTxA+BF73Hwq0uqdXHG8XvHU2BknoVXgmEjww="</span>
+<a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>        <span class="p">];</span>
+<a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>        <span class="s2">"shared_data"</span> <span class="o">=</span> <span class="p">[</span>
+<a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>          <span class="s2">"azwT+VhTxA+BF73Hwq0uqdXHG8XvHU2BknoVXgmEjww="</span>
+<a href="#__codelineno-0-14" id="__codelineno-0-14" name="__codelineno-0-14"></a>          <span class="s2">"Mdtz9s2DEyEk0DL8ZzW7WqwAehoQ97PFHVbJJdskkGo="</span>
+<a href="#__codelineno-0-15" id="__codelineno-0-15" name="__codelineno-0-15"></a>        <span class="p">];</span>
+<a href="#__codelineno-0-16" id="__codelineno-0-16" name="__codelineno-0-16"></a>      <span class="p">};</span>
+<a href="#__codelineno-0-17" id="__codelineno-0-17" name="__codelineno-0-17"></a>    <span class="p">};</span>
+<a href="#__codelineno-0-18" id="__codelineno-0-18" name="__codelineno-0-18"></a>  <span class="p">};</span>
+<a href="#__codelineno-0-19" id="__codelineno-0-19" name="__codelineno-0-19"></a><span class="p">}</span>
 </code></pre></div>
 <h2 id="configuration-options">Configuration Options</h2>
 <ul>
-<li><code>interfaces</code>: The network interface(s) for cluster communication</li>
-<li><code>port</code>: Port for cluster communication (default: 7946)  </li>
-<li><code>bootstrapNodes</code>: List of bootstrap nodes to connect to when joining</li>
+<li><code>logLevel</code>: Log level (default: info)</li>
+<li><code>port</code>: Port for cluster communication (default: 7946)</li>
+<li><code>extraBootstrapPeers</code>: List of extra bootstrap peers to connect to when joining the cluster.</li>
+<li><code>interfaces</code>: The network interface(s) for cluster communication - defaults to all interfaces</li>
 <li><code>files</code>: Map of file names to lists of authorized ED25519 public keys</li>
 </ul>
 <h2 id="uploading-files">Uploading Files</h2>
@@ -2518,9 +2514,10 @@ across a cluster of nodes.</p>
 <h2 id="the-admin-role-has-no-configuration">The <code>admin</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> has no configuration</h2>
 <h2 id="the-bootstrap-role-has-no-configuration">The <code>bootstrap</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> has no configuration</h2>
 <h2 id="options-for-the-default-role">Options for the <code>default</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr></h2>
-<h4 id="extrabootstrapnodes">extraBootstrapNodes</h4>
-<p>Additional bootstrap nodes that act as an initial gateway when joining
+<h4 id="extrabootstrappeers">extraBootstrapPeers</h4>
+<p>Additional bootstrap peers that act as an initial gateway when joining
 the cluster. These are merged with machines from the 'bootstrap' <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr>.</p>
+<p>They must be libp2p multi addresses: https://libp2p.io/guides/addressing</p>
 <p><strong>Type</strong>: <code>list of string</code></p>
 <p><strong>Default</strong>:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a><span class="p">[</span> <span class="p">]</span>
@@ -2528,8 +2525,8 @@ the cluster. These are merged with machines from the 'bootstrap' <abbr title="Fu
 <details class="example" open="open">
 <summary>Example</summary>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a><span class="p">[</span>
-<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>  <span class="s2">"192.168.1.1:7946"</span>
-<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>  <span class="s2">"192.168.1.2:7946"</span>
+<a href="#__codelineno-3-2" id="__codelineno-3-2" name="__codelineno-3-2"></a>  <span class="s2">"/ip4/192.168.1.1/tcp/7946/p2p/12D3KooWHs5NXo2CPFvFT6cdsu8eSkfggNtfqTtKBVojHY7En86i"</span>
+<a href="#__codelineno-3-3" id="__codelineno-3-3" name="__codelineno-3-3"></a>  <span class="s2">"/ip4/192.168.1.2/tcp/7946/p2p/12D3KooWDSrQ6xLqFmS44bZKXDujBmTDNu7BQS9HmDz6FRS52CyN"</span>
 <a href="#__codelineno-3-4" id="__codelineno-3-4" name="__codelineno-3-4"></a><span class="p">]</span>
 </code></pre></div>
 </details>
@@ -2557,14 +2554,18 @@ and they must be signed by one of the configured public keys.</p>
 </details>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
 <h4 id="interfaces">interfaces</h4>
-<p>We will bind to each each interface listed, listening for connections on <code>cluster.port</code>.</p>
+<p>We will bind to each each interface listed, listening for connections on <code>cluster.port</code>.
+If no interfaces are provided, we will bind to all available.</p>
 <p><strong>Type</strong>: <code>list of string</code></p>
+<p><strong>Default</strong>:</p>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="p">[</span> <span class="p">]</span>
+</code></pre></div>
 <details class="example" open="open">
 <summary>Example</summary>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-6-1" id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="p">[</span>
-<a href="#__codelineno-6-2" id="__codelineno-6-2" name="__codelineno-6-2"></a>  <span class="s2">"eth1"</span>
-<a href="#__codelineno-6-3" id="__codelineno-6-3" name="__codelineno-6-3"></a>  <span class="s2">"tailscale0"</span>
-<a href="#__codelineno-6-4" id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="p">]</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="p">[</span>
+<a href="#__codelineno-7-2" id="__codelineno-7-2" name="__codelineno-7-2"></a>  <span class="s2">"eth1"</span>
+<a href="#__codelineno-7-3" id="__codelineno-7-3" name="__codelineno-7-3"></a>  <span class="s2">"tailscale0"</span>
+<a href="#__codelineno-7-4" id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="p">]</span>
 </code></pre></div>
 </details>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
@@ -2572,14 +2573,14 @@ and they must be signed by one of the configured public keys.</p>
 <p>Log level</p>
 <p><strong>Type</strong>: <code>one of "fatal", "error", "warn", "info", "debug"</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-7-1" id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="s2">"info"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="s2">"info"</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
 <h4 id="port">port</h4>
 <p>Port to listen on for cluster communication.</p>
 <p><strong>Type</strong>: <code>16 bit unsigned integer; between 0 and 65535 (both inclusive)</code></p>
 <p><strong>Default</strong>:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-8-1" id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="mi">7946</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-9-1" id="__codelineno-9-1" name="__codelineno-9-1"></a><span class="mi">7946</span>
 </code></pre></div>
 <p><span class="twemoji"><svg viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.546 10.93 13.067.452a1.55 1.55 0 0 0-2.188 0L8.708 2.627l2.76 2.76a1.838 1.838 0 0 1 2.327 2.341l2.658 2.66a1.838 1.838 0 0 1 1.9 3.039 1.837 1.837 0 0 1-2.6 0 1.85 1.85 0 0 1-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348a1.85 1.85 0 0 1 0 2.6 1.844 1.844 0 0 1-2.609 0 1.834 1.834 0 0 1 0-2.598c.182-.18.387-.316.605-.406V8.835a1.834 1.834 0 0 1-.996-2.41L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477a1.545 1.545 0 0 0 2.186 0l10.43-10.43a1.544 1.544 0 0 0 0-2.187"></path></svg></span> Declared in: <a href="https://git.clan.lol/clan/clan-core/src/branch/main//clanServices/data-mesher/default.nix">clanServices/data-mesher/default.nix</a></p>
 <h2 id="the-peer-role-has-no-configuration">The <code>peer</code> <abbr title="Function assigned to a machine within a service (e.g., client, server).">role</abbr> has no configuration</h2>
