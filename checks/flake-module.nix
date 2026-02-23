@@ -21,6 +21,7 @@ in
   imports = filter pathExists [
     ./devshell/flake-module.nix
     ./flash/flake-module.nix
+    ./iso-boot/flake-module.nix
     ./installation/flake-module.nix
     ./update/flake-module.nix
     ./morph/flake-module.nix
