@@ -14,7 +14,8 @@ nixos.qcow2
 *.glade~
 /docs/out
 .local.env
-
+.claude/
+openspec/
 # macOS stuff
 .DS_Store
 
