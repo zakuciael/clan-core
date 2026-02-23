@@ -131,6 +131,7 @@ nav:
           - reference/clan.core/sops.md
           - reference/clan.core/state.md
           - reference/clan.core/vars.md
+          - reference/clan.core/image.md
 
       - CLI:
           - Overview: reference/cli/index.md
