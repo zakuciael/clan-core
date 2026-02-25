@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { NavPath } from "$lib/models/docs.ts";
   import ClanLogo from "$lib/assets/icons/clan-logo.svg?component";
   import MenuIcon from "$lib/assets/icons/menu.svg?component";
   import Nav from "~/lib/components/Nav.svelte";
@@ -8,8 +9,8 @@
   import SearchIcon from "$lib/assets/icons/search.svg?component";
 
   const { data, children } = $props();
-  const navItems = $derived(data.docsNavItems);
-  const article = $derived(page.data.docsArticle);
+  const navItems = $derived(data.navItems);
+  const navPath = $derived(page.data["navPath"]) as NavPath;
 
   let headerMode: "search" | "nav" | undefined = $state();
   onNavigate(() => {
@@ -17,20 +18,6 @@
     window.scrollTo(0, 0);
   });
 </script>
-
-<svelte:head>
-  <title>{article?.title || "Clan Docs"}</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link
-    rel="preconnect"
-    href="https://fonts.gstatic.com"
-    crossorigin="anonymous"
-  />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wdth,wght@0,100..112.5,200..900;1,100..112.5,200..900&display=swap"
-    rel="stylesheet"
-  />
-</svelte:head>
 
 <div data-page-id="docs">
   <header>
@@ -55,11 +42,7 @@
   <main>
     <aside>
       <Search />
-      <Nav
-        {navItems}
-        isVisible={headerMode === "nav"}
-        navPath={article?.navPath ?? []}
-      />
+      <Nav {navItems} isVisible={headerMode === "nav"} {navPath} />
     </aside>
     {@render children?.()}
   </main>

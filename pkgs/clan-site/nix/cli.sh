@@ -29,57 +29,26 @@ dev)
 	done
 
 	if [[ ! -e node_modules ]]; then
-		npm install
+		pnpm install
 	fi
 	if [[ -n $browser ]]; then
 		set -- --open
 	fi
-	npm run dev -- "$@"
+	pnpm run dev -- "$@"
 	;;
 build)
 	shift
-	arg=$(getopt -n clan-site -o 'bs' -- "$@")
-	eval set -- "$arg"
-	unset arg
-	browser=''
-	serve=''
-	while true; do
-		case $1 in
-		-b)
-			browser=1
-			serve=1
-			shift
-			;;
-		-s)
-			serve=1
-			shift
-			;;
-		--)
-			shift
-			break
-			;;
-		*)
-			echo >&2 "Unknown flag $1"
-			exit 1
-			;;
-		esac
-	done
 
 	if [[ ! -e node_modules ]]; then
-		npm install
+		pnpm install
 	fi
-	npm run build
-	if [[ -n $serve ]]; then
-		if [[ -n $browser ]]; then
-			set -- -o
-		fi
-		npm run preview -- "$@"
-	fi
+	pnpm run build
 	;;
 lint)
 	if [[ ! -e node_modules ]]; then
-		npm install
+		pnpm install
 	fi
-	npm run lint
+	pnpm run prelint
+	pnpm run "/^lint:.+/"
 	;;
 esac
