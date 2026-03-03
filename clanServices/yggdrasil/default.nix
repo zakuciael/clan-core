@@ -25,9 +25,10 @@
     description = "Placeholder role to apply the yggdrasil service";
     interface =
       { lib, ... }:
+      with lib.types;
       {
         options.multicastInterfaces = lib.mkOption {
-          type = lib.types.listOf lib.types.attrs;
+          type = listOf attrs;
           default = [ ];
           description = ''
             Interfaces to use for Yggdrasil multicast peer discovery.
@@ -63,41 +64,40 @@
           ];
         };
 
-        # Ports
         options.ports = lib.mkOption {
           description = "Port configuration for Yggdrasil listeners.";
           default = { };
-          type = lib.types.submodule {
+          type = submodule {
             options = {
               tcp = lib.mkOption {
                 description = "TCP port, used for the tcp:// yggdrasil listener";
                 default = 6443;
-                type = lib.types.port;
+                type = port;
               };
 
               quic = lib.mkOption {
                 description = "QUIC port, used for the quic:// yggdrasil listener";
                 default = 6444;
-                type = lib.types.port;
+                type = port;
               };
 
               ws = lib.mkOption {
                 description = "Websocket port, used for the ws:// yggdrasil listener";
                 default = 6445;
-                type = lib.types.port;
+                type = port;
               };
 
               tls = lib.mkOption {
                 description = "TLS port, used for the tls:// yggdrasil listener";
                 default = 6446;
-                type = lib.types.port;
+                type = port;
               };
             };
           };
         };
 
         options.extraPeers = lib.mkOption {
-          type = lib.types.listOf lib.types.str;
+          type = listOf str;
           default = [ ];
           description = ''
             Additional static peers to configure for this host. If you use a
