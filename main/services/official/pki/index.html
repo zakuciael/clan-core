@@ -2228,7 +2228,7 @@ OpenSSL. Unlike the <code>certificates</code> service which runs step-ca as a da
 service is purely static - it only uses generators to create certificates with
 no running services.</p>
 <p>This allows you to host services inside your clan under the domain set via
-<a href="https://docs.clan.lol/reference/options/clan/#meta.domain"><code>meta.domain</code></a> in
+<a href="https://docs.clan.lol/main/reference/options/clan/#meta.domain"><code>meta.domain</code></a> in
 your inventory and access them over HTTPS. If you use Caddy or nginx as a
 reverse proxy, pki automatically configures them with the right certificates -
 your reverse proxy handles both internal clan domains and external domains
@@ -2243,11 +2243,11 @@ transparently, without any manual TLS setup.</p>
 <a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>  <span class="p">};</span>
 <a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="p">}</span>
 </code></pre></div>
-<p>Services that export <a href="https://docs.clan.lol/reference/options/clan_service/#exports"><code>endpoints</code></a>
+<p>Services that export <a href="https://docs.clan.lol/main/reference/options/clan_service/#exports"><code>endpoints</code></a>
 with hosts under your clan domain (e.g. <code>music.example.com</code>) will automatically
 get TLS certificates generated and configured for Caddy or nginx.</p>
 <h2 id="how-it-works">How it works</h2>
-<p>The service reads <a href="https://docs.clan.lol/reference/options/clan_service/#exports"><code>endpoints</code></a>
+<p>The service reads <a href="https://docs.clan.lol/main/reference/options/clan_service/#exports"><code>endpoints</code></a>
 exports from other services on the same machine and generates a TLS certificate
 for each internal host (i.e. hosts ending in <code>.${domain}</code>).</p>
 <ul>
