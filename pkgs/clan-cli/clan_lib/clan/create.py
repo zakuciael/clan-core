@@ -20,6 +20,9 @@ from clan_lib.validator.hostname import hostname
 log = logging.getLogger(__name__)
 
 
+CLAN_CORE_DEFAULT_URL = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz"
+
+
 def substitute_clan_placeholders(clan_dir: Path, values: dict[str, str]) -> None:
     """Substitute {{placeholder}} patterns in clan.nix or flake.nix after template copy."""
     for filename in ["clan.nix", "flake.nix"]:
@@ -105,8 +108,9 @@ def create_clan(opts: CreateOptions) -> InventoryMetaOutput:
     ) as _clan_dir:
         flake = Flake(str(Path(opts.dest).absolute()))
 
-        # Substitute placeholders in clan.nix before git init
+        # Substitute placeholders in clan.nix and flake.nix before git init
         placeholders: dict[str, str] = {}
+        placeholders["clan-core-url"] = CLAN_CORE_DEFAULT_URL
         if opts.initial and "name" in opts.initial:
             placeholders["name"] = opts.initial["name"]
         else:

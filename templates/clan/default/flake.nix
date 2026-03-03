@@ -1,5 +1,5 @@
 {
-  inputs.clan-core.url = "https://git.clan.lol/clan/clan-core/archive/main.tar.gz";
+  inputs.clan-core.url = "{{clan-core-url}}";
   inputs.nixpkgs.follows = "clan-core/nixpkgs";
 
   outputs =
