@@ -112,7 +112,7 @@ def create_parser(prog: str | None = None) -> argparse.ArgumentParser:
         description="The clan cli tool",
         epilog=(
             f"""
-Online reference for the clan cli tool: {help_hyperlink("cli reference", "https://docs.clan.lol/reference/cli")}
+Online reference for the clan cli tool: {help_hyperlink("cli reference", "https://docs.clan.lol/main/reference/cli")}
 For more detailed information, visit: {help_hyperlink("docs", "https://docs.clan.lol")}
         """
         ),
@@ -158,7 +158,7 @@ Examples:
   $ clan init . --no-git
   Will create a new clan in the current directory without setting up git.
 
-For more detailed information, visit: {help_hyperlink("getting-started", "https://docs.clan.lol/getting-started/creating-your-first-clan")}
+For more detailed information, visit: {help_hyperlink("getting-started", "https://docs.clan.lol/main/getting-started/creating-your-first-clan")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -186,7 +186,7 @@ Examples:
   The backup to restore for the machine [MACHINE] with the configured [PROVIDER]
   with the name [NAME].
 
-For more detailed information visit: {help_hyperlink("backups", "https://docs.clan.lol/guides/backups/backup-intro")}.
+For more detailed information visit: {help_hyperlink("backups", "https://docs.clan.lol/main/guides/backups/backup-intro")}.
         """
         ),
         formatter_class=HelpFormatter,
@@ -207,7 +207,7 @@ Examples:
   Will create a new clan in the specified directory and create it if it
   doesn't exist yet. The clan will be created from a default template.
 
-For more detailed information, visit: {help_hyperlink("getting-started", "https://docs.clan.lol/getting-started/creating-your-first-clan")}
+For more detailed information, visit: {help_hyperlink("getting-started", "https://docs.clan.lol/main/getting-started/creating-your-first-clan")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -281,7 +281,7 @@ Examples:
   $ clan flash write mymachine --disk main /dev/sd<X> --ssh-pubkey ~/.ssh/id_rsa.pub
   Will flash the machine 'mymachine' to the disk '/dev/sd<X>' with the ssh public key '~/.ssh/id_rsa.pub'.
 
-For more detailed information, visit: {help_hyperlink("getting-started", "https://docs.clan.lol/getting-started/prepare-physical-machines")}
+For more detailed information, visit: {help_hyperlink("getting-started", "https://docs.clan.lol/main/getting-started/prepare-physical-machines")}
             """
         ),
         formatter_class=HelpFormatter,
@@ -308,7 +308,7 @@ Examples:
   the json string. [JSON] can either be a json formatted string itself, or point
   towards a file containing the deployment information
 
-For more detailed information, visit: {help_hyperlink("deploy", "https://docs.clan.lol/getting-started/deployment-phase")}
+For more detailed information, visit: {help_hyperlink("deploy", "https://docs.clan.lol/main/getting-started/deployment-phase")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -332,7 +332,7 @@ Examples:
   $ clan secrets get [SECRET]
   Will display the content of the specified secret.
 
-For more detailed information, visit: {help_hyperlink("secrets", "https://docs.clan.lol/guides/vars/sops/secrets")}
+For more detailed information, visit: {help_hyperlink("secrets", "https://docs.clan.lol/main/guides/vars/sops/secrets")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -369,7 +369,7 @@ Examples:
     This is especially useful for resetting certain passwords while leaving the rest
     of the vars for a machine in place.
 
-For more detailed information, visit: {help_hyperlink("secrets", "https://docs.clan.lol/guides/vars/sops/secrets")}
+For more detailed information, visit: {help_hyperlink("secrets", "https://docs.clan.lol/main/guides/vars/sops/secrets")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -399,7 +399,7 @@ Examples:
   If the `--target-host` flag is omitted will try to find host information by
   checking the deployment configuration inside the specified machine.
 
-For more detailed information, visit: {help_hyperlink("deploy", "https://docs.clan.lol/getting-started/update-machines")}
+For more detailed information, visit: {help_hyperlink("deploy", "https://docs.clan.lol/main/getting-started/update-machines")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -498,7 +498,7 @@ Examples:
   $ clan state list [MACHINE]
   List state of the machines managed by Clan.
 
-For more detailed information, visit: {help_hyperlink("getting-started", "https://docs.clan.lol/guides/backups/backup-intro")}
+For more detailed information, visit: {help_hyperlink("getting-started", "https://docs.clan.lol/main/guides/backups/backup-intro")}
         """
         ),
         formatter_class=HelpFormatter,

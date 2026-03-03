@@ -96,7 +96,7 @@ Examples:
   This will print secret as well as public vars directly.
 
 
-For more detailed information, visit: {help_hyperlink("vars", "https://docs.clan.lol/guides/vars/vars-backend/")}
+For more detailed information, visit: {help_hyperlink("vars", "https://docs.clan.lol/main/guides/vars/vars-backend/")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -115,7 +115,7 @@ Examples:
     $ clan vars get my-server zerotier/vpn-ip
     Will get the var for the specified machine.
 
-For more detailed information, visit: {help_hyperlink("vars", "https://docs.clan.lol/guides/vars/vars-backend/")}
+For more detailed information, visit: {help_hyperlink("vars", "https://docs.clan.lol/main/guides/vars/vars-backend/")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -134,7 +134,7 @@ Examples:
     $ clan vars set my-server zerotier/vpn-ip
     Will set the var for the specified machine.
 
-For more detailed information, visit: {help_hyperlink("vars", "https://docs.clan.lol/guides/vars/vars-backend/")}
+For more detailed information, visit: {help_hyperlink("vars", "https://docs.clan.lol/main/guides/vars/vars-backend/")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -174,7 +174,7 @@ Examples:
   This is especially useful for resetting certain passwords while leaving the rest
   of the vars for a machine in place.
 
-For more detailed information, visit: {help_hyperlink("vars", "https://docs.clan.lol/guides/vars/vars-backend/")}
+For more detailed information, visit: {help_hyperlink("vars", "https://docs.clan.lol/main/guides/vars/vars-backend/")}
         """
         ),
         formatter_class=HelpFormatter,
@@ -198,7 +198,7 @@ Examples:
   $ clan vars upload [MACHINE]
   Will upload secrets to a specific machine.
 
-For more detailed information, visit: {help_hyperlink("secrets", "https://docs.clan.lol/guides/vars/sops/secrets")}
+For more detailed information, visit: {help_hyperlink("secrets", "https://docs.clan.lol/main/guides/vars/sops/secrets")}
         """
         ),
         formatter_class=HelpFormatter,

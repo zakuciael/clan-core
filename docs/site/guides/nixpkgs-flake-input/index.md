@@ -138,7 +138,7 @@ If you want to inject your own packages see the next point
         inputs.clan-core.flakeModules.default
       ];
 
-      # https://docs.clan.lol/guides/flake-parts
+      # https://docs.clan.lol/main/guides/flake-parts
       clan = {
         imports = [ ./clan.nix ];
       };
