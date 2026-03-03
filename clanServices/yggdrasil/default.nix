@@ -143,91 +143,95 @@
             lib,
             ...
           }:
+          with lib;
           let
-
-            mkPeers =
-              export:
-              let
-                # Extract host list from the export
-                hostList = export.peer.hosts or [ ];
-
-                # Extract actual IP values from tagged unions
-                extractHostValue =
-                  hostItem:
-                  if hostItem ? plain then
-                    hostItem.plain
-                  else if hostItem ? var then
-                    clanLib.getPublicValue (hostItem.var // { default = ""; })
-                  else
-                    throw "Unknown host type in export";
-
-                # Get list of IP addresses and strip whitespace (newlines, etc.)
-                hosts = map (ip: lib.strings.trim (extractHostValue ip)) hostList;
-
-                # Filter out empty IPs
-                filteredHosts = lib.filter (ip: ip != "") hosts;
-
-                # Helper to create peer URLs for a given IP
-                mkPeerUrlsForIp =
-                  ip:
-                  if (lib.hasSuffix ".onion" ip) then
-                    # Tor onion peers use SOCKS proxy
-                    # socks:// = TCP (port 6443)
-                    # sockstls:// = TLS (port 6446)
-                    [
-                      "socks://127.0.0.1:9050/${ip}:${toString settings.ports.tcp}"
-                      "sockstls://127.0.0.1:9050/${ip}:${toString settings.ports.tls}"
-                    ]
-                  else if (lib.hasInfix ":" ip) then
-                    # We need to add [ ] for IPv6 addresses
-                    lib.mapAttrsToList (protocol: port: "${protocol}://[${ip}]:${toString port}") settings.ports
-                  else
-                    # No [ ] for IPv4 addresses
-                    lib.mapAttrsToList (protocol: port: "${protocol}://${ip}:${toString port}") settings.ports;
-              in
-              lib.concatMap mkPeerUrlsForIp filteredHosts;
-
             # Filter out exports from the local machine and yggdrasil
             # exports to avoid self-connections
             nonLocalExports = clanLib.selectExports (
               scope: scope.serviceName != service.config.manifest.name && scope.machineName != machine.name
             ) exports;
 
-            exportedPeerIPs = lib.concatLists (map mkPeers (lib.attrValues nonLocalExports));
+            exportedPeerIPs = concatLists (
+              forEach (attrValues nonLocalExports) (
+                export:
+
+                # Extract host list from the export
+                pipe (export.peer.hosts or [ ]) [
+
+                  # Extract actual IP values from tagged unions
+                  (map (
+                    hostItem:
+                    if hostItem ? plain then
+                      hostItem.plain
+                    else if hostItem ? var then
+                      clanLib.getPublicValue (hostItem.var // { default = ""; })
+                    else
+                      throw "Unknown host type in export"
+                  ))
+
+                  # Get list of IP addresses and strip whitespace (newlines, etc.)
+                  (map (ip: trim ip))
+
+                  # Filter out empty IPs
+                  (filter (ip: ip != ""))
+
+                  # Create peer URLs for a given IP
+                  (concatMap (
+                    ip:
+                    if (hasSuffix ".onion" ip) then
+                      # Tor onion peers use SOCKS proxy
+                      # socks:// = TCP (port 6443)
+                      # sockstls:// = TLS (port 6446)
+                      [
+                        "socks://127.0.0.1:9050/${ip}:${toString settings.ports.tcp}"
+                        "sockstls://127.0.0.1:9050/${ip}:${toString settings.ports.tls}"
+                      ]
+                    else if (hasInfix ":" ip) then
+                      # We need to add [ ] for IPv6 addresses
+                      mapAttrsToList (protocol: port: "${protocol}://[${ip}]:${toString port}") settings.ports
+                    else
+                      # No [ ] for IPv4 addresses
+                      mapAttrsToList (protocol: port: "${protocol}://${ip}:${toString port}") settings.ports
+                  ))
+                ]
+              )
+            );
 
             exportedPeers = exportedPeerIPs;
 
             # Collect public keys from all machines in the role
-            allowedPublicKeys = lib.filter (key: key != "") (
-              map (
-                name:
-                lib.strings.trim (
+            allowedPublicKeys = pipe (attrNames roles.default.machines) [
+              (map (
+                machine:
+                trim (
                   clanLib.getPublicValue {
                     flake = config.clan.core.settings.directory;
-                    machine = name;
+                    inherit machine;
                     generator = "yggdrasil";
                     file = "publicKey";
                     default = "";
                   }
                 )
-              ) (lib.attrNames roles.default.machines)
-            );
+              ))
+              (filter (key: key != ""))
+            ];
 
             # Collect Yggdrasil IPv6 addresses from all machines in the role
-            allowedYggdrasilIPs = lib.filter (ip: ip != "") (
-              map (
-                name:
-                lib.strings.trim (
+            allowedYggdrasilIPs = pipe (attrNames roles.default.machines) [
+              (map (
+                machine:
+                trim (
                   clanLib.getPublicValue {
                     flake = config.clan.core.settings.directory;
-                    machine = name;
+                    inherit machine;
                     generator = "yggdrasil";
                     file = "address";
                     default = "";
                   }
                 )
-              ) (lib.attrNames roles.default.machines)
-            );
+              ))
+              (filter (ip: ip != ""))
+            ];
 
           in
           {
@@ -236,8 +240,8 @@
             # Networking modules will then add themselves as peers, so we can
             # always use this to resolve a host via the best possible route,
             # doing fail-over if needed.
-            networking.extraHosts = lib.strings.concatStringsSep "\n" (
-              lib.filter (n: n != "") (
+            networking.extraHosts = concatStringsSep "\n" (
+              filter (n: n != "") (
                 map (
                   name:
                   let
@@ -250,7 +254,7 @@
                     };
                   in
                   "${ip} ${name}.${config.clan.core.settings.domain}"
-                ) (lib.attrNames roles.default.machines)
+                ) (attrNames roles.default.machines)
               )
             );
 
@@ -287,8 +291,8 @@
             # Set up credential loading ourselves to work with both old and new nixpkgs modules
             # Use mkForce to override any nixpkgs-set LoadCredential (new module adds its own)
             systemd.services.yggdrasil.serviceConfig.LoadCredential =
-              lib.mkForce "private-key:${config.clan.core.vars.generators.yggdrasil.files.privateKey.path}";
-            systemd.services.yggdrasil.serviceConfig.BindReadOnlyPaths = lib.mkForce [
+              mkForce "private-key:${config.clan.core.vars.generators.yggdrasil.files.privateKey.path}";
+            systemd.services.yggdrasil.serviceConfig.BindReadOnlyPaths = mkForce [
               "%d/private-key:/private-key"
             ];
 
@@ -298,11 +302,11 @@
               # We persist our keys with vars.
               persistentKeys = false;
               settings = {
-                Listen = lib.mapAttrsToList (protocol: port: "${protocol}://[::]:${toString port}") settings.ports;
+                Listen = mapAttrsToList (protocol: port: "${protocol}://[::]:${toString port}") settings.ports;
                 # Point to the credential-mounted path (works with both old and new modules)
                 PrivateKeyPath = "/private-key";
                 IfName = "ygg";
-                Peers = lib.lists.uniqueStrings (exportedPeers ++ settings.extraPeers);
+                Peers = uniqueStrings (exportedPeers ++ settings.extraPeers);
                 AllowedEncryptionPublicKeys = allowedPublicKeys;
                 NodeInfoPrivacy = true;
                 MulticastInterfaces = settings.multicastInterfaces;
@@ -321,14 +325,14 @@
 
               # Restrict ygg interface to only allow traffic from clan members
               # (iptables)
-              extraCommands = lib.mkIf (!config.networking.nftables.enable) ''
+              extraCommands = mkIf (!config.networking.nftables.enable) ''
                 # Create chain for yggdrasil input filtering
                 ip6tables -N ygg-input 2>/dev/null || true
                 ip6tables -F ygg-input
 
                 # Allow traffic from clan member IPs to continue to port-based firewall rules
-                ${lib.concatMapStringsSep "\n    " (
-                  ip: "ip6tables -A ygg-input -s ${lib.escapeShellArg ip} -i ygg -j RETURN"
+                ${concatMapStringsSep "\n    " (
+                  ip: "ip6tables -A ygg-input -s ${escapeShellArg ip} -i ygg -j RETURN"
                 ) allowedYggdrasilIPs}
 
                 # Drop all other traffic on ygg interface
@@ -338,7 +342,7 @@
                 ip6tables -I INPUT -i ygg -j ygg-input
               '';
 
-              extraStopCommands = lib.mkIf (!config.networking.nftables.enable) ''
+              extraStopCommands = mkIf (!config.networking.nftables.enable) ''
                 # Remove yggdrasil chain on firewall stop
                 ip6tables -D INPUT -i ygg -j ygg-input 2>/dev/null || true
                 ip6tables -F ygg-input 2>/dev/null || true
@@ -348,7 +352,7 @@
 
             # Restrict ygg interface to only allow traffic from clan members
             # (nftables)
-            networking.nftables.tables.yggdrasil-filter = lib.mkIf config.networking.nftables.enable {
+            networking.nftables.tables.yggdrasil-filter = mkIf config.networking.nftables.enable {
               family = "ip6";
               content = ''
                 chain input {
@@ -356,7 +360,7 @@
 
                   # Only apply to ygg interface
                   iifname "ygg" ip6 saddr {
-                    ${lib.concatMapStringsSep ",\n        " (ip: "${ip}") allowedYggdrasilIPs}
+                    ${concatMapStringsSep ",\n        " (ip: "${ip}") allowedYggdrasilIPs}
                   } counter return comment "allow clan yggdrasil IPs to continue to port-based firewall"
 
                   # Drop all other traffic on ygg interface
