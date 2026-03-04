@@ -100,7 +100,7 @@
           start_all()
           machine.wait_for_unit("multi-user.target")
 
-          # ── Test 1: Activation scripts ran and created tmpfs mounts ──
+          # ── Test 1: Activation scripts ran and created ramfs mounts ──
           machine.succeed("mountpoint -q /run/secrets")
           print("✓ /run/secrets is a mountpoint")
 
@@ -108,12 +108,12 @@
           print("✓ /run/user-secrets is a mountpoint")
 
           mount_type = machine.succeed("findmnt -n -o FSTYPE /run/secrets").strip()
-          assert mount_type == "tmpfs", f"Expected tmpfs, got '{mount_type}'"
-          print("✓ /run/secrets is tmpfs")
+          assert mount_type == "ramfs", f"Expected ramfs, got '{mount_type}'"
+          print("✓ /run/secrets is ramfs")
 
           mount_type = machine.succeed("findmnt -n -o FSTYPE /run/user-secrets").strip()
-          assert mount_type == "tmpfs", f"Expected tmpfs, got '{mount_type}'"
-          print("✓ /run/user-secrets is tmpfs")
+          assert mount_type == "ramfs", f"Expected ramfs, got '{mount_type}'"
+          print("✓ /run/user-secrets is ramfs")
 
           # ── Test 2: Service secrets decrypted at boot ───────────────
           result = machine.succeed("cat /run/secrets/test-generator/service-secret").strip()
@@ -156,7 +156,7 @@
           print("═══════════════════════════════════════════════════")
           print("  NixOS age backend integration tests passed!")
           print("  Tested: activation scripts, boot ordering,")
-          print("  tmpfs, permissions, all secret phases")
+          print("  ramfs, permissions, all secret phases")
           print("═══════════════════════════════════════════════════")
         '';
       };

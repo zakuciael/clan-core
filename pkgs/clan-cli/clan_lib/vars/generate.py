@@ -20,7 +20,6 @@ from clan_lib.vars.generator import (
 )
 from clan_lib.vars.prompt import ask
 
-
 if TYPE_CHECKING:
     from pathlib import Path
 

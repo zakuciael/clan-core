@@ -368,20 +368,26 @@ class SecretStore(StoreBase):
             case PerMachine(machine=machine):
                 machine_key = self.decrypt_machine_key(machine)
             case Shared():
-                # For shared secrets, we need to find a machine whose key we have.
-                # We try using the user identity to decrypt any machine's key.
-                # The secret is encrypted to all machines' pubkeys, so any
-                # machine's privkey can decrypt it.
-                # We look for any machine key directory that exists.
+                # For shared secrets, try each machine's key until one can
+                # decrypt the secret. The secret may not be encrypted to all
+                # machines yet (e.g. before fix() re-encrypts it).
                 machines_dir = self.secrets_dir() / "age-keys" / "machines"
                 if machines_dir.exists():
                     for machine_dir in machines_dir.iterdir():
                         if machine_dir.is_dir():
                             try:
-                                machine_key = self.decrypt_machine_key(machine_dir.name)
-                                break
+                                candidate_key = self.decrypt_machine_key(
+                                    machine_dir.name
+                                )
+                                value = self._run_age_decrypt_with_key(
+                                    secret_file, candidate_key
+                                )
                             except ClanError:
                                 continue
+                            else:
+                                if self._secret_cache is not None:
+                                    self._secret_cache[secret_file] = value
+                                return value
             case PerExport(_):
                 msg = "PerExport vars are not implemented yet"
                 raise ClanError(msg)
@@ -504,13 +510,19 @@ class SecretStore(StoreBase):
         if "activation" in phases:
             for generator in generators:
                 for file in generator.files:
-                    if file.needed_for == "activation":
+                    if file.needed_for == "activation" and file.secret:
+                        secret_file = self.secret_path(generator.key, file.name)
+                        if not secret_file.exists():
+                            continue
+                        plaintext = self._run_age_decrypt_with_key(
+                            secret_file, machine_key
+                        )
                         target_path = (
                             output_dir / "activation" / generator.name / file.name
                         )
                         target_path.parent.mkdir(parents=True, exist_ok=True)
                         target_path.touch(mode=0o600)
-                        target_path.write_bytes(file.value)
+                        target_path.write_bytes(plaintext)
                         target_path.chmod(file.mode)
 
         # Write hash for upload tracking

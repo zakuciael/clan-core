@@ -1,4 +1,5 @@
 {
+  _class,
   config,
   options,
   lib,
@@ -9,6 +10,8 @@ let
   secretLocation = config.clan.core.vars.age.secretLocation;
   clanDir = config.clan.core.settings.directory;
   machineName = config.clan.core.settings.machine.name;
+  isNixOS = _class == "nixos";
+  isDarwin = _class == "darwin";
 
   # Compute the nix store path for an encrypted .age file in the flake repo.
   # Per-machine secrets: secrets/clan-vars/per-machine/{machine}/{generator}/{name}/{name}.age
@@ -71,11 +74,54 @@ let
       ''
     ) phaseFiles;
 
+  # Cross-platform secret filesystem setup.
+  # Linux: ramfs (secrets never touch disk, no swap)
+  # macOS: hdiutil RAM disk with HFS (closest equivalent)
+  mountSecretFs = pkgs.writeShellApplication {
+    name = "mount-secret-fs";
+    runtimeInputs = [ pkgs.coreutils ];
+    text = ''
+      set -efu -o pipefail
+      target="$1"
+      mkdir -p "$target"
+
+      case "$(uname)" in
+        Linux)
+          if ! mountpoint -q "$target"; then
+            mount -t ramfs -o mode=0751,nodev,nosuid,noexec ramfs "$target"
+          fi
+          ;;
+        Darwin)
+          # Check if already mounted (marker file)
+          if [ -f "$target/.age-secretfs" ]; then
+            exit 0
+          fi
+          # 64MB RAM disk: size in 512-byte sectors
+          numsectors=$(( 64 * 1024 * 1024 / 512 ))
+          diskpath=$(hdiutil attach -nomount "ram://$numsectors" | tr -d '[:space:]')
+          newfs_hfs -s "$diskpath"
+          mount -t hfs -o nobrowse,nodev,nosuid,-m=0751 "$diskpath" "$target"
+          # Marker so we know it's already set up
+          touch "$target/.age-secretfs"
+          ;;
+        *)
+          echo "Unsupported OS: $(uname)" >&2
+          exit 1
+          ;;
+      esac
+
+      chmod 751 "$target"
+    '';
+  };
+
   decryptAgeSecrets = pkgs.writeShellApplication {
     name = "decrypt-age-secrets";
     runtimeInputs = [
       pkgs.age
       pkgs.coreutils
+      mountSecretFs
+    ]
+    ++ lib.optionals isNixOS [
       pkgs.move-mount-beneath
     ];
     text = ''
@@ -85,24 +131,33 @@ let
       target="$2"    # target mount point (e.g. /run/secrets)
       phase="$3"     # phase name (e.g. "services", "users")
 
-      mkdir -p "$target".tmp "$target"
-      if mountpoint -q "$target"; then
-        # Prepare new mount with secrets
-        mount -t tmpfs -o noswap tmpfs "$target".tmp
-        chmod 511 "$target".tmp
-      else
-        mount -t tmpfs -o noswap tmpfs "$target"
-        chmod 511 "$target"
-        # Point .tmp to the same place since there's no old mount to replace
-        ln -sfn "$target" "$target".tmp || true
-      fi
+    ''
+    + (
+      if isNixOS then
+        ''
+          # NixOS: atomic mount replacement using move-mount-beneath
+          mkdir -p "$target".tmp "$target"
+          if mountpoint -q "$target"; then
+            mount-secret-fs "$target".tmp
+          else
+            mount-secret-fs "$target"
+            ln -sfn "$target" "$target".tmp || true
+          fi
 
-      # The effective target for writing files
-      if mountpoint -q "$target".tmp && [ "$target".tmp != "$target" ]; then
-        effective_target="$target".tmp
+          if mountpoint -q "$target".tmp && [ "$target".tmp != "$target" ]; then
+            effective_target="$target".tmp
+          else
+            effective_target="$target"
+          fi
+        ''
       else
-        effective_target="$target"
-      fi
+        ''
+          # Darwin: simple RAM disk mount
+          mount-secret-fs "$target"
+          effective_target="$target"
+        ''
+    )
+    + ''
 
       # Decrypt and set permissions (generated from Nix, sources from nix store)
       case "$phase" in
@@ -114,6 +169,8 @@ let
           ;;
       esac
 
+    ''
+    + lib.optionalString isNixOS ''
       # If we used .tmp, atomically move beneath the old mount
       if mountpoint -q "$target".tmp && [ "$(stat -c %d "$target".tmp)" != "$(stat -c %d "$target")" ]; then
         move-mount --detached --beneath "$target".tmp "$target"
@@ -125,8 +182,11 @@ let
   };
 
   useSystemdActivation =
-    (options.systemd ? sysusers && config.systemd.sysusers.enable)
-    || (options.services ? userborn && config.services.userborn.enable);
+    isNixOS
+    && (
+      (options.systemd ? sysusers && config.systemd.sysusers.enable)
+      || (options.services ? userborn && config.services.userborn.enable)
+    );
 
   normalSecrets = lib.any (
     gen: lib.any (file: file.neededFor == "services") (lib.attrValues gen.files)
@@ -134,11 +194,10 @@ let
   userSecrets = lib.any (gen: lib.any (file: file.neededFor == "users") (lib.attrValues gen.files)) (
     lib.attrValues config.clan.core.vars.generators
   );
+
   keyFile = "${secretLocation}/key.txt";
 in
 {
-  _class = "nixos";
-
   options.clan.core.vars.age = {
     secretLocation = lib.mkOption {
       type = lib.types.path;
@@ -148,6 +207,7 @@ in
       '';
     };
   };
+
   config = {
     clan.core.vars.settings.fileModule =
       lib.mkIf (config.clan.core.vars.settings.secretStore == "age")
@@ -167,7 +227,9 @@ in
                 throw "unknown neededFor ${file.config.neededFor}";
           }
         );
-
+  }
+  # ── NixOS: activation scripts ──────────────────────────────────────
+  // lib.optionalAttrs isNixOS {
     system.activationScripts =
       lib.mkIf ((config.clan.core.vars.settings.secretStore == "age") && !useSystemdActivation)
         {
@@ -206,9 +268,9 @@ in
               supportsDryActivation = true;
             }
           );
-
         };
 
+    # ── NixOS: systemd services (sysusers/userborn) ────────────────────
     systemd.services =
       lib.mkIf ((config.clan.core.vars.settings.secretStore == "age") && useSystemdActivation)
         {
@@ -238,7 +300,18 @@ in
               RemainAfterExit = true;
             };
           };
-
         };
+  }
+  # ── Darwin: launchd + activation ───────────────────────────────────
+  // lib.optionalAttrs isDarwin {
+    launchd.daemons = lib.mkIf (config.clan.core.vars.settings.secretStore == "age") {
+      age-decrypt-secrets = lib.mkIf normalSecrets {
+        command = "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} /run/secrets services";
+        serviceConfig = {
+          RunAtLoad = true;
+          KeepAlive = false;
+        };
+      };
+    };
   };
 }

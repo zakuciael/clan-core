@@ -48,6 +48,8 @@ in
   ]
   ++ lib.optionals (_class == "nixos") [
     ./secret/password-store.nix
+  ]
+  ++ lib.optionals (_class == "nixos" || _class == "darwin") [
     ./secret/age.nix
   ];
 
