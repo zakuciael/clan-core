@@ -2257,30 +2257,30 @@
 <a href="#__codelineno-0-6" id="__codelineno-0-6" name="__codelineno-0-6"></a>│   └── minimal: for clans managed via (G)UI
 <a href="#__codelineno-0-7" id="__codelineno-0-7" name="__codelineno-0-7"></a>Available 'disko' templates
 <a href="#__codelineno-0-8" id="__codelineno-0-8" name="__codelineno-0-8"></a>├── &lt;builtin&gt;
-<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="hll">│   └── single-disk: A simple ext4 disk with a single partition
+<a href="#__codelineno-0-9" id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="hll">│   └── ext4-single-disk: A simple ext4 disk with a single partition
 </span><a href="#__codelineno-0-10" id="__codelineno-0-10" name="__codelineno-0-10"></a>Available 'machine' templates
 <a href="#__codelineno-0-11" id="__codelineno-0-11" name="__codelineno-0-11"></a>├── &lt;builtin&gt;
 <a href="#__codelineno-0-12" id="__codelineno-0-12" name="__codelineno-0-12"></a>│   ├── flash-installer: Initialize a new flash-installer machine
 <a href="#__codelineno-0-13" id="__codelineno-0-13" name="__codelineno-0-13"></a>│   └── new-machine: Initialize a new machine
 </code></pre></div>
-<p>For this guide we will select the <code>single-disk</code> template, that uses <code>A simple ext4 disk with a single partition</code>.</p>
+<p>For this guide we will select the <code>ext4-single-disk</code> template, that uses <code>A simple ext4 disk with a single partition</code>.</p>
 <div class="admonition tip">
 <p class="admonition-title">Tip</p>
 <p>For advanced partitioning, see <a href="https://github.com/nix-community/disko-templates">Disko templates</a> or <a href="https://github.com/nix-community/disko/tree/master/example">Disko examples</a>.
 You can also <a href="https://docs.clan.lol/guides/disko-templates/community/">contribute a disk template to Clan core</a></p>
 </div>
 <p>To setup a disk schema for a machine run</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>single-disk<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">""</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-1-1" id="__codelineno-1-1" name="__codelineno-1-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>ext4-single-disk<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">""</span>
 </code></pre></div>
 <p>Which should fail and give the valid options for the specific hardware:</p>
 <div class="highlight"><pre><span></span><code><a href="#__codelineno-2-1" id="__codelineno-2-1" name="__codelineno-2-1"></a>Invalid value  for placeholder mainDisk - Valid options:
 <a href="#__codelineno-2-2" id="__codelineno-2-2" name="__codelineno-2-2"></a>/dev/disk/by-id/nvme-WD_PC_SN740_SDDQNQD-512G-1201_232557804368
 </code></pre></div>
 <p>Re-run the command with the correct disk:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>single-disk<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">"/dev/disk/by-id/nvme-WD_PC_SN740_SDDQNQD-512G-1201_232557804368"</span>
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-3-1" id="__codelineno-3-1" name="__codelineno-3-1"></a>clan<span class="w"> </span>templates<span class="w"> </span>apply<span class="w"> </span>disk<span class="w"> </span>ext4-single-disk<span class="w"> </span><span class="nv">$MACHINE_NAME</span><span class="w"> </span>--set<span class="w"> </span>mainDisk<span class="w"> </span><span class="s2">"/dev/disk/by-id/nvme-WD_PC_SN740_SDDQNQD-512G-1201_232557804368"</span>
 </code></pre></div>
 <p>It should now be successful, in our example for server with an output like:</p>
-<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>Applied disk template 'single-disk' to machine 'server'
+<div class="highlight"><pre><span></span><code><a href="#__codelineno-4-1" id="__codelineno-4-1" name="__codelineno-4-1"></a>Applied disk template 'ext4-single-disk' to machine 'server'
 </code></pre></div>
 <p>A <abbr title="Declarative disk partitioning tool defining disk layouts in Nix.">disko</abbr>.nix file is created in <code>machines/$MACHINE_NAME</code> at this point.
 You can have a look and customize it if needed.</p>
