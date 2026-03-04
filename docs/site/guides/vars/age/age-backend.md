@@ -60,10 +60,16 @@ In your `clan.nix`:
   # Select the age backend
   vars.settings.secretStore = "age";
 
-  # Your public key(s) as recipients for each machine
-  vars.settings.recipients.hosts.my-machine = [
+  # Your public key(s) as default recipients for all machines
+  vars.settings.recipients.default = [
     "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"
   ];
+
+  # Optionally override recipients for specific machines
+  # vars.settings.recipients.hosts.my-machine = [
+  #   "age1ql3z7hjy54pw3hyww5ayyfg7zqgvc7w3j2elw8zmrj2kg5sfn9aqmcac8p"
+  #   "age1another..."
+  # ];
 }
 ```
 
