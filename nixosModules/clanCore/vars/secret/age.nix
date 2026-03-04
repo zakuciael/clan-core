@@ -68,23 +68,16 @@ let
 
         age --decrypt -i "$key" -o "$dest" "$encrypted_file"
 
-        # Apply permissions from manifest
+        # Apply permissions from manifest (mode, owner, group are always present)
         manifest_key="$phase/$name"
-        mode=$(jq -r --arg k "$manifest_key" '.[$k].mode // empty' "$manifest" 2>/dev/null || true)
-        owner=$(jq -r --arg k "$manifest_key" '.[$k].owner // empty' "$manifest" 2>/dev/null || true)
-        group=$(jq -r --arg k "$manifest_key" '.[$k].group // empty' "$manifest" 2>/dev/null || true)
+        mode=$(jq -r --arg k "$manifest_key" '.[$k].mode' "$manifest")
+        owner=$(jq -r --arg k "$manifest_key" '.[$k].owner' "$manifest")
+        group=$(jq -r --arg k "$manifest_key" '.[$k].group' "$manifest")
 
-        if [ -n "$mode" ]; then
-          # mode is stored as decimal integer in JSON, convert to octal for chmod
-          octal_mode=$(printf '%o' "$mode")
-          chmod "$octal_mode" "$dest"
-        else
-          chmod 0400 "$dest"
-        fi
-
-        if [ -n "$owner" ] || [ -n "$group" ]; then
-          chown "''${owner:-root}:''${group:-root}" "$dest"
-        fi
+        # mode is stored as decimal integer in JSON, convert to octal for chmod
+        octal_mode=$(printf '%o' "$mode")
+        chmod "$octal_mode" "$dest"
+        chown "$owner:$group" "$dest"
       done
 
       # If we used .tmp, atomically move beneath the old mount
@@ -125,21 +118,15 @@ let
 
         age --decrypt -i "$key" -o "$dest" "$encrypted_file"
 
+        # Apply permissions from manifest (mode, owner, group are always present)
         manifest_key="$phase/$name"
-        mode=$(jq -r --arg k "$manifest_key" '.[$k].mode // empty' "$manifest" 2>/dev/null || true)
-        owner=$(jq -r --arg k "$manifest_key" '.[$k].owner // empty' "$manifest" 2>/dev/null || true)
-        group=$(jq -r --arg k "$manifest_key" '.[$k].group // empty' "$manifest" 2>/dev/null || true)
+        mode=$(jq -r --arg k "$manifest_key" '.[$k].mode' "$manifest")
+        owner=$(jq -r --arg k "$manifest_key" '.[$k].owner' "$manifest")
+        group=$(jq -r --arg k "$manifest_key" '.[$k].group' "$manifest")
 
-        if [ -n "$mode" ]; then
-          octal_mode=$(printf '%o' "$mode")
-          chmod "$octal_mode" "$dest"
-        else
-          chmod 0400 "$dest"
-        fi
-
-        if [ -n "$owner" ] || [ -n "$group" ]; then
-          chown "''${owner:-root}:''${group:-root}" "$dest"
-        fi
+        octal_mode=$(printf '%o' "$mode")
+        chmod "$octal_mode" "$dest"
+        chown "$owner:$group" "$dest"
       done
     '';
   };
