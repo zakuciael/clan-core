@@ -486,11 +486,11 @@ class SecretStore(StoreBase):
         output_dir: Path,
         phases: list[str],
     ) -> None:
-        """Prepare the machine private key for deployment.
+        """Prepare the machine private key and activation secrets for deployment.
 
-        Only the decrypted machine private key is uploaded. Encrypted .age
-        files are included in the nix store as part of the system closure
-        and referenced directly by the NixOS decryption scripts.
+        The decrypted machine private key is uploaded for on-target decryption
+        of users/services secrets. Activation secrets are decrypted here and
+        uploaded as plaintext (same approach as sops backend).
         """
         self.ensure_machine_key(machine)
 
@@ -499,6 +499,19 @@ class SecretStore(StoreBase):
         key_file = output_dir / "key.txt"
         key_file.touch(mode=0o600)
         key_file.write_bytes(machine_key)
+
+        # Decrypt and upload activation secrets as plaintext
+        if "activation" in phases:
+            for generator in generators:
+                for file in generator.files:
+                    if file.needed_for == "activation":
+                        target_path = (
+                            output_dir / "activation" / generator.name / file.name
+                        )
+                        target_path.parent.mkdir(parents=True, exist_ok=True)
+                        target_path.touch(mode=0o600)
+                        target_path.write_bytes(file.value)
+                        target_path.chmod(file.mode)
 
         # Write hash for upload tracking
         hash_data = self.generate_hash(machine)

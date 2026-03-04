@@ -124,23 +124,6 @@ let
     '';
   };
 
-  decryptActivationSecrets = pkgs.writeShellApplication {
-    name = "decrypt-activation-secrets";
-    runtimeInputs = [
-      pkgs.age
-      pkgs.coreutils
-    ];
-    text = ''
-      set -efu -o pipefail
-
-      key="$1"       # path to age key file
-      target="$2"    # target directory
-
-      # Decrypt and set permissions (generated from Nix, sources from nix store)
-      ${phaseDecryptSnippet "activation" "$target"}
-    '';
-  };
-
   useSystemdActivation =
     (options.systemd ? sysusers && config.systemd.sysusers.enable)
     || (options.services ? userborn && config.services.userborn.enable);
@@ -151,10 +134,6 @@ let
   userSecrets = lib.any (gen: lib.any (file: file.neededFor == "users") (lib.attrValues gen.files)) (
     lib.attrValues config.clan.core.vars.generators
   );
-  activationSecrets = lib.any (
-    gen: lib.any (file: file.neededFor == "activation") (lib.attrValues gen.files)
-  ) (lib.attrValues config.clan.core.vars.generators);
-
   keyFile = "${secretLocation}/key.txt";
 in
 {
@@ -181,7 +160,7 @@ in
               else if file.config.neededFor == "services" then
                 "/run/secrets/${file.config.generatorName}/${file.config.name}"
               else if file.config.neededFor == "activation" then
-                "/run/activation-secrets/${file.config.generatorName}/${file.config.name}"
+                "${secretLocation}/activation/${file.config.generatorName}/${file.config.name}"
               else if file.config.neededFor == "partitioning" then
                 "/run/partitioning-secrets/${file.config.generatorName}/${file.config.name}"
               else
@@ -227,21 +206,7 @@ in
               supportsDryActivation = true;
             }
           );
-          setupActivationSecrets = lib.mkIf activationSecrets (
-            lib.stringAfter
-              [
-                "specialfs"
-              ]
-              ''
-                [ -e /run/current-system ] || echo setting up age activation secrets...
-                ${decryptActivationSecrets}/bin/decrypt-activation-secrets \
-                  "${keyFile}" \
-                  /run/activation-secrets
-              ''
-            // lib.optionalAttrs (config.system ? dryActivationScript) {
-              supportsDryActivation = true;
-            }
-          );
+
         };
 
     systemd.services =
@@ -273,18 +238,7 @@ in
               RemainAfterExit = true;
             };
           };
-          age-decrypt-activation-secrets = lib.mkIf activationSecrets {
-            wantedBy = [ "sysinit.target" ];
-            unitConfig.DefaultDependencies = "no";
 
-            serviceConfig = {
-              Type = "oneshot";
-              ExecStart = [
-                "${decryptActivationSecrets}/bin/decrypt-activation-secrets ${keyFile} /run/activation-secrets"
-              ];
-              RemainAfterExit = true;
-            };
-          };
         };
   };
 }

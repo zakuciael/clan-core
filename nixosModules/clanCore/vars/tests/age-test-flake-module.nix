@@ -12,7 +12,7 @@
           test.useContainers = false;
 
           machines.machine =
-            { lib, ... }:
+            { lib, pkgs, ... }:
             let
               # Pre-generated fixture: machine private key.
               # Encrypted .age files are in secrets/clan-vars/ (referenced via
@@ -70,14 +70,22 @@
                 '';
               };
 
-              # ── Simulate upload: place only the machine key ──
-              # In production, `clan machines update` uploads the machine key via SSH.
+              # ── Simulate upload: place machine key + activation secrets ──
+              # In production, `clan machines update` uploads the machine key
+              # and pre-decrypted activation secrets via SSH.
               # Encrypted .age files come from the nix store (via settings.directory).
               system.activationScripts.mockAgeUpload = {
                 text = ''
                   mkdir -p /etc/secret-vars
                   cp ${fixtures}/key.txt /etc/secret-vars/key.txt
                   chmod 600 /etc/secret-vars/key.txt
+
+                  # Simulate activation secrets uploaded as plaintext by the deployer
+                  mkdir -p /etc/secret-vars/activation/test-generator
+                  ${pkgs.age}/bin/age --decrypt -i /etc/secret-vars/key.txt \
+                    -o /etc/secret-vars/activation/test-generator/activation-secret \
+                    ${./secrets/clan-vars/per-machine/machine/test-generator/activation-secret/activation-secret.age}
+                  chmod 400 /etc/secret-vars/activation/test-generator/activation-secret
                 '';
                 deps = [ "specialfs" ];
               };
@@ -85,7 +93,6 @@
               # Ensure age.nix activation scripts run after our mock upload
               system.activationScripts.setupSecrets.deps = [ "mockAgeUpload" ];
               system.activationScripts.setupUserSecrets.deps = [ "mockAgeUpload" ];
-              system.activationScripts.setupActivationSecrets.deps = [ "mockAgeUpload" ];
             };
         };
 
@@ -122,10 +129,10 @@
           assert result == "per-machine-user-secret", f"Got '{result}'"
           print("✓ User secret decrypted on boot")
 
-          # ── Test 4: Activation secrets decrypted ────────────────────
-          result = machine.succeed("cat /run/activation-secrets/test-generator/activation-secret").strip()
+          # ── Test 4: Activation secrets available (uploaded as plaintext) ─
+          result = machine.succeed("cat /etc/secret-vars/activation/test-generator/activation-secret").strip()
           assert result == "activation-secret-content", f"Got '{result}'"
-          print("✓ Activation secret decrypted on boot")
+          print("✓ Activation secret available (uploaded plaintext)")
 
           # ── Test 5: Permissions applied ─────────────────────────────
           stat_result = machine.succeed("stat -c '%U:%G' /run/secrets/perm-generator/perm-secret").strip()

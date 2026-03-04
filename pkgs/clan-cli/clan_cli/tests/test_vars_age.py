@@ -658,12 +658,16 @@ def test_age_populate_dir(
         key_content = key_file.read_text()
         assert "AGE-SECRET-KEY-" in key_content
 
-        # Only the machine key is uploaded — encrypted .age files are
-        # delivered via the nix store as part of the system closure
+        # Service/user secrets are delivered via the nix store,
+        # but activation secrets are uploaded as plaintext
         assert not (output_dir / "secrets").exists()
         assert not (output_dir / "user-secrets").exists()
-        assert not (output_dir / "activation").exists()
         assert not (output_dir / "manifest.json").exists()
+
+        # Activation secrets are decrypted and uploaded as plaintext
+        act_file = output_dir / "activation" / "gen_act" / "act_secret"
+        assert act_file.exists()
+        assert act_file.read_bytes() == b"activation-secret"
 
         # .age_info hash file for upload tracking
         assert (output_dir / ".age_info").exists()
