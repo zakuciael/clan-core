@@ -442,34 +442,26 @@ class SecretStore(StoreBase):
         return deleted_files
 
     # ── Upload / deployment ───────────────────────────────────────────────
+    #
+    # Encrypted .age files are included in the nix store as part of the
+    # system closure (referenced directly from the flake directory).
+    # Only the machine private key needs to be uploaded out-of-band,
+    # since it must not be in the world-readable nix store.
 
     def generate_hash(
-        self, machine: str, generators: Sequence[GeneratorStore]
+        self,
+        machine: str,
     ) -> bytes:
-        """Generate a hash to track upload state."""
-        manifest_parts = []
-        for generator in generators:
-            for file in generator.files:
-                if file.secret:
-                    secret_file = self.secret_path(generator.key, file.name)
-                    if secret_file.exists():
-                        mtime = secret_file.stat().st_mtime
-                        manifest_parts.append(f"{secret_file}:{mtime}")
-
-        # Also include the machine key modification time
+        """Generate a hash to track machine key upload state."""
         key_file = self.machine_encrypted_key_file(machine)
         if key_file.exists():
             mtime = key_file.stat().st_mtime
-            manifest_parts.append(f"{key_file}:{mtime}")
+            return f"{key_file}:{mtime}".encode()
+        return b""
 
-        manifest = "\n".join(sorted(manifest_parts))
-        return manifest.encode()
-
-    def needs_upload(
-        self, machine: str, host: Host, generators: Sequence[GeneratorStore]
-    ) -> bool:
-        """Check if secrets need to be re-uploaded."""
-        local_hash = self.generate_hash(machine, generators)
+    def needs_upload(self, machine: str, host: Host) -> bool:
+        """Check if the machine key needs to be re-uploaded."""
+        local_hash = self.generate_hash(machine)
         if not local_hash:
             return True
 
@@ -494,14 +486,11 @@ class SecretStore(StoreBase):
         output_dir: Path,
         phases: list[str],
     ) -> None:
-        """Prepare encrypted secrets and machine key for deployment.
+        """Prepare the machine private key for deployment.
 
-        Uploads:
-        - key.txt: decrypted machine private key
-        - Encrypted .age files organized by phase
-
-        File permissions (owner, group, mode) are handled by the NixOS module
-        which interpolates them directly from Nix config into the decryption scripts.
+        Only the decrypted machine private key is uploaded. Encrypted .age
+        files are included in the nix store as part of the system closure
+        and referenced directly by the NixOS decryption scripts.
         """
         self.ensure_machine_key(machine)
 
@@ -511,40 +500,14 @@ class SecretStore(StoreBase):
         key_file.touch(mode=0o600)
         key_file.write_bytes(machine_key)
 
-        phase_dir_map = {
-            "users": "user-secrets",
-            "services": "secrets",
-            "activation": "activation",
-            "partitioning": "partitioning",
-        }
-
-        for phase, dir_name in phase_dir_map.items():
-            if phase not in phases:
-                continue
-            phase_dir = output_dir / dir_name
-            phase_dir.mkdir(parents=True, exist_ok=True)
-            for generator in generators:
-                for file in generator.files:
-                    if not file.deploy or not file.secret:
-                        continue
-                    if file.needed_for != phase:
-                        continue
-                    src = self.secret_path(generator.key, file.name)
-                    if not src.exists():
-                        continue
-                    dest_dir = phase_dir / generator.name
-                    dest_dir.mkdir(parents=True, exist_ok=True)
-                    dest = dest_dir / f"{file.name}.age"
-                    shutil.copy2(src, dest)
-
         # Write hash for upload tracking
-        hash_data = self.generate_hash(machine, generators)
+        hash_data = self.generate_hash(machine)
         if hash_data:
             (output_dir / ".age_info").write_bytes(hash_data)
 
     @override
     def get_upload_directory(self, machine: str) -> str:
-        """Get the target directory for secret upload."""
+        """Get the target directory for machine key upload."""
         return self.flake.select_machine(
             machine,
             "config.clan.core.vars.age.secretLocation",
@@ -558,13 +521,13 @@ class SecretStore(StoreBase):
         host: Host,
         phases: list[str],
     ) -> None:
-        """Upload encrypted secrets and machine key to the target."""
-        if "partitioning" in phases:
-            msg = "Cannot upload partitioning secrets"
-            raise NotImplementedError(msg)
+        """Upload the machine private key to the target.
 
-        if not self.needs_upload(machine, host, generators):
-            log.info("Secrets already uploaded")
+        Encrypted secrets are delivered via the nix store as part of the
+        system closure. Only the machine key needs out-of-band upload.
+        """
+        if not self.needs_upload(machine, host):
+            log.info("Machine key already uploaded")
             return
 
         with TemporaryDirectory(prefix="age-upload-") as _tempdir:

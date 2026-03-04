@@ -658,23 +658,21 @@ def test_age_populate_dir(
         key_content = key_file.read_text()
         assert "AGE-SECRET-KEY-" in key_content
 
-        # Encrypted .age files exist in the right directories
-        assert (output_dir / "secrets" / "gen_svc" / "svc_secret.age").exists()
-        assert (output_dir / "user-secrets" / "gen_usr" / "usr_secret.age").exists()
-        assert (output_dir / "activation" / "gen_act" / "act_secret.age").exists()
-        assert (output_dir / "secrets" / "gen_perm" / "perm_secret.age").exists()
-
-        # No manifest.json — permissions are handled by Nix interpolation
+        # Only the machine key is uploaded — encrypted .age files are
+        # delivered via the nix store as part of the system closure
+        assert not (output_dir / "secrets").exists()
+        assert not (output_dir / "user-secrets").exists()
+        assert not (output_dir / "activation").exists()
         assert not (output_dir / "manifest.json").exists()
 
-        # Encrypted files are actually encrypted (not plaintext)
-        svc_age = (output_dir / "secrets" / "gen_svc" / "svc_secret.age").read_text()
-        assert "BEGIN AGE ENCRYPTED FILE" in svc_age
+        # .age_info hash file for upload tracking
+        assert (output_dir / ".age_info").exists()
 
-        # Can decrypt with the key.txt from the upload dir
+        # Can decrypt a secret from the repo with the machine key
+        svc_secret_file = store.secret_path(gen_svc.key, "svc_secret")
         result = subprocess.run(
             ["age", "--decrypt", "-i", str(key_file)],
-            input=(output_dir / "secrets" / "gen_svc" / "svc_secret.age").read_bytes(),
+            input=svc_secret_file.read_bytes(),
             capture_output=True,
             check=True,
         )
@@ -810,22 +808,21 @@ def test_age_generate_hash(
     flake: ClanFlake,
     age_keys: list[KeyPair],
 ) -> None:
-    """Test generate_hash returns consistent hashes."""
+    """Test generate_hash tracks machine key state."""
     flake_obj, _ = setup_age_flake(flake, monkeypatch, age_keys[0])
     store = age.SecretStore(flake=flake_obj)
 
-    var = make_var("my_secret", machines=["my_machine"])
-    gen = make_generator("my_gen", PerMachine("my_machine"), flake_obj, files=[var])
-    store._set(gen, var, b"secret-value")
+    # Ensure machine key exists
+    store.ensure_machine_key("my_machine")
 
-    hash1 = store.generate_hash("my_machine", [gen])
-    hash2 = store.generate_hash("my_machine", [gen])
+    hash1 = store.generate_hash("my_machine")
+    hash2 = store.generate_hash("my_machine")
     assert hash1 is not None
     assert hash1 == hash2
 
-    # Change secret, hash should change
-    store._set(gen, var, b"different-value")
-    hash3 = store.generate_hash("my_machine", [gen])
+    # Re-key machine key, hash should change
+    store.rekey_machine_key("my_machine")
+    hash3 = store.generate_hash("my_machine")
     assert hash3 != hash1
 
 
@@ -836,12 +833,9 @@ def test_age_generate_hash_empty(
     flake: ClanFlake,
     age_keys: list[KeyPair],
 ) -> None:
-    """Test generate_hash with no secrets returns None."""
+    """Test generate_hash with no machine key returns empty bytes."""
     flake_obj, _ = setup_age_flake(flake, monkeypatch, age_keys[0])
     store = age.SecretStore(flake=flake_obj)
 
-    gen = make_generator("empty_gen", PerMachine("my_machine"), flake_obj, files=[])
-    result = store.generate_hash("my_machine", [gen])
-    # With no secret files, hash should be None or empty
-    # (depends on implementation — just verify no crash)
-    assert result is None or isinstance(result, bytes)
+    result = store.generate_hash("nonexistent_machine")
+    assert result == b""

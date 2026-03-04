@@ -14,9 +14,9 @@
           machines.machine =
             { lib, ... }:
             let
-              # Pre-generated fixtures: machine keypair + age-encrypted secrets.
-              # Encryption correctness is tested by the Python unit tests;
-              # this VM test verifies the NixOS module wires up correctly.
+              # Pre-generated fixture: machine private key.
+              # Encrypted .age files are in secrets/clan-vars/ (referenced via
+              # settings.directory) and included in the nix store automatically.
               fixtures = ./age-fixtures;
             in
             {
@@ -70,25 +70,14 @@
                 '';
               };
 
-              # ── Simulate upload: place encrypted secrets before activation ──
-              # In production, `clan machines update` uploads these via SSH.
-              # Here we copy from the nix store so they're present when
-              # the age.nix activation scripts run on first boot.
-              # This must run before setupSecrets/setupUserSecrets/setupActivationSecrets.
+              # ── Simulate upload: place only the machine key ──
+              # In production, `clan machines update` uploads the machine key via SSH.
+              # Encrypted .age files come from the nix store (via settings.directory).
               system.activationScripts.mockAgeUpload = {
                 text = ''
                   mkdir -p /etc/secret-vars
                   cp ${fixtures}/key.txt /etc/secret-vars/key.txt
                   chmod 600 /etc/secret-vars/key.txt
-
-                  for dir in secrets user-secrets activation; do
-                    if [ -d ${fixtures}/$dir ]; then
-                      cp -r ${fixtures}/$dir /etc/secret-vars/
-                    fi
-                  done
-
-                  # nix store files are read-only; activation scripts need write access
-                  chmod -R u+w /etc/secret-vars/
                 '';
                 deps = [ "specialfs" ];
               };
@@ -133,12 +122,12 @@
           assert result == "per-machine-user-secret", f"Got '{result}'"
           print("✓ User secret decrypted on boot")
 
-          # ── Test 4: Activation secrets decrypted in-place ───────────
-          result = machine.succeed("cat /etc/secret-vars/activation/test-generator/activation-secret").strip()
+          # ── Test 4: Activation secrets decrypted ────────────────────
+          result = machine.succeed("cat /run/activation-secrets/test-generator/activation-secret").strip()
           assert result == "activation-secret-content", f"Got '{result}'"
           print("✓ Activation secret decrypted on boot")
 
-          # ── Test 5: Permissions applied from manifest ───────────────
+          # ── Test 5: Permissions applied ─────────────────────────────
           stat_result = machine.succeed("stat -c '%U:%G' /run/secrets/perm-generator/perm-secret").strip()
           assert stat_result == "nobody:nogroup", f"Got '{stat_result}'"
           print("✓ Custom owner/group applied")
@@ -151,13 +140,7 @@
           assert default_mode == "400", f"Got '{default_mode}'"
           print("✓ Default mode 0400 applied")
 
-          # ── Test 6: Encrypted source files still encrypted on disk ──
-          machine.succeed(
-              "grep -q 'BEGIN AGE ENCRYPTED FILE' /etc/secret-vars/secrets/test-generator/service-secret.age"
-          )
-          print("✓ Source .age files remain encrypted on disk")
-
-          # ── Test 7: Machine key exists but is protected ─────────────
+          # ── Test 6: Machine key exists but is protected ─────────────
           mode = machine.succeed("stat -c '%a' /etc/secret-vars/key.txt").strip()
           assert mode == "600", f"Expected 600, got '{mode}'"
           print("✓ Machine key has mode 0600")

@@ -7,6 +7,24 @@
 }:
 let
   secretLocation = config.clan.core.vars.age.secretLocation;
+  clanDir = config.clan.core.settings.directory;
+  machineName = config.clan.core.settings.machine.name;
+
+  # Compute the nix store path for an encrypted .age file in the flake repo.
+  # Per-machine secrets: secrets/clan-vars/per-machine/{machine}/{generator}/{name}/{name}.age
+  # Shared secrets:      secrets/clan-vars/shared/{generator}/{name}/{name}.age
+  encryptedSecretSource =
+    genName: fileName: isShared:
+    let
+      relPath =
+        if isShared then
+          "shared/${genName}/${fileName}"
+        else
+          "per-machine/${machineName}/${genName}/${fileName}";
+      storePath = clanDir + "/secrets/clan-vars/${relPath}/${fileName}.age";
+    in
+    # Only include if the file exists in the flake; otherwise skip.
+    if builtins.pathExists storePath then storePath else null;
 
   # Collect all secret files with their permissions, grouped by phase
   secretFiles = lib.concatLists (
@@ -15,9 +33,17 @@ let
       lib.concatLists (
         lib.mapAttrsToList (
           fileName: file:
-          lib.optional (file.secret && file.deploy) {
-            inherit genName fileName;
-            inherit (file) owner group mode neededFor;
+          let
+            src = encryptedSecretSource genName fileName file.share;
+          in
+          lib.optional (file.secret && file.deploy && src != null) {
+            inherit genName fileName src;
+            inherit (file)
+              owner
+              group
+              mode
+              neededFor
+              ;
           }
         ) gen.files
       )
@@ -25,26 +51,23 @@ let
   );
 
   # Generate a bash snippet that decrypts and sets permissions for files of a given phase.
-  # The phase name maps to the subdirectory in the upload directory (e.g. "secrets", "user-secrets").
+  # Source .age files come from the nix store (part of the system closure).
   phaseDecryptSnippet =
-    phase: phaseDirName: targetDir:
+    phase: targetDir:
     let
       phaseFiles = lib.filter (f: f.neededFor == phase) secretFiles;
     in
     lib.concatMapStringsSep "\n" (
       f:
       let
-        srcFile = "${secretLocation}/${phaseDirName}/${f.genName}/${f.fileName}.age";
         destFile = "${targetDir}/${f.genName}/${f.fileName}";
         destDir = "${targetDir}/${f.genName}";
       in
       ''
-        if [ -f "${srcFile}" ]; then
-          mkdir -p "${destDir}"
-          age --decrypt -i "$key" -o "${destFile}" "${srcFile}"
-          chmod ${f.mode} "${destFile}"
-          chown ${f.owner}:${f.group} "${destFile}"
-        fi
+        mkdir -p "${destDir}"
+        age --decrypt -i "$key" -o "${destFile}" "${f.src}"
+        chmod ${f.mode} "${destFile}"
+        chown ${f.owner}:${f.group} "${destFile}"
       ''
     ) phaseFiles;
 
@@ -60,7 +83,7 @@ let
 
       key="$1"       # path to age key file (key.txt)
       target="$2"    # target mount point (e.g. /run/secrets)
-      phase="$3"     # phase dir name (e.g. "secrets", "user-secrets")
+      phase="$3"     # phase name (e.g. "services", "users")
 
       mkdir -p "$target".tmp "$target"
       if mountpoint -q "$target"; then
@@ -81,13 +104,13 @@ let
         effective_target="$target"
       fi
 
-      # Decrypt and set permissions (generated from Nix)
+      # Decrypt and set permissions (generated from Nix, sources from nix store)
       case "$phase" in
-        user-secrets)
-          ${phaseDecryptSnippet "users" "user-secrets" "$effective_target"}
+        users)
+          ${phaseDecryptSnippet "users" "$effective_target"}
           ;;
-        secrets)
-          ${phaseDecryptSnippet "services" "secrets" "$effective_target"}
+        services)
+          ${phaseDecryptSnippet "services" "$effective_target"}
           ;;
       esac
 
@@ -111,10 +134,10 @@ let
       set -efu -o pipefail
 
       key="$1"       # path to age key file
-      target="$2"    # target directory (not a tmpfs mount)
+      target="$2"    # target directory
 
-      # Decrypt and set permissions (generated from Nix)
-      ${phaseDecryptSnippet "activation" "activation" "$target"}
+      # Decrypt and set permissions (generated from Nix, sources from nix store)
+      ${phaseDecryptSnippet "activation" "$target"}
     '';
   };
 
@@ -142,7 +165,7 @@ in
       type = lib.types.path;
       default = "/etc/secret-vars";
       description = ''
-        Location where the age secrets, machine key, and manifest are uploaded to.
+        Location where the age machine key is uploaded to.
       '';
     };
   };
@@ -158,7 +181,7 @@ in
               else if file.config.neededFor == "services" then
                 "/run/secrets/${file.config.generatorName}/${file.config.name}"
               else if file.config.neededFor == "activation" then
-                "${secretLocation}/activation/${file.config.generatorName}/${file.config.name}"
+                "/run/activation-secrets/${file.config.generatorName}/${file.config.name}"
               else if file.config.neededFor == "partitioning" then
                 "/run/partitioning-secrets/${file.config.generatorName}/${file.config.name}"
               else
@@ -179,7 +202,7 @@ in
                 ${decryptAgeSecrets}/bin/decrypt-age-secrets \
                   "${keyFile}" \
                   /run/user-secrets \
-                  user-secrets
+                  users
               ''
             // lib.optionalAttrs (config.system ? dryActivationScript) {
               supportsDryActivation = true;
@@ -198,7 +221,7 @@ in
                 ${decryptAgeSecrets}/bin/decrypt-age-secrets \
                   "${keyFile}" \
                   /run/secrets \
-                  secrets
+                  services
               ''
             // lib.optionalAttrs (config.system ? dryActivationScript) {
               supportsDryActivation = true;
@@ -213,7 +236,7 @@ in
                 [ -e /run/current-system ] || echo setting up age activation secrets...
                 ${decryptActivationSecrets}/bin/decrypt-activation-secrets \
                   "${keyFile}" \
-                  "${secretLocation}/activation"
+                  /run/activation-secrets
               ''
             // lib.optionalAttrs (config.system ? dryActivationScript) {
               supportsDryActivation = true;
@@ -232,7 +255,7 @@ in
             serviceConfig = {
               Type = "oneshot";
               ExecStart = [
-                "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} /run/user-secrets user-secrets"
+                "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} /run/user-secrets users"
               ];
               RemainAfterExit = true;
             };
@@ -245,7 +268,7 @@ in
             serviceConfig = {
               Type = "oneshot";
               ExecStart = [
-                "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} /run/secrets secrets"
+                "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} /run/secrets services"
               ];
               RemainAfterExit = true;
             };
@@ -257,7 +280,7 @@ in
             serviceConfig = {
               Type = "oneshot";
               ExecStart = [
-                "${decryptActivationSecrets}/bin/decrypt-activation-secrets ${keyFile} ${secretLocation}/activation"
+                "${decryptActivationSecrets}/bin/decrypt-activation-secrets ${keyFile} /run/activation-secrets"
               ];
               RemainAfterExit = true;
             };
