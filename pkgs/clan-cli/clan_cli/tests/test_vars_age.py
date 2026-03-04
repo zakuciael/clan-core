@@ -1,5 +1,4 @@
 import argparse
-import json
 import shutil
 import subprocess
 from pathlib import Path
@@ -665,23 +664,8 @@ def test_age_populate_dir(
         assert (output_dir / "activation" / "gen_act" / "act_secret.age").exists()
         assert (output_dir / "secrets" / "gen_perm" / "perm_secret.age").exists()
 
-        # manifest.json has correct structure
-        manifest = json.loads((output_dir / "manifest.json").read_text())
-        assert "secrets/gen_svc/svc_secret" in manifest
-        assert "user-secrets/gen_usr/usr_secret" in manifest
-        assert "activation/gen_act/act_secret" in manifest
-
-        # Check permission metadata in manifest
-        perm_entry = manifest["secrets/gen_perm/perm_secret"]
-        assert perm_entry["owner"] == "nobody"
-        assert perm_entry["group"] == "nogroup"
-        assert perm_entry["mode"] == 0o440  # 288 decimal
-
-        # Default permissions
-        svc_entry = manifest["secrets/gen_svc/svc_secret"]
-        assert svc_entry["owner"] == "root"
-        assert svc_entry["group"] == "root"
-        assert svc_entry["mode"] == 0o400  # 256 decimal
+        # No manifest.json — permissions are handled by Nix interpolation
+        assert not (output_dir / "manifest.json").exists()
 
         # Encrypted files are actually encrypted (not plaintext)
         svc_age = (output_dir / "secrets" / "gen_svc" / "svc_secret.age").read_text()

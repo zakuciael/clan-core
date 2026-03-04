@@ -8,11 +8,50 @@
 let
   secretLocation = config.clan.core.vars.age.secretLocation;
 
+  # Collect all secret files with their permissions, grouped by phase
+  secretFiles = lib.concatLists (
+    lib.mapAttrsToList (
+      genName: gen:
+      lib.concatLists (
+        lib.mapAttrsToList (
+          fileName: file:
+          lib.optional (file.secret && file.deploy) {
+            inherit genName fileName;
+            inherit (file) owner group mode neededFor;
+          }
+        ) gen.files
+      )
+    ) config.clan.core.vars.generators
+  );
+
+  # Generate a bash snippet that decrypts and sets permissions for files of a given phase.
+  # The phase name maps to the subdirectory in the upload directory (e.g. "secrets", "user-secrets").
+  phaseDecryptSnippet =
+    phase: phaseDirName: targetDir:
+    let
+      phaseFiles = lib.filter (f: f.neededFor == phase) secretFiles;
+    in
+    lib.concatMapStringsSep "\n" (
+      f:
+      let
+        srcFile = "${secretLocation}/${phaseDirName}/${f.genName}/${f.fileName}.age";
+        destFile = "${targetDir}/${f.genName}/${f.fileName}";
+        destDir = "${targetDir}/${f.genName}";
+      in
+      ''
+        if [ -f "${srcFile}" ]; then
+          mkdir -p "${destDir}"
+          age --decrypt -i "$key" -o "${destFile}" "${srcFile}"
+          chmod ${f.mode} "${destFile}"
+          chown ${f.owner}:${f.group} "${destFile}"
+        fi
+      ''
+    ) phaseFiles;
+
   decryptAgeSecrets = pkgs.writeShellApplication {
     name = "decrypt-age-secrets";
     runtimeInputs = [
       pkgs.age
-      pkgs.jq
       pkgs.coreutils
       pkgs.move-mount-beneath
     ];
@@ -20,24 +59,8 @@ let
       set -efu -o pipefail
 
       key="$1"       # path to age key file (key.txt)
-      src_dir="$2"   # directory containing .age files
-      target="$3"    # target mount point (e.g. /run/secrets)
-      manifest="$4"  # path to manifest.json
-      phase="$5"     # phase name for manifest lookup prefix (e.g. "secrets", "user-secrets")
-
-      if [ ! -d "$src_dir" ]; then
-        echo "decrypt-age-secrets: source directory $src_dir does not exist, skipping" >&2
-        exit 0
-      fi
-
-      # Count .age files
-      age_file_count=$(find "$src_dir" -name '*.age' | wc -l)
-      if [ "$age_file_count" -eq 0 ]; then
-        echo "decrypt-age-secrets: no .age files in $src_dir, skipping" >&2
-        exit 0
-      fi
-
-      echo "decrypt-age-secrets: decrypting $age_file_count secrets from $src_dir to $target" >&2
+      target="$2"    # target mount point (e.g. /run/secrets)
+      phase="$3"     # phase dir name (e.g. "secrets", "user-secrets")
 
       mkdir -p "$target".tmp "$target"
       if mountpoint -q "$target"; then
@@ -58,27 +81,15 @@ let
         effective_target="$target"
       fi
 
-      find "$src_dir" -name '*.age' | while read -r encrypted_file; do
-        # Compute relative path: strip src_dir prefix and .age suffix
-        rel="''${encrypted_file#"$src_dir"/}"
-        name="''${rel%.age}"
-
-        dest="$effective_target/$name"
-        mkdir -p "$(dirname "$dest")"
-
-        age --decrypt -i "$key" -o "$dest" "$encrypted_file"
-
-        # Apply permissions from manifest (mode, owner, group are always present)
-        manifest_key="$phase/$name"
-        mode=$(jq -r --arg k "$manifest_key" '.[$k].mode' "$manifest")
-        owner=$(jq -r --arg k "$manifest_key" '.[$k].owner' "$manifest")
-        group=$(jq -r --arg k "$manifest_key" '.[$k].group' "$manifest")
-
-        # mode is stored as decimal integer in JSON, convert to octal for chmod
-        octal_mode=$(printf '%o' "$mode")
-        chmod "$octal_mode" "$dest"
-        chown "$owner:$group" "$dest"
-      done
+      # Decrypt and set permissions (generated from Nix)
+      case "$phase" in
+        user-secrets)
+          ${phaseDecryptSnippet "users" "user-secrets" "$effective_target"}
+          ;;
+        secrets)
+          ${phaseDecryptSnippet "services" "secrets" "$effective_target"}
+          ;;
+      esac
 
       # If we used .tmp, atomically move beneath the old mount
       if mountpoint -q "$target".tmp && [ "$(stat -c %d "$target".tmp)" != "$(stat -c %d "$target")" ]; then
@@ -94,40 +105,16 @@ let
     name = "decrypt-activation-secrets";
     runtimeInputs = [
       pkgs.age
-      pkgs.jq
       pkgs.coreutils
     ];
     text = ''
       set -efu -o pipefail
 
       key="$1"       # path to age key file
-      src_dir="$2"   # directory containing .age files
-      target="$3"    # target directory (not a tmpfs mount)
-      manifest="$4"  # path to manifest.json
-      phase="$5"     # phase name for manifest lookup prefix
+      target="$2"    # target directory (not a tmpfs mount)
 
-      if [ ! -d "$src_dir" ]; then
-        exit 0
-      fi
-
-      find "$src_dir" -name '*.age' | while read -r encrypted_file; do
-        rel="''${encrypted_file#"$src_dir"/}"
-        name="''${rel%.age}"
-        dest="$target/$name"
-        mkdir -p "$(dirname "$dest")"
-
-        age --decrypt -i "$key" -o "$dest" "$encrypted_file"
-
-        # Apply permissions from manifest (mode, owner, group are always present)
-        manifest_key="$phase/$name"
-        mode=$(jq -r --arg k "$manifest_key" '.[$k].mode' "$manifest")
-        owner=$(jq -r --arg k "$manifest_key" '.[$k].owner' "$manifest")
-        group=$(jq -r --arg k "$manifest_key" '.[$k].group' "$manifest")
-
-        octal_mode=$(printf '%o' "$mode")
-        chmod "$octal_mode" "$dest"
-        chown "$owner:$group" "$dest"
-      done
+      # Decrypt and set permissions (generated from Nix)
+      ${phaseDecryptSnippet "activation" "activation" "$target"}
     '';
   };
 
@@ -146,7 +133,6 @@ let
   ) (lib.attrValues config.clan.core.vars.generators);
 
   keyFile = "${secretLocation}/key.txt";
-  manifestFile = "${secretLocation}/manifest.json";
 in
 {
   _class = "nixos";
@@ -192,9 +178,7 @@ in
                 [ -e /run/current-system ] || echo setting up age user secrets...
                 ${decryptAgeSecrets}/bin/decrypt-age-secrets \
                   "${keyFile}" \
-                  "${secretLocation}/user-secrets" \
                   /run/user-secrets \
-                  "${manifestFile}" \
                   user-secrets
               ''
             // lib.optionalAttrs (config.system ? dryActivationScript) {
@@ -213,9 +197,7 @@ in
                 [ -e /run/current-system ] || echo setting up age secrets...
                 ${decryptAgeSecrets}/bin/decrypt-age-secrets \
                   "${keyFile}" \
-                  "${secretLocation}/secrets" \
                   /run/secrets \
-                  "${manifestFile}" \
                   secrets
               ''
             // lib.optionalAttrs (config.system ? dryActivationScript) {
@@ -231,10 +213,7 @@ in
                 [ -e /run/current-system ] || echo setting up age activation secrets...
                 ${decryptActivationSecrets}/bin/decrypt-activation-secrets \
                   "${keyFile}" \
-                  "${secretLocation}/activation" \
-                  "${secretLocation}/activation" \
-                  "${manifestFile}" \
-                  activation
+                  "${secretLocation}/activation"
               ''
             // lib.optionalAttrs (config.system ? dryActivationScript) {
               supportsDryActivation = true;
@@ -253,7 +232,7 @@ in
             serviceConfig = {
               Type = "oneshot";
               ExecStart = [
-                "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} ${secretLocation}/user-secrets /run/user-secrets ${manifestFile} user-secrets"
+                "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} /run/user-secrets user-secrets"
               ];
               RemainAfterExit = true;
             };
@@ -266,7 +245,7 @@ in
             serviceConfig = {
               Type = "oneshot";
               ExecStart = [
-                "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} ${secretLocation}/secrets /run/secrets ${manifestFile} secrets"
+                "${decryptAgeSecrets}/bin/decrypt-age-secrets ${keyFile} /run/secrets secrets"
               ];
               RemainAfterExit = true;
             };
@@ -278,7 +257,7 @@ in
             serviceConfig = {
               Type = "oneshot";
               ExecStart = [
-                "${decryptActivationSecrets}/bin/decrypt-activation-secrets ${keyFile} ${secretLocation}/activation ${secretLocation}/activation ${manifestFile} activation"
+                "${decryptActivationSecrets}/bin/decrypt-activation-secrets ${keyFile} ${secretLocation}/activation"
               ];
               RemainAfterExit = true;
             };

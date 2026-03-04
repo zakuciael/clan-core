@@ -80,7 +80,6 @@
                   mkdir -p /etc/secret-vars
                   cp ${fixtures}/key.txt /etc/secret-vars/key.txt
                   chmod 600 /etc/secret-vars/key.txt
-                  cp ${fixtures}/manifest.json /etc/secret-vars/manifest.json
 
                   for dir in secrets user-secrets activation; do
                     if [ -d ${fixtures}/$dir ]; then

@@ -1,4 +1,3 @@
-import json
 import logging
 import os
 import shutil
@@ -500,7 +499,9 @@ class SecretStore(StoreBase):
         Uploads:
         - key.txt: decrypted machine private key
         - Encrypted .age files organized by phase
-        - manifest.json: file metadata (owner, group, mode) for on-target use
+
+        File permissions (owner, group, mode) are handled by the NixOS module
+        which interpolates them directly from Nix config into the decryption scripts.
         """
         self.ensure_machine_key(machine)
 
@@ -510,97 +511,31 @@ class SecretStore(StoreBase):
         key_file.touch(mode=0o600)
         key_file.write_bytes(machine_key)
 
-        # Manifest for file metadata (owner, group, mode per secret)
-        manifest: dict[str, dict] = {}
+        phase_dir_map = {
+            "users": "user-secrets",
+            "services": "secrets",
+            "activation": "activation",
+            "partitioning": "partitioning",
+        }
 
-        if "users" in phases:
-            users_dir = output_dir / "user-secrets"
-            users_dir.mkdir(parents=True, exist_ok=True)
+        for phase, dir_name in phase_dir_map.items():
+            if phase not in phases:
+                continue
+            phase_dir = output_dir / dir_name
+            phase_dir.mkdir(parents=True, exist_ok=True)
             for generator in generators:
                 for file in generator.files:
                     if not file.deploy or not file.secret:
                         continue
-                    if file.needed_for != "users":
+                    if file.needed_for != phase:
                         continue
                     src = self.secret_path(generator.key, file.name)
                     if not src.exists():
                         continue
-                    dest_dir = users_dir / generator.name
+                    dest_dir = phase_dir / generator.name
                     dest_dir.mkdir(parents=True, exist_ok=True)
                     dest = dest_dir / f"{file.name}.age"
                     shutil.copy2(src, dest)
-                    manifest[f"user-secrets/{generator.name}/{file.name}"] = {
-                        "mode": file.mode,
-                        "owner": file.owner,
-                        "group": file.group,
-                    }
-
-        if "services" in phases:
-            secrets_dir = output_dir / "secrets"
-            secrets_dir.mkdir(parents=True, exist_ok=True)
-            for generator in generators:
-                for file in generator.files:
-                    if not file.deploy or not file.secret:
-                        continue
-                    if file.needed_for != "services":
-                        continue
-                    src = self.secret_path(generator.key, file.name)
-                    if not src.exists():
-                        continue
-                    dest_dir = secrets_dir / generator.name
-                    dest_dir.mkdir(parents=True, exist_ok=True)
-                    dest = dest_dir / f"{file.name}.age"
-                    shutil.copy2(src, dest)
-                    manifest[f"secrets/{generator.name}/{file.name}"] = {
-                        "mode": file.mode,
-                        "owner": file.owner,
-                        "group": file.group,
-                    }
-
-        if "activation" in phases:
-            activation_dir = output_dir / "activation"
-            activation_dir.mkdir(parents=True, exist_ok=True)
-            for generator in generators:
-                for file in generator.files:
-                    if not file.deploy or not file.secret:
-                        continue
-                    if file.needed_for != "activation":
-                        continue
-                    src = self.secret_path(generator.key, file.name)
-                    if not src.exists():
-                        continue
-                    dest_dir = activation_dir / generator.name
-                    dest_dir.mkdir(parents=True, exist_ok=True)
-                    dest = dest_dir / f"{file.name}.age"
-                    shutil.copy2(src, dest)
-                    manifest[f"activation/{generator.name}/{file.name}"] = {
-                        "mode": file.mode,
-                        "owner": file.owner,
-                        "group": file.group,
-                    }
-
-        if "partitioning" in phases:
-            for generator in generators:
-                for file in generator.files:
-                    if not file.deploy or not file.secret:
-                        continue
-                    if file.needed_for != "partitioning":
-                        continue
-                    src = self.secret_path(generator.key, file.name)
-                    if not src.exists():
-                        continue
-                    dest_dir = output_dir / "partitioning" / generator.name
-                    dest_dir.mkdir(parents=True, exist_ok=True)
-                    dest = dest_dir / f"{file.name}.age"
-                    shutil.copy2(src, dest)
-                    manifest[f"partitioning/{generator.name}/{file.name}"] = {
-                        "mode": file.mode,
-                        "owner": file.owner,
-                        "group": file.group,
-                    }
-
-        # Write manifest
-        (output_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
 
         # Write hash for upload tracking
         hash_data = self.generate_hash(machine, generators)
