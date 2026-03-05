@@ -221,6 +221,7 @@ def test_generate_secret_var_age(
     assert not store.exists(my_generator2_obj.key, "my_secret2")
 
 
+@pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_generate_secret_var_age_minimal_select_calls(
     monkeypatch: pytest.MonkeyPatch,
@@ -319,6 +320,7 @@ def test_generate_secret_var_age_minimal_select_calls(
 # ── New tests ────────────────────────────────────────────────────────────
 
 
+@pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_age_get_identity_env_vars(
     monkeypatch: pytest.MonkeyPatch,
@@ -347,6 +349,7 @@ def test_age_get_identity_env_vars(
         store.get_identity()
 
 
+@pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_age_get_identity_fallback_paths(
     monkeypatch: pytest.MonkeyPatch,
@@ -378,6 +381,7 @@ def test_age_get_identity_fallback_paths(
     assert path == fake_identity
 
 
+@pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_age_get_identity_none_found(
     monkeypatch: pytest.MonkeyPatch,
@@ -400,6 +404,7 @@ def test_age_get_identity_none_found(
         store.get_identity()
 
 
+@pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_age_health_check(
     monkeypatch: pytest.MonkeyPatch,

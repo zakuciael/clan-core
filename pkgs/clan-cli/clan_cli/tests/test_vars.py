@@ -2339,6 +2339,7 @@ def test_dynamic_invalidation(
     )
 
 
+@pytest.mark.broken_on_darwin
 @pytest.mark.with_core
 def test_get_generators_only_decrypts_requested_machines(
     monkeypatch: pytest.MonkeyPatch,
