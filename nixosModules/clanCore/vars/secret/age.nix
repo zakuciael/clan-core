@@ -116,6 +116,9 @@ let
 
   decryptAgeSecrets = pkgs.writeShellApplication {
     name = "decrypt-age-secrets";
+    # $key and $effective_target may appear unused when no secrets exist
+    # for a given phase, since phaseDecryptSnippet generates empty content.
+    excludeShellChecks = [ "SC2034" ];
     runtimeInputs = [
       pkgs.age
       pkgs.coreutils

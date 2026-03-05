@@ -506,20 +506,32 @@ class SecretStore(StoreBase):
         key_file.touch(mode=0o600)
         key_file.write_bytes(machine_key)
 
-        # Decrypt and upload activation secrets as plaintext
+        # Decrypt and upload activation and partitioning secrets as plaintext.
+        # Activation secrets go under activation/{gen}/{file}.
+        # Partitioning secrets go directly under {gen}/{file} (no phase prefix),
+        # matching the sops backend layout expected by the install code.
+        plaintext_phases = []
         if "activation" in phases:
+            plaintext_phases.append("activation")
+        if "partitioning" in phases:
+            plaintext_phases.append("partitioning")
+
+        for phase in plaintext_phases:
             for generator in generators:
                 for file in generator.files:
-                    if file.needed_for == "activation" and file.secret:
+                    if file.needed_for == phase and file.secret:
                         secret_file = self.secret_path(generator.key, file.name)
                         if not secret_file.exists():
                             continue
                         plaintext = self._run_age_decrypt_with_key(
                             secret_file, machine_key
                         )
-                        target_path = (
-                            output_dir / "activation" / generator.name / file.name
-                        )
+                        if phase == "activation":
+                            target_path = (
+                                output_dir / "activation" / generator.name / file.name
+                            )
+                        else:
+                            target_path = output_dir / generator.name / file.name
                         target_path.parent.mkdir(parents=True, exist_ok=True)
                         target_path.touch(mode=0o600)
                         target_path.write_bytes(plaintext)
