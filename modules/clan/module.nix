@@ -33,11 +33,7 @@ let
       2. We need to fall back to `nixpkgs.legacyPackages.${system}` in case pkgsForSystem returns null
   */
   pkgsFor = lib.genAttrs supportedSystems (
-    system:
-    let
-      pkgs = pkgsForSystem system;
-    in
-    if pkgs != null then pkgs else nixpkgs.legacyPackages.${system}
+    system: pkgsForSystem system
   );
 
   inherit (clan-core) clanLib;
@@ -99,7 +95,7 @@ let
         lib.mapAttrs (
           _: machine:
           machine.extendModules {
-            modules = [
+            modules = lib.optionals (pkgsFor.${system} != null) [
               (lib.modules.importApply ../../nixosModules/machineModules/overridePkgs.nix {
                 pkgs = pkgsFor.${system};
               })
