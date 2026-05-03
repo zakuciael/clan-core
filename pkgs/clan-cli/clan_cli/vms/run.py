@@ -75,7 +75,7 @@ def get_secrets(
 
 def prepare_disk(
     directory: Path,
-    size: str = "1024M",
+    size: str = "10G",
     file_name: str = "disk.img",
 ) -> Path:
     disk_img = directory / file_name
